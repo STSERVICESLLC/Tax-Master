@@ -1,0 +1,21 @@
+# Static site, no build step. Netlify serves the "site" folder as-is.
+[build]
+  publish = "site"
+  command = ""
+
+# Old prototype file name still works.
+[[redirects]]
+  from = "/tax-master-onboarding.html"
+  to = "/tax-onboarding/"
+  status = 301
+
+# Prototype: keep it out of search engines until launch.
+[[headers]]
+  for = "/tax-onboarding/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/tax-onboarding/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
