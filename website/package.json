@@ -1,0 +1,23 @@
+{
+  "name": "tax-master-website",
+  "private": true,
+  "description": "Tax Master website (approved V4). Runtime has no dependencies; these scripts are for QA only.",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "build:site": "python3 tools/build.py --hosted --out ../site --onboarding-href tax-onboarding/",
+    "lint": "eslint src/assets/js qa && html-validate dist/index.html && stylelint \"src/assets/css/*.css\" && prettier --check \"src/assets/**/*.{css,js}\" \"qa/*.js\"",
+    "qa:capture": "node qa/capture.js --url http://127.0.0.1:8099/dist/index.html --out qa/impl",
+    "qa:baseline": "node qa/capture.js --url http://127.0.0.1:8099/approved/Tax_Master_Final_Website.html --out qa/baseline/fonts-injected --fonts",
+    "qa:diff": "python3 -I qa/diff.py qa/baseline/fonts-injected qa/impl qa/diff/vs-fonts-injected",
+    "qa:functional": "node qa/functional.js http://127.0.0.1:8099 qa/functional-report.json"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "eslint": "^10.1.0",
+    "html-validate": "^9.0.0",
+    "playwright": "^1.63.0",
+    "prettier": "^3.8.1",
+    "stylelint": "^16.0.0",
+    "stylelint-config-recommended": "^14.0.0"
+  }
+}

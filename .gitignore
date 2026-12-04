@@ -1,3 +1,8 @@
 .DS_Store
 node_modules/
 .netlify/
+website/dist/
+website/qa/baseline/
+website/qa/impl/
+website/qa/diff/
+website/qa/comparison/

@@ -5,14 +5,20 @@ Sister brand of The LLC Master. Static site deployed on Netlify from this reposi
 ## Layout
 ```
 site/                     Netlify publish folder (web root)
-  index.html              temporary root page, redirects to /tax-onboarding/ until the website lands
+  index.html              Tax Master website (approved V4 landing page), built from the website source
+  assets/                 website CSS/JS bundle, fonts (OFL 1.1), brand-kit logos and icons
   tax-onboarding/         tax onboarding prototype (UI only: no backend, no payment, nothing saved or sent)
     index.html
     assets/               logo, icons, Masty, fonts (OFL 1.1 licences included)
+website/                  website source (src, build tool, QA suite); see website/README.md
 netlify.toml              publish = "site", redirects and headers
 ```
 
-The Tax Master marketing website will go in `site/` (replacing `site/index.html`), keeping the onboarding at `/tax-onboarding/`.
+Every "Start tax onboarding" / "Get started" CTA on the website links to `/tax-onboarding/`.
+
+`site/index.html` and `site/assets/` are build output of the website source (maintainable
+section CSS, JS modules, SVG partials, QA suite): `cd website && python3 tools/build.py --hosted --out ../site --onboarding-href tax-onboarding/`.
+Edit the source, not the built files.
 
 ## Netlify settings
 - Base directory: (leave empty)
@@ -22,7 +28,7 @@ The Tax Master marketing website will go in `site/` (replacing `site/index.html`
 ## Run locally
 ```
 cd site && python3 -m http.server 8080
-# open http://localhost:8080/tax-onboarding/
+# open http://localhost:8080/  (website)  and  http://localhost:8080/tax-onboarding/
 ```
 
 URL options on the onboarding: `?partner=1` co-brand welcome, `?preview=1` design jump bar, `?stage=history|pricing|checkout&plan=basic` jump to a step.

@@ -1,0 +1,461 @@
+{
+  "when": "2026-12-04T20:17:01.295Z",
+  "passed": 65,
+  "failed": 0,
+  "results": [
+    {
+      "name": "no horizontal overflow @320x640",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @320x640",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @320x640",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @360x780",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @360x780",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @360x780",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @375x667",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @375x667",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @375x667",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @390x844",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @390x844",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @390x844",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @430x932",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @430x932",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @430x932",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @768x1024",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @768x1024",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @768x1024",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @1024x768",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @1024x768",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @1024x768",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @1280x800",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @1280x800",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @1280x800",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @1440x900",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @1440x900",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @1440x900",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no horizontal overflow @1920x1080",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "name": "no clipped text @1920x1080",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JS errors @1920x1080",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "brand fonts load (Funnel Display, Geist, Geist Mono)",
+      "pass": true,
+      "detail": [
+        "Funnel Display",
+        "Geist",
+        "Geist Mono"
+      ]
+    },
+    {
+      "name": "type roles: display/body/mono",
+      "pass": true,
+      "detail": {
+        "h1": "\"Funnel Display\", \"Inter Display\", Inter, Arial, sans-serif",
+        "body": "Geist, Inter, Arial, sans-serif",
+        "label": "\"Geist Mono\", monospace"
+      }
+    },
+    {
+      "name": "no failed or 4xx/5xx requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "logos are brand-kit SVG files, loaded, >=150px lockup",
+      "pass": true,
+      "detail": [
+        {
+          "src": "assets/logo/lockup-white.svg",
+          "w": 160,
+          "alt": "Tax Master",
+          "ok": true
+        },
+        {
+          "src": "assets/logo/lockup-white.svg",
+          "w": 160,
+          "alt": "Tax Master",
+          "ok": true
+        },
+        {
+          "src": "assets/logo/lockup-primary.svg",
+          "w": 0,
+          "alt": "Tax Master",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "favicon set (ico 16/32, svg, apple-touch, manifest)",
+      "pass": true,
+      "detail": [
+        "assets/icons/favicon.ico",
+        "assets/icons/favicon.svg",
+        "assets/icons/apple-touch-icon.png",
+        "assets/icons/site.webmanifest"
+      ]
+    },
+    {
+      "name": "no \"The Tax Master\", no legacy names",
+      "pass": true
+    },
+    {
+      "name": "hero copy + CTA labels intact",
+      "pass": true,
+      "detail": {
+        "h1": "Real estate tax.\nWithout borders.",
+        "ctas": [
+          "Get started",
+          "Get started",
+          "Start tax onboarding",
+          "Start tax onboarding",
+          "Start tax onboarding"
+        ]
+      }
+    },
+    {
+      "name": "visible copy identical to approved V4",
+      "pass": true
+    },
+    {
+      "name": "tap targets >= 44px (effective hit area) @390",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "tap targets >= 44px (effective hit area) @1440",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "keyboard: first stop is skip link @390",
+      "pass": true,
+      "detail": {
+        "name": "Skip to content",
+        "outline": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "keyboard: all stops visible with focus indicator @390",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Skip to content\n    \n      \n    ",
+          "outline": false,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "keyboard: Enter on stage nav activates stage 3 @390",
+      "pass": true
+    },
+    {
+      "name": "keyboard: FAQ toggles with Enter/Space @390",
+      "pass": true
+    },
+    {
+      "name": "keyboard: first stop is skip link @1440",
+      "pass": true,
+      "detail": {
+        "name": "Skip to content",
+        "outline": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "keyboard: all stops visible with focus indicator @1440",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Skip to content\n    \n      \n    ",
+          "outline": false,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "keyboard: Enter on stage nav activates stage 3 @1440",
+      "pass": true
+    },
+    {
+      "name": "keyboard: FAQ toggles with Enter/Space @1440",
+      "pass": true
+    },
+    {
+      "name": "reduced motion: stage jump is instant",
+      "pass": true
+    },
+    {
+      "name": "reduced motion: diagram transitions disabled",
+      "pass": true,
+      "detail": "0s"
+    },
+    {
+      "name": "reduced motion: smooth scrolling disabled",
+      "pass": true,
+      "detail": "auto"
+    },
+    {
+      "name": "all 5 onboarding CTAs link to the Tax Master onboarding flow",
+      "pass": true,
+      "detail": [
+        "onboarding/tax-master-onboarding.html",
+        "onboarding/tax-master-onboarding.html",
+        "onboarding/tax-master-onboarding.html",
+        "onboarding/tax-master-onboarding.html",
+        "onboarding/tax-master-onboarding.html"
+      ]
+    },
+    {
+      "name": "mobile menu \"Get started\" opens onboarding",
+      "pass": true,
+      "detail": {
+        "title": "Tax Master: Tax onboarding prototype (Option A checkout)",
+        "text": "TAX OFFICE\nGUIDED TAX ONBOARDING\nU.S. TAX PREPARATION\nWelcome to\nTax Master.\n\nA few quick details to find the right tax filing package for you.\n\nStart now\nAbout two minutes to get started.\nTAX MASTER "
+      }
+    },
+    {
+      "name": "browser Back returns to the website",
+      "pass": true,
+      "detail": "http://127.0.0.1:8099/dist/index.html"
+    },
+    {
+      "name": "preview mode: dialog opens on step 1 with focus on question",
+      "pass": true,
+      "detail": {
+        "open": true,
+        "label": "01 / 03",
+        "focus": "question"
+      }
+    },
+    {
+      "name": "preview mode: Back keeps answer",
+      "pass": true,
+      "detail": {
+        "label": "02 / 03",
+        "selected": "3–5 properties→"
+      }
+    },
+    {
+      "name": "preview mode: summary after 3 answers",
+      "pass": true,
+      "detail": {
+        "label": "COMPLETE",
+        "rows": [
+          "Outside the United States",
+          "3–5 properties",
+          "Tax returns"
+        ]
+      }
+    },
+    {
+      "name": "preview mode: Escape closes, focus returns to trigger, scroll restored",
+      "pass": true,
+      "detail": {
+        "open": false,
+        "focus": "Start tax onboarding",
+        "overflow": ""
+      }
+    },
+    {
+      "name": "no-JS: first stage visible and CTA is a working link",
+      "pass": true,
+      "detail": {
+        "stage1": "expertise-step-1",
+        "diagram": 1,
+        "href": "onboarding/tax-master-onboarding.html"
+      }
+    },
+    {
+      "name": "file:// open: all assets load",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "file:// open: onboarding CTA opens local onboarding",
+      "pass": true,
+      "detail": "file:///home/user/tm-site/dist/onboarding/tax-master-onboarding.html"
+    },
+    {
+      "name": "INFO axe on approved V4 @390 (reference only)",
+      "pass": true,
+      "info": true,
+      "detail": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "n": 4,
+          "sample": [
+            "button[data-jump=\"0\"]",
+            "button[data-jump=\"1\"]",
+            "button[data-jump=\"2\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "INFO axe on approved V4 @1440 (reference only)",
+      "pass": true,
+      "info": true,
+      "detail": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "n": 4,
+          "sample": [
+            "button[data-jump=\"0\"]",
+            "button[data-jump=\"1\"]",
+            "button[data-jump=\"2\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "axe implementation @390: no serious/critical violations",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "axe implementation @1440: no serious/critical violations",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+/*
+ * Implementation-only additions. Nothing here changes the approved design; every rule is
+ * covered by the pixel comparison in qa/ (0 visual difference against the approved V4).
+ */
+
+/* 1. Onboarding CTAs are real links (<a class="primary start">) instead of <button>s so they
+ *    navigate without JavaScript. Restore the exact button metrics where a generic
+ *    link rule from the approved CSS would otherwise apply. */
+.mobile-nav a.primary {
+  padding: 0 21px;
+  min-height: 52px;
+}
+
+/* 2. Hit areas: enlarge to the 44px minimum (tokens.json accessibility.minTapTargetPx)
+ *    with invisible pseudo-elements. */
+
+/* Header/footer lockup links render 33-35px tall at the approved logo width. */
+a.logo {
+  position: relative;
+}
+a.logo::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+/* Short desktop nav labels ("FAQs") are narrower than 44px; extend sideways into the 32px gap. */
+.nav-links a,
+.footer-nav a {
+  position: relative;
+}
+.nav-links a::before,
+.footer-nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0 -8px;
+}
+
+/* 3. Screen-reader-only text. Used in the stage nav so each button's accessible name starts
+ *    with its visible label ("01 Property: Real estate bookkeeping"), satisfying WCAG 2.5.3
+ *    Label in Name. The approved prototype used aria-label="Real estate bookkeeping", which
+ *    did not contain the visible text. Higher specificity than the approved
+ *    "#services .expertise-nav button span" rule so that rule cannot reveal it. */
+.tm-sr-only,
+#services .expertise-nav button .tm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

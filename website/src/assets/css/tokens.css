@@ -1,0 +1,62 @@
+/*
+ * Tax Master design tokens (Royal Violet).
+ * Values from Tax_Master_Final_Brand_Kit/06_Developer/tokens.json and brand.css.
+ * Scoped to .tax-master-theme (set on <html>) so they can sit inside a shared app
+ * without touching The LLC Master's blue identity.
+ */
+.tax-master-theme {
+  /* Core palette (tokens.json "color") */
+  --tax-master-brand-primary: #6b4dff; /* Royal Violet */
+  --tax-master-brand-tint: #e3dcff; /* Lavender Tint */
+  --tax-master-surface-canvas: #f7f5ff; /* Soft Cream */
+  --tax-master-text-ink: #191725; /* Ink */
+  --tax-master-accent-slate: #a6a1c1; /* Slate Lilac: decorative only, never small text on light */
+  --tax-master-surface-card: #ffffff; /* White */
+  --tax-master-text-muted: #59536f; /* Muted Ink */
+  --tax-master-border-default: #dcd7eb; /* Border */
+  --tax-master-action-hover: #5736e8; /* Primary hover */
+
+  /* Approved website tonal extensions (V3 "editorial night palette").
+     Website-specific treatments, not extra core palette colours. */
+  --tax-master-night: #15121f;
+  --tax-master-deep: #211834;
+  --tax-master-soft-light: #c8b9f5;
+  --tax-master-light-on-dark: #e3dcff;
+
+  /* Typography */
+  --tax-master-font-display: "Funnel Display", "Inter Display", "Inter", Arial, sans-serif;
+  --tax-master-font-body: "Geist", "Inter", Arial, sans-serif;
+  --tax-master-font-mono: "Geist Mono", monospace;
+
+  /* Layout, radius, motion */
+  --tax-master-max-width: 1320px;
+  --tax-master-radius-sm: 8px;
+  --tax-master-radius-md: 12px;
+  --tax-master-radius-lg: 16px;
+  --tax-master-motion-fast: 150ms;
+  --tax-master-motion: 200ms;
+  --tax-master-motion-slow: 250ms;
+  --tax-master-tap-target: 44px;
+
+  /*
+   * Short aliases used by the approved V4 stylesheet. They point at the namespaced
+   * tokens above, so the section CSS stays byte-for-byte equivalent to the approved
+   * prototype while every value has a single source.
+   */
+  --violet: var(--tax-master-brand-primary);
+  --tint: var(--tax-master-brand-tint);
+  --cream: var(--tax-master-surface-canvas);
+  --ink: var(--tax-master-text-ink);
+  --muted: var(--tax-master-text-muted);
+  --border: var(--tax-master-border-default);
+  --hover: var(--tax-master-action-hover);
+  --white: var(--tax-master-surface-card);
+  --display: var(--tax-master-font-display);
+  --body: var(--tax-master-font-body);
+  --mono: var(--tax-master-font-mono);
+  --max: var(--tax-master-max-width);
+  --night: var(--tax-master-night);
+  --deep: var(--tax-master-deep);
+  --soft-light: var(--tax-master-soft-light);
+  --light-on-dark: var(--tax-master-light-on-dark);
+}

@@ -1,0 +1,356 @@
+/* V3: editorial night palette. Only tonal extensions of the approved violet/ink system. */
+.header {
+  background: #191725;
+  color: var(--white);
+  border-bottom: 1px solid #ffffff17;
+}
+.nav-links {
+  color: #e3dcff;
+}
+.nav-links a:hover {
+  color: white;
+}
+.header .primary {
+  background: var(--violet);
+}
+.header .menu-btn {
+  color: #f7f5ff;
+  border-color: #ffffff40;
+}
+.mobile-nav.open {
+  border-color: #ffffff25;
+}
+.header :focus-visible,
+.hero :focus-visible,
+.closing :focus-visible {
+  outline-color: #e3dcff;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 83% 46%, #3c2868 0%, #231c39 29%, #191725 63%);
+  color: var(--cream);
+  padding: 66px 0 26px;
+  min-height: 680px;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 62%, #6b4dff0e 62%, #6b4dff0e 80%, transparent 80%);
+  pointer-events: none;
+}
+.hero-grid {
+  grid-template-columns: 1fr 1.09fr;
+  gap: 20px;
+  min-height: 580px;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: 12px 0 44px;
+}
+.hero .eyebrow {
+  color: var(--light-on-dark);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  margin-bottom: 32px;
+}
+.hero .eyebrow:before {
+  background: #ae9cff;
+  width: 32px;
+}
+.hero h1 {
+  font-size: clamp(45px, 5.62vw, 84px);
+  letter-spacing: -0.059em;
+  line-height: 1.01;
+  font-weight: 700;
+}
+.hero h1 span {
+  color: #b3a1ff;
+  margin-top: 8px;
+}
+.hero-copy > p {
+  color: #e3dcff;
+  font-size: 19px;
+  line-height: 1.65;
+  max-width: 480px;
+  margin: 28px 0 34px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.hero-actions {
+  gap: 24px;
+}
+.hero-actions .primary {
+  border-radius: 8px;
+  box-shadow: 0 9px 28px #08051147;
+}
+.hero .textlink {
+  color: var(--cream);
+  font-weight: 500;
+}
+.hero .textlink:hover {
+  color: #c8b9ff;
+}
+.hero-art {
+  position: relative;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  max-width: none;
+  margin-left: -24px;
+  margin-right: -18px;
+  align-self: center;
+  width: auto;
+}
+.scene {
+  position: relative;
+  overflow: visible;
+}
+.hero-svg {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  max-height: none;
+  filter: drop-shadow(0 16px 20px #09061738);
+}
+.hero .art-caption {
+  color: #c9bdf0;
+  border: 0;
+  padding: 0 0 0 6%;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  margin-top: -15px;
+  display: block;
+}
+.hero-foot {
+  margin-top: 14px;
+  border-color: #e3dcff35;
+  color: #d9cffc;
+  font-size: 13px;
+  padding-top: 18px;
+}
+.hero-foot a {
+  color: #e3dcff;
+}
+.hero-foot a:hover {
+  color: white;
+}
+.audience {
+  background: var(--cream);
+  padding-top: 88px;
+  padding-bottom: 104px;
+}
+.audience .audience-row:first-child {
+  border-top: 2px solid var(--ink);
+}
+.audience-row .num {
+  color: var(--violet);
+}
+.audience-row h3 {
+  font-weight: 650;
+}
+.audience h2 span {
+  max-width: 570px;
+}
+.services {
+  background: linear-gradient(151deg, #352274 0%, #5736e8 47%, #372372 100%);
+  position: relative;
+  color: white;
+  isolation: isolate;
+}
+.services:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(139deg, transparent 40%, #e3dcff09 40%, #e3dcff09 65%, transparent 65%);
+}
+.services-head p,
+.stage p,
+.stage .scope {
+  color: #f7f5ff;
+}
+.services .stage {
+  border-color: #ffffff55;
+}
+.services .sheet {
+  box-shadow: 0 20px 50px #15121f42;
+  border: 1px solid #e3dcff;
+  background: var(--cream);
+  border-radius: 8px;
+}
+.services .art-control {
+  color: #f7f5ff;
+}
+.services .art-progress span {
+  background: #e3dcff55;
+}
+.services .art-progress span.active {
+  background: white;
+}
+.process {
+  background: var(--cream);
+}
+.faq {
+  background: #f0ecfa;
+}
+.closing {
+  background: #191725;
+  color: var(--cream);
+  padding: 100px 0;
+}
+.closing .eyebrow,
+.closing p {
+  color: var(--light-on-dark);
+}
+.closing:after {
+  border-left-color: #6b4dff36;
+  border-right-color: #6b4dff65;
+  transform: skewX(-42deg);
+  right: -160px;
+  top: -90px;
+}
+.closing .primary {
+  border-radius: 8px;
+}
+.footer {
+  background: #15121f;
+  border-top: 1px solid #ffffff18;
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero-grid {
+    min-height: 510px;
+  }
+  .hero {
+    min-height: 620px;
+  }
+  .hero-copy {
+    padding: 0 0 24px;
+  }
+  .hero h1 {
+    font-size: clamp(45px, 5.4vw, 64px);
+  }
+  .hero-actions {
+    gap: 12px;
+  }
+  .hero-art {
+    margin: 0 -10px 0 -10px;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    min-height: auto;
+    padding: 48px 0 24px;
+    background: radial-gradient(ellipse at 80% 70%, #3c2868 0%, #241d3a 39%, #191725 77%);
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 10px;
+  }
+  .hero-copy {
+    padding: 0;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 8.6vw, 76px);
+  }
+  .hero-copy > p {
+    max-width: 600px;
+    margin: 20px 0 24px;
+  }
+  .hero-art {
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0;
+  }
+  .hero-svg {
+    max-height: 440px;
+  }
+  .hero .art-caption {
+    margin-top: 0;
+    padding-left: 6%;
+    text-align: left;
+  }
+  .hero-foot {
+    margin-top: 23px;
+  }
+  .hero .eyebrow {
+    margin-bottom: 24px;
+  }
+  .services .sticky-art {
+    background: #4930ad;
+  }
+  .closing {
+    padding: 64px 0;
+  }
+}
+@media (max-width: 540px) {
+  .hero {
+    padding-top: 36px;
+    padding-bottom: 18px;
+  }
+  .hero-grid {
+    gap: 17px;
+  }
+  .hero h1 {
+    font-size: clamp(35px, 10.6vw, 55px);
+    letter-spacing: -0.05em;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+    margin-bottom: 20px;
+  }
+  .hero .eyebrow:before {
+    width: 22px;
+  }
+  .hero-copy > p {
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 20px 0 21px;
+  }
+  .hero-actions {
+    gap: 8px 14px;
+  }
+  .hero-actions .primary {
+    min-height: 52px;
+  }
+  .hero-actions .textlink {
+    font-size: 13px;
+  }
+  .hero-art {
+    margin: 0 -4px;
+    width: calc(100% + 8px);
+  }
+  .hero-svg {
+    max-height: none;
+  }
+  .hero .art-caption {
+    font-size: 11px;
+    margin-top: -3px;
+  }
+  .hero-foot {
+    font-size: 11px;
+    margin-top: 20px;
+    padding-top: 9px;
+  }
+  .hero-foot span {
+    max-width: 155px;
+  }
+  .hero-foot a {
+    font-size: 11px;
+  }
+  .audience {
+    padding: 54px 0 65px;
+  }
+  .closing {
+    padding: 56px 0;
+  }
+}

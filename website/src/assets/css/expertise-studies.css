@@ -1,0 +1,189 @@
+/* Expertise revision: rich violet architectural studies, scoped to #services. */
+#services {
+  background: linear-gradient(145deg, #352274 0%, #4b2abd 38%, #382475 74%, #261b49 100%);
+  padding-top: 88px;
+  padding-bottom: 80px;
+}
+#services:before {
+  background: linear-gradient(139deg, transparent 35%, #e3dcff08 35%, #e3dcff08 58%, transparent 58%);
+}
+#services .services-head {
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+#services h2 {
+  font-size: clamp(42px, 5.15vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.048em;
+}
+#services h2 span {
+  color: #d6c8ff;
+}
+#services .services-head p {
+  max-width: 580px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+#services .service-grid {
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 64px;
+}
+#services .stage {
+  min-height: clamp(450px, 67vh, 680px);
+  padding: 60px 12px 60px 0;
+}
+#services .stage h3 {
+  max-width: 530px;
+  font-size: clamp(34px, 3.55vw, 51px);
+  line-height: 1.06;
+}
+#services .stage p {
+  max-width: 440px;
+  color: #f7f5ff;
+}
+#services .stage .scope {
+  color: #e3dcff;
+  line-height: 1.6;
+}
+#services .sticky-art {
+  top: max(100px, calc((100vh - 550px) / 2));
+  padding-top: 12px;
+}
+#services .sheet {
+  padding: 0;
+  border: 1px solid #d6c8ff45;
+  border-radius: 3px;
+  background: #191725;
+  box-shadow: 0 22px 55px #120b3259;
+}
+#services .service-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+#services .art-progress {
+  margin-top: 10px;
+}
+#services .art-progress span {
+  height: 2px;
+}
+#services .expertise-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 5px;
+}
+#services .expertise-nav button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: #f7f5ff;
+  font: 12px/1.3 var(--mono);
+}
+#services .expertise-nav button span {
+  font: 12px/1.3 var(--body);
+  color: #e3dcff;
+}
+#services .expertise-nav button[aria-current="step"] {
+  font-weight: 700;
+  color: white;
+}
+#services .expertise-nav button[aria-current="step"] span {
+  font-weight: 700;
+  color: white;
+}
+#services .expertise-nav button:hover span {
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  #services {
+    padding: 58px 0;
+  }
+  #services .services-head {
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  #services .service-grid {
+    gap: 0;
+  }
+  #services .sticky-art {
+    top: 68px;
+    background: #402986;
+    padding: 10px 0 8px;
+  }
+  #services .stage {
+    min-height: 340px;
+    padding: 35px 0;
+  }
+  #services .stage h3 {
+    font-size: clamp(32px, 5.5vw, 43px);
+  }
+  #services .expertise-nav button {
+    justify-content: center;
+    gap: 4px;
+  }
+  #services .expertise-nav button span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 540px) {
+  #services {
+    padding: 48px 0;
+  }
+  #services h2 {
+    font-size: clamp(34px, 9.6vw, 44px);
+    letter-spacing: -0.045em;
+  }
+  #services .services-head p {
+    font-size: 16px;
+  }
+  #services .sticky-art {
+    top: 64px;
+  }
+  #services .stage {
+    min-height: 340px;
+    padding: 28px 0;
+  }
+  #services .stage h3 {
+    font-size: 34px;
+  }
+  #services .stage p {
+    font-size: 16px;
+  }
+  #services .expertise-nav button span {
+    font-size: 10px;
+  }
+  #services .expertise-nav button {
+    font-size: 11px;
+    gap: 3px;
+  }
+  #services .art-control {
+    font-size: 9px;
+  }
+  #services .art-progress {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 360px) {
+  #services .expertise-nav button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+}
+@media (max-height: 550px) {
+  #services .sticky-art {
+    position: relative;
+    top: auto;
+  }
+  #services .stage {
+    min-height: 0;
+  }
+}

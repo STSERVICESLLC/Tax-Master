@@ -1,0 +1,65 @@
+.audience {
+  padding: 88px 0 104px;
+}
+.section-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.section-index:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+.audience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  gap: 100px;
+  align-items: start;
+}
+.audience h2,
+.process h2,
+.faq h2,
+.closing h2 {
+  font-size: clamp(36px, 4.45vw, 62px);
+}
+.audience h2 span {
+  color: var(--violet);
+  display: block;
+}
+.audience .intro > p {
+  margin-top: 24px;
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 18px;
+}
+.audience-row {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 18px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--border);
+}
+.audience-row:first-child {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+.audience-row .num {
+  font: 13px/1.5 var(--mono);
+  color: var(--muted);
+  padding-top: 6px;
+}
+.audience-row h3 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.audience-row p {
+  color: var(--muted);
+  max-width: 490px;
+}
