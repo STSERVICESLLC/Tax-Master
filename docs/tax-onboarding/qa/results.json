@@ -1,6 +1,6 @@
 {
- "pass": 388,
- "total": 388,
+ "pass": 384,
+ "total": 384,
  "results": [
   {
    "vp": "1440",
@@ -20,13 +20,6 @@
    "vp": "1440",
    "journey": "J1 rental basic",
    "name": "Masty covers nothing interactive: greeting",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: activity peek",
    "ok": true,
    "detail": ""
   },
@@ -539,7 +532,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 381ms"
+   "detail": "false 178ms"
   },
   {
    "vp": "1440",
@@ -1232,7 +1225,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 380ms"
+   "detail": "true 182ms"
   },
   {
    "vp": "768",
@@ -1387,27 +1380,6 @@
    "name": "no horizontal overflow: welcome",
    "ok": true,
    "detail": "0"
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: intro",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: greeting",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: activity peek",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "390",
@@ -1890,7 +1862,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":true,\"compact\":false}]"
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":true,\"inline\":true}]"
   },
   {
    "vp": "390",
@@ -1918,7 +1890,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 383ms"
+   "detail": "false 181ms"
   },
   {
    "vp": "390",
@@ -1973,13 +1945,6 @@
    "vp": "390",
    "journey": "J9 Masty",
    "name": "can turn Masty back on",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J9 Masty",
-   "name": "Esc dismisses bubble without navigating",
    "ok": true,
    "detail": ""
   },
@@ -2555,7 +2520,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":false,\"reason\":\"collision:.\"}]"
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":true,\"inline\":true}]"
   },
   {
    "vp": "390-short",
@@ -2583,7 +2548,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "false 379ms"
+   "detail": "false 182ms"
   },
   {
    "vp": "390-short",
@@ -2651,9 +2616,9 @@
   {
    "vp": "390-short",
    "journey": "J9 Masty",
-   "name": "short screen: intro kept off controls, announced to screen readers",
+   "name": "missing image hidden, text still shown",
    "ok": true,
-   "detail": ""
+   "detail": "{\"missing\":true,\"bubble\":\"1\"}"
   },
   {
    "vp": "390-short",
@@ -2661,6 +2626,13 @@
    "name": "no script errors with missing art",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "reduced motion: static appearance",
+   "ok": true,
+   "detail": "{\"on\":true,\"tf\":\"none\"}"
   },
   {
    "vp": "390-short",

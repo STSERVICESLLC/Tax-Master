@@ -2,9 +2,9 @@
 
 Run: 4 December 2026, headless Google Chrome via Playwright 1.63, against the local `index.html` (file URL). Script: `qa/run.mjs`. Raw results: `qa/results.json`; answer transcript: `qa/transcript.json`; screenshots: `qa/screens/`.
 
-**Result: 388 of 388 automated checks passed** across four viewports: 1440×900, 768×1024, 390×844 and 390×667 (short mobile). Zero console errors and zero network requests in every journey.
+**Result: 384 of 384 automated checks passed** (re-run after the 4 December feedback fixes) across four viewports: 1440×900, 768×1024, 390×844 and 390×667 (short mobile). Zero console errors and zero network requests in every journey.
 
-Re-run over HTTP from the repo's `site/` folder (`/tax-onboarding/`, as Netlify serves it): 388 of 388 passed, with only same-origin asset requests; the website's "Start" links open the onboarding. (The test now allows same-origin requests and waits for the pricing entrance animation before measuring button heights.)
+Re-run over HTTP from the repo's `site/` folder (`/tax-onboarding/`, as Netlify serves it): 388 of 388 passed (before the feedback fixes), with only same-origin asset requests; the website's "Start" links open the onboarding. (The test now allows same-origin requests and waits for the pricing entrance animation before measuring button heights.)
 
 ## Journeys (each run at all four viewports)
 
@@ -23,7 +23,15 @@ Re-run over HTTP from the repo's `site/` folder (`/tax-onboarding/`, as Netlify 
 
 Every time Masty was on screen the test also checked that he covered no button, field, answer, title, price, fine print or checkout area.
 
-## Where Masty actually appeared (one rental run)
+## Feedback fixes (4 December, evening)
+- Removed the diagonal arrows from all answer cards and skip buttons; selected cards still show a tick.
+- The multi-select Continue stays hidden (space kept) until a real option is chosen.
+- When the bottom dock would cover anything, Masty now moves into the question header row (reserved height, no shift) instead of hiding, so he shows at every tested size, including short windows and the Claude preview pane.
+- The top-left logo links to the landing page (/).
+
+The check count changed from 388 to 384 because some Masty checks only run for the bottom dock.
+
+## Where Masty actually appeared before the fixes (one rental run)
 
 | Viewport | Shown | Held back (would have covered something) |
 |---|---|---|

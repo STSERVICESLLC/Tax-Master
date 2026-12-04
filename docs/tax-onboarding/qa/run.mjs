@@ -54,11 +54,11 @@ for (vp of VIEWPORTS) {
   // J1 rental basic + one add-on
   await fresh(); let J = 'J1 rental basic';
   await noOverflow(J, 'welcome'); await shot('01-welcome');
-  await start(); await page.waitForTimeout(500); await shot('02-name-intro'); await mastySafe(J, 'intro');
-  await name(); await page.waitForTimeout(500); await shot('03-contact-greeting'); await mastySafe(J, 'greeting');
+  await start(); await page.waitForTimeout(800); await shot('02-name-intro'); await mastySafe(J, 'intro');
+  await name(); await page.waitForTimeout(800); await shot('03-contact-greeting'); await mastySafe(J, 'greeting');
   await contact(); await page.waitForTimeout(450); await shot('04-history');
-  await pick('yes'); await page.waitForTimeout(450); await shot('05-activity-reaction'); await mastySafe(J, 'activity peek'); await noOverflow(J, 'activity');
-  await pick('rentals'); await page.waitForTimeout(300); await mastySafe(J, 'properties peek');
+  await pick('yes'); await page.waitForTimeout(700); await shot('05-activity-reaction'); await mastySafe(J, 'activity peek'); await noOverflow(J, 'activity');
+  await pick('rentals'); await page.waitForTimeout(650); await mastySafe(J, 'properties peek');
   await pick('1–2'); await pick('1–2'); await pick('solo'); await multi(['income']); await pick('ready'); await pick('ssn');
   let w = await where(); check(J, 'rental path skips mix and deals', !w.path.includes('mix') && !w.path.includes('deals'), w.path);
   check(J, 'ownership asked when LLCs exist', w.path.includes('ownership'));
@@ -121,7 +121,7 @@ for (vp of VIEWPORTS) {
   await start(); await name(); await contact(); await pick('no'); await pick('rentals'); await skip(); await skip();
   w = await where(); check(J, 'no LLC -> no ownership, goes to year', w.q === 'year');
   await skip(); check(J, 'no activity stored as none', JSON.stringify((await st()).year) === '["none"]');
-  await pick('notstarted'); await pick('neither'); await page.waitForTimeout(400);
+  await pick('notstarted'); await pick('neither'); await page.waitForTimeout(600);
   check(J, 'tax ID screen has no inputs', (await page.$$('#app input')).length === 0);
   const ml = await mlog(); check(J, 'reassuring reaction for no tax ID', ml.some(m => m.key === 'taxId' && m.pose === 'reassuring'));
   await pick('unsure'); const s5 = await st(); check(J, 'none answers recorded honestly', s5.properties === 'none' && s5.llcs === 'none' && s5.taxId === 'neither' && s5.ownership === null);
@@ -177,16 +177,16 @@ for (vp of VIEWPORTS) {
 
   // J9 Masty behaviours
   await fresh(); J = 'J9 Masty';
-  await start(); await page.waitForTimeout(250);
+  await start(); await page.waitForTimeout(550);
   let lg = await mlog(); check(J, 'intro once after Start (open-arms)', lg.length === 1 && lg[0].key === 'intro' && lg[0].pose === 'open-arms', JSON.stringify(lg));
   check(J, 'name inputs usable during intro (no modal)', await page.evaluate(() => { const r = document.getElementById('firstName').getBoundingClientRect(); const e = document.elementFromPoint(r.left + 10, r.top + 10); return e && e.id === 'firstName'; }));
-  await name('Noa', 'Levi'); await page.waitForTimeout(250); lg = await mlog();
+  await name('Noa', 'Levi'); await page.waitForTimeout(550); lg = await mlog();
   check(J, 'greeting peek with first name', lg.at(-1).key === 'greeting' && lg.at(-1).pose === 'greeting-peek');
   const gt = await page.textContent('#mastyLive'); check(J, 'greeting announced to screen readers', gt.includes('Noa'), gt);
-  await contact(); await pick('yes'); await page.waitForTimeout(250);
+  await contact(); await pick('yes'); await page.waitForTimeout(550);
   const vis = await page.evaluate(() => document.getElementById('masty').classList.contains('is-on'));
   const t0 = Date.now(); await pick('mix'); const dt = Date.now() - t0; check(J, 'answer works while Masty is showing (non-blocking)', dt < 1500, `${vis} ${dt}ms`);
-  await multi(['flips']); await pick('1–2'); await pick('1–2'); await pick('1–2'); await pick('solo'); await multi(['income']); await pick('ready'); await pick('ssn'); await pick('1'); await page.waitForTimeout(300);
+  await multi(['flips']); await pick('1–2'); await pick('1–2'); await pick('1–2'); await pick('solo'); await multi(['income']); await pick('ready'); await pick('ssn'); await pick('1'); await page.waitForTimeout(500);
   lg = await mlog(); const keys = lg.map(m => m.key);
   check(J, 'some answers have no reaction', !keys.includes('mix') && !keys.includes('deals') && !keys.includes('ownership') && !keys.includes('year') && !keys.includes('returns'), keys);
   check(J, 'pricing shows checklist pose inline (desktop/tablet) and nothing over cards', vp.width <= 760 ? !(await page.isVisible('.price-masty')) : await page.isVisible('.price-masty picture[data-pose=checklist]'));
@@ -194,25 +194,26 @@ for (vp of VIEWPORTS) {
   await page.click('.price-footer [data-action=toggle-masty]'); await page.waitForTimeout(250);
   check(J, 'hide toggle hides dock', await page.evaluate(() => document.getElementById('masty').hidden));
   check(J, 'hide persisted in session', await page.evaluate(() => sessionStorage.getItem('tmMastyHidden') === '1'));
-  await page.reload(); await start(); await page.waitForTimeout(250); lg = await mlog();
+  await page.reload(); await start(); await page.waitForTimeout(550); lg = await mlog();
   check(J, 'hidden state survives navigation/reload', lg[0]?.shown === false && lg[0]?.reason === 'hidden', JSON.stringify(lg));
   check(J, 'toggle reads Show Masty', (await page.textContent('#app [data-action=toggle-masty]')).includes('Show Masty'));
   await page.click('#app [data-action=toggle-masty]'); check(J, 'can turn Masty back on', await page.evaluate(() => !window.__masty.hidden));
   // Esc dismiss + close button
-  await name(); await page.waitForTimeout(250);
+  await name(); await page.waitForTimeout(550);
   if (await page.evaluate(() => document.getElementById('masty').classList.contains('is-on'))) { await page.keyboard.press('Escape'); await page.waitForTimeout(260); check(J, 'Esc dismisses bubble without navigating', (await page.evaluate(() => document.getElementById('masty').hidden)) && (await where()).q === 'contact'); }
   // auto-dismiss
   await contact(); await pick('no'); await page.waitForTimeout(4800); check(J, 'reaction auto-dismisses', await page.evaluate(() => document.getElementById('masty').hidden));
   // missing images
   await fresh({ blockMasty: true }); await start(); await page.waitForTimeout(400);
-  const miss = await page.evaluate(() => ({ missing: !!document.querySelector('#masty picture.is-missing'), bubble: getComputedStyle(document.querySelector('.masty-bubble')).opacity }));
+  await page.waitForTimeout(300);
+  const miss = await page.evaluate(() => { const inl = document.querySelector('.masty-inline.is-on'); return inl ? { missing: !!inl.querySelector('picture.is-missing'), bubble: getComputedStyle(inl).opacity } : { missing: !!document.querySelector('#masty picture.is-missing'), bubble: getComputedStyle(document.querySelector('.masty-bubble')).opacity }; });
   const introFit = (await mlog())[0]?.shown;
   if (introFit) check(J, 'missing image hidden, text still shown', miss.missing && miss.bubble === '1', JSON.stringify(miss));
   else check(J, 'short screen: intro kept off controls, announced to screen readers', (await page.textContent('#mastyLive')).includes('Masty'));
   check(J, 'no script errors with missing art', errors.filter(e => !e.startsWith('NETWORK')).length === 0, errors.join('|'));
   // reduced motion
-  await fresh({ reduced: true }); await start(); await page.waitForTimeout(120);
-  const rm = await page.evaluate(() => ({ on: document.getElementById('masty').classList.contains('is-on'), tf: getComputedStyle(document.querySelector('.masty-figure')).transform }));
+  await fresh({ reduced: true }); await start(); await page.waitForTimeout(150);
+  const rm = await page.evaluate(() => { const inl = document.querySelector('.masty-inline.is-on'); return inl ? { on: true, tf: getComputedStyle(inl).transform } : { on: document.getElementById('masty').classList.contains('is-on'), tf: getComputedStyle(document.querySelector('.masty-figure')).transform }; });
   if ((await mlog())[0]?.shown) check(J, 'reduced motion: static appearance', rm.on && rm.tf === 'none', JSON.stringify(rm));
   await name(); await contact(); await pick('yes'); check(J, 'reduced motion: auto-advance still works', (await where()).q === 'activity');
 
