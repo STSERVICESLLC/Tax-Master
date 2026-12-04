@@ -1,0 +1,67 @@
+# Source parity matrix
+
+Sources compared: `FULL_FLOW_V11_BEHAVIOR_REFERENCE.html` and `APPROVED_OPTION_A_SOURCE_READ_ONLY.html` (behavior authority), and `Tax_Master_Tax_Flow_Dark_Frictionless_Review.html` (design start). "Kept" means the same text, values and logic as the source.
+
+## Questions and options
+
+| # | Step | Options (value) | Skip / none | Result |
+|---|---|---|---|---|
+| 1 | Name: first + last on one screen | text | none | Kept |
+| 2 | Contact: email + country code (11 codes, +1 default) + phone on one screen | text | none | Kept |
+| 3 | Filed U.S. taxes before? | yes, no | none | Kept |
+| 4 | Kind of investing | rentals, flips, wholesale, mix | none | Kept |
+| 5 | Mix of activities (only if "mix"), multi-select + Continue | rentals, flips, wholesale | none | Kept |
+| 6 | Properties owned | 1–2 Starting Out, 3–5 Own the Block, 6–9 Own the Street, 10+ I'm the Mayor | "No properties yet" → none | Kept |
+| 7 | Deals closed (only for flips/wholesale, or mix including them) | 1–2, 3–5, 6–9, 10+ | "No completed deals this year" → none | Kept |
+| 8 | LLCs | 1–2, 3–5, 6–9, 10+ | "I don't have an LLC yet" → none | Kept, separate from properties |
+| 9 | LLC ownership (only if LLCs ≠ none) | solo, partners, company, mixed | "I'm not sure yet" → unsure | Kept |
+| 10 | This tax year, multi-select + Continue | income, buy, sold, expenses | "No business activity this year" → none | Kept; "none" and real activities are mutually exclusive |
+| 11 | Books and records | ready, mostly, help, notstarted | none | Kept |
+| 12 | Tax ID type (no number entered) | ssn, itin, neither, unsure | none | Kept |
+| 13 | People needing personal returns | 1, 2, 3+, unsure | none | Kept |
+
+Path function is the dark reference's, which matches V11: name, contact, history, activity, [mix], properties, [deals], llcs, [ownership], year, books, taxId, returns, then packages.
+
+## Behaviour
+
+| Area | Source behaviour | This preview | Status |
+|---|---|---|---|
+| Single-select | One tap advances | Advances after 140 ms (80 ms with reduced motion) | Kept, within the 80–180 ms brief |
+| Multi-select | Continue + skip | Continue disabled until a real choice; skip stores "none" | Kept |
+| Validation | V11: Required / Enter at least 2 characters / Enter a valid email / Enter a valid phone number (7+ digits) | Same messages and rules (dark reference had reworded them; restored to V11) | Kept |
+| Back | Restores values | Header Back, Esc, and "Compare packages" restore answers, contact fields, plan and add-ons | Kept |
+| Stale answers | Not handled in the dark reference | When an upstream change removes mix, deals or ownership from the path, that answer is cleared | Added (brief §3) |
+| Progress | Thin line | Thin line plus "NN / NN" computed from the active path, so it changes honestly when branches change | Kept |
+| Personalization | V11 name greeting, guide lines, pricing summary | Name in contact intro, Masty greeting and reactions, V11 pricing summary line, name on confirmation | Kept, except V11's per-question guide sentence (below) |
+| Co-brand | Option A Standard/Partner toggle, "YOUR FIRM / Partner logo · Demo" | Same placeholder beside the Tax Master lockup; toggle on the welcome screen or `?partner=1` | Kept |
+
+## Packages, add-ons, checkout
+
+| Item | Source | Preview | Status |
+|---|---|---|---|
+| Starter | $250, 1 personal return, 1040-NR | Same | Kept |
+| Basic | $783, 1 entity + 1 personal return, up to 2 properties, bookkeeping ~50 transactions | Same | Kept |
+| Medium | $1,783, up to 2 entity + 2 personal returns, up to 4 properties | Same | Kept |
+| Complex | Contact us, consultation | Quote rows (package, properties, LLCs, "Custom quote"); no dollar total anywhere | Kept |
+| Add-ons | Property $78, personal return $228, entity $588, ITIN $250; qty 0–99 | Same, 44 px steppers, itemized receipt, quantities persist across package changes (Option A) | Kept |
+| Package → checkout | Option A: same card stays, alternatives fade as ghosts (270 ms), card moves (460 ms), checkout opens in the same grid | Ported: ghosts 270 ms and card FLIP 460 ms (desktop over 1020 px), checkout fades in; reverse on Compare packages. Reduced motion jumps without animation | Kept (the dark reference used a generic view transition) |
+| Payment | Demo only | Illustrative card picture, "Finish preview", no inputs, no network | Kept |
+| Confirmation | Package + demo total, or custom quote | Same, with celebrate pose | Kept |
+
+## Masty triggers
+
+| Moment | Pose | Rule |
+|---|---|---|
+| After Start, with the name question | open-arms | Once per run, auto-hides after 6.5 s, never a modal |
+| After a valid name, on contact | greeting-peek | "Hey {first}! Nice meeting you!" |
+| After history, activity, properties, LLCs, records, and tax ID (neither/unsure only) | bottom-peek, thumbs-up, ok, thinking, reassuring | V11 peek copy, shown on the next screen, about 4 s |
+| After mix, deals, ownership, year, returns, and SSN/ITIN | none | Deliberately silent |
+| Pricing | checklist | Small inline figure by the heading, desktop/tablet only |
+| Confirmation | celebrate | Inline above the title |
+
+Safety rules: the dock is measured before it appears; if it would touch any button, field, answer, title, price, fine print or checkout, it shrinks, and if it still touches, it stays hidden and the line goes to the screen-reader live region only. It also hides on scroll collisions, on mobile typing, on Esc, and on the × button. Hover or focus pauses the timer. "Hide Masty" / "Show Masty" sits in every question and pricing footer and lasts for the browser session.
+
+## Intentional differences
+1. V11's extra "guide" sentence above each question is not shown; the dark reference design dropped it for one-sentence screens, and Masty's reactions carry the personal tone. Easy to restore if wanted.
+2. V11 paused with a tap-to-continue Masty card after every answer; the brief forbids that, so reactions are non-blocking and only on some answers.
+3. The Escape key dismisses an open Masty bubble first, then goes back (the dark reference only went back).

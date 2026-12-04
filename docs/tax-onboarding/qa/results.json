@@ -1,0 +1,2722 @@
+{
+ "pass": 388,
+ "total": 388,
+ "results": [
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: welcome",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: intro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: activity peek",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: activity",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "rental path skips mix and deals",
+   "ok": true,
+   "detail": "name,contact,history,activity,properties,llcs,ownership,year,books,taxId,returns"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "ownership asked when LLCs exist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "reaches pricing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: pricing",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "package prices exact",
+   "ok": true,
+   "detail": "$250,$783,$1,783,Contact us"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "pricing personalization line",
+   "ok": true,
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1–2 LLCs. Exact filing requirements and pricing still need review."
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: checkout",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "checkout same page, only selected card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "base total $783",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "one property add-on total $861",
+   "ok": true,
+   "detail": "$861"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "itemized receipt",
+   "ok": true,
+   "detail": "Basic tax package$783,Additional property × 1$78"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "demo confirmation total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "confirmation personalized",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "celebrate pose on confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: done",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "no console errors or network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 medium multi add-on",
+   "name": "itemized total 1783+156+228+588+250=3005",
+   "ok": true,
+   "detail": "$3,005"
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 medium multi add-on",
+   "name": "five receipt lines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 medium multi add-on",
+   "name": "decrement recomputes $2,755",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 medium multi add-on",
+   "name": "minus disabled at 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 medium multi add-on",
+   "name": "stepper targets >= 44px",
+   "ok": true,
+   "detail": "44"
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 medium multi add-on",
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J3 flips and wholesale",
+   "name": "flips path includes deals, not mix",
+   "ok": true,
+   "detail": "name,contact,history,activity,properties,deals,llcs,year,books,taxId,returns"
+  },
+  {
+   "vp": "1440",
+   "journey": "J3 flips and wholesale",
+   "name": "no properties skip -> deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J3 flips and wholesale",
+   "name": "no LLC skips ownership",
+   "ok": true,
+   "detail": "year"
+  },
+  {
+   "vp": "1440",
+   "journey": "J3 flips and wholesale",
+   "name": "back to activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J3 flips and wholesale",
+   "name": "previous selection restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J3 flips and wholesale",
+   "name": "wholesale also asks deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 combination",
+   "name": "mix question shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 combination",
+   "name": "continue disabled with nothing selected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 combination",
+   "name": "mix -> properties, deals in path",
+   "ok": true,
+   "detail": "name,contact,history,activity,mix,properties,deals,llcs,year,books,taxId,returns"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 combination",
+   "name": "back to mix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 combination",
+   "name": "multi-select retained",
+   "ok": true,
+   "detail": "rentals,wholesale"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 combination",
+   "name": "deselect wholesale removes deals + clears stale answer",
+   "ok": true,
+   "detail": "{\"deals\":null,\"p\":[\"name\",\"contact\",\"history\",\"activity\",\"mix\",\"properties\",\"llcs\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J5 none answers",
+   "name": "no LLC -> no ownership, goes to year",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J5 none answers",
+   "name": "no activity stored as none",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J5 none answers",
+   "name": "tax ID screen has no inputs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J5 none answers",
+   "name": "reassuring reaction for no tax ID",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J5 none answers",
+   "name": "none answers recorded honestly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J5 none answers",
+   "name": "no SSN/ITIN number field anywhere",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J6 complex",
+   "name": "no horizontal overflow: quote",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J6 complex",
+   "name": "custom quote, no invented $ total",
+   "ok": true,
+   "detail": "CUSTOM / STRUCTUREBuilt around your structure.Custom service scope is determined after reviewing the ownership and filin"
+  },
+  {
+   "vp": "1440",
+   "journey": "J6 complex",
+   "name": "compare packages returns to grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J6 complex",
+   "name": "quote confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "blank -> Required x2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "aria-invalid set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "focus moves to first invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "short name message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "keyboard Enter submits name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "name trimmed + greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "email + phone messages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "contact -> history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "answers reachable by Tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "Space selects + auto-advances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "visible focus ring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 validation keyboard",
+   "name": "Back restores contact values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "ownership asked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "back to llcs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "switching to no LLC clears ownership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "back to activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "flips after rentals -> properties then deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "properties answer kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "basic + 2 property = $939",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "add-on qty kept across package change: $1,939",
+   "ok": true,
+   "detail": "$1,939"
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "header Back from checkout -> plans",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "Back from pricing -> returns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J8 change upstream",
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "intro once after Start (open-arms)",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":true,\"compact\":false}]"
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "name inputs usable during intro (no modal)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "greeting peek with first name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "greeting announced to screen readers",
+   "ok": true,
+   "detail": "Masty: Hey Noa! Nice meeting you!"
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "answer works while Masty is showing (non-blocking)",
+   "ok": true,
+   "detail": "true 381ms"
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "some answers have no reaction",
+   "ok": true,
+   "detail": "intro,greeting,history,activity,properties,llcs,books"
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "pricing shows checklist pose inline (desktop/tablet) and nothing over cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "never more than one Masty on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "hide toggle hides dock",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "hide persisted in session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "hidden state survives navigation/reload",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":false,\"reason\":\"hidden\"}]"
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "toggle reads Show Masty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "can turn Masty back on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "Esc dismisses bubble without navigating",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "reaction auto-dismisses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "missing image hidden, text still shown",
+   "ok": true,
+   "detail": "{\"missing\":true,\"bubble\":\"1\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "no script errors with missing art",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "reduced motion: static appearance",
+   "ok": true,
+   "detail": "{\"on\":true,\"tf\":\"none\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J9 Masty",
+   "name": "reduced motion: auto-advance still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J10 responsive + co-brand",
+   "name": "partner placeholder visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J10 responsive + co-brand",
+   "name": "partner label",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J10 responsive + co-brand",
+   "name": "no horizontal overflow: partner welcome",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J10 responsive + co-brand",
+   "name": "no horizontal overflow: partner name",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J10 responsive + co-brand",
+   "name": "buttons >= 44px tall on name screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J10 responsive + co-brand",
+   "name": "pricing buttons >= 44px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J10 responsive + co-brand",
+   "name": "logo lockup >= 110px wide",
+   "ok": true,
+   "detail": "166"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: welcome",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: intro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: activity peek",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: activity",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: properties peek",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "rental path skips mix and deals",
+   "ok": true,
+   "detail": "name,contact,history,activity,properties,llcs,ownership,year,books,taxId,returns"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "ownership asked when LLCs exist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "reaches pricing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: pricing",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "package prices exact",
+   "ok": true,
+   "detail": "$250,$783,$1,783,Contact us"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "pricing personalization line",
+   "ok": true,
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1–2 LLCs. Exact filing requirements and pricing still need review."
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: checkout",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "checkout same page, only selected card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "base total $783",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "one property add-on total $861",
+   "ok": true,
+   "detail": "$861"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "itemized receipt",
+   "ok": true,
+   "detail": "Basic tax package$783,Additional property × 1$78"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "demo confirmation total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "confirmation personalized",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "celebrate pose on confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: done",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "no console errors or network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J2 medium multi add-on",
+   "name": "itemized total 1783+156+228+588+250=3005",
+   "ok": true,
+   "detail": "$3,005"
+  },
+  {
+   "vp": "768",
+   "journey": "J2 medium multi add-on",
+   "name": "five receipt lines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J2 medium multi add-on",
+   "name": "decrement recomputes $2,755",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J2 medium multi add-on",
+   "name": "minus disabled at 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J2 medium multi add-on",
+   "name": "stepper targets >= 44px",
+   "ok": true,
+   "detail": "44"
+  },
+  {
+   "vp": "768",
+   "journey": "J2 medium multi add-on",
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J3 flips and wholesale",
+   "name": "flips path includes deals, not mix",
+   "ok": true,
+   "detail": "name,contact,history,activity,properties,deals,llcs,year,books,taxId,returns"
+  },
+  {
+   "vp": "768",
+   "journey": "J3 flips and wholesale",
+   "name": "no properties skip -> deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J3 flips and wholesale",
+   "name": "no LLC skips ownership",
+   "ok": true,
+   "detail": "year"
+  },
+  {
+   "vp": "768",
+   "journey": "J3 flips and wholesale",
+   "name": "back to activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J3 flips and wholesale",
+   "name": "previous selection restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J3 flips and wholesale",
+   "name": "wholesale also asks deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J4 combination",
+   "name": "mix question shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J4 combination",
+   "name": "continue disabled with nothing selected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J4 combination",
+   "name": "mix -> properties, deals in path",
+   "ok": true,
+   "detail": "name,contact,history,activity,mix,properties,deals,llcs,year,books,taxId,returns"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 combination",
+   "name": "back to mix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J4 combination",
+   "name": "multi-select retained",
+   "ok": true,
+   "detail": "rentals,wholesale"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 combination",
+   "name": "deselect wholesale removes deals + clears stale answer",
+   "ok": true,
+   "detail": "{\"deals\":null,\"p\":[\"name\",\"contact\",\"history\",\"activity\",\"mix\",\"properties\",\"llcs\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "768",
+   "journey": "J5 none answers",
+   "name": "no LLC -> no ownership, goes to year",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J5 none answers",
+   "name": "no activity stored as none",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J5 none answers",
+   "name": "tax ID screen has no inputs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J5 none answers",
+   "name": "reassuring reaction for no tax ID",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J5 none answers",
+   "name": "none answers recorded honestly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J5 none answers",
+   "name": "no SSN/ITIN number field anywhere",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J6 complex",
+   "name": "no horizontal overflow: quote",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J6 complex",
+   "name": "custom quote, no invented $ total",
+   "ok": true,
+   "detail": "CUSTOM / STRUCTUREBuilt around your structure.Custom service scope is determined after reviewing the ownership and filin"
+  },
+  {
+   "vp": "768",
+   "journey": "J6 complex",
+   "name": "compare packages returns to grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J6 complex",
+   "name": "quote confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "blank -> Required x2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "aria-invalid set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "focus moves to first invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "short name message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "keyboard Enter submits name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "name trimmed + greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "email + phone messages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "contact -> history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "answers reachable by Tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "Space selects + auto-advances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "visible focus ring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 validation keyboard",
+   "name": "Back restores contact values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "ownership asked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "back to llcs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "switching to no LLC clears ownership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "back to activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "flips after rentals -> properties then deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "properties answer kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "basic + 2 property = $939",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "add-on qty kept across package change: $1,939",
+   "ok": true,
+   "detail": "$1,939"
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "header Back from checkout -> plans",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "Back from pricing -> returns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J8 change upstream",
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "intro once after Start (open-arms)",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":true,\"compact\":false}]"
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "name inputs usable during intro (no modal)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "greeting peek with first name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "greeting announced to screen readers",
+   "ok": true,
+   "detail": "Masty: Hey Noa! Nice meeting you!"
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "answer works while Masty is showing (non-blocking)",
+   "ok": true,
+   "detail": "true 380ms"
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "some answers have no reaction",
+   "ok": true,
+   "detail": "intro,greeting,history,activity,properties,llcs,books"
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "pricing shows checklist pose inline (desktop/tablet) and nothing over cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "never more than one Masty on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "hide toggle hides dock",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "hide persisted in session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "hidden state survives navigation/reload",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":false,\"reason\":\"hidden\"}]"
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "toggle reads Show Masty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "can turn Masty back on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "Esc dismisses bubble without navigating",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "reaction auto-dismisses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "missing image hidden, text still shown",
+   "ok": true,
+   "detail": "{\"missing\":true,\"bubble\":\"1\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "no script errors with missing art",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "reduced motion: static appearance",
+   "ok": true,
+   "detail": "{\"on\":true,\"tf\":\"none\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J9 Masty",
+   "name": "reduced motion: auto-advance still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J10 responsive + co-brand",
+   "name": "partner placeholder visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J10 responsive + co-brand",
+   "name": "partner label",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J10 responsive + co-brand",
+   "name": "no horizontal overflow: partner welcome",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J10 responsive + co-brand",
+   "name": "no horizontal overflow: partner name",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J10 responsive + co-brand",
+   "name": "buttons >= 44px tall on name screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J10 responsive + co-brand",
+   "name": "pricing buttons >= 44px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J10 responsive + co-brand",
+   "name": "logo lockup >= 110px wide",
+   "ok": true,
+   "detail": "166"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: welcome",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: intro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "Masty covers nothing interactive: activity peek",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: activity",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "rental path skips mix and deals",
+   "ok": true,
+   "detail": "name,contact,history,activity,properties,llcs,ownership,year,books,taxId,returns"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "ownership asked when LLCs exist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "reaches pricing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: pricing",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "package prices exact",
+   "ok": true,
+   "detail": "$250,$783,$1,783,Contact us"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "pricing personalization line",
+   "ok": true,
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1–2 LLCs. Exact filing requirements and pricing still need review."
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: checkout",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "checkout same page, only selected card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "base total $783",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "one property add-on total $861",
+   "ok": true,
+   "detail": "$861"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "itemized receipt",
+   "ok": true,
+   "detail": "Basic tax package$783,Additional property × 1$78"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "demo confirmation total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "confirmation personalized",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "celebrate pose on confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: done",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "no console errors or network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J2 medium multi add-on",
+   "name": "itemized total 1783+156+228+588+250=3005",
+   "ok": true,
+   "detail": "$3,005"
+  },
+  {
+   "vp": "390",
+   "journey": "J2 medium multi add-on",
+   "name": "five receipt lines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J2 medium multi add-on",
+   "name": "decrement recomputes $2,755",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J2 medium multi add-on",
+   "name": "minus disabled at 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J2 medium multi add-on",
+   "name": "stepper targets >= 44px",
+   "ok": true,
+   "detail": "44"
+  },
+  {
+   "vp": "390",
+   "journey": "J2 medium multi add-on",
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J3 flips and wholesale",
+   "name": "flips path includes deals, not mix",
+   "ok": true,
+   "detail": "name,contact,history,activity,properties,deals,llcs,year,books,taxId,returns"
+  },
+  {
+   "vp": "390",
+   "journey": "J3 flips and wholesale",
+   "name": "no properties skip -> deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J3 flips and wholesale",
+   "name": "no LLC skips ownership",
+   "ok": true,
+   "detail": "year"
+  },
+  {
+   "vp": "390",
+   "journey": "J3 flips and wholesale",
+   "name": "back to activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J3 flips and wholesale",
+   "name": "previous selection restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J3 flips and wholesale",
+   "name": "wholesale also asks deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J4 combination",
+   "name": "mix question shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J4 combination",
+   "name": "continue disabled with nothing selected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J4 combination",
+   "name": "mix -> properties, deals in path",
+   "ok": true,
+   "detail": "name,contact,history,activity,mix,properties,deals,llcs,year,books,taxId,returns"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 combination",
+   "name": "back to mix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J4 combination",
+   "name": "multi-select retained",
+   "ok": true,
+   "detail": "rentals,wholesale"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 combination",
+   "name": "deselect wholesale removes deals + clears stale answer",
+   "ok": true,
+   "detail": "{\"deals\":null,\"p\":[\"name\",\"contact\",\"history\",\"activity\",\"mix\",\"properties\",\"llcs\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "390",
+   "journey": "J5 none answers",
+   "name": "no LLC -> no ownership, goes to year",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J5 none answers",
+   "name": "no activity stored as none",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J5 none answers",
+   "name": "tax ID screen has no inputs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J5 none answers",
+   "name": "reassuring reaction for no tax ID",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J5 none answers",
+   "name": "none answers recorded honestly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J5 none answers",
+   "name": "no SSN/ITIN number field anywhere",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J6 complex",
+   "name": "no horizontal overflow: quote",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J6 complex",
+   "name": "custom quote, no invented $ total",
+   "ok": true,
+   "detail": "CUSTOM / STRUCTUREBuilt around your structure.Custom service scope is determined after reviewing the ownership and filin"
+  },
+  {
+   "vp": "390",
+   "journey": "J6 complex",
+   "name": "compare packages returns to grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J6 complex",
+   "name": "quote confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "blank -> Required x2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "aria-invalid set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "focus moves to first invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "short name message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "keyboard Enter submits name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "name trimmed + greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "email + phone messages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "contact -> history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "answers reachable by Tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "Space selects + auto-advances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "visible focus ring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 validation keyboard",
+   "name": "Back restores contact values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "ownership asked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "back to llcs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "switching to no LLC clears ownership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "back to activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "flips after rentals -> properties then deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "properties answer kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "basic + 2 property = $939",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "add-on qty kept across package change: $1,939",
+   "ok": true,
+   "detail": "$1,939"
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "header Back from checkout -> plans",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "Back from pricing -> returns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J8 change upstream",
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "intro once after Start (open-arms)",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":true,\"compact\":false}]"
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "name inputs usable during intro (no modal)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "greeting peek with first name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "greeting announced to screen readers",
+   "ok": true,
+   "detail": "Masty: Hey Noa! Nice meeting you!"
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "answer works while Masty is showing (non-blocking)",
+   "ok": true,
+   "detail": "true 383ms"
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "some answers have no reaction",
+   "ok": true,
+   "detail": "intro,greeting,history,activity,properties,llcs,books"
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "pricing shows checklist pose inline (desktop/tablet) and nothing over cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "never more than one Masty on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "hide toggle hides dock",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "hide persisted in session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "hidden state survives navigation/reload",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":false,\"reason\":\"hidden\"}]"
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "toggle reads Show Masty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "can turn Masty back on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "Esc dismisses bubble without navigating",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "reaction auto-dismisses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "missing image hidden, text still shown",
+   "ok": true,
+   "detail": "{\"missing\":true,\"bubble\":\"1\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "no script errors with missing art",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "reduced motion: static appearance",
+   "ok": true,
+   "detail": "{\"on\":true,\"tf\":\"none\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J9 Masty",
+   "name": "reduced motion: auto-advance still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J10 responsive + co-brand",
+   "name": "partner placeholder visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J10 responsive + co-brand",
+   "name": "partner label",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J10 responsive + co-brand",
+   "name": "no horizontal overflow: partner welcome",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J10 responsive + co-brand",
+   "name": "no horizontal overflow: partner name",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J10 responsive + co-brand",
+   "name": "buttons >= 44px tall on name screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J10 responsive + co-brand",
+   "name": "pricing buttons >= 44px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J10 responsive + co-brand",
+   "name": "logo lockup >= 110px wide",
+   "ok": true,
+   "detail": "148.1875"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: welcome",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: activity",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "rental path skips mix and deals",
+   "ok": true,
+   "detail": "name,contact,history,activity,properties,llcs,ownership,year,books,taxId,returns"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "ownership asked when LLCs exist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "reaches pricing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: pricing",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "package prices exact",
+   "ok": true,
+   "detail": "$250,$783,$1,783,Contact us"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "pricing personalization line",
+   "ok": true,
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1–2 LLCs. Exact filing requirements and pricing still need review."
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: checkout",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "checkout same page, only selected card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "base total $783",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "one property add-on total $861",
+   "ok": true,
+   "detail": "$861"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "itemized receipt",
+   "ok": true,
+   "detail": "Basic tax package$783,Additional property × 1$78"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "demo confirmation total",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "confirmation personalized",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "celebrate pose on confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "no horizontal overflow: done",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "no console errors or network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 medium multi add-on",
+   "name": "itemized total 1783+156+228+588+250=3005",
+   "ok": true,
+   "detail": "$3,005"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 medium multi add-on",
+   "name": "five receipt lines",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 medium multi add-on",
+   "name": "decrement recomputes $2,755",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 medium multi add-on",
+   "name": "minus disabled at 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 medium multi add-on",
+   "name": "stepper targets >= 44px",
+   "ok": true,
+   "detail": "44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 medium multi add-on",
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J3 flips and wholesale",
+   "name": "flips path includes deals, not mix",
+   "ok": true,
+   "detail": "name,contact,history,activity,properties,deals,llcs,year,books,taxId,returns"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J3 flips and wholesale",
+   "name": "no properties skip -> deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J3 flips and wholesale",
+   "name": "no LLC skips ownership",
+   "ok": true,
+   "detail": "year"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J3 flips and wholesale",
+   "name": "back to activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J3 flips and wholesale",
+   "name": "previous selection restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J3 flips and wholesale",
+   "name": "wholesale also asks deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 combination",
+   "name": "mix question shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 combination",
+   "name": "continue disabled with nothing selected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 combination",
+   "name": "mix -> properties, deals in path",
+   "ok": true,
+   "detail": "name,contact,history,activity,mix,properties,deals,llcs,year,books,taxId,returns"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 combination",
+   "name": "back to mix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 combination",
+   "name": "multi-select retained",
+   "ok": true,
+   "detail": "rentals,wholesale"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 combination",
+   "name": "deselect wholesale removes deals + clears stale answer",
+   "ok": true,
+   "detail": "{\"deals\":null,\"p\":[\"name\",\"contact\",\"history\",\"activity\",\"mix\",\"properties\",\"llcs\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J5 none answers",
+   "name": "no LLC -> no ownership, goes to year",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J5 none answers",
+   "name": "no activity stored as none",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J5 none answers",
+   "name": "tax ID screen has no inputs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J5 none answers",
+   "name": "reassuring reaction for no tax ID",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J5 none answers",
+   "name": "none answers recorded honestly",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J5 none answers",
+   "name": "no SSN/ITIN number field anywhere",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J6 complex",
+   "name": "no horizontal overflow: quote",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J6 complex",
+   "name": "custom quote, no invented $ total",
+   "ok": true,
+   "detail": "CUSTOM / STRUCTUREBuilt around your structure.Custom service scope is determined after reviewing the ownership and filin"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J6 complex",
+   "name": "compare packages returns to grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J6 complex",
+   "name": "quote confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "blank -> Required x2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "aria-invalid set",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "focus moves to first invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "short name message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "keyboard Enter submits name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "name trimmed + greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "email + phone messages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "contact -> history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "answers reachable by Tab",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "Space selects + auto-advances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "visible focus ring",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 validation keyboard",
+   "name": "Back restores contact values",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "ownership asked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "back to llcs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "switching to no LLC clears ownership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "back to activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "flips after rentals -> properties then deals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "properties answer kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "basic + 2 property = $939",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "add-on qty kept across package change: $1,939",
+   "ok": true,
+   "detail": "$1,939"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "header Back from checkout -> plans",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "Back from pricing -> returns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J8 change upstream",
+   "name": "no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "intro once after Start (open-arms)",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":false,\"reason\":\"collision:.\"}]"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "name inputs usable during intro (no modal)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "greeting peek with first name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "greeting announced to screen readers",
+   "ok": true,
+   "detail": "Masty: Hey Noa! Nice meeting you!"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "answer works while Masty is showing (non-blocking)",
+   "ok": true,
+   "detail": "false 379ms"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "some answers have no reaction",
+   "ok": true,
+   "detail": "intro,greeting,history,activity,properties,llcs,books"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "pricing shows checklist pose inline (desktop/tablet) and nothing over cards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "never more than one Masty on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "hide toggle hides dock",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "hide persisted in session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "hidden state survives navigation/reload",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"pose\":\"open-arms\",\"shown\":false,\"reason\":\"hidden\"}]"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "toggle reads Show Masty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "can turn Masty back on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "reaction auto-dismisses",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "short screen: intro kept off controls, announced to screen readers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "no script errors with missing art",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J9 Masty",
+   "name": "reduced motion: auto-advance still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J10 responsive + co-brand",
+   "name": "partner placeholder visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J10 responsive + co-brand",
+   "name": "partner label",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J10 responsive + co-brand",
+   "name": "no horizontal overflow: partner welcome",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J10 responsive + co-brand",
+   "name": "no horizontal overflow: partner name",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J10 responsive + co-brand",
+   "name": "buttons >= 44px tall on name screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J10 responsive + co-brand",
+   "name": "pricing buttons >= 44px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J10 responsive + co-brand",
+   "name": "logo lockup >= 110px wide",
+   "ok": true,
+   "detail": "148.1875"
+  }
+ ]
+}

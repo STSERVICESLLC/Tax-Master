@@ -7,9 +7,10 @@ Sister brand of The LLC Master. Static site deployed on Netlify from this reposi
 site/                     Netlify publish folder (web root)
   index.html              Tax Master website (approved V4 landing page), built from the website source
   assets/                 website CSS/JS bundle, fonts (OFL 1.1), brand-kit logos and icons
-  tax-onboarding/         tax onboarding prototype (UI only: no backend, no payment, nothing saved or sent)
+  tax-onboarding/         dark tax onboarding with the new Masty (UI only: no backend, no payment, nothing saved or sent)
     index.html
-    assets/               logo, icons, Masty, fonts (OFL 1.1 licences included)
+    assets/               brand lockup, favicon, Masty poses (byte-identical from the Masty kit), fonts (OFL 1.1)
+docs/tax-onboarding/      onboarding README, QA report, source parity matrix, asset inventory, QA script
 website/                  website source (src, build tool, QA suite); see website/README.md
 netlify.toml              publish = "site", redirects and headers
 ```
@@ -31,7 +32,7 @@ cd site && python3 -m http.server 8080
 # open http://localhost:8080/  (website)  and  http://localhost:8080/tax-onboarding/
 ```
 
-URL options on the onboarding: `?partner=1` co-brand welcome, `?preview=1` design jump bar, `?stage=history|pricing|checkout&plan=basic` jump to a step.
+URL options on the onboarding: `?partner=1` co-brand mode, `?masty=off` start with Masty hidden, `?stage=activity|pricing|checkout|done&plan=basic` jump to a step.
 
 ## Status
-Prototype. Prices shown are sample values, not approved.
+Prototype. Prices shown are sample values, not approved. Masty's chest embroidery is shown exactly as supplied in the Masty kit, which marks it "for review"; its final approval is unconfirmed.
