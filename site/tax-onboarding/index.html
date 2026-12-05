@@ -388,7 +388,7 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 @media (max-width:760px){
  .masty{right:max(6px,env(safe-area-inset-right));bottom:env(safe-area-inset-bottom);gap:4px}
  .masty[data-side="left"]{left:max(6px,env(safe-area-inset-left))}
- .masty-bubble{padding:11px 42px 11px 13px;margin-bottom:calc(var(--vis,140px) * .50)}
+ .masty-bubble{padding:11px 42px 11px 13px;margin-bottom:calc(var(--vis,140px) * .30)}
  .masty-toggle--head{display:inline-flex;flex:none;justify-content:center;width:44px;height:44px;min-height:44px;box-sizing:border-box;padding:0;margin-left:auto}
  .masty-toggle--head .mt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .price-masty{display:none!important}
@@ -536,7 +536,7 @@ masty.shape=mastyShape;
 function mastyCollides(){const sh=mastyShape();let h=null;for(const r of sh.fig){h=hits(r);if(h)break;}h=h||hits(sh.bubble);if(h)masty.lastHit=(h.id?'#'+h.id:'')+'.'+String(h.className).split(' ')[0];return !!h;}
 /* Try large first (about a third of the screen), then smaller and/or sunk lower into the bottom edge. */
 function layoutCandidates(){const w=innerWidth;const sizes=w>1000?[.30,.26,.22,.18,.15]:w>760?[.33,.28,.24,.20]:[.46,.40,.34,.28];const sinks=w>760?[0,.18,.32,.45]:[0,.18,.32,.45,.58];const out=[];for(const s of sizes)for(const k of sinks)out.push({mw:Math.round(Math.max(110,Math.min(480,w*s))),sink:k});/* most of Masty visible first: a slightly smaller, fully raised Masty beats a big sunken one */return out.sort((a,b)=>b.mw*(1-b.sink)-a.mw*(1-a.sink)||b.mw-a.mw);}
-function applyLayout(c,pose){const p=POSES[pose];const h=c.mw*p.h/p.w;const vis=h*(1-c.sink);const el=masty.el;el.style.setProperty('--mw',c.mw+'px');el.style.setProperty('--sink',Math.round(h*c.sink)+'px');el.style.setProperty('--vis',Math.round(vis)+'px');const room=innerWidth-c.mw-(innerWidth>760?56:22);const bw=Math.min(innerWidth>760?320:260,room);el.style.setProperty('--bw',Math.max(0,Math.round(bw))+'px');return bw>=(innerWidth>760?190:140);}
+function applyLayout(c0,pose){const p=POSES[pose];const c={...c0};/* phones: landscape poses get the same height as the upright ones, so left-side poses don't sit lower */if(innerWidth<=760&&p.w/p.h>1.2)c.mw=Math.round(Math.min(c.mw*(p.w/p.h)/(1312/1199),innerWidth*.64));const h=c.mw*p.h/p.w;const vis=h*(1-c.sink);const el=masty.el;el.style.setProperty('--mw',c.mw+'px');el.style.setProperty('--sink',Math.round(h*c.sink)+'px');el.style.setProperty('--vis',Math.round(vis)+'px');const room=innerWidth-c.mw-(innerWidth>760?56:22);const bw=Math.min(innerWidth>760?320:260,room);el.style.setProperty('--bw',Math.max(0,Math.round(bw))+'px');return bw>=(innerWidth>760?190:140);}
 function mastyFits(pose){if(!masty.el||!POSES[pose])return false;const el=masty.el,was=el.hidden;el.hidden=false;el.style.visibility='hidden';masty.fig.innerHTML=mastyPicture(pose,'masty-pic');let ok=false;for(const c of layoutCandidates()){if(!applyLayout(c,pose))continue;if(!mastyCollides()){ok=true;break;}}el.style.visibility='';if(!el.classList.contains('is-on'))el.hidden=true;else el.hidden=was;return ok;}
 /* The component: side, pose, message, visible, variant. */
 function mastyReact({key='',side='right',pose,message='',visible=true,variant='reaction',ms=4200}){

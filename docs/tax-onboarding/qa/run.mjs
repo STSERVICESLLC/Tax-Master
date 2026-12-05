@@ -222,12 +222,12 @@ for (vp of VIEWPORTS) {
   // J11 Option 03: left/right reactions
   await fresh(); J = 'J11 Option 03 sides';
   const expect = { intro: ['left', 'open-arms'], greeting: ['right', 'greeting-peek'], history: ['right', 'thumbs-up'], activity: ['left', 'thinking'], properties: ['right', 'ok'], llcs: ['left', 'reassuring'], ownership: ['right', 'checklist'], books: ['left', 'wave'], taxId: ['right', 'ok'] };
-  const geo = async () => page.evaluate(() => { const el = document.getElementById('masty'); if (el.hidden || !el.classList.contains('is-on')) return null; const f = el.querySelector('.masty-figure').getBoundingClientRect(), b = el.querySelector('.masty-bubble').getBoundingClientRect(); return { side: el.dataset.side, fl: f.left, fr: f.right, bl: b.left, br: b.right, fw: f.width, vw: innerWidth, fh: Math.min(innerHeight, f.bottom) - Math.max(0, f.top), vh: innerHeight, tail: getComputedStyle(el.querySelector('.masty-bubble'), '::after').left }; });
+  const geo = async () => page.evaluate(() => { const el = document.getElementById('masty'); if (el.hidden || !el.classList.contains('is-on')) return null; const f = el.querySelector('.masty-figure').getBoundingClientRect(), b = el.querySelector('.masty-bubble').getBoundingClientRect(); const sh = window.__masty.shape().fig; return { side: el.dataset.side, fl: f.left, fr: f.right, bl: b.left, br: b.right, fw: Math.max(...sh.map(r => r.right)) - Math.min(...sh.map(r => r.left)), vw: innerWidth, fh: Math.min(innerHeight, f.bottom) - Math.max(0, f.top), vh: innerHeight, tail: getComputedStyle(el.querySelector('.masty-bubble'), '::after').left }; });
   const seen = [];
   const watch = async k => { const g = await geo(); if (!g) return; seen.push(k + ':' + g.side);
     check(J, `${k}: Masty on its corner (${g.side})`, g.side === 'right' ? g.fr >= g.vw - 30 : g.fl <= 30, JSON.stringify(g));
     check(J, `${k}: bubble toward the centre, tail at Masty`, g.side === 'right' ? (g.br <= g.fl + 12 && g.tail !== '-7px') : (g.bl >= g.fr - 12 && g.tail === '-7px'), JSON.stringify(g));
-    check(J, `${k}: figure no wider than a third of the screen`, g.fw <= g.vw * (g.vw > 760 ? .335 : .47), g.fw); };
+    check(J, `${k}: Masty about a third of the screen (desktop) / half on phones`, g.fw <= g.vw * (g.vw > 760 ? .335 : .52), g.fw); };
   await start(); await page.waitForTimeout(700); await watch('intro'); await mastySafe(J, 'intro');
   await name(); await page.waitForTimeout(700); await watch('greeting'); await mastySafe(J, 'greeting');
   await contact();
