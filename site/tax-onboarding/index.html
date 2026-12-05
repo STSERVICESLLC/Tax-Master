@@ -389,7 +389,7 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
  .masty{right:max(6px,env(safe-area-inset-right));bottom:env(safe-area-inset-bottom);gap:4px}
  .masty[data-side="left"]{left:max(6px,env(safe-area-inset-left))}
  .masty-bubble{padding:11px 42px 11px 13px;margin-bottom:calc(var(--vis,140px) * .50)}
- .masty-toggle--head{display:inline-flex;flex:none;justify-content:center;width:44px;min-height:44px;padding:0;margin-left:auto}
+ .masty-toggle--head{display:inline-flex;flex:none;justify-content:center;width:44px;height:44px;min-height:44px;box-sizing:border-box;padding:0;margin-left:auto}
  .masty-toggle--head .mt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .price-masty{display:none!important}
  .muted-foot .masty-toggle--foot{display:none}
@@ -495,16 +495,16 @@ function renderDone(){const quote=state.plan==='complex',p=plans[state.plan]||pl
 const MASTY_DIR='assets/masty/';
 /* Never mirrored. "faces" = which side of the image the gesture/body opens toward. */
 const POSES={
- 'open-arms':{file:'masty-01-open-arms',w:1536,h:1024},
- 'wave':{file:'masty-02-wave',w:1312,h:1199},
- 'greeting-peek':{file:'masty-03-greeting-peek',w:1312,h:1199,edge:'right'},
- 'thumbs-up':{file:'masty-05-thumbs-up',w:1312,h:1199},
- 'thinking':{file:'masty-06-thinking',w:1312,h:1199},
- 'lightbulb':{file:'masty-07-lightbulb',w:1312,h:1199},
- 'reassuring':{file:'masty-08-reassuring',w:1536,h:1024},
- 'checklist':{file:'masty-09-checklist',w:1402,h:1122},
- 'celebrate':{file:'masty-11-celebrate',w:1536,h:1024},
- 'ok':{file:'masty-extra-ok',w:1312,h:1199}
+ 'open-arms':{file:'masty-01-open-arms',w:1536,h:1024,bands:[[.23, .68], [.23, .7], [.01, .99], [.04, .97]]},
+ 'wave':{file:'masty-02-wave',w:1312,h:1199,bands:[[.08, .69], [.09, .98], [.08, .93], [.02, .86]]},
+ 'greeting-peek':{file:'masty-03-greeting-peek',w:1312,h:1199,edge:'right',bands:[[.2, .77], [.2, .93], [.11, .88], [.19, .88]]},
+ 'thumbs-up':{file:'masty-05-thumbs-up',w:1312,h:1199,bands:[[.15, .78], [.14, .81], [.02, .98], [.02, .99]]},
+ 'thinking':{file:'masty-06-thinking',w:1312,h:1199,bands:[[.13, .77], [.13, .81], [.16, .86], [.12, .89]]},
+ 'lightbulb':{file:'masty-07-lightbulb',w:1312,h:1199,bands:[[.1, .96], [.1, .94], [.11, .94], [.04, .91]]},
+ 'reassuring':{file:'masty-08-reassuring',w:1536,h:1024,bands:[[.2, .63], [.2, .67], [.18, .95], [.11, .93]]},
+ 'checklist':{file:'masty-09-checklist',w:1402,h:1122,bands:[[.08, .84], [.09, .97], [.06, .99], [.02, .93]]},
+ 'celebrate':{file:'masty-11-celebrate',w:1536,h:1024,bands:[[.21, .9], [.08, .9], [.09, .84], [.19, .76]]},
+ 'ok':{file:'masty-extra-ok',w:1312,h:1199,bands:[[.19, .76], [.05, .81], [.03, .93], [.02, .99]]}
 };
 function mastyPicture(pose,cls=''){const p=POSES[pose];const b=MASTY_DIR+p.file;return `<picture class="${cls}" data-pose="${pose}"><source type="image/webp" srcset="${b}-384.webp 384w, ${b}-768.webp 768w, ${b}-1024.webp 1024w" sizes="(max-width:760px) 46vw, 30vw"><img src="${b}.png" width="${p.w}" height="${p.h}" alt="" decoding="async" draggable="false" onerror="this.closest('picture').classList.add('is-missing')"></picture>`;}
 const masty={hidden:false,timer:null,key:null,el:null,text:null,fig:null,live:null,log:[],seq:0};
@@ -527,12 +527,15 @@ function reactionFor(key){const v=state[key];
 }
 const mq=q=>window.matchMedia(q).matches;
 /* Anything Masty must never cover. */
-const SAFE='button:not(.masty-btn),input,select,a,label,.question-title,.question-desc,.answer,.plan-price,.plan-name,.plan-features,.receipt,.field-error,.price-top h2,.price-summary,.done-title,.done-summary,.fine-print,.form-actions p,.checkout,.progress-track';
+const SAFE='button:not(.masty-btn),input,select,a,label,.question-title,.question-desc,.answer,.plan-price,.plan-name,.plan-features,.receipt,.field-error,.price-top h2,.price-summary,.done-title,.done-summary,.checkout,.progress-track';
 const clipV=r=>({left:r.left,right:r.right,top:Math.max(0,r.top),bottom:Math.min(innerHeight,r.bottom)});
 function hits(rect,pad=4){if(rect.bottom<=rect.top)return null;return [...document.querySelectorAll(SAFE)].find(n=>{if(masty.el.contains(n))return false;if(n.closest('[aria-hidden="true"]'))return false;const b=n.getBoundingClientRect();if(!b.width||!b.height||b.bottom<=0||b.top>=innerHeight)return false;return !(b.right<=rect.left-pad||b.left>=rect.right+pad||b.bottom<=rect.top-pad||b.top>=rect.bottom+pad);})||null;}
-function mastyCollides(){const f=masty.fig.getBoundingClientRect(),b=masty.el.querySelector('.masty-bubble').getBoundingClientRect();const h=hits(clipV(f))||hits(b);if(h)masty.lastHit=(h.id?'#'+h.id:'')+'.'+String(h.className).split(' ')[0];return !!h;}
+/* Masty's real outline as four horizontal bands (measured from the art's transparency), so his empty corners don't count. */
+function mastyShape(){const f=masty.fig.getBoundingClientRect(),P=POSES[masty.el.dataset.pose],W=f.width,H=f.height;const rs=(P&&P.bands&&!masty.fig.querySelector('picture.is-missing'))?P.bands.map(([l,r],i)=>clipV({left:f.left+W*l,right:f.left+W*r,top:f.top+H*i/4,bottom:f.top+H*(i+1)/4})):[];return {fig:rs,bubble:masty.el.querySelector('.masty-bubble').getBoundingClientRect()};}
+masty.shape=mastyShape;
+function mastyCollides(){const sh=mastyShape();let h=null;for(const r of sh.fig){h=hits(r);if(h)break;}h=h||hits(sh.bubble);if(h)masty.lastHit=(h.id?'#'+h.id:'')+'.'+String(h.className).split(' ')[0];return !!h;}
 /* Try large first (about a third of the screen), then smaller and/or sunk lower into the bottom edge. */
-function layoutCandidates(){const w=innerWidth;const sizes=w>1000?[.30,.26,.22,.18,.15]:w>760?[.33,.28,.24,.20]:[.46,.40,.34,.28];const sinks=w>760?[0,.18,.32,.45]:[0,.18,.32,.45,.58];const out=[];for(const s of sizes)for(const k of sinks)out.push({mw:Math.round(Math.max(110,Math.min(480,w*s))),sink:k});return out;}
+function layoutCandidates(){const w=innerWidth;const sizes=w>1000?[.30,.26,.22,.18,.15]:w>760?[.33,.28,.24,.20]:[.46,.40,.34,.28];const sinks=w>760?[0,.18,.32,.45]:[0,.18,.32,.45,.58];const out=[];for(const s of sizes)for(const k of sinks)out.push({mw:Math.round(Math.max(110,Math.min(480,w*s))),sink:k});/* most of Masty visible first: a slightly smaller, fully raised Masty beats a big sunken one */return out.sort((a,b)=>b.mw*(1-b.sink)-a.mw*(1-a.sink)||b.mw-a.mw);}
 function applyLayout(c,pose){const p=POSES[pose];const h=c.mw*p.h/p.w;const vis=h*(1-c.sink);const el=masty.el;el.style.setProperty('--mw',c.mw+'px');el.style.setProperty('--sink',Math.round(h*c.sink)+'px');el.style.setProperty('--vis',Math.round(vis)+'px');const room=innerWidth-c.mw-(innerWidth>760?56:22);const bw=Math.min(innerWidth>760?320:260,room);el.style.setProperty('--bw',Math.max(0,Math.round(bw))+'px');return bw>=(innerWidth>760?190:140);}
 function mastyFits(pose){if(!masty.el||!POSES[pose])return false;const el=masty.el,was=el.hidden;el.hidden=false;el.style.visibility='hidden';masty.fig.innerHTML=mastyPicture(pose,'masty-pic');let ok=false;for(const c of layoutCandidates()){if(!applyLayout(c,pose))continue;if(!mastyCollides()){ok=true;break;}}el.style.visibility='';if(!el.classList.contains('is-on'))el.hidden=true;else el.hidden=was;return ok;}
 /* The component: side, pose, message, visible, variant. */

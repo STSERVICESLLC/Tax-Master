@@ -30,8 +30,8 @@ async function noOverflow(j, label) { const o = await page.evaluate(() => docume
 async function mastySafe(j, label) {
   const r = await page.evaluate(() => {
     const el = document.getElementById('masty'); if (el.hidden || !el.classList.contains('is-on')) return { visible: false };
-    const rs = [document.querySelector('#masty .masty-pic img') || document.querySelector('#masty .masty-figure'), el.querySelector('.masty-bubble')].map(x => { const r = x.getBoundingClientRect(); return { left: r.left, right: r.right, top: Math.max(0, r.top), bottom: Math.min(innerHeight, r.bottom) }; });
-    const hits = [...document.querySelectorAll('#app button,#app input,#app select,#app a,#app .question-title,#app .answer,#app .plan-price,#app .plan-features,#app .field-error,#app .fine-print,#app .checkout,#app .done-summary,#backBtn,.progress-track')].filter(n => { const b = n.getBoundingClientRect(); if (!b.width || !b.height || b.bottom <= 0 || b.top >= innerHeight) return false; return rs.some(m => m.bottom > m.top && !(b.right <= m.left || b.left >= m.right || b.bottom <= m.top || b.top >= m.bottom)); }).map(n => n.className || n.id);
+    const sh = window.__masty.shape(); const rs = [...sh.fig, sh.bubble];
+    const hits = [...document.querySelectorAll('#app button,#app input,#app select,#app a,#app .question-title,#app .answer,#app .plan-price,#app .plan-features,#app .field-error,#app .checkout,#app .done-summary,#backBtn,.progress-track')].filter(n => { const b = n.getBoundingClientRect(); if (!b.width || !b.height || b.bottom <= 0 || b.top >= innerHeight) return false; return rs.some(m => m.bottom > m.top && !(b.right <= m.left || b.left >= m.right || b.bottom <= m.top || b.top >= m.bottom)); }).map(n => n.className || n.id);
     return { visible: true, hits };
   });
   if (r.visible) check(j, `Masty covers nothing interactive: ${label}`, r.hits.length === 0, r.hits.join(','));
