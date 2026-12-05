@@ -331,6 +331,21 @@
  },
  {
   "vp": "1440",
+  "q": "history",
+  "a": "no"
+ },
+ {
+  "vp": "1440",
+  "q": "activity",
+  "a": "flips"
+ },
+ {
+  "vp": "1440",
+  "q": "history",
+  "a": "yes"
+ },
+ {
+  "vp": "1440",
   "q": "activity",
   "a": "rentals"
  },
@@ -691,6 +706,21 @@
  },
  {
   "vp": "768",
+  "q": "history",
+  "a": "no"
+ },
+ {
+  "vp": "768",
+  "q": "activity",
+  "a": "flips"
+ },
+ {
+  "vp": "768",
+  "q": "history",
+  "a": "yes"
+ },
+ {
+  "vp": "768",
   "q": "activity",
   "a": "rentals"
  },
@@ -1051,6 +1081,21 @@
  },
  {
   "vp": "390",
+  "q": "history",
+  "a": "no"
+ },
+ {
+  "vp": "390",
+  "q": "activity",
+  "a": "flips"
+ },
+ {
+  "vp": "390",
+  "q": "history",
+  "a": "yes"
+ },
+ {
+  "vp": "390",
   "q": "activity",
   "a": "rentals"
  },
@@ -1403,6 +1448,21 @@
   "vp": "390-short",
   "q": "history",
   "a": "yes"
+ },
+ {
+  "vp": "390-short",
+  "q": "history",
+  "a": "yes"
+ },
+ {
+  "vp": "390-short",
+  "q": "history",
+  "a": "no"
+ },
+ {
+  "vp": "390-short",
+  "q": "activity",
+  "a": "flips"
  },
  {
   "vp": "390-short",

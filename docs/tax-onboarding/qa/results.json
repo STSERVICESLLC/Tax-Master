@@ -1,6 +1,6 @@
 {
- "pass": 579,
- "total": 581,
+ "pass": 543,
+ "total": 543,
  "results": [
   {
    "vp": "1440",
@@ -525,7 +525,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":0.5}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":0.5}]"
   },
   {
    "vp": "1440",
@@ -553,7 +553,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 181ms"
+   "detail": "true 180ms"
   },
   {
    "vp": "1440",
@@ -655,357 +655,301 @@
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":448,\"bl\":458,\"br\":778.0955200195312,\"fw\":423.36,\"vw\":1440,\"fh\":288,\"vh\":900,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":448,\"bl\":458,\"br\":778.0955200195312,\"fw\":423.36,\"vw\":1440,\"fh\":288,\"vh\":900,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "423.36"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
+   "journey": "J12 bottom Back",
+   "name": "bottom-left Back on questions",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J12 bottom Back",
+   "name": "bottom Back is >= 44px and on the left",
+   "ok": true,
+   "detail": "{\"h\":44,\"x\":175,\"w\":1440}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J12 bottom Back",
+   "name": "Masty covers no control or answer text, and clicks pass through him: with bottom Back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J12 bottom Back",
+   "name": "bottom Back goes back like the header Back",
+   "ok": true,
+   "detail": "activity->history"
+  },
+  {
+   "vp": "1440",
+   "journey": "J12 bottom Back",
+   "name": "answer kept after bottom Back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J12 bottom Back",
+   "name": "Masty uses the right corner only",
+   "ok": true,
+   "detail": "right,right,right,right,right"
+  },
+  {
+   "vp": "1440",
+   "journey": "J12 bottom Back",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
    "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.9041748046875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
    "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.9041748046875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
    "detail": "306.67999999999984"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.796630859375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.796875,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.796630859375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.796875,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
    "detail": "307.49"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "Masty covers no control or answer text, and clicks pass through him: history",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no horizontal overflow: history",
    "ok": true,
    "detail": "0"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":333,\"bl\":343,\"br\":664.20361328125,\"fw\":244.09,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":333,\"bl\":343,\"br\":664.20361328125,\"fw\":244.09,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "244.09"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: activity",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no horizontal overflow: activity",
    "ok": true,
    "detail": "0"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.7967529296875,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.7964477539062,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.7967529296875,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.7964477539062,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
    "detail": "419.0400000000001"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "Masty covers no control or answer text, and clicks pass through him: properties",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no horizontal overflow: properties",
    "ok": true,
    "detail": "0"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":448,\"bl\":458,\"br\":779.2035522460938,\"fw\":362.88,\"vw\":1440,\"fh\":288,\"vh\":900,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":448,\"bl\":458,\"br\":779.2035522460938,\"fw\":362.88,\"vw\":1440,\"fh\":288,\"vh\":900,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "362.88"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: llcs",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no horizontal overflow: llcs",
    "ok": true,
    "detail": "0"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7967529296875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.79638671875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7967529296875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.79638671875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
    "detail": "362.78"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "Masty covers no control or answer text, and clicks pass through him: ownership",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no horizontal overflow: ownership",
    "ok": true,
    "detail": "0"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no double Masty during a switch",
    "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
+   "detail": "111111111111111100000000000000000000000000000000000000"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no flicker (at most one out and one in)",
    "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
+   "detail": "111111111111111100000000000000000000000000000000000000"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "books: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":390,\"bl\":400,\"br\":721.2037353515625,\"fw\":359.03999999999996,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "books: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":390,\"bl\":400,\"br\":721.2037353515625,\"fw\":359.03999999999996,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
-   "name": "books: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "359.03999999999996"
-  },
-  {
-   "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "map: intro -> left open-arms",
    "ok": true,
    "detail": "left open-arms"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "map: greeting -> right greeting-peek",
    "ok": true,
    "detail": "right greeting-peek"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "map: history -> right thumbs-up",
    "ok": true,
    "detail": "right thumbs-up"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "map: activity -> left thinking",
    "ok": true,
    "detail": "left thinking"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "map: properties -> right ok",
    "ok": true,
    "detail": "right ok"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "map: llcs -> left reassuring",
    "ok": true,
    "detail": "left reassuring"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "map: ownership -> right checklist",
    "ok": true,
    "detail": "right checklist"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "map: books -> left wave",
    "ok": true,
    "detail": "left wave"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "reaction sides alternate",
    "ok": true,
    "detail": "right,left,right,left,right,left"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "Back works while Masty is visible",
    "ok": true,
    "detail": "false returns->taxId"
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "Masty leaves when you go back",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "reduced motion: Masty appears without animation",
    "ok": true,
    "detail": ""
@@ -1077,13 +1021,6 @@
    "vp": "768",
    "journey": "J1 rental basic",
    "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rental basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: activity peek",
    "ok": true,
    "detail": ""
   },
@@ -1582,7 +1519,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":253,\"sink\":0,\"bo\":0.5}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":154,\"sink\":0,\"bo\":0.82}]"
   },
   {
    "vp": "768",
@@ -1610,7 +1547,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 181ms"
+   "detail": "false 181ms"
   },
   {
    "vp": "768",
@@ -1712,357 +1649,266 @@
   },
   {
    "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":599.0958251953125,\"fw\":247.94000000000003,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":599.0958251953125,\"fw\":247.94000000000003,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "247.94000000000003"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
+   "journey": "J12 bottom Back",
+   "name": "bottom-left Back on questions",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: Masty on its corner (right)",
+   "journey": "J12 bottom Back",
+   "name": "bottom Back is >= 44px and on the left",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":537,\"fr\":752,\"bl\":206.90399169921875,\"br\":527,\"fw\":176.30000000000007,\"vw\":768,\"fh\":196.515625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"h\":44,\"x\":32,\"w\":768}"
   },
   {
    "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: bubble toward the centre, tail at Masty",
+   "journey": "J12 bottom Back",
+   "name": "bottom Back goes back like the header Back",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":537,\"fr\":752,\"bl\":206.90399169921875,\"br\":527,\"fw\":176.30000000000007,\"vw\":768,\"fh\":196.515625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "activity->history"
   },
   {
    "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "176.30000000000007"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
+   "journey": "J12 bottom Back",
+   "name": "answer kept after bottom Back",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "history: Masty on its corner (right)",
+   "journey": "J12 bottom Back",
+   "name": "Masty uses the right corner only",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.7962646484375,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "right,right,right"
   },
   {
    "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "history: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.7962646484375,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "history: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "178.48000000000002"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: history",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: history",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034912109375,\"fw\":194.81,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034912109375,\"fw\":194.81,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "194.81"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: activity",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: activity",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "properties: Masty on its corner (right)",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79641723632812,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "properties: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79641723632812,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "properties: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "178.48000000000002"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: properties",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: properties",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034301757812,\"fw\":212.52000000000004,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034301757812,\"fw\":212.52000000000004,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "212.52000000000004"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: llcs",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: llcs",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "ownership: Masty on its corner (right)",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.7965087890625,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":147.34375,\"vh\":1024,\"tail\":\"313px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "ownership: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.7965087890625,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":147.34375,\"vh\":1024,\"tail\":\"313px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "ownership: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "178.48000000000002"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: ownership",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: ownership",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "no double Masty during a switch",
-   "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "no flicker (at most one out and one in)",
-   "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "books: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.33837890625,\"fw\":242.88,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "books: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.33837890625,\"fw\":242.88,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "books: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "242.88"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "map: intro -> left open-arms",
-   "ok": true,
-   "detail": "left open-arms"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "map: greeting -> right greeting-peek",
-   "ok": true,
-   "detail": "right greeting-peek"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "map: history -> right thumbs-up",
-   "ok": true,
-   "detail": "right thumbs-up"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "map: activity -> left thinking",
-   "ok": true,
-   "detail": "left thinking"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "map: properties -> right ok",
-   "ok": true,
-   "detail": "right ok"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "map: llcs -> left reassuring",
-   "ok": true,
-   "detail": "left reassuring"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "map: ownership -> right checklist",
-   "ok": true,
-   "detail": "right checklist"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "map: books -> left wave",
-   "ok": true,
-   "detail": "left wave"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "reaction sides alternate",
-   "ok": true,
-   "detail": "right,left,right,left,right,left"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Back works while Masty is visible",
-   "ok": true,
-   "detail": "false returns->taxId"
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty leaves when you go back",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J11 Option 03 sides",
+   "journey": "J12 bottom Back",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "768",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "greeting: Masty on its corner (right)",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.90420532226562,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "greeting: bubble toward the centre, tail at Masty",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.90420532226562,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
+   "ok": true,
+   "detail": "150.88"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: history",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: activity",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "properties: Masty on its corner (right)",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.7964172363281,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "properties: bubble toward the centre, tail at Masty",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.7964172363281,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "properties: Masty about a third of the screen (desktop) / half on phones",
+   "ok": true,
+   "detail": "149.38"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty covers no control or answer text, and clicks pass through him: properties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: properties",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: llcs",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "ownership: Masty on its corner (right)",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.6616516113281,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "ownership: bubble toward the centre, tail at Masty",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.6616516113281,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "ownership: Masty about a third of the screen (desktop) / half on phones",
+   "ok": true,
+   "detail": "149.38"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty covers no control or answer text, and clicks pass through him: ownership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: ownership",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no double Masty during a switch",
+   "ok": true,
+   "detail": "1111111111111111100000000000000000000000000000000000000"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no flicker (at most one out and one in)",
+   "ok": true,
+   "detail": "1111111111111111100000000000000000000000000000000000000"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: intro -> left open-arms",
+   "ok": true,
+   "detail": "left open-arms"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: greeting -> right greeting-peek",
+   "ok": true,
+   "detail": "right greeting-peek"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: history -> right thumbs-up",
+   "ok": true,
+   "detail": "right thumbs-up"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: activity -> left thinking",
+   "ok": true,
+   "detail": "left thinking"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: properties -> right ok",
+   "ok": true,
+   "detail": "right ok"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: llcs -> left reassuring",
+   "ok": true,
+   "detail": "left reassuring"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: ownership -> right checklist",
+   "ok": true,
+   "detail": "right checklist"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: books -> left wave",
+   "ok": true,
+   "detail": "left wave"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "reaction sides alternate",
+   "ok": true,
+   "detail": "right,left,right,left,right,left"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Back works while Masty is visible",
+   "ok": true,
+   "detail": "false returns->taxId"
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty leaves when you go back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "reduced motion: Masty appears without animation",
    "ok": true,
    "detail": ""
@@ -2639,7 +2485,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":156,\"sink\":0,\"bo\":0.15}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":179,\"sink\":0,\"bo\":0.5}]"
   },
   {
    "vp": "390",
@@ -2667,7 +2513,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 182ms"
+   "detail": "true 181ms"
   },
   {
    "vp": "390",
@@ -2769,357 +2615,301 @@
   },
   {
    "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.0464172363281,\"fw\":209.71999999999997,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.0464172363281,\"fw\":209.71999999999997,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "intro: Masty about a third of the screen (desktop) / half on phones",
-   "ok": false,
-   "detail": "209.71999999999997"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
+   "journey": "J12 bottom Back",
+   "name": "bottom-left Back on questions",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: Masty on its corner (right)",
+   "journey": "J12 bottom Back",
+   "name": "bottom Back is >= 44px and on the left",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943405151367188,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"h\":44,\"x\":18,\"w\":390}"
   },
   {
    "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943405151367188,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "146.78000000000003"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
+   "journey": "J12 bottom Back",
+   "name": "Masty covers no control or answer text, and clicks pass through him: with bottom Back",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "history: Masty on its corner (right)",
+   "journey": "J12 bottom Back",
+   "name": "bottom Back goes back like the header Back",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289077758789062,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "activity->history"
   },
   {
    "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "history: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289077758789062,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "history: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "173.63000000000002"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: history",
+   "journey": "J12 bottom Back",
+   "name": "answer kept after bottom Back",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: history",
+   "journey": "J12 bottom Back",
+   "name": "Masty uses the right corner only",
    "ok": true,
-   "detail": "0"
+   "detail": "right,right,right,right,right"
   },
   {
    "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.7974853515625,\"fw\":120.12,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.7974853515625,\"fw\":120.12,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "activity: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "120.12"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: activity",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: activity",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "properties: Masty on its corner (right)",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.20263671875,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "properties: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.20263671875,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "properties: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "151.32"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: properties",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: properties",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.5792236328125,\"fw\":179.76,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.5792236328125,\"fw\":179.76,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "llcs: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "179.76"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: llcs",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: llcs",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "ownership: Masty on its corner (right)",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":180,\"fr\":384,\"bl\":11.38323974609375,\"br\":176,\"fw\":197.88000000000002,\"vw\":390,\"fh\":134.09375,\"vh\":844,\"tail\":\"157px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "ownership: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":180,\"fr\":384,\"bl\":11.38323974609375,\"br\":176,\"fw\":197.88000000000002,\"vw\":390,\"fh\":134.09375,\"vh\":844,\"tail\":\"157px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "ownership: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "197.88000000000002"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: ownership",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: ownership",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "no double Masty during a switch",
-   "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "no flicker (at most one out and one in)",
-   "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "books: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":185,\"bl\":189,\"br\":378.71087646484375,\"fw\":171.83999999999997,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "books: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":185,\"bl\":189,\"br\":378.71087646484375,\"fw\":171.83999999999997,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "books: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "171.83999999999997"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "map: intro -> left open-arms",
-   "ok": true,
-   "detail": "left open-arms"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "map: greeting -> right greeting-peek",
-   "ok": true,
-   "detail": "right greeting-peek"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "map: history -> right thumbs-up",
-   "ok": true,
-   "detail": "right thumbs-up"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "map: activity -> left thinking",
-   "ok": true,
-   "detail": "left thinking"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "map: properties -> right ok",
-   "ok": true,
-   "detail": "right ok"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "map: llcs -> left reassuring",
-   "ok": true,
-   "detail": "left reassuring"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "map: ownership -> right checklist",
-   "ok": true,
-   "detail": "right checklist"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "map: books -> left wave",
-   "ok": true,
-   "detail": "left wave"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "reaction sides alternate",
-   "ok": true,
-   "detail": "right,left,right,left,right,left"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Back works while Masty is visible",
-   "ok": true,
-   "detail": "false returns->taxId"
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty leaves when you go back",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J11 Option 03 sides",
+   "journey": "J12 bottom Back",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "greeting: Masty on its corner (right)",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943588256835938,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "greeting: bubble toward the centre, tail at Masty",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943588256835938,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
+   "ok": true,
+   "detail": "146.78000000000003"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "history: Masty on its corner (right)",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.2891845703125,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "history: bubble toward the centre, tail at Masty",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.2891845703125,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "history: Masty about a third of the screen (desktop) / half on phones",
+   "ok": true,
+   "detail": "173.63000000000002"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty covers no control or answer text, and clicks pass through him: history",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: history",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: activity",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "properties: Masty on its corner (right)",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202407836914062,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "properties: bubble toward the centre, tail at Masty",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202407836914062,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "properties: Masty about a third of the screen (desktop) / half on phones",
+   "ok": true,
+   "detail": "151.32"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty covers no control or answer text, and clicks pass through him: properties",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: properties",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: llcs",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "ownership: Masty on its corner (right)",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":206,\"fr\":384,\"bl\":11.28521728515625,\"br\":202,\"fw\":172.66000000000003,\"vw\":390,\"fh\":142.296875,\"vh\":844,\"tail\":\"183px\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "ownership: bubble toward the centre, tail at Masty",
+   "ok": true,
+   "detail": "{\"side\":\"right\",\"fl\":206,\"fr\":384,\"bl\":11.28521728515625,\"br\":202,\"fw\":172.66000000000003,\"vw\":390,\"fh\":142.296875,\"vh\":844,\"tail\":\"183px\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "ownership: Masty about a third of the screen (desktop) / half on phones",
+   "ok": true,
+   "detail": "172.66000000000003"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty covers no control or answer text, and clicks pass through him: ownership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: ownership",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no double Masty during a switch",
+   "ok": true,
+   "detail": "1111111111111111100000000000000000000000000000000000000"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no flicker (at most one out and one in)",
+   "ok": true,
+   "detail": "1111111111111111100000000000000000000000000000000000000"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: intro -> left open-arms",
+   "ok": true,
+   "detail": "left open-arms"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: greeting -> right greeting-peek",
+   "ok": true,
+   "detail": "right greeting-peek"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: history -> right thumbs-up",
+   "ok": true,
+   "detail": "right thumbs-up"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: activity -> left thinking",
+   "ok": true,
+   "detail": "left thinking"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: properties -> right ok",
+   "ok": true,
+   "detail": "right ok"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: llcs -> left reassuring",
+   "ok": true,
+   "detail": "left reassuring"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: ownership -> right checklist",
+   "ok": true,
+   "detail": "right checklist"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: books -> left wave",
+   "ok": true,
+   "detail": "left wave"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "reaction sides alternate",
+   "ok": true,
+   "detail": "right,left,right,left,right,left"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Back works while Masty is visible",
+   "ok": true,
+   "detail": "false returns->taxId"
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty leaves when you go back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "reduced motion: Masty appears without animation",
    "ok": true,
    "detail": ""
@@ -3156,8 +2946,8 @@
    "vp": "390",
    "journey": "J10 responsive + co-brand",
    "name": "buttons >= 44px tall on name screen",
-   "ok": false,
-   "detail": "masty-toggle masty-toggle--head"
+   "ok": true,
+   "detail": ""
   },
   {
    "vp": "390",
@@ -3179,20 +2969,6 @@
    "name": "no horizontal overflow: welcome",
    "ok": true,
    "detail": "0"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rental basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rental basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: activity peek",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "390-short",
@@ -3675,7 +3451,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true}]"
   },
   {
    "vp": "390-short",
@@ -3703,7 +3479,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 180ms"
+   "detail": "false 181ms"
   },
   {
    "vp": "390-short",
@@ -3764,13 +3540,6 @@
   {
    "vp": "390-short",
    "journey": "J9 Masty",
-   "name": "Esc dismisses bubble without navigating",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J9 Masty",
    "name": "reaction auto-dismisses",
    "ok": true,
    "detail": ""
@@ -3805,217 +3574,182 @@
   },
   {
    "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: Masty on its corner (right)",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":274,\"fr\":384,\"bl\":11.92266845703125,\"br\":270,\"fw\":90.19999999999999,\"vw\":390,\"fh\":68.546875,\"vh\":667,\"tail\":\"251px\"}"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":274,\"fr\":384,\"bl\":11.92266845703125,\"br\":270,\"fw\":90.19999999999999,\"vw\":390,\"fh\":68.546875,\"vh\":667,\"tail\":\"251px\"}"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "90.19999999999999"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
+   "journey": "J12 bottom Back",
+   "name": "bottom-left Back on questions",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "history: Masty on its corner (right)",
+   "journey": "J12 bottom Back",
+   "name": "bottom Back is >= 44px and on the left",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202529907226562,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":667,\"tail\":\"205px\"}"
+   "detail": "{\"h\":44,\"x\":18,\"w\":390}"
   },
   {
    "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "history: bubble toward the centre, tail at Masty",
+   "journey": "J12 bottom Back",
+   "name": "bottom Back goes back like the header Back",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202529907226562,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":667,\"tail\":\"205px\"}"
+   "detail": "activity->history"
   },
   {
    "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "history: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "151.32"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty covers no control or answer text, and clicks pass through him: history",
+   "journey": "J12 bottom Back",
+   "name": "answer kept after bottom Back",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: history",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: activity",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: properties",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: llcs",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "no horizontal overflow: ownership",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "no double Masty during a switch",
-   "ok": true,
-   "detail": "00000000000000000000000000000000000000000000000000000000"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "no flicker (at most one out and one in)",
-   "ok": true,
-   "detail": "00000000000000000000000000000000000000000000000000000000"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "books: Masty on its corner (left)",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.797607421875,\"fw\":149.76,\"vw\":390,\"fh\":142.59375,\"vh\":667,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "books: bubble toward the centre, tail at Masty",
-   "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.797607421875,\"fw\":149.76,\"vw\":390,\"fh\":142.59375,\"vh\":667,\"tail\":\"-7px\"}"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "books: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "149.76"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "map: intro -> left open-arms",
-   "ok": true,
-   "detail": "left open-arms"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "map: greeting -> right greeting-peek",
-   "ok": true,
-   "detail": "right greeting-peek"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "map: history -> right thumbs-up",
-   "ok": true,
-   "detail": "right thumbs-up"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "map: activity -> left thinking",
-   "ok": true,
-   "detail": "left thinking"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "map: properties -> right ok",
-   "ok": true,
-   "detail": "right ok"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "map: llcs -> left reassuring",
-   "ok": true,
-   "detail": "left reassuring"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "map: ownership -> right checklist",
-   "ok": true,
-   "detail": "right checklist"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "map: books -> left wave",
-   "ok": true,
-   "detail": "left wave"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "reaction sides alternate",
-   "ok": true,
-   "detail": "right,left,right,left,right,left"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "Back works while Masty is visible",
-   "ok": true,
-   "detail": "false returns->taxId"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J11 Option 03 sides",
-   "name": "Masty leaves when you go back",
+   "journey": "J12 bottom Back",
+   "name": "Masty uses the right corner only",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390-short",
-   "journey": "J11 Option 03 sides",
+   "journey": "J12 bottom Back",
    "name": "no console errors",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390-short",
-   "journey": "J11 Option 03 sides",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: history",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: activity",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: properties",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: llcs",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no horizontal overflow: ownership",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no double Masty during a switch",
+   "ok": true,
+   "detail": "000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no flicker (at most one out and one in)",
+   "ok": true,
+   "detail": "000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: intro -> left open-arms",
+   "ok": true,
+   "detail": "left open-arms"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: greeting -> right greeting-peek",
+   "ok": true,
+   "detail": "right greeting-peek"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: history -> right thumbs-up",
+   "ok": true,
+   "detail": "right thumbs-up"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: activity -> left thinking",
+   "ok": true,
+   "detail": "left thinking"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: properties -> right ok",
+   "ok": true,
+   "detail": "right ok"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: llcs -> left reassuring",
+   "ok": true,
+   "detail": "left reassuring"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: ownership -> right checklist",
+   "ok": true,
+   "detail": "right checklist"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "map: books -> left wave",
+   "ok": true,
+   "detail": "left wave"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "reaction sides alternate",
+   "ok": true,
+   "detail": "right,left,right,left,right,left"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Back works while Masty is visible",
+   "ok": true,
+   "detail": "false returns->taxId"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "Masty leaves when you go back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "reduced motion: Masty appears without animation",
    "ok": true,
    "detail": ""

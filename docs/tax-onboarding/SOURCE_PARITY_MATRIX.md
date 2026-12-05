@@ -50,6 +50,8 @@ Path function is the dark reference's, which matches V11: name, contact, history
 
 ## Masty triggers (Option 03: large corner Masty, left or right)
 
+**5 December update:** a Back button now sits at the bottom left of every question and of the packages screen (same action as the header Back, which stays). Because a bottom-left Masty would cover it, Masty now uses the **bottom-right corner for every moment**. The left/right map below is kept in the code; `?sides=both` turns the left side back on for review.
+
 | Moment | Side | Pose | Rule |
 |---|---|---|---|
 | After Start, with the name question | left | open-arms | Intro, once per run, about 6.5 s |

@@ -225,7 +225,21 @@ for (vp of VIEWPORTS) {
   await name(); await contact(); await pick('yes'); check(J, 'reduced motion: auto-advance still works', (await where()).q === 'activity');
 
   // J11 Option 03: left/right reactions
-  await fresh(); J = 'J11 Option 03 sides';
+  // J12 bottom-left Back + right-only Masty (default)
+  await fresh(); J = 'J12 bottom Back';
+  await start(); await name(); await contact(); await pick('yes'); await page.waitForTimeout(700);
+  check(J, 'bottom-left Back on questions', await page.isVisible('.muted-foot .foot-back'));
+  const fb = await page.$eval('.muted-foot .foot-back', b => { const r = b.getBoundingClientRect(); return { h: r.height, x: r.left, w: innerWidth }; });
+  check(J, 'bottom Back is >= 44px and on the left', fb.h >= 44 && fb.x < fb.w / 3, JSON.stringify(fb));
+  await mastySafe(J, 'with bottom Back');
+  const qa1 = (await where()).q; await page.click('.muted-foot .foot-back'); await page.waitForTimeout(150);
+  check(J, 'bottom Back goes back like the header Back', (await where()).q === 'history' && qa1 === 'activity', qa1 + '->' + (await where()).q);
+  check(J, 'answer kept after bottom Back', (await st()).history === 'yes');
+  await pick('no'); await pick('flips'); await page.waitForTimeout(700);
+  const sidesR = (await mlog()).filter(m => m.shown && !m.inline && !m.slot).map(m => m.side); check(J, 'Masty uses the right corner only', sidesR.every(x => x === 'right'), sidesR.join(','));
+  check(J, 'no console errors', errors.length === 0, errors.join(' | '));
+
+  await fresh({ query: '?sides=both' }); J = 'J11 Option 03 sides (left and right kept behind ?sides=both)';
   const expect = { intro: ['left', 'open-arms'], greeting: ['right', 'greeting-peek'], history: ['right', 'thumbs-up'], activity: ['left', 'thinking'], properties: ['right', 'ok'], llcs: ['left', 'reassuring'], ownership: ['right', 'checklist'], books: ['left', 'wave'], taxId: ['right', 'ok'] };
   const geo = async () => page.evaluate(() => { const el = document.getElementById('masty'); if (el.hidden || !el.classList.contains('is-on')) return null; const f = el.querySelector('.masty-figure').getBoundingClientRect(), b = el.querySelector('.masty-bubble').getBoundingClientRect(); const sh = window.__masty.shape().fig; return { side: el.dataset.side, fl: f.left, fr: f.right, bl: b.left, br: b.right, fw: Math.max(...sh.map(r => r.right)) - Math.min(...sh.map(r => r.left)), vw: innerWidth, fh: Math.min(innerHeight, f.bottom) - Math.max(0, f.top), vh: innerHeight, tail: getComputedStyle(el.querySelector('.masty-bubble'), '::after').left }; });
   const seen = [];
