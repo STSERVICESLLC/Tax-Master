@@ -325,6 +325,41 @@
   "a": "yes"
  },
  {
+  "vp": "1440",
+  "q": "history",
+  "a": "yes"
+ },
+ {
+  "vp": "1440",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "1440",
+  "q": "properties",
+  "a": "3–5"
+ },
+ {
+  "vp": "1440",
+  "q": "llcs",
+  "a": "1–2"
+ },
+ {
+  "vp": "1440",
+  "q": "ownership",
+  "a": "solo"
+ },
+ {
+  "vp": "1440",
+  "q": "books",
+  "a": "ready"
+ },
+ {
+  "vp": "1440",
+  "q": "taxId",
+  "a": "ssn"
+ },
+ {
   "vp": "768",
   "q": "history",
   "a": "yes"
@@ -650,6 +685,41 @@
   "a": "yes"
  },
  {
+  "vp": "768",
+  "q": "history",
+  "a": "yes"
+ },
+ {
+  "vp": "768",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "768",
+  "q": "properties",
+  "a": "3–5"
+ },
+ {
+  "vp": "768",
+  "q": "llcs",
+  "a": "1–2"
+ },
+ {
+  "vp": "768",
+  "q": "ownership",
+  "a": "solo"
+ },
+ {
+  "vp": "768",
+  "q": "books",
+  "a": "ready"
+ },
+ {
+  "vp": "768",
+  "q": "taxId",
+  "a": "ssn"
+ },
+ {
   "vp": "390",
   "q": "history",
   "a": "yes"
@@ -975,6 +1045,41 @@
   "a": "yes"
  },
  {
+  "vp": "390",
+  "q": "history",
+  "a": "yes"
+ },
+ {
+  "vp": "390",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "390",
+  "q": "properties",
+  "a": "3–5"
+ },
+ {
+  "vp": "390",
+  "q": "llcs",
+  "a": "1–2"
+ },
+ {
+  "vp": "390",
+  "q": "ownership",
+  "a": "solo"
+ },
+ {
+  "vp": "390",
+  "q": "books",
+  "a": "ready"
+ },
+ {
+  "vp": "390",
+  "q": "taxId",
+  "a": "ssn"
+ },
+ {
   "vp": "390-short",
   "q": "history",
   "a": "yes"
@@ -1298,5 +1403,40 @@
   "vp": "390-short",
   "q": "history",
   "a": "yes"
+ },
+ {
+  "vp": "390-short",
+  "q": "history",
+  "a": "yes"
+ },
+ {
+  "vp": "390-short",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "390-short",
+  "q": "properties",
+  "a": "3–5"
+ },
+ {
+  "vp": "390-short",
+  "q": "llcs",
+  "a": "1–2"
+ },
+ {
+  "vp": "390-short",
+  "q": "ownership",
+  "a": "solo"
+ },
+ {
+  "vp": "390-short",
+  "q": "books",
+  "a": "ready"
+ },
+ {
+  "vp": "390-short",
+  "q": "taxId",
+  "a": "ssn"
  }
 ]

@@ -296,13 +296,9 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 /* ===== Masty dock ===== */
 .masty{position:fixed;z-index:35;right:max(20px,env(safe-area-inset-right));bottom:0;display:flex;align-items:flex-end;gap:12px;pointer-events:none;max-width:calc(100vw - 24px)}
 .masty[hidden]{display:none}
-.masty[data-variant="side"]{right:0}
 .masty-figure{position:relative;flex:none;width:var(--mw,180px);line-height:0}
 .masty-figure:before{content:"";position:absolute;inset:18% 8% -10% 8%;background:radial-gradient(closest-side,#6B4DFF55,#6B4DFF00);z-index:-1;pointer-events:none}
 .masty-figure picture,.masty-figure img{display:block;width:100%;height:auto;object-fit:contain}
-.masty[data-variant="wide"]{--mw:236px}
-.masty[data-variant="bust"]{--mw:178px}
-.masty[data-variant="side"]{--mw:190px}
 .masty-bubble{pointer-events:auto;position:relative;margin-bottom:calc(var(--mw,180px) * .34);max-width:290px;min-width:180px;padding:14px 46px 14px 16px;background:#211834;border:1px solid #6B4DFF88;border-radius:18px 18px 4px 18px;box-shadow:0 18px 40px #0000006b;color:#F7F5FF}
 .masty-bubble:after{content:"";position:absolute;right:-7px;bottom:10px;width:12px;height:12px;background:#211834;border-right:1px solid #6B4DFF88;border-bottom:1px solid #6B4DFF88;transform:rotate(-45deg)}
 .masty-name{margin:0 0 4px!important;font:600 10px var(--mono);letter-spacing:.1em;color:#CBBEFF;text-transform:uppercase}
@@ -313,12 +309,6 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 .masty:has(picture.is-missing) .masty-bubble{margin-bottom:22px}
 .masty:has(picture.is-missing) .masty-bubble:after{display:none}
 /* motion */
-.masty .masty-figure{transform:translateY(34px);opacity:0;transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .2s ease}
-.masty .masty-bubble{transform:translateY(6px) scale(.97);transform-origin:100% 100%;opacity:0;transition:transform .2s cubic-bezier(.22,1,.36,1) .06s,opacity .18s ease .06s}
-.masty.is-on .masty-figure,.masty.is-on .masty-bubble{transform:none;opacity:1}
-.masty.is-compact[data-variant="wide"]{--mw:170px}
-.masty.is-compact[data-variant="bust"],.masty.is-compact[data-variant="side"]{--mw:132px}
-.masty.is-compact .masty-bubble{max-width:240px}
 
 /* Completion: celebrate pose replaces the tick */
 .done-masty{width:min(250px,62vw);margin:0 auto 18px;line-height:0;position:relative}
@@ -330,19 +320,8 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 
 .plan-ghost{box-sizing:border-box;display:flex;flex-direction:column}
 
-@media (max-width:1000px){
- .masty[data-variant="wide"]{--mw:196px}
- .masty[data-variant="bust"],.masty[data-variant="side"]{--mw:150px}
-}
 @media (max-width:760px){
- .masty{right:max(8px,env(safe-area-inset-right));gap:6px;bottom:env(safe-area-inset-bottom)}
- .masty[data-variant="side"]{right:0}
- .masty[data-variant="wide"]{--mw:138px}
- .masty[data-variant="bust"],.masty[data-variant="side"]{--mw:108px}
- .masty.is-compact[data-variant="wide"]{--mw:112px}
- .masty.is-compact[data-variant="bust"],.masty.is-compact[data-variant="side"]{--mw:90px}
- .masty-bubble{min-width:0;max-width:calc(100vw - var(--mw) - 30px);margin-bottom:10px;padding:11px 42px 11px 13px;border-radius:16px 16px 4px 16px}
- .masty-text{font-size:13px;line-height:1.4}
+  .masty-text{font-size:13px;line-height:1.4}
  .masty-name{font-size:9px}
  .brand-group{gap:9px}
  body.co-brand .partner-mark{padding:4px 7px}
@@ -356,9 +335,6 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 }
 @media (max-width:420px){
  body.co-brand .top-right .line,body.co-brand .top-right .step-caption{display:none}
-}
-@media (prefers-reduced-motion:reduce){
- .masty .masty-figure,.masty .masty-bubble{transform:none!important;transition:opacity .01s linear!important}
 }
 /* 44px add-on steppers */
 .stepper{height:46px}
@@ -393,6 +369,32 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
  .mi-text{max-width:none;flex:1}
 }
 @media (prefers-reduced-motion:reduce){.masty-inline{transform:none!important;transition:opacity .01s linear!important}}
+
+/* ===== Option 03: large corner Masty, left (03L) or right (03R) ===== */
+.masty{left:auto;right:max(16px,env(safe-area-inset-right));bottom:0;gap:10px;flex-direction:row;max-width:calc(100vw - 16px)}
+.masty[data-side="left"]{right:auto;left:max(16px,env(safe-area-inset-left));flex-direction:row-reverse}
+.masty-figure{width:var(--mw,240px);transform:translateY(var(--sink,0px));pointer-events:none}
+.masty-figure:before{inset:22% 10% 0 10%}
+.masty-pic{display:block;transform-origin:50% 100%}
+.masty-bubble{width:var(--bw,300px);max-width:var(--bw,300px);min-width:0;box-sizing:border-box;margin-bottom:calc(var(--vis,200px) * .52);transform-origin:100% 100%;border-radius:18px 18px 4px 18px}
+.masty[data-side="right"] .masty-bubble:after{right:-7px;left:auto;transform:rotate(-45deg);border:0;border-right:1px solid #6B4DFF88;border-bottom:1px solid #6B4DFF88}
+.masty[data-side="left"] .masty-bubble{transform-origin:0 100%;border-radius:18px 18px 18px 4px}
+.masty[data-side="left"] .masty-bubble:after{left:-7px;right:auto;transform:rotate(45deg);border:0;border-left:1px solid #6B4DFF88;border-bottom:1px solid #6B4DFF88}
+.masty:has(picture.is-missing) .masty-bubble{margin-bottom:22px}
+.masty-slot:empty{display:none}
+.price-masty.is-on,.done-masty.is-on{display:block}
+.slot-pic,.slot-pic img{display:block;width:100%;height:auto}
+.masty-toggle--head{display:none}
+@media (max-width:760px){
+ .masty{right:max(6px,env(safe-area-inset-right));bottom:env(safe-area-inset-bottom);gap:4px}
+ .masty[data-side="left"]{left:max(6px,env(safe-area-inset-left))}
+ .masty-bubble{padding:11px 42px 11px 13px;margin-bottom:calc(var(--vis,140px) * .50)}
+ .masty-toggle--head{display:inline-flex;flex:none;justify-content:center;width:44px;min-height:44px;padding:0;margin-left:auto}
+ .masty-toggle--head .mt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .price-masty{display:none!important}
+ .muted-foot .masty-toggle--foot{display:none}
+ .question-head.has-masty>.masty-toggle--head{opacity:0}
+}
 </style></head><body><div class="shell"><header class="topbar"><div class="brand-group"><a class="brand" href="/" aria-label="Tax Master home" id="brandHome"><img src="assets/brand/tax-master-lockup-white.svg" width="449" height="99" alt="Tax Master"></a><span class="co-divider" aria-hidden="true"></span><span class="partner-mark" role="img" aria-label="Partner firm logo placeholder"><strong>YOUR FIRM</strong><span>Partner logo · Demo</span></span></div><div class="top-right"><span class="tag" id="partnerLabel">U.S. TAX & ACCOUNTING</span><span class="line"></span><span class="step-caption" id="topStep">BEGIN YOUR TAX JOURNEY</span><button class="top-back" id="backBtn" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button></div></header><div class="progress-track" role="progressbar" aria-label="Tax onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><main id="app" class="main-area"></main></div><aside id="masty" class="masty" hidden aria-label="Masty, your Tax Master guide"><div class="masty-bubble"><p class="masty-name">Masty · Your guide</p><p class="masty-text" id="mastyText"></p><button type="button" class="masty-close masty-btn" data-action="masty-close" aria-label="Dismiss Masty message">×</button></div><div class="masty-figure" id="mastyFigure" aria-hidden="true"></div></aside><div id="mastyLive" class="sr-only" aria-live="polite" aria-atomic="true"></div><template id="art-source"><svg aria-hidden="true" class="hero-svg" viewbox="0 0 760 630" xmlns="http://www.w3.org/2000/svg"><defs>
 <lineargradient id="f-dark" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#645886"></stop><stop offset=".52" stop-color="#35294F"></stop><stop offset="1" stop-color="#181526"></stop></lineargradient>
 <lineargradient id="f-mid" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#B4A3F9"></stop><stop offset=".42" stop-color="#6F5CAB"></stop><stop offset="1" stop-color="#30254A"></stop></lineargradient>
@@ -469,8 +471,8 @@ function updateTop(){
 
 /* ---------- shared markup ---------- */
 function contextMarkup(chapter){const d=chapterData[chapter];return `<aside class="context"><div><small>${String(chapter).padStart(2,'0')} / 04 &nbsp; ${d.label}</small><div class="context-number">0${chapter}</div><h3>${d.heading}</h3><p>${d.text}</p></div><div class="context-bottom"><div class="small-rule"></div>${d.bottom}<br>DESIGN PREVIEW · NO SUBMISSION</div></aside>`;}
-function mastyToggle(){const on=!masty.hidden;return `<button type="button" class="masty-toggle" data-action="toggle-masty" aria-pressed="${on}"><span class="masty-toggle-dot" aria-hidden="true"></span>${on?'Hide Masty':'Show Masty'}</button>`;}
-function questionFrame({chapter,label,title,intro,content,foot=''}){let n=path().indexOf(question)+1, max=path().length+1;return `<div class="intake-view in">${contextMarkup(chapter)}<section class="question-pane"><div class="question-head"><span class="step-label">${label}</span><div class="masty-inline" id="mastyInline" aria-hidden="true"></div><span class="count-label">QUESTION ${String(n).padStart(2,'0')} / ${String(max).padStart(2,'0')}</span></div><div class="question-core"><h1 class="question-title" tabindex="-1">${title}</h1><p class="question-desc">${intro}</p>${content}</div><footer class="muted-foot"><span>${foot||'Tax Master · Private design preview'}</span>${mastyToggle()}<span class="foot-end">${String(chapter).padStart(2,'0')} / 04</span></footer></section></div>`;}
+function mastyToggle(where='foot'){const on=!masty.hidden;return `<button type="button" class="masty-toggle masty-toggle--${where}" data-action="toggle-masty" aria-pressed="${on}"><span class="masty-toggle-dot" aria-hidden="true"></span><span class="mt-label">${on?'Hide Masty':'Show Masty'}</span></button>`;}
+function questionFrame({chapter,label,title,intro,content,foot=''}){let n=path().indexOf(question)+1, max=path().length+1;return `<div class="intake-view in">${contextMarkup(chapter)}<section class="question-pane"><div class="question-head"><span class="step-label">${label}</span><div class="masty-inline" id="mastyInline" aria-hidden="true"></div>${mastyToggle('head')}<span class="count-label">QUESTION ${String(n).padStart(2,'0')} / ${String(max).padStart(2,'0')}</span></div><div class="question-core"><h1 class="question-title" tabindex="-1">${title}</h1><p class="question-desc">${intro}</p>${content}</div><footer class="muted-foot"><span>${foot||'Tax Master · Private design preview'}</span>${mastyToggle()}<span class="foot-end">${String(chapter).padStart(2,'0')} / 04</span></footer></section></div>`;}
 function renderWelcome(){return `<section class="welcome-view in"><div class="hero-copy"><div class="kicker">A BETTER WAY TO BEGIN</div><h1>Tax clarity.<span>Starts here.</span></h1><p class="hero-description">Tell us a little about yourself, your real estate activity and your business structure. One thoughtful question at a time.</p><button class="hero-cta" data-action="start">Start your tax journey ${iconArrow}</button><div class="hero-meta"><span>PERSONALIZED INTAKE</span><i></i><span>DESIGN PREVIEW</span></div><div class="review-mode" role="group" aria-label="Review mode"><span>REVIEW MODE</span><button type="button" data-action="mode-standard" aria-pressed="${!partnerMode()}">Standard</button><button type="button" data-action="mode-partner" aria-pressed="${partnerMode()}">Partner co-brand</button></div></div><div class="welcome-scene">${document.getElementById('art-source').innerHTML}<div class="welcome-caption">THE INVESTOR'S PERSPECTIVE / STUDY 01</div></div></section>`;}
 function field(id,label,placeholder,type='text',val='',full=false){return `<div class="field${full?' field-wide':''}"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" autocomplete="${id==='firstName'?'given-name':id==='lastName'?'family-name':id==='email'?'email':'off'}" value="${E(val)}" placeholder="${placeholder}" aria-invalid="false" aria-describedby="err-${id}"/><span class="field-error" id="err-${id}" role="alert"></span></div>`;}
 function renderName(){const content=`<form id="nameForm" novalidate><div class="fields">${field('firstName','First name','Your first name','text',state.firstName)}${field('lastName','Last name','Your last name','text',state.lastName)}</div><div class="form-actions"><p>Just your name for now. Everything else comes one step at a time.</p><button class="button-primary" type="submit">Continue ${iconArrow}</button></div></form>`;return questionFrame({chapter:1,label:'01 / LET’S GET ACQUAINTED',title:'First, what should <span class="accent">we call you?</span>',intro:'A simple introduction before we get into the details.',content});}
@@ -482,75 +484,108 @@ const activityText=()=>({rentals:'rental properties',flips:'fix & flips',wholesa
 const rangeText=k=>state[k]==='none'?'0':state[k];
 function pricingSummary(){const facts=[];if(state.activity)facts.push(activityText());if(state.properties)facts.push(`${rangeText('properties')} properties`);if(state.llcs)facts.push(`${rangeText('llcs')} LLCs`);if(state.books==='help'||state.books==='notstarted')facts.push('bookkeeping support may be needed');if(state.returns==='3+')facts.push('multiple individual returns');const lead=first()?`${E(first())}, here’s`:'Here’s';return facts.length?`${lead} what we understand so far: <strong>${facts.map(E).join(' · ')}</strong>. Exact filing requirements and pricing still need review.`:`${first()?E(first())+', let’s':'Let’s'} review the available packages together. Exact filing requirements still need review.`;}
 
-function renderPricing(){const extended=page==='checkout';const cards=Object.entries(plans).map(([id,p],i)=>{const sel=state.plan===id&&extended;return `<article class="plan ${id==='basic'?'recommended':''} ${sel?'selected':''}" data-plan="${id}"><div class="plan-index"><span>0${i+1} / 04</span><span>${id==='basic'?'COMMON CHOICE':p.type}</span></div><h3 class="plan-name">${p.name}</h3><p class="plan-copy">${p.desc}</p><div class="plan-price ${id==='complex'?'complex':''}">${p.price===null?'Contact us':money(p.price)}</div><div class="plan-features">${p.features.map(f=>`<span class="plan-feature">${E(f)}</span>`).join('')}</div>${sel?`<button class="plan-button" data-action="back-to-plans">Change package ${iconArrow}</button>`:`<button class="plan-button" data-plan-pick="${id}">${id==='complex'?'Talk to our team':`Choose ${p.name}`} ${iconArrow}</button>`}</article>`;}).join('');return `<section class="price-view ${extended?'is-expanded':''} in"><div class="price-top"><div><div class="step-label">04 / YOUR TAX SERVICE</div><h2>The right fit for <em>your taxes.</em></h2><p>Compare the available packages. We'll confirm the final service scope based on your situation.</p><p class="price-summary">${pricingSummary()}</p></div>${!extended&&!masty.hidden?`<div class="price-masty">${mastyPicture('checklist','price-masty-img')}</div>`:'<div class="price-top-note">TAX MASTER<br>ROYAL VIOLET / 2026</div>'}</div><div class="price-grid" id="pricingGrid">${cards}${extended?renderCheckout():''}</div><footer class="price-footer"><span>Pricing is illustrative and subject to review of your filing needs.</span>${mastyToggle()}<span>Design preview · No payment collected</span></footer></section>`;}
+function renderPricing(){const extended=page==='checkout';const cards=Object.entries(plans).map(([id,p],i)=>{const sel=state.plan===id&&extended;return `<article class="plan ${id==='basic'?'recommended':''} ${sel?'selected':''}" data-plan="${id}"><div class="plan-index"><span>0${i+1} / 04</span><span>${id==='basic'?'COMMON CHOICE':p.type}</span></div><h3 class="plan-name">${p.name}</h3><p class="plan-copy">${p.desc}</p><div class="plan-price ${id==='complex'?'complex':''}">${p.price===null?'Contact us':money(p.price)}</div><div class="plan-features">${p.features.map(f=>`<span class="plan-feature">${E(f)}</span>`).join('')}</div>${sel?`<button class="plan-button" data-action="back-to-plans">Change package ${iconArrow}</button>`:`<button class="plan-button" data-plan-pick="${id}">${id==='complex'?'Talk to our team':`Choose ${p.name}`} ${iconArrow}</button>`}</article>`;}).join('');return `<section class="price-view ${extended?'is-expanded':''} in"><div class="price-top"><div><div class="step-label">04 / YOUR TAX SERVICE</div><h2>The right fit for <em>your taxes.</em></h2><p>Compare the available packages. We'll confirm the final service scope based on your situation.</p><p class="price-summary">${pricingSummary()}</p></div>${!extended&&!masty.hidden?'<div class="price-masty masty-slot" aria-hidden="true"></div>':'<div class="price-top-note">TAX MASTER<br>ROYAL VIOLET / 2026</div>'}</div><div class="price-grid" id="pricingGrid">${cards}${extended?renderCheckout():''}</div><footer class="price-footer"><span>Pricing is illustrative and subject to review of your filing needs.</span>${mastyToggle()}<span>Design preview · No payment collected</span></footer></section>`;}
 function renderCheckout(){if(!state.plan)return '';if(state.plan==='complex')return `<section class="checkout" aria-label="Complex service consultation"><div class="checkout-heading"><div class="step-label">CUSTOM / STRUCTURE</div><h2>Built around <em>your structure.</em></h2><p>Custom service scope is determined after reviewing the ownership and filing context.</p></div><div class="quote"><h3>Let’s understand what you need.</h3><p>Complex structures are quoted individually. This preview illustrates the consultation path, but does not send a request.</p><div class="quote-list"><div class="quote-row"><span>Package</span><strong>Complex</strong></div><div class="quote-row"><span>Properties</span><strong id="quoteProperties">${E(state.properties?rangeText('properties'):'Not specified')}</strong></div><div class="quote-row"><span>LLCs</span><strong id="quoteLlcs">${E(state.llcs?rangeText('llcs'):'Not specified')}</strong></div><div class="quote-row"><span>Price</span><strong>Custom quote</strong></div></div><div class="more-actions"><button class="button-primary" data-action="finish-quote">Continue to consultation preview ${iconArrow}</button><button class="button-secondary" data-action="back-to-plans">Compare packages</button></div></div></section>`;
  const p=plans[state.plan];const addonRows=addons.map(a=>{let q=state.addons[a.id];return `<div class="addon" data-added="${q>0}"><div class="addon-label"><strong>${a.name}</strong><small>${a.desc}</small></div><div class="addon-right"><strong class="addon-price">${money(a.price)}</strong><div class="stepper"><button data-addon="${a.id}" data-delta="-1" aria-label="Remove one ${a.name}" ${q===0?'disabled':''}>−</button><output id="qty-${a.id}" aria-live="polite" aria-label="${a.name} quantity">${q}</output><button data-addon="${a.id}" data-delta="1" aria-label="Add one ${a.name}" ${q===99?'disabled':''}>+</button></div></div></div>`;}).join('');return `<section class="checkout" aria-label="Selected package checkout"><div class="checkout-heading"><div class="step-label">YOUR SELECTION / ${p.name.toUpperCase()}</div><h2>Make it <em>yours.</em></h2><p>${E(p.sub)}. Adjust optional services and see the total update.</p></div><div class="checkout-columns"><div><div class="addons-heading"><h3>Additional services</h3><span>OPTIONAL</span></div>${addonRows}<p class="fine-print">Final service scope will be confirmed by the team. Demo quantities only.</p><div class="more-actions"><button class="button-secondary" data-action="back-to-plans">← Compare packages</button></div></div><aside class="receipt" aria-label="Order summary"><div class="receipt-head"><h3>Order summary</h3><small>USD / PREVIEW</small></div><div id="receiptLines" class="receipt-lines"></div><div class="receipt-total"><div><div class="receipt-total-label">Estimated total</div><span class="fine-print">Before any scope adjustments</span></div><strong id="receiptTotal" aria-live="polite"></strong></div><div class="payment-preview"><div class="payment-preview-head"><h4>Payment details</h4><span class="demo-pill">DEMO ONLY</span></div><div class="fake-card"><div><strong>Credit or debit card</strong><br>Illustrative payment interface</div><span>VISA / MC</span></div><div class="fake-fields" aria-hidden="true"><div class="fake-field wide">•••• •••• •••• 4242</div><div class="fake-field">MM / YY</div><div class="fake-field">•••</div></div><button class="button-primary demo-submit" data-action="finish-payment">Finish preview ${iconArrow}</button><p class="demo-disclaimer">No real payment fields, transactions, or submissions.</p></div></aside></div></section>`;}
 function total(){let n=plans[state.plan]?.price??0;for(const a of addons)n+=state.addons[a.id]*a.price;return n;}
 function updateReceipt(){const el=document.getElementById('receiptLines');if(!el)return;const p=plans[state.plan];const lines=[{name:p.name+' tax package',price:p.price}];for(const a of addons)if(state.addons[a.id])lines.push({name:`${a.name} × ${state.addons[a.id]}`,price:a.price*state.addons[a.id]});el.innerHTML=lines.map(l=>`<div class="receipt-line"><span>${E(l.name)}</span><strong>${money(l.price)}</strong></div>`).join('');document.getElementById('receiptTotal').textContent=money(total());for(const a of addons){const q=state.addons[a.id];const out=document.getElementById('qty-'+a.id);if(out){out.textContent=q;out.closest('.addon').dataset.added=String(q>0);}document.querySelectorAll(`button[data-addon="${a.id}"]`).forEach(b=>b.disabled=Number(b.dataset.delta)<0?q===0:q===99);}}
-function renderDone(){const quote=state.plan==='complex',p=plans[state.plan]||plans.basic;const showM=!masty.hidden;return `<section class="done-view in"><div class="done-content">${showM?`<div class="done-masty">${mastyPicture('celebrate','done-masty-img')}</div>`:'<div class="done-check">✓</div>'}<div class="step-label">${first()?`THANK YOU, ${E(first().toUpperCase())} · `:''}TAX MASTER / DESIGN PREVIEW</div><h1 class="done-title" tabindex="-1">Your preview <em>is complete.</em></h1><p>${quote?'This demonstrates the consultation path for a custom structure.':'Your selected package and additional services are reflected in the summary below.'} Nothing has been charged, saved externally, submitted or filed.</p><div class="done-summary"><div><span>SELECTED PACKAGE</span><strong>${p.name}</strong></div><div><span>${quote?'PRICING':'DEMO TOTAL'}</span><strong id="doneTotal">${quote?'Custom quote':money(total())}</strong></div></div><button class="button-primary" data-action="restart">Start again ${iconArrow}</button></div></section>`;}
+function renderDone(){const quote=state.plan==='complex',p=plans[state.plan]||plans.basic;const showM=!masty.hidden;return `<section class="done-view in"><div class="done-content">${showM?'<div class="done-masty masty-slot" aria-hidden="true"></div>':'<div class="done-check">✓</div>'}<div class="step-label">${first()?`THANK YOU, ${E(first().toUpperCase())} · `:''}TAX MASTER / DESIGN PREVIEW</div><h1 class="done-title" tabindex="-1">Your preview <em>is complete.</em></h1><p>${quote?'This demonstrates the consultation path for a custom structure.':'Your selected package and additional services are reflected in the summary below.'} Nothing has been charged, saved externally, submitted or filed.</p><div class="done-summary"><div><span>SELECTED PACKAGE</span><strong>${p.name}</strong></div><div><span>${quote?'PRICING':'DEMO TOTAL'}</span><strong id="doneTotal">${quote?'Custom quote':money(total())}</strong></div></div><button class="button-primary" data-action="restart">Start again ${iconArrow}</button></div></section>`;}
 
-/* ---------- Masty: assets, dock, timing ---------- */
+/* ---------- Masty: one reusable reaction component (Option 03, left/right) ---------- */
 const MASTY_DIR='assets/masty/';
+/* Never mirrored. "faces" = which side of the image the gesture/body opens toward. */
 const POSES={
- 'open-arms':{file:'masty-01-open-arms',w:1536,h:1024,cls:'wide'},
- 'greeting-peek':{file:'masty-03-greeting-peek',w:1312,h:1199,cls:'side'},
- 'bottom-peek':{file:'masty-04-bottom-peek',w:1536,h:1024,cls:'wide'},
- 'thumbs-up':{file:'masty-05-thumbs-up',w:1312,h:1199,cls:'bust'},
- 'thinking':{file:'masty-06-thinking',w:1312,h:1199,cls:'bust'},
- 'reassuring':{file:'masty-08-reassuring',w:1536,h:1024,cls:'wide'},
- 'checklist':{file:'masty-09-checklist',w:1402,h:1122,cls:'bust'},
- 'celebrate':{file:'masty-11-celebrate',w:1536,h:1024,cls:'wide'},
- 'ok':{file:'masty-extra-ok',w:1312,h:1199,cls:'bust'}
+ 'open-arms':{file:'masty-01-open-arms',w:1536,h:1024},
+ 'wave':{file:'masty-02-wave',w:1312,h:1199},
+ 'greeting-peek':{file:'masty-03-greeting-peek',w:1312,h:1199,edge:'right'},
+ 'thumbs-up':{file:'masty-05-thumbs-up',w:1312,h:1199},
+ 'thinking':{file:'masty-06-thinking',w:1312,h:1199},
+ 'lightbulb':{file:'masty-07-lightbulb',w:1312,h:1199},
+ 'reassuring':{file:'masty-08-reassuring',w:1536,h:1024},
+ 'checklist':{file:'masty-09-checklist',w:1402,h:1122},
+ 'celebrate':{file:'masty-11-celebrate',w:1536,h:1024},
+ 'ok':{file:'masty-extra-ok',w:1312,h:1199}
 };
-function mastyPicture(pose,cls=''){const p=POSES[pose];const b=MASTY_DIR+p.file;return `<picture class="${cls}" data-pose="${pose}"><source type="image/webp" srcset="${b}-384.webp 384w, ${b}-768.webp 768w, ${b}-1024.webp 1024w" sizes="(max-width:760px) 160px, 260px"><img src="${b}.png" width="${p.w}" height="${p.h}" alt="" decoding="async" draggable="false" onerror="this.closest('picture').classList.add('is-missing')"></picture>`;}
-const masty={hidden:false,timer:null,key:null,el:null,text:null,fig:null,live:null,log:[]};
+function mastyPicture(pose,cls=''){const p=POSES[pose];const b=MASTY_DIR+p.file;return `<picture class="${cls}" data-pose="${pose}"><source type="image/webp" srcset="${b}-384.webp 384w, ${b}-768.webp 768w, ${b}-1024.webp 1024w" sizes="(max-width:760px) 46vw, 30vw"><img src="${b}.png" width="${p.w}" height="${p.h}" alt="" decoding="async" draggable="false" onerror="this.closest('picture').classList.add('is-missing')"></picture>`;}
+const masty={hidden:false,timer:null,key:null,el:null,text:null,fig:null,live:null,log:[],seq:0};
 try{masty.hidden=sessionStorage.getItem('tmMastyHidden')==='1';}catch(_){}
 if(params.get('masty')==='off')masty.hidden=true;
 window.__masty=masty;
 
-/* Post-answer reactions (V11 peek copy). Some answers get none on purpose. */
+/* Deterministic side + pose per step. Selective: mix, deals, year, returns stay quiet. */
 function reactionFor(key){const v=state[key];
  switch(key){
-  case 'history':return {pose:'bottom-peek',text:v==='yes'?`You've filed before${fn()}. Let's see what's new.`:`First U.S. filing${fn()}? I'll guide you through.`};
-  case 'activity':return {pose:'thumbs-up',text:({rentals:'Rental properties. Got it. Let’s learn about your portfolio.',flips:'Fix and flips! We’ll look at your completed deals.',wholesale:'Wholesaling. Deals and owned properties are different.',mix:'A mix of activities. I’ll ask about the relevant ones.'})[v]||'Got it. I’m learning how your business works.'};
-  case 'properties':return {pose:'ok',text:v==='none'?'No owned properties yet. That’s useful context.':v==='10+'?`10+ properties${fn()}? That’s quite a portfolio!`:`${v} properties${fn()}. I’ll keep that in mind.`};
-  case 'llcs':return {pose:'thinking',text:v==='none'?'No LLCs yet. We can skip the ownership details.':v==='10+'?'10+ LLCs! Let’s understand how they connect.':`${v} LLCs. Now I understand more of your structure.`};
-  case 'books':return v==='ready'||v==='mostly'?{pose:'thumbs-up',text:v==='ready'?'Records ready. Nice head start!':'Almost ready. That helps!'}:{pose:'reassuring',text:'Thanks. We’ll consider the bookkeeping work.'};
-  case 'taxId':return v==='neither'?{pose:'reassuring',text:'No SSN or ITIN yet? We can discuss next steps.'}:v==='unsure'?{pose:'reassuring',text:'Not sure? We can explain the difference during review.'}:null;
-  default:return null; /* mix, deals, ownership, year, returns: no reaction */
+  case 'history':return {side:'right',pose:'thumbs-up',message:v==='yes'?`You've filed before${fn()}. Let's see what's new.`:`First U.S. filing${fn()}? I'll guide you through.`};
+  case 'activity':return {side:'left',pose:'thinking',message:({rentals:'Rental properties. Got it. Let’s learn about your portfolio.',flips:'Fix and flips! We’ll look at your completed deals.',wholesale:'Wholesaling. Deals and owned properties are different.',mix:'A mix of activities. I’ll ask about the relevant ones.'})[v]||'Got it. I’m learning how your business works.'};
+  case 'properties':return {side:'right',pose:'ok',message:v==='none'?'No owned properties yet. That’s useful context.':v==='10+'?`10+ properties${fn()}? That’s quite a portfolio!`:`${v} properties${fn()}. I’ll keep that in mind.`};
+  case 'llcs':return {side:'left',pose:'reassuring',message:v==='none'?'No LLCs yet. We can skip the ownership details.':v==='10+'?'10+ LLCs! Let’s understand how they connect.':`${v} LLCs. Now I understand more of your structure.`};
+  case 'ownership':return {side:'right',pose:'checklist',message:({solo:'Sole ownership. Noted.',partners:'Partners involved. Good to know.',company:'A holding company structure. Noted for review.',mixed:'Different ownership setups. We’ll keep track.',unsure:'Not sure? That’s okay. We can clarify later.'})[v]||'Got it. Thanks for clarifying ownership.'};
+  case 'books':return v==='ready'||v==='mostly'?{side:'left',pose:'wave',message:v==='ready'?'Records ready. Nice head start!':'Almost ready. That helps!'}:{side:'left',pose:'reassuring',message:'Thanks. We’ll consider the bookkeeping work.'};
+  case 'taxId':return v==='neither'?{side:'right',pose:'ok',message:'No SSN or ITIN yet? We can discuss next steps.'}:v==='unsure'?{side:'right',pose:'ok',message:'Not sure? We can explain the difference during review.'}:null;
+  default:return null;
  }
+}
+const mq=q=>window.matchMedia(q).matches;
+/* Anything Masty must never cover. */
+const SAFE='button:not(.masty-btn),input,select,a,label,.question-title,.question-desc,.answer,.plan-price,.plan-name,.plan-features,.receipt,.field-error,.price-top h2,.price-summary,.done-title,.done-summary,.fine-print,.form-actions p,.checkout,.progress-track';
+const clipV=r=>({left:r.left,right:r.right,top:Math.max(0,r.top),bottom:Math.min(innerHeight,r.bottom)});
+function hits(rect,pad=4){if(rect.bottom<=rect.top)return null;return [...document.querySelectorAll(SAFE)].find(n=>{if(masty.el.contains(n))return false;if(n.closest('[aria-hidden="true"]'))return false;const b=n.getBoundingClientRect();if(!b.width||!b.height||b.bottom<=0||b.top>=innerHeight)return false;return !(b.right<=rect.left-pad||b.left>=rect.right+pad||b.bottom<=rect.top-pad||b.top>=rect.bottom+pad);})||null;}
+function mastyCollides(){const f=masty.fig.getBoundingClientRect(),b=masty.el.querySelector('.masty-bubble').getBoundingClientRect();const h=hits(clipV(f))||hits(b);if(h)masty.lastHit=(h.id?'#'+h.id:'')+'.'+String(h.className).split(' ')[0];return !!h;}
+/* Try large first (about a third of the screen), then smaller and/or sunk lower into the bottom edge. */
+function layoutCandidates(){const w=innerWidth;const sizes=w>1000?[.30,.26,.22,.18,.15]:w>760?[.33,.28,.24,.20]:[.46,.40,.34,.28];const sinks=w>760?[0,.18,.32,.45]:[0,.18,.32,.45,.58];const out=[];for(const s of sizes)for(const k of sinks)out.push({mw:Math.round(Math.max(110,Math.min(480,w*s))),sink:k});return out;}
+function applyLayout(c,pose){const p=POSES[pose];const h=c.mw*p.h/p.w;const vis=h*(1-c.sink);const el=masty.el;el.style.setProperty('--mw',c.mw+'px');el.style.setProperty('--sink',Math.round(h*c.sink)+'px');el.style.setProperty('--vis',Math.round(vis)+'px');const room=innerWidth-c.mw-(innerWidth>760?56:22);const bw=Math.min(innerWidth>760?320:260,room);el.style.setProperty('--bw',Math.max(0,Math.round(bw))+'px');return bw>=(innerWidth>760?190:140);}
+function mastyFits(pose){if(!masty.el||!POSES[pose])return false;const el=masty.el,was=el.hidden;el.hidden=false;el.style.visibility='hidden';masty.fig.innerHTML=mastyPicture(pose,'masty-pic');let ok=false;for(const c of layoutCandidates()){if(!applyLayout(c,pose))continue;if(!mastyCollides()){ok=true;break;}}el.style.visibility='';if(!el.classList.contains('is-on'))el.hidden=true;else el.hidden=was;return ok;}
+/* The component: side, pose, message, visible, variant. */
+function mastyReact({key='',side='right',pose,message='',visible=true,variant='reaction',ms=4200}){
+ if(!visible){hideMasty('api');return;}
+ if(masty.hidden||!masty.el){masty.log.push({key,side,pose,variant,shown:false,reason:masty.hidden?'hidden':'no-dock'});return;}
+ const el=masty.el,P=POSES[pose];if(!P)return;
+ if(P.edge&&P.edge!==side)side=P.edge; /* edge-cropped art only sits on its own edge */
+ const seq=++masty.seq;clearTimeout(masty.timer);hideInline();
+ el.getAnimations({subtree:true}).forEach(a=>a.cancel());el.classList.remove('is-on');
+ masty.key=key;el.dataset.side=side;el.dataset.pose=pose;el.dataset.variant=variant;el.dataset.key=key;
+ masty.fig.innerHTML=mastyPicture(pose,'masty-pic');masty.text.textContent=message;
+ el.hidden=false;el.style.visibility='hidden';
+ let ok=null;for(const c of layoutCandidates()){if(!applyLayout(c,pose))continue;if(!mastyCollides()){ok=c;break;}}
+ masty.live.textContent='Masty: '+message;
+ if(!ok){el.hidden=true;el.style.visibility='';return mastyFallback({key,side,pose,message,variant,ms});}
+ el.style.visibility='';el.classList.add('is-on');
+ const pic=masty.fig.querySelector('.masty-pic'),bub=el.querySelector('.masty-bubble'),dir=side==='right'?1:-1;
+ if(!reduce()){
+  pic.animate([{transform:`translate(${dir*18}%,62%) rotate(${dir*7}deg)`,opacity:0},{transform:`translate(${dir*-1.5}%,-3%) rotate(${dir*-1.2}deg)`,opacity:1,offset:.72},{transform:'none',opacity:1}],{duration:variant==='intro'?560:460,easing:'cubic-bezier(.22,1,.36,1)'});
+  bub.animate([{transform:'scale(.86)',opacity:0},{transform:'none',opacity:1}],{duration:240,delay:140,easing:'cubic-bezier(.34,1.3,.64,1)',fill:'backwards'});
+ }
+ masty.log.push({key,side,pose,variant,shown:true,mw:ok.mw,sink:ok.sink});
+ armMastyTimer(ms);
+}
+/* Last resort when even the smallest corner layout would touch a control: a small figure in a reserved slot. */
+function mastyFallback({key,side,pose,message,variant,ms}){
+ const slot=root.querySelector('#mastyInline');
+ if(slot){slot.innerHTML=`<span class="mi-fig">${mastyPicture(pose,'mi-pic')}</span><span class="mi-text"><b>Masty</b> ${E(message)}</span>`;slot.closest('.question-head').classList.add('has-masty');void slot.offsetWidth;slot.classList.add('is-on');masty.log.push({key,side,pose,variant,shown:true,inline:true});armMastyTimer(ms+800);return;}
+ const still=root.querySelector('.masty-slot');
+ if(still&&!still.querySelector('picture')){still.innerHTML=mastyPicture(pose,'slot-pic');still.classList.add('is-on');if(still.offsetParent){masty.log.push({key,side,pose,variant,shown:true,slot:true});return;}still.innerHTML='';still.classList.remove('is-on');}
+ masty.log.push({key,side,pose,variant,shown:false,reason:'collision:'+masty.lastHit});
 }
 function initMasty(){
  masty.el=document.getElementById('masty');masty.text=document.getElementById('mastyText');masty.fig=document.getElementById('mastyFigure');masty.live=document.getElementById('mastyLive');
  const pause=()=>clearTimeout(masty.timer),resume=()=>{if(masty.el.classList.contains('is-on'))armMastyTimer(2200);};
  masty.el.addEventListener('mouseenter',pause);masty.el.addEventListener('mouseleave',resume);
  masty.el.addEventListener('focusin',pause);masty.el.addEventListener('focusout',resume);
- masty.el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.action==='masty-close')hideMasty('closed');if(b.dataset.action==='toggle-masty')setMastyHidden(true);});
+ masty.el.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.action==='masty-close')hideMasty('closed');});
  let raf=0;const recheck=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(masty.el.classList.contains('is-on')&&mastyCollides())hideMasty('scroll-collision');});};
  window.addEventListener('scroll',recheck,{passive:true});window.addEventListener('resize',recheck);
- document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input,select')&&window.matchMedia('(max-width:760px)').matches&&masty.el.classList.contains('is-on'))hideMasty('mobile-typing');});
+ document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input,select')&&mq('(max-width:760px)')&&masty.el.classList.contains('is-on'))hideMasty('mobile-typing');});
 }
 function armMastyTimer(ms){clearTimeout(masty.timer);masty.timer=setTimeout(()=>hideMasty('timeout'),ms);}
-/* Anything Masty must never cover. */
-const SAFE='button:not(.masty-btn),input,select,a,label,.question-title,.question-desc,.answer,.plan-price,.plan-name,.receipt,.field-error,.price-top h2,.price-summary,.done-title,.fine-print,.form-actions p,.checkout';
-function mastyCollides(){const r=masty.el.getBoundingClientRect();if(!r.width)return false;const pad=-4;const hit=[...document.querySelectorAll(SAFE)].find(n=>{if(masty.el.contains(n))return false;const b=n.getBoundingClientRect();if(!b.width||!b.height)return false;return !(b.right<r.left+pad||b.left>r.right-pad||b.bottom<r.top+pad||b.top>r.bottom-pad);});if(hit)masty.lastHit=(hit.id?'#'+hit.id:'')+'.'+String(hit.className).split(' ')[0];return !!hit;}
-function showMasty(key,pose,text,ms=4200){
- if(masty.hidden||!masty.el){masty.log.push({key,pose,shown:false,reason:masty.hidden?'hidden':'no-dock'});return;}
- const el=masty.el;clearTimeout(masty.timer);el.classList.remove('is-on','is-compact');
- masty.key=key;el.dataset.pose=pose;el.dataset.variant=POSES[pose].cls;el.dataset.key=key;
- masty.fig.innerHTML=mastyPicture(pose,'masty-pic');masty.text.textContent=text;
- el.hidden=false;el.style.visibility='hidden';const foot=root.querySelector('.muted-foot,.price-footer');const ft=foot?foot.getBoundingClientRect().top:Infinity;el.style.bottom=ft<innerHeight&&ft>innerHeight*.45?Math.round(innerHeight-ft+1)+'px':'';
- let fits=!mastyCollides();
- if(!fits){el.classList.add('is-compact');fits=!mastyCollides();}
- if(!fits){el.hidden=true;el.style.visibility='';el.classList.remove('is-compact');masty.live.textContent='Masty: '+text;const slot=root.querySelector('#mastyInline');if(slot){slot.innerHTML=`<span class="mi-fig">${mastyPicture(pose,'mi-pic')}</span><span class="mi-text"><b>Masty</b> ${E(text)}</span>`;slot.closest('.question-head').classList.add('has-masty');void slot.offsetWidth;slot.classList.add('is-on');masty.inlineOn=true;masty.log.push({key,pose,shown:true,inline:true});armMastyTimer(ms+800);}else masty.log.push({key,pose,shown:false,reason:'collision:'+masty.lastHit});return;}
- el.style.visibility='';masty.live.textContent='Masty: '+text;
- void el.offsetWidth;el.classList.add('is-on');
- masty.log.push({key,pose,shown:true,compact:el.classList.contains('is-compact')});
- armMastyTimer(ms);
-}
-function hideInline(){const slot=root.querySelector('#mastyInline');if(slot&&slot.classList.contains('is-on')){slot.classList.remove('is-on');setTimeout(()=>{if(!slot.classList.contains('is-on')){slot.innerHTML='';slot.closest('.question-head')?.classList.remove('has-masty');}},reduce()?0:200);}masty.inlineOn=false;}
-function hideMasty(reason='nav'){if(!masty.el)return;clearTimeout(masty.timer);hideInline();const el=masty.el;if(el.hidden)return;el.classList.remove('is-on');const done=()=>{if(!el.classList.contains('is-on')){el.hidden=true;el.classList.remove('is-compact');}};if(reduce()||reason==='nav')done();else setTimeout(done,200);}
-function setMastyHidden(h){masty.hidden=h;try{sessionStorage.setItem('tmMastyHidden',h?'1':'0');}catch(_){}if(h)hideMasty('nav');document.querySelectorAll('[data-action="toggle-masty"]:not(.masty-btn)').forEach(b=>{b.setAttribute('aria-pressed',String(!h));b.innerHTML=`<span class="masty-toggle-dot" aria-hidden="true"></span>${h?'Show Masty':'Hide Masty'}`;});masty.live.textContent=h?'Masty guidance hidden for this session.':'Masty guidance turned on.';}
+function hideInline(){const slot=root.querySelector('#mastyInline');if(slot&&slot.classList.contains('is-on')){slot.classList.remove('is-on');setTimeout(()=>{if(!slot.classList.contains('is-on')){slot.innerHTML='';slot.closest('.question-head')?.classList.remove('has-masty');}},reduce()?0:200);}}
+/* Exit: back toward the same corner; never blocks input (pointer-events off at once). */
+function hideMasty(reason='nav'){if(!masty.el)return;clearTimeout(masty.timer);hideInline();const el=masty.el;if(el.hidden||!el.classList.contains('is-on'))return;el.classList.remove('is-on');const seq=masty.seq;const done=()=>{if(masty.seq===seq&&!el.classList.contains('is-on')){el.hidden=true;}};
+ if(reduce()){done();return;}
+ const dir=el.dataset.side==='right'?1:-1,pic=masty.fig.querySelector('.masty-pic'),bub=el.querySelector('.masty-bubble');
+ bub.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
+ const a=pic?pic.animate([{transform:'none',opacity:1},{transform:`translate(${dir*14}%,55%) rotate(${dir*5}deg)`,opacity:0}],{duration:280,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}):null;
+ (a?a.finished:Promise.resolve()).then(done,done);}
+function setMastyHidden(h){masty.hidden=h;try{sessionStorage.setItem('tmMastyHidden',h?'1':'0');}catch(_){}if(h){hideMasty('nav');root.querySelectorAll('.masty-slot').forEach(s=>{s.innerHTML='';s.classList.remove('is-on');});}document.querySelectorAll('[data-action="toggle-masty"]:not(.masty-btn)').forEach(b=>{b.setAttribute('aria-pressed',String(!h));b.innerHTML=`<span class="masty-toggle-dot" aria-hidden="true"></span><span class="mt-label">${h?'Show Masty':'Hide Masty'}</span>`;});masty.live.textContent=h?'Masty guidance hidden for this session.':'Masty guidance turned on.';}
 
 /* ---------- navigation ---------- */
 let pendingMoment=null;
@@ -558,15 +593,16 @@ function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=
  if(next==='question'){requestAnimationFrame(()=>{const h=root.querySelector('.question-title');if(h)h.focus({preventScroll:true});if(window.matchMedia('(min-width:761px)').matches){const f=root.querySelector('#firstName, #email');if(f)f.focus({preventScroll:true});}});}
  if(next==='done'){requestAnimationFrame(()=>root.querySelector('.done-title')?.focus({preventScroll:true}));}
  const m=pendingMoment;pendingMoment=null;
- if(m)setTimeout(()=>{if(page===next)showMasty(m.key,m.pose,m.text,m.ms);},reduce()?0:380);
+ if(m&&(next==='pricing'||next==='done')&&!masty.hidden&&!mastyFits(m.pose)){mastyFallback(m);return;} /* decided before first paint: no layout shift */
+ if(m)setTimeout(()=>{if(page===next)mastyReact(m);},reduce()?0:380);
 }
 /* Remove answers that the current path no longer asks for. */
 function prune(){const p=path();if(!p.includes('mix'))state.mix=[];if(!p.includes('deals'))state.deals=null;if(!p.includes('ownership'))state.ownership=null;}
-function advance(k){prune();const r=reactionFor(k);if(r)pendingMoment={key:k,...r};const p=path(),i=p.indexOf(k);if(i<0)return;if(i===p.length-1){go('pricing');}else go('question',p[i+1]);}
+function advance(k){prune();const r=reactionFor(k);if(r)pendingMoment={key:k,variant:'reaction',...r};const p=path(),i=p.indexOf(k);if(i<0)return;if(i===p.length-1){if(!pendingMoment)pendingMoment={key:'pricing',side:'left',pose:'lightbulb',variant:'reaction',message:`Here are your options${fn()}. Final scope is confirmed in review.`};go('pricing');}else go('question',p[i+1]);}
 function goBack(){if(page==='checkout'){morphToPlans();return;}if(page==='pricing'){go('question',path().at(-1));return;}if(page==='done'){go('checkout');return;}if(page==='question'){const p=path(),i=p.indexOf(question);if(i<=0)go('welcome');else go('question',p[i-1]);}}
 function validate(id){const v=String(state[id]||'').trim();if(!v)return 'Required';if(['firstName','lastName'].includes(id)&&v.length<2)return 'Enter at least 2 characters';if(id==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return 'Enter a valid email';if(id==='phone'&&v.replace(/\D/g,'').length<7)return 'Enter a valid phone number';return '';}
 function submitForm(kind){const ids=kind==='name'?['firstName','lastName']:['email','phone'];let firstInvalid=null;for(const id of ids){state[id]=state[id].trim().replace(/\s+/g,' ');const input=document.getElementById(id),err=document.getElementById('err-'+id),message=validate(id);input.value=state[id];input.setAttribute('aria-invalid',message?'true':'false');err.textContent=message;if(message&&!firstInvalid)firstInvalid=input;}if(firstInvalid){firstInvalid.focus();return;}
- if(kind==='name'){pendingMoment={key:'greeting',pose:'greeting-peek',text:`Hey ${first()}! Nice meeting you!`,ms:5200};go('question','contact');}
+ if(kind==='name'){pendingMoment={key:'greeting',side:'right',pose:'greeting-peek',variant:'greeting',message:`Hey ${first()}! Nice meeting you!`,ms:5200};go('question','contact');}
  else go('question','history');}
 function chooseAnswer(v){const q=questions[question];if(!q)return;if(q.multi){let a=state[question].filter(x=>x!=='none');if(a.includes(v))a=a.filter(x=>x!==v);else a=[...a,v];state[question]=a;updateAnswerButtons();return;}state[question]=v;root.querySelectorAll('.answer').forEach(b=>{const active=b.dataset.answer===v;b.dataset.active=String(active);b.setAttribute('aria-pressed',String(active));});root.querySelectorAll('[data-action="skip"]').forEach(b=>b.setAttribute('aria-pressed','false'));const k=question;pending=setTimeout(()=>{pending=null;advance(k);},reduce()?80:140);}
 function updateAnswerButtons(){root.querySelectorAll('.answer').forEach(b=>{const act=state[question].includes(b.dataset.answer);b.dataset.active=String(act);b.setAttribute('aria-pressed',String(act));});const c=root.querySelector('[data-action="continue-multi"]');if(c){const r=state[question].filter(v=>v!=='none').length>0;c.disabled=!r;c.dataset.ready=String(r);}root.querySelectorAll('[data-action="skip"]').forEach(b=>b.setAttribute('aria-pressed',String(state[question].includes('none'))));}
@@ -583,7 +619,7 @@ function toPricing(){pendingMoment=null;go('pricing');}
 
 /* ---------- events ---------- */
 function setPartner(on){document.body.classList.toggle('co-brand',on);updateTop();root.querySelectorAll('[data-action="mode-standard"]').forEach(b=>b.setAttribute('aria-pressed',String(!on)));root.querySelectorAll('[data-action="mode-partner"]').forEach(b=>b.setAttribute('aria-pressed',String(on)));}
-root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.answer!==undefined){chooseAnswer(b.dataset.answer);return;}if(b.dataset.planPick){morphToCheckout(b.dataset.planPick);return;}if(b.dataset.addon){const id=b.dataset.addon;state.addons[id]=Math.max(0,Math.min(99,state.addons[id]+Number(b.dataset.delta)));updateReceipt();return;}switch(b.dataset.action){case 'start':pendingMoment={key:'intro',pose:'open-arms',text:'Hey! I’m Masty, your Tax Master guide. I’ll keep this simple.',ms:6500};go('question','name');break;case 'skip':skip();break;case 'continue-multi':if(state[question]?.filter(v=>v!=='none').length)advance(question);break;case 'back-to-plans':morphToPlans();break;case 'finish-payment':case 'finish-quote':go('done');break;case 'toggle-masty':setMastyHidden(!masty.hidden);if(page==='pricing'||page==='done'){const y=scrollY;go(page,null,{keepScroll:true});scrollTo(0,y);root.querySelector('[data-action="toggle-masty"]')?.focus({preventScroll:true});}break;case 'mode-standard':setPartner(false);break;case 'mode-partner':setPartner(true);break;case 'restart':Object.assign(state,{firstName:'',lastName:'',email:'',dialCode:'+1',phone:'',history:null,activity:null,mix:[],properties:null,deals:null,llcs:null,ownership:null,year:[],books:null,taxId:null,returns:null,plan:null,addons:{property:0,personal:0,entity:0,itin:0}});go('welcome');break;}});
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.answer!==undefined){chooseAnswer(b.dataset.answer);return;}if(b.dataset.planPick){morphToCheckout(b.dataset.planPick);return;}if(b.dataset.addon){const id=b.dataset.addon;state.addons[id]=Math.max(0,Math.min(99,state.addons[id]+Number(b.dataset.delta)));updateReceipt();return;}switch(b.dataset.action){case 'start':pendingMoment={key:'intro',side:'left',pose:'open-arms',variant:'intro',message:'Hey! I’m Masty, your Tax Master guide. I’ll keep this simple.',ms:6500};go('question','name');break;case 'skip':skip();break;case 'continue-multi':if(state[question]?.filter(v=>v!=='none').length)advance(question);break;case 'back-to-plans':morphToPlans();break;case 'finish-payment':case 'finish-quote':pendingMoment={key:'done',side:'right',pose:'celebrate',variant:'reaction',message:`All done${fn()}! This was a demo, so nothing was charged.`,ms:5200};go('done');break;case 'toggle-masty':setMastyHidden(!masty.hidden);break;case 'mode-standard':setPartner(false);break;case 'mode-partner':setPartner(true);break;case 'restart':Object.assign(state,{firstName:'',lastName:'',email:'',dialCode:'+1',phone:'',history:null,activity:null,mix:[],properties:null,deals:null,llcs:null,ownership:null,year:[],books:null,taxId:null,returns:null,plan:null,addons:{property:0,personal:0,entity:0,itin:0}});go('welcome');break;}});
 root.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nameForm')submitForm('name');if(e.target.id==='contactForm')submitForm('contact');});
 root.addEventListener('input',e=>{if(['firstName','lastName','email','phone'].includes(e.target.id)){state[e.target.id]=e.target.value;const el=document.getElementById('err-'+e.target.id);if(el&&el.textContent){el.textContent='';e.target.setAttribute('aria-invalid','false');}}});
 root.addEventListener('change',e=>{if(e.target.id==='dialCode')state.dialCode=e.target.value;});

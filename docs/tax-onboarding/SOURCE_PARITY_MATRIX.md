@@ -48,18 +48,26 @@ Path function is the dark reference's, which matches V11: name, contact, history
 | Payment | Demo only | Illustrative card picture, "Finish preview", no inputs, no network | Kept |
 | Confirmation | Package + demo total, or custom quote | Same, with celebrate pose | Kept |
 
-## Masty triggers
+## Masty triggers (Option 03: large corner Masty, left or right)
 
-| Moment | Pose | Rule |
-|---|---|---|
-| After Start, with the name question | open-arms | Once per run, auto-hides after 6.5 s, never a modal |
-| After a valid name, on contact | greeting-peek | "Hey {first}! Nice meeting you!" |
-| After history, activity, properties, LLCs, records, and tax ID (neither/unsure only) | bottom-peek, thumbs-up, ok, thinking, reassuring | V11 peek copy, shown on the next screen, about 4 s |
-| After mix, deals, ownership, year, returns, and SSN/ITIN | none | Deliberately silent |
-| Pricing | checklist | Small inline figure by the heading, desktop/tablet only |
-| Confirmation | celebrate | Inline above the title |
+| Moment | Side | Pose | Rule |
+|---|---|---|---|
+| After Start, with the name question | left | open-arms | Intro, once per run, about 6.5 s |
+| After a valid name, on contact | right | greeting-peek | "Hey {first}! Nice meeting you!" |
+| After history | right | thumbs-up | V11 copy, shown on the next screen, about 4 s |
+| After activity | left | thinking | V11 copy |
+| After properties | right | ok | V11 copy |
+| After LLCs | left | reassuring | V11 copy |
+| After ownership | right | checklist | V11 ownership copy |
+| After records | left | wave (ready / almost) or reassuring | V11 copy |
+| After tax ID (neither / unsure only) | right | ok | V11 copy |
+| After mix, deals, year, returns, and SSN/ITIN | none | none | Deliberately quiet |
+| Before packages (pricing) | left | lightbulb | Corner when it fits, otherwise a small figure by the heading (desktop/tablet), decided before the page paints |
+| After checkout (confirmation) | right | celebrate | Corner when it fits, otherwise above the title, decided before the page paints |
 
-Safety rules: the dock is measured before it appears; if it would touch any button, field, answer, title, price, fine print or checkout, it shrinks, and if it still touches, it stays hidden and the line goes to the screen-reader live region only. It also hides on scroll collisions, on mobile typing, on Esc, and on the × button. Hover or focus pauses the timer. "Hide Masty" / "Show Masty" sits in every question and pricing footer and lasts for the browser session.
+Sides are fixed per step, so they alternate the same way on every run. Component: `mastyReact({side, pose, message, visible, variant})` with variant intro, greeting or reaction. Size: tries about 30% of the width on desktop, 33% on tablet and 46% on phones first, then sinks him lower into the bottom edge (peek) or shrinks him until nothing is covered. Entrance: diagonal rise from his corner with a slight overshoot (460 ms, intro 560 ms); bubble scales and fades in (240 ms); exit back toward the same corner (280 ms). Reduced motion: no movement. No dimming, no scroll lock, no Continue; the page under him stays clickable.
+
+Safety rules: the dock is measured before it appears; if it would touch any button, field, answer, title, price, fine print or checkout, it shrinks, and if it still touches, it stays hidden and the line goes to the screen-reader live region only. It also hides on scroll collisions, on mobile typing, on Esc, and on the × button. Hover or focus pauses the timer. "Hide Masty" / "Show Masty" sits in every question footer (on phones, as a round button in the question header, so it is never under a bottom-corner Masty) and in the pricing footer and lasts for the browser session.
 
 ## Intentional differences
 1. V11's extra "guide" sentence above each question is not shown; the dark reference design dropped it for one-sentence screens, and Masty's reactions carry the personal tone. Easy to restore if wanted.
