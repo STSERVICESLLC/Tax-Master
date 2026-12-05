@@ -230,7 +230,7 @@ for (vp of VIEWPORTS) {
   check(J, 'sound toggle visible in header, >= 44px', await page.$eval('#soundBtn', b => b.offsetParent !== null && b.getBoundingClientRect().height >= 44));
   check(J, 'nothing plays before the first interaction', await page.evaluate(() => window.__sound.state === 'none' && !window.__sound.playing));
   await start(); await page.waitForTimeout(300);
-  check(J, 'soundtrack starts after the first click', await page.evaluate(() => window.__sound.playing && window.__sound.state === 'running'));
+  check(J, 'audio unlocked after the first click, no background music', await page.evaluate(() => !window.__sound.playing && window.__sound.state === 'running'));
   await page.click('#soundBtn'); await page.waitForTimeout(100);
   check(J, 'toggle mutes everything and says so', await page.evaluate(() => !window.__sound.on && !window.__sound.playing && document.getElementById('soundBtn').getAttribute('aria-pressed') === 'false'));
   await page.reload(); await page.waitForTimeout(200);

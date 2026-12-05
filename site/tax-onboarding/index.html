@@ -686,7 +686,7 @@ window.__tm={state,path,total,go,get page(){return page;},get question(){return 
 const start=params.get('stage');if(start==='pricing')go('pricing');else if(start==='checkout'){state.plan=plans[params.get('plan')]?params.get('plan'):'basic';go('checkout');}else if(start==='done'){state.plan=plans[params.get('plan')]?params.get('plan'):'basic';go('done');}else if(start&&questions[start])go('question',start);else if(start==='name'||start==='contact')go('question',start);else go('welcome');
 })();
 
-/* ---------- Sound: UI effects (CC0, Kenney via soundcn) + a soft generated soundtrack ----------
+/* ---------- Sound: UI effects (CC0, Kenney via soundcn); no background music ----------
    Nothing plays until the person interacts (browser autoplay rules). Same-origin files only, no network beyond them.
    One toggle in the header mutes everything; the choice is remembered on this device. */
 const sound=(()=>{
@@ -700,19 +700,13 @@ const sound=(()=>{
  function ensure(){if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=1;master.connect(ctx.destination);
   loading=Promise.all(Object.entries(FILES).map(([k,u])=>getBytes(k).then(b=>ctx.decodeAudioData(b.slice(0))).then(buf=>{buffers[k]=buf;}).catch(()=>{})));return ctx;}
  function play(name){if(!on||!ctx)return;if(ctx.state==='suspended')ctx.resume();const buf=buffers[name];if(!buf)return;const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf;g.gain.value=VOL[name]||.4;s.connect(g);g.connect(master);s.start();}
- /* Soundtrack: a slow, quiet pad made in the browser (no file, no licence question). Four chords, 8 s each, filtered and soft. */
- const CHORDS=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,66]];
- const hz=m=>440*Math.pow(2,(m-69)/12);
- function startMusic(){if(!on||!ctx||music)return;const out=ctx.createGain();out.gain.value=0;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.4;lp.connect(out);out.connect(master);
-  const now=ctx.currentTime;out.gain.linearRampToValueAtTime(innerWidth<=760?.028:.035,now+4);
-  const voices=CHORDS[0].map(()=>{const o1=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o1.type='sine';o2.type='triangle';o2.detune.value=7;g.gain.value=.22;o1.connect(g);o2.connect(g);g.connect(lp);o1.start();o2.start();return {o1,o2};});
-  let i=0;const step=()=>{const t=ctx.currentTime;CHORDS[i%CHORDS.length].forEach((m,k)=>{voices[k].o1.frequency.setTargetAtTime(hz(m),t,1.2);voices[k].o2.frequency.setTargetAtTime(hz(m+12),t,1.2);});i++;};
-  step();const timer=setInterval(step,8000);music={out,voices,timer};}
- function stopMusic(){if(!music||!ctx)return;const m=music;music=null;clearInterval(m.timer);const t=ctx.currentTime;m.out.gain.cancelScheduledValues(t);m.out.gain.setTargetAtTime(0,t,.4);setTimeout(()=>m.voices.forEach(v=>{try{v.o1.stop();v.o2.stop();}catch(_){}}),2000);}
+ /* No background music for now: the owner will choose a track. startMusic/stopMusic are kept as no-ops so a track can be added later. */
+ function startMusic(){}
+ function stopMusic(){}
  function setOn(v,boot=false){on=v;try{localStorage.setItem('tmSound',v?'on':'off');}catch(_){}const b=document.getElementById('soundBtn');if(b){b.setAttribute('aria-pressed',String(v));b.querySelector('.snd-label').textContent=v?'Sound on':'Sound off';b.classList.toggle('is-off',!v);}
   if(boot)return;
   if(v){ensure();if(ctx.state==='suspended')ctx.resume();startMusic();}else stopMusic();}
- /* First real interaction unlocks audio and starts the soundtrack. */
+ /* First real interaction unlocks audio (browsers block sound before that). */
  function unlock(){if(!on)return;ensure();if(ctx&&ctx.state==='suspended')ctx.resume();loading&&loading.then(()=>{});startMusic();}
  document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')unlock();},{capture:true});
  document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b||b.id==='soundBtn')return;

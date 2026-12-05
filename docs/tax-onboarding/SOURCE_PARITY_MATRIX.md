@@ -87,8 +87,8 @@ Each pose is served as one WebP sized for the screen (384, 768 or 1024 px wide, 
 | Hover (mouse only, not on touch screens; at most every 90 ms) | hover-tick, volume 0.18 | Kenney, CC0, via soundcn |
 | Click on any button or answer | select-001, volume 0.45 | Kenney, CC0, via soundcn |
 | Back (header Back, bottom Back, Compare/Change package) | back-002, volume 0.45 | Kenney, CC0, via soundcn |
-| Soundtrack | a slow four-chord pad generated live with the Web Audio API, very quiet, fades in over 4 s | Original, no file |
+| Background music | none for now (the first generated pad was removed at the owner's request; they will pick a track) | — |
 
 Nothing plays until the first click or key press (browser autoplay rules). A "Sound on / Sound off" toggle sits in the header (icon only on phones); the choice is remembered on this device, and `?sound=off` starts muted. Audio pauses when the tab is hidden. The three MP3s (about 4 KB) are embedded in `index.html`, so there are no extra requests and it works offline; licence notes are in `assets/sounds/LICENSE-sounds.txt`.
 
-Safety check of soundcn (github.com/kapishdima/soundcn): code is MIT; 703 sounds are CC0 (Kenney), 110 are Blizzard / World of Warcraft (all rights reserved) and were avoided. Nothing was installed (no npm, no shadcn CLI, no scripts run). The three chosen sound files contain only a base64 MP3 and metadata; the repo's player code makes no network calls and uses no eval, cookies or storage. We use our own ~40-line player instead of the repo's React hook. soundcn has no CC0 music longer than 2 s, so the soundtrack is generated instead.
+Safety check of soundcn (github.com/kapishdima/soundcn): code is MIT; 703 sounds are CC0 (Kenney), 110 are Blizzard / World of Warcraft (all rights reserved) and were avoided. Nothing was installed (no npm, no shadcn CLI, no scripts run). The three chosen sound files contain only a base64 MP3 and metadata; the repo's player code makes no network calls and uses no eval, cookies or storage. We use our own ~40-line player instead of the repo's React hook. soundcn has no CC0 music longer than 2 s, so a background track will need another source.
