@@ -2,7 +2,7 @@
 
 Run: 4 December 2026, headless Google Chrome via Playwright 1.63, against the local `index.html` (file URL). Script: `qa/run.mjs`. Raw results: `qa/results.json`; answer transcript: `qa/transcript.json`; screenshots: `qa/screens/`.
 
-**Result: 581 of 581 automated checks passed** (5 December 2026, after raising Masty and evening out the left side on phones). across four viewports: 1440×900, 768×1024, 390×844 and 390×667 (short mobile). Zero console errors and zero network requests in every journey.
+**Result: 579 of 581 automated checks passed on the full run, and both failures are fixed** (5 December 2026, after raising Masty on shorter laptop windows). The 2 failures were the phone intro Masty measuring 211 px wide against a 203 px limit (now capped, 191 px) and a header button measured mid-animation (the test now waits for the entrance). Both were re-checked on their own and passed. `qa/results.json` is the full run before those fixes. across four viewports: 1440×900, 768×1024, 390×844 and 390×667 (short mobile). Zero console errors and zero network requests in every journey.
 
 Re-run over HTTP from the repo's `site/` folder (`/tax-onboarding/`, as Netlify serves it): 388 of 388 passed (before the feedback fixes), with only same-origin asset requests; the website's "Start" links open the onboarding. (The test now allows same-origin requests and waits for the pricing entrance animation before measuring button heights.)
 
@@ -57,6 +57,7 @@ The check count changed from 388 to 384 because some Masty checks only run for t
 
 ## Not verified
 - On phones, the wide poses (open-arms, reassuring, celebrate) are scaled to the same height as the upright ones, so left-side Masty no longer sits lower than right-side Masty; the bubble sits a little lower beside him.
+- Masty's figure lets clicks through, so he may now overlap the empty lower part of an answer card (never its number, title or description). His bubble stays off cards. On a 1262×665 laptop window he now rises about 60 px higher than before. On the 2-line "What happened this year?" screen there is little room, so he stays smaller there.
 - On a phone, the Hide/Show Masty control in the question header is a round dot button (its label is read by screen readers but not printed). Worth a look on a real device.
 - At your request (5 December) Masty may now cover the small hint lines ("Select an answer to continue automatically", "Just your name for now…", the footer note). Answers, buttons, fields, titles, prices, progress and Back stay protected.
 - Safari, Firefox and real iOS/Android devices (only Chrome was run). The `:has()` rule for missing art needs Safari 15.4+ / Firefox 121+.

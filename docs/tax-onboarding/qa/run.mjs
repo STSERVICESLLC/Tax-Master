@@ -30,11 +30,16 @@ async function noOverflow(j, label) { const o = await page.evaluate(() => docume
 async function mastySafe(j, label) {
   const r = await page.evaluate(() => {
     const el = document.getElementById('masty'); if (el.hidden || !el.classList.contains('is-on')) return { visible: false };
-    const sh = window.__masty.shape(); const rs = [...sh.fig, sh.bubble];
-    const hits = [...document.querySelectorAll('#app button,#app input,#app select,#app a,#app .question-title,#app .answer,#app .plan-price,#app .plan-features,#app .field-error,#app .checkout,#app .done-summary,#backBtn,.progress-track')].filter(n => { const b = n.getBoundingClientRect(); if (!b.width || !b.height || b.bottom <= 0 || b.top >= innerHeight) return false; return rs.some(m => m.bottom > m.top && !(b.right <= m.left || b.left >= m.right || b.bottom <= m.top || b.top >= m.bottom)); }).map(n => n.className || n.id);
+    const sh = window.__masty.shape();
+    const SEL = '#app button,#app input,#app select,#app a,#app .question-title,#app .answer,#app .plan-price,#app .plan-features,#app .field-error,#app .checkout,#app .done-summary,#backBtn,.progress-track';
+    const FIG = '#app button:not(.answer),#app input,#app select,#app a,#app .question-title,#app .answer>*,#app .plan-price,#app .plan-features,#app .field-error,#app .checkout,#app .done-summary,#backBtn,.progress-track';
+    const over = (sel, rs) => [...document.querySelectorAll(sel)].filter(n => { if (n.checkVisibility && !n.checkVisibility({ visibilityProperty: true })) return false; const b = n.getBoundingClientRect(); if (!b.width || !b.height || b.bottom <= 0 || b.top >= innerHeight) return false; return rs.some(m => m.bottom > m.top && !(b.right <= m.left || b.left >= m.right || b.bottom <= m.top || b.top >= m.bottom)); }).map(n => n.className || n.id);
+    const hits = [...over(FIG, sh.fig), ...over(SEL, [sh.bubble])];
+    const clickThrough = getComputedStyle(el.querySelector('.masty-figure')).pointerEvents === 'none';
+    if (!clickThrough) hits.push('figure-blocks-clicks');
     return { visible: true, hits };
   });
-  if (r.visible) check(j, `Masty covers nothing interactive: ${label}`, r.hits.length === 0, r.hits.join(','));
+  if (r.visible) check(j, `Masty covers no control or answer text, and clicks pass through him: ${label}`, r.hits.length === 0, r.hits.join(','));
   return r.visible;
 }
 async function start() { await page.click('[data-action=start]'); await page.waitForTimeout(60); }
@@ -256,7 +261,7 @@ for (vp of VIEWPORTS) {
   check(J, 'partner placeholder visible', await page.isVisible('.partner-mark'));
   check(J, 'partner label', vp.width <= 760 || (await page.textContent('#partnerLabel')) === 'PARTNER EXPERIENCE');
   await noOverflow(J, 'partner welcome'); await shot('10-partner-welcome');
-  await start(); await noOverflow(J, 'partner name');
+  await start(); await page.waitForTimeout(500); await noOverflow(J, 'partner name');
   const small = await page.$$eval('#app button, #backBtn', n => n.filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.className || b.id)); check(J, 'buttons >= 44px tall on name screen', small.length === 0, small);
   await page.click('[data-action=mode-standard]').catch(() => {});
   await fresh({ query: '?stage=pricing' }); await page.waitForTimeout(500);

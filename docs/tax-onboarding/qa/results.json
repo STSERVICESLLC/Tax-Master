@@ -1,5 +1,5 @@
 {
- "pass": 581,
+ "pass": 579,
  "total": 581,
  "results": [
   {
@@ -12,21 +12,21 @@
   {
    "vp": "1440",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: intro",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: greeting",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: activity peek",
+   "name": "Masty covers no control or answer text, and clicks pass through him: activity peek",
    "ok": true,
    "detail": ""
   },
@@ -40,7 +40,7 @@
   {
    "vp": "1440",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: properties peek",
+   "name": "Masty covers no control or answer text, and clicks pass through him: properties peek",
    "ok": true,
    "detail": ""
   },
@@ -145,7 +145,7 @@
   {
    "vp": "1440",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: done celebrate",
+   "name": "Masty covers no control or answer text, and clicks pass through him: done celebrate",
    "ok": true,
    "detail": ""
   },
@@ -525,7 +525,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":0.5}]"
   },
   {
    "vp": "1440",
@@ -658,14 +658,14 @@
    "journey": "J11 Option 03 sides",
    "name": "intro: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":448,\"bl\":458,\"br\":778.095703125,\"fw\":423.36,\"vw\":1440,\"fh\":288,\"vh\":900,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":448,\"bl\":458,\"br\":778.0955200195312,\"fw\":423.36,\"vw\":1440,\"fh\":288,\"vh\":900,\"tail\":\"-7px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "intro: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":448,\"bl\":458,\"br\":778.095703125,\"fw\":423.36,\"vw\":1440,\"fh\":288,\"vh\":900,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":448,\"bl\":458,\"br\":778.0955200195312,\"fw\":423.36,\"vw\":1440,\"fh\":288,\"vh\":900,\"tail\":\"-7px\"}"
   },
   {
    "vp": "1440",
@@ -677,7 +677,7 @@
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: intro",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
    "ok": true,
    "detail": ""
   },
@@ -686,26 +686,26 @@
    "journey": "J11 Option 03 sides",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":661.9043579101562,\"br\":982,\"fw\":354.24,\"vw\":1440,\"fh\":216.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.9041748046875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":661.9043579101562,\"br\":982,\"fw\":354.24,\"vw\":1440,\"fh\":216.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.9041748046875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "354.24"
+   "detail": "306.67999999999984"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: greeting",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
@@ -714,14 +714,14 @@
    "journey": "J11 Option 03 sides",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7964477539062,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":237.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.796630859375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7964477539062,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":237.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.796630859375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -733,7 +733,7 @@
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: history",
+   "name": "Masty covers no control or answer text, and clicks pass through him: history",
    "ok": true,
    "detail": ""
   },
@@ -749,26 +749,26 @@
    "journey": "J11 Option 03 sides",
    "name": "activity: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":275,\"bl\":285,\"br\":606.20361328125,\"fw\":199.43,\"vw\":1440,\"fh\":236.734375,\"vh\":900,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":333,\"bl\":343,\"br\":664.20361328125,\"fw\":244.09,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"-7px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "activity: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":275,\"bl\":285,\"br\":606.20361328125,\"fw\":199.43,\"vw\":1440,\"fh\":236.734375,\"vh\":900,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":333,\"bl\":343,\"br\":664.20361328125,\"fw\":244.09,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"-7px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "activity: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "199.43"
+   "detail": "244.09"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: activity",
+   "name": "Masty covers no control or answer text, and clicks pass through him: activity",
    "ok": true,
    "detail": ""
   },
@@ -784,26 +784,26 @@
    "journey": "J11 Option 03 sides",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.796875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":279.859375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.7967529296875,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.796875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":279.859375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.7967529296875,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "properties: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "362.78"
+   "detail": "419.0400000000001"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: properties",
+   "name": "Masty covers no control or answer text, and clicks pass through him: properties",
    "ok": true,
    "detail": ""
   },
@@ -838,7 +838,7 @@
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: llcs",
+   "name": "Masty covers no control or answer text, and clicks pass through him: llcs",
    "ok": true,
    "detail": ""
   },
@@ -854,26 +854,26 @@
    "journey": "J11 Option 03 sides",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965087890625,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":253.84375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7967529296875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965087890625,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":253.84375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7967529296875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "ownership: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "307.49"
+   "detail": "362.78"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: ownership",
+   "name": "Masty covers no control or answer text, and clicks pass through him: ownership",
    "ok": true,
    "detail": ""
   },
@@ -903,21 +903,21 @@
    "journey": "J11 Option 03 sides",
    "name": "books: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":333,\"bl\":343,\"br\":664.2034301757812,\"fw\":304.32,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":390,\"bl\":400,\"br\":721.2037353515625,\"fw\":359.03999999999996,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"-7px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "books: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":333,\"bl\":343,\"br\":664.2034301757812,\"fw\":304.32,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":390,\"bl\":400,\"br\":721.2037353515625,\"fw\":359.03999999999996,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"-7px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides",
    "name": "books: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "304.32"
+   "detail": "359.03999999999996"
   },
   {
    "vp": "1440",
@@ -1069,21 +1069,21 @@
   {
    "vp": "768",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: intro",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "768",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: greeting",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "768",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: activity peek",
+   "name": "Masty covers no control or answer text, and clicks pass through him: activity peek",
    "ok": true,
    "detail": ""
   },
@@ -1097,7 +1097,7 @@
   {
    "vp": "768",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: properties peek",
+   "name": "Masty covers no control or answer text, and clicks pass through him: properties peek",
    "ok": true,
    "detail": ""
   },
@@ -1202,7 +1202,7 @@
   {
    "vp": "768",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: done celebrate",
+   "name": "Masty covers no control or answer text, and clicks pass through him: done celebrate",
    "ok": true,
    "detail": ""
   },
@@ -1582,7 +1582,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":253,\"sink\":0}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":253,\"sink\":0,\"bo\":0.5}]"
   },
   {
    "vp": "768",
@@ -1610,7 +1610,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 180ms"
+   "detail": "true 181ms"
   },
   {
    "vp": "768",
@@ -1715,14 +1715,14 @@
    "journey": "J11 Option 03 sides",
    "name": "intro: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":599,\"fw\":247.94000000000003,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":599.0958251953125,\"fw\":247.94000000000003,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
    "name": "intro: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":599,\"fw\":247.94000000000003,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":599.0958251953125,\"fw\":247.94000000000003,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
   },
   {
    "vp": "768",
@@ -1734,7 +1734,7 @@
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: intro",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
    "ok": true,
    "detail": ""
   },
@@ -1743,14 +1743,14 @@
    "journey": "J11 Option 03 sides",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":537,\"fr\":752,\"bl\":206.904296875,\"br\":527,\"fw\":176.30000000000007,\"vw\":768,\"fh\":196.515625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":537,\"fr\":752,\"bl\":206.90399169921875,\"br\":527,\"fw\":176.30000000000007,\"vw\":768,\"fh\":196.515625,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":537,\"fr\":752,\"bl\":206.904296875,\"br\":527,\"fw\":176.30000000000007,\"vw\":768,\"fh\":196.515625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":537,\"fr\":752,\"bl\":206.90399169921875,\"br\":527,\"fw\":176.30000000000007,\"vw\":768,\"fh\":196.515625,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1762,7 +1762,7 @@
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: greeting",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
@@ -1771,14 +1771,14 @@
    "journey": "J11 Option 03 sides",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79656982421875,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.7962646484375,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79656982421875,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.7962646484375,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1790,7 +1790,7 @@
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: history",
+   "name": "Masty covers no control or answer text, and clicks pass through him: history",
    "ok": true,
    "detail": ""
   },
@@ -1806,14 +1806,14 @@
    "journey": "J11 Option 03 sides",
    "name": "activity: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034301757812,\"fw\":194.81,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034912109375,\"fw\":194.81,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
    "name": "activity: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034301757812,\"fw\":194.81,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034912109375,\"fw\":194.81,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
   },
   {
    "vp": "768",
@@ -1825,7 +1825,7 @@
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: activity",
+   "name": "Masty covers no control or answer text, and clicks pass through him: activity",
    "ok": true,
    "detail": ""
   },
@@ -1841,14 +1841,14 @@
    "journey": "J11 Option 03 sides",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79620361328125,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79641723632812,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79620361328125,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79641723632812,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1860,7 +1860,7 @@
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: properties",
+   "name": "Masty covers no control or answer text, and clicks pass through him: properties",
    "ok": true,
    "detail": ""
   },
@@ -1876,14 +1876,14 @@
    "journey": "J11 Option 03 sides",
    "name": "llcs: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2032470703125,\"fw\":212.52000000000004,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034301757812,\"fw\":212.52000000000004,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
    "name": "llcs: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2032470703125,\"fw\":212.52000000000004,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.2034301757812,\"fw\":212.52000000000004,\"vw\":768,\"fh\":168.65625,\"vh\":1024,\"tail\":\"-7px\"}"
   },
   {
    "vp": "768",
@@ -1895,7 +1895,7 @@
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: llcs",
+   "name": "Masty covers no control or answer text, and clicks pass through him: llcs",
    "ok": true,
    "detail": ""
   },
@@ -1911,14 +1911,14 @@
    "journey": "J11 Option 03 sides",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79672241210938,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":147.34375,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.7965087890625,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":147.34375,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.79672241210938,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":147.34375,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":236.7965087890625,\"br\":558,\"fw\":178.48000000000002,\"vw\":768,\"fh\":147.34375,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1930,7 +1930,7 @@
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: ownership",
+   "name": "Masty covers no control or answer text, and clicks pass through him: ownership",
    "ok": true,
    "detail": ""
   },
@@ -1960,14 +1960,14 @@
    "journey": "J11 Option 03 sides",
    "name": "books: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.20361328125,\"fw\":242.88,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.33837890625,\"fw\":242.88,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides",
    "name": "books: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.20361328125,\"fw\":242.88,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":16,\"fr\":269,\"bl\":279,\"br\":600.33837890625,\"fw\":242.88,\"vw\":768,\"fh\":231.25,\"vh\":1024,\"tail\":\"-7px\"}"
   },
   {
    "vp": "768",
@@ -2126,21 +2126,21 @@
   {
    "vp": "390",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: intro",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: greeting",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: activity peek",
+   "name": "Masty covers no control or answer text, and clicks pass through him: activity peek",
    "ok": true,
    "detail": ""
   },
@@ -2154,7 +2154,7 @@
   {
    "vp": "390",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: properties peek",
+   "name": "Masty covers no control or answer text, and clicks pass through him: properties peek",
    "ok": true,
    "detail": ""
   },
@@ -2259,7 +2259,7 @@
   {
    "vp": "390",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: done celebrate",
+   "name": "Masty covers no control or answer text, and clicks pass through him: done celebrate",
    "ok": true,
    "detail": ""
   },
@@ -2639,7 +2639,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":133,\"sink\":0}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"left\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":156,\"sink\":0,\"bo\":0.15}]"
   },
   {
    "vp": "390",
@@ -2667,7 +2667,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 181ms"
+   "detail": "true 182ms"
   },
   {
    "vp": "390",
@@ -2772,26 +2772,26 @@
    "journey": "J11 Option 03 sides",
    "name": "intro: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":188,\"bl\":192,\"br\":378.05633544921875,\"fw\":178.36,\"vw\":390,\"fh\":121.328125,\"vh\":844,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.0464172363281,\"fw\":209.71999999999997,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "intro: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":188,\"bl\":192,\"br\":378.05633544921875,\"fw\":178.36,\"vw\":390,\"fh\":121.328125,\"vh\":844,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.0464172363281,\"fw\":209.71999999999997,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "intro: Masty about a third of the screen (desktop) / half on phones",
-   "ok": true,
-   "detail": "178.36"
+   "ok": false,
+   "detail": "209.71999999999997"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: intro",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
    "ok": true,
    "detail": ""
   },
@@ -2800,14 +2800,14 @@
    "journey": "J11 Option 03 sides",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943557739257812,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943405151367188,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943557739257812,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943405151367188,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
@@ -2819,7 +2819,7 @@
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: greeting",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
@@ -2828,14 +2828,14 @@
    "journey": "J11 Option 03 sides",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.28912353515625,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289077758789062,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.28912353515625,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289077758789062,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
@@ -2847,7 +2847,7 @@
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: history",
+   "name": "Masty covers no control or answer text, and clicks pass through him: history",
    "ok": true,
    "detail": ""
   },
@@ -2863,14 +2863,14 @@
    "journey": "J11 Option 03 sides",
    "name": "activity: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.79736328125,\"fw\":120.12,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.7974853515625,\"fw\":120.12,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "activity: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.79736328125,\"fw\":120.12,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.7974853515625,\"fw\":120.12,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390",
@@ -2882,7 +2882,7 @@
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: activity",
+   "name": "Masty covers no control or answer text, and clicks pass through him: activity",
    "ok": true,
    "detail": ""
   },
@@ -2898,14 +2898,14 @@
    "journey": "J11 Option 03 sides",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202560424804688,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.20263671875,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202560424804688,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.20263671875,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
   },
   {
    "vp": "390",
@@ -2917,7 +2917,7 @@
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: properties",
+   "name": "Masty covers no control or answer text, and clicks pass through him: properties",
    "ok": true,
    "detail": ""
   },
@@ -2933,14 +2933,14 @@
    "journey": "J11 Option 03 sides",
    "name": "llcs: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.57904052734375,\"fw\":179.76,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.5792236328125,\"fw\":179.76,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "llcs: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.57904052734375,\"fw\":179.76,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":220,\"bl\":224,\"br\":378.5792236328125,\"fw\":179.76,\"vw\":390,\"fh\":142.65625,\"vh\":844,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390",
@@ -2952,7 +2952,7 @@
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: llcs",
+   "name": "Masty covers no control or answer text, and clicks pass through him: llcs",
    "ok": true,
    "detail": ""
   },
@@ -2968,14 +2968,14 @@
    "journey": "J11 Option 03 sides",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":180,\"fr\":384,\"bl\":11.383132934570312,\"br\":176,\"fw\":197.88000000000002,\"vw\":390,\"fh\":134.09375,\"vh\":844,\"tail\":\"157px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":180,\"fr\":384,\"bl\":11.38323974609375,\"br\":176,\"fw\":197.88000000000002,\"vw\":390,\"fh\":134.09375,\"vh\":844,\"tail\":\"157px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":180,\"fr\":384,\"bl\":11.383132934570312,\"br\":176,\"fw\":197.88000000000002,\"vw\":390,\"fh\":134.09375,\"vh\":844,\"tail\":\"157px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":180,\"fr\":384,\"bl\":11.38323974609375,\"br\":176,\"fw\":197.88000000000002,\"vw\":390,\"fh\":134.09375,\"vh\":844,\"tail\":\"157px\"}"
   },
   {
    "vp": "390",
@@ -2987,7 +2987,7 @@
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: ownership",
+   "name": "Masty covers no control or answer text, and clicks pass through him: ownership",
    "ok": true,
    "detail": ""
   },
@@ -3017,14 +3017,14 @@
    "journey": "J11 Option 03 sides",
    "name": "books: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":185,\"bl\":189,\"br\":378.7108154296875,\"fw\":171.83999999999997,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":185,\"bl\":189,\"br\":378.71087646484375,\"fw\":171.83999999999997,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides",
    "name": "books: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":185,\"bl\":189,\"br\":378.7108154296875,\"fw\":171.83999999999997,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":185,\"bl\":189,\"br\":378.71087646484375,\"fw\":171.83999999999997,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390",
@@ -3156,8 +3156,8 @@
    "vp": "390",
    "journey": "J10 responsive + co-brand",
    "name": "buttons >= 44px tall on name screen",
-   "ok": true,
-   "detail": ""
+   "ok": false,
+   "detail": "masty-toggle masty-toggle--head"
   },
   {
    "vp": "390",
@@ -3183,14 +3183,14 @@
   {
    "vp": "390-short",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: greeting",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390-short",
    "journey": "J1 rental basic",
-   "name": "Masty covers nothing interactive: activity peek",
+   "name": "Masty covers no control or answer text, and clicks pass through him: activity peek",
    "ok": true,
    "detail": ""
   },
@@ -3703,7 +3703,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 182ms"
+   "detail": "true 180ms"
   },
   {
    "vp": "390-short",
@@ -3808,26 +3808,26 @@
    "journey": "J11 Option 03 sides",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":251,\"fr\":384,\"bl\":11.929595947265625,\"br\":247,\"fw\":109.06,\"vw\":390,\"fh\":66.5625,\"vh\":667,\"tail\":\"228px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":274,\"fr\":384,\"bl\":11.92266845703125,\"br\":270,\"fw\":90.19999999999999,\"vw\":390,\"fh\":68.546875,\"vh\":667,\"tail\":\"251px\"}"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":251,\"fr\":384,\"bl\":11.929595947265625,\"br\":247,\"fw\":109.06,\"vw\":390,\"fh\":66.5625,\"vh\":667,\"tail\":\"228px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":274,\"fr\":384,\"bl\":11.92266845703125,\"br\":270,\"fw\":90.19999999999999,\"vw\":390,\"fh\":68.546875,\"vh\":667,\"tail\":\"251px\"}"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides",
    "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "109.06"
+   "detail": "90.19999999999999"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: greeting",
+   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
    "ok": true,
    "detail": ""
   },
@@ -3836,26 +3836,26 @@
    "journey": "J11 Option 03 sides",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":274,\"fr\":384,\"bl\":11.02978515625,\"br\":270,\"fw\":106.69999999999999,\"vw\":390,\"fh\":100.546875,\"vh\":667,\"tail\":\"251px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202529907226562,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":667,\"tail\":\"205px\"}"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":274,\"fr\":384,\"bl\":11.02978515625,\"br\":270,\"fw\":106.69999999999999,\"vw\":390,\"fh\":100.546875,\"vh\":667,\"tail\":\"251px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202529907226562,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":667,\"tail\":\"205px\"}"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides",
    "name": "history: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "106.69999999999999"
+   "detail": "151.32"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides",
-   "name": "Masty covers nothing interactive: history",
+   "name": "Masty covers no control or answer text, and clicks pass through him: history",
    "ok": true,
    "detail": ""
   },
@@ -3913,21 +3913,21 @@
    "journey": "J11 Option 03 sides",
    "name": "books: Masty on its corner (left)",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":116,\"bl\":120,\"br\":378.97021484375,\"fw\":105.6,\"vw\":390,\"fh\":100.546875,\"vh\":667,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.797607421875,\"fw\":149.76,\"vw\":390,\"fh\":142.59375,\"vh\":667,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides",
    "name": "books: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":116,\"bl\":120,\"br\":378.97021484375,\"fw\":105.6,\"vw\":390,\"fh\":100.546875,\"vh\":667,\"tail\":\"-7px\"}"
+   "detail": "{\"side\":\"left\",\"fl\":6,\"fr\":162,\"bl\":166,\"br\":378.797607421875,\"fw\":149.76,\"vw\":390,\"fh\":142.59375,\"vh\":667,\"tail\":\"-7px\"}"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides",
    "name": "books: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "105.6"
+   "detail": "149.76"
   },
   {
    "vp": "390-short",

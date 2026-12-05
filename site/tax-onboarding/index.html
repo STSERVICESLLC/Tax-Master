@@ -376,7 +376,7 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 .masty-figure{width:var(--mw,240px);transform:translateY(var(--sink,0px));pointer-events:none}
 .masty-figure:before{inset:22% 10% 0 10%}
 .masty-pic{display:block;transform-origin:50% 100%}
-.masty-bubble{width:var(--bw,300px);max-width:var(--bw,300px);min-width:0;box-sizing:border-box;margin-bottom:calc(var(--vis,200px) * .52);transform-origin:100% 100%;border-radius:18px 18px 4px 18px}
+.masty-bubble{width:var(--bw,300px);max-width:var(--bw,300px);min-width:0;box-sizing:border-box;margin-bottom:calc(var(--vis,200px) * var(--bo,.5));transform-origin:100% 100%;border-radius:18px 18px 4px 18px}
 .masty[data-side="right"] .masty-bubble:after{right:-7px;left:auto;transform:rotate(-45deg);border:0;border-right:1px solid #6B4DFF88;border-bottom:1px solid #6B4DFF88}
 .masty[data-side="left"] .masty-bubble{transform-origin:0 100%;border-radius:18px 18px 18px 4px}
 .masty[data-side="left"] .masty-bubble:after{left:-7px;right:auto;transform:rotate(45deg);border:0;border-left:1px solid #6B4DFF88;border-bottom:1px solid #6B4DFF88}
@@ -388,7 +388,7 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 @media (max-width:760px){
  .masty{right:max(6px,env(safe-area-inset-right));bottom:env(safe-area-inset-bottom);gap:4px}
  .masty[data-side="left"]{left:max(6px,env(safe-area-inset-left))}
- .masty-bubble{padding:11px 42px 11px 13px;margin-bottom:calc(var(--vis,140px) * .30)}
+ .masty-bubble{padding:11px 42px 11px 13px;margin-bottom:calc(var(--vis,140px) * var(--bo,.3))}
  .masty-toggle--head{display:inline-flex;flex:none;justify-content:center;width:44px;height:44px;min-height:44px;box-sizing:border-box;padding:0;margin-left:auto}
  .masty-toggle--head .mt-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
  .price-masty{display:none!important}
@@ -528,16 +528,25 @@ function reactionFor(key){const v=state[key];
 const mq=q=>window.matchMedia(q).matches;
 /* Anything Masty must never cover. */
 const SAFE='button:not(.masty-btn),input,select,a,label,.question-title,.question-desc,.answer,.plan-price,.plan-name,.plan-features,.receipt,.field-error,.price-top h2,.price-summary,.done-title,.done-summary,.checkout,.progress-track';
+/* His figure lets clicks through (pointer-events: none), so it may overlap the empty lower part of an answer card, never its text. The bubble stays off cards entirely. */
+const SAFE_FIG='button:not(.masty-btn):not(.answer),input,select,a,label,.question-title,.question-desc,.answer>*,.plan-price,.plan-name,.plan-features,.receipt,.field-error,.price-top h2,.price-summary,.done-title,.done-summary,.checkout,.progress-track';
 const clipV=r=>({left:r.left,right:r.right,top:Math.max(0,r.top),bottom:Math.min(innerHeight,r.bottom)});
-function hits(rect,pad=4){if(rect.bottom<=rect.top)return null;return [...document.querySelectorAll(SAFE)].find(n=>{if(masty.el.contains(n))return false;if(n.closest('[aria-hidden="true"]'))return false;const b=n.getBoundingClientRect();if(!b.width||!b.height||b.bottom<=0||b.top>=innerHeight)return false;return !(b.right<=rect.left-pad||b.left>=rect.right+pad||b.bottom<=rect.top-pad||b.top>=rect.bottom+pad);})||null;}
+/* Page rects Masty must avoid; measured once per fit (the page doesn't move while we try positions). */
+let safeCache=null;
+function safeRects(sel){if(safeCache&&safeCache[sel])return safeCache[sel];const out=[];for(const n of document.querySelectorAll(sel)){if(masty.el.contains(n))continue;if(n.closest('[aria-hidden="true"]'))continue;if(n.checkVisibility&&!n.checkVisibility({visibilityProperty:true}))continue;const b=n.getBoundingClientRect();if(!b.width||!b.height||b.bottom<=0||b.top>=innerHeight)continue;out.push({n,b});}if(safeCache)safeCache[sel]=out;return out;}
+function hits(rect,pad=4,sel=SAFE){if(rect.bottom<=rect.top)return null;const f=safeRects(sel).find(({b})=>!(b.right<=rect.left-pad||b.left>=rect.right+pad||b.bottom<=rect.top-pad||b.top>=rect.bottom+pad));return f?f.n:null;}
 /* Masty's real outline as four horizontal bands (measured from the art's transparency), so his empty corners don't count. */
 function mastyShape(){const f=masty.fig.getBoundingClientRect(),P=POSES[masty.el.dataset.pose],W=f.width,H=f.height;const rs=(P&&P.bands&&!masty.fig.querySelector('picture.is-missing'))?P.bands.map(([l,r],i)=>clipV({left:f.left+W*l,right:f.left+W*r,top:f.top+H*i/4,bottom:f.top+H*(i+1)/4})):[];return {fig:rs,bubble:masty.el.querySelector('.masty-bubble').getBoundingClientRect()};}
 masty.shape=mastyShape;
-function mastyCollides(){const sh=mastyShape();let h=null;for(const r of sh.fig){h=hits(r);if(h)break;}h=h||hits(sh.bubble);if(h)masty.lastHit=(h.id?'#'+h.id:'')+'.'+String(h.className).split(' ')[0];return !!h;}
+function mastyCollides(){const sh=mastyShape();let h=null;for(const r of sh.fig){h=hits(r,4,SAFE_FIG);if(h)break;}h=h||hits(sh.bubble);if(h)masty.lastHit=(h.id?'#'+h.id:'')+'.'+String(h.className).split(' ')[0];return !!h;}
 /* Try large first (about a third of the screen), then smaller and/or sunk lower into the bottom edge. */
 function layoutCandidates(){const w=innerWidth;const sizes=w>1000?[.30,.26,.22,.18,.15]:w>760?[.33,.28,.24,.20]:[.46,.40,.34,.28];const sinks=w>760?[0,.18,.32,.45]:[0,.18,.32,.45,.58];const out=[];for(const s of sizes)for(const k of sinks)out.push({mw:Math.round(Math.max(110,Math.min(480,w*s))),sink:k});/* most of Masty visible first: a slightly smaller, fully raised Masty beats a big sunken one */return out.sort((a,b)=>b.mw*(1-b.sink)-a.mw*(1-a.sink)||b.mw-a.mw);}
-function applyLayout(c0,pose){const p=POSES[pose];const c={...c0};/* phones: landscape poses get the same height as the upright ones, so left-side poses don't sit lower */if(innerWidth<=760&&p.w/p.h>1.2)c.mw=Math.round(Math.min(c.mw*(p.w/p.h)/(1312/1199),innerWidth*.64));const h=c.mw*p.h/p.w;const vis=h*(1-c.sink);const el=masty.el;el.style.setProperty('--mw',c.mw+'px');el.style.setProperty('--sink',Math.round(h*c.sink)+'px');el.style.setProperty('--vis',Math.round(vis)+'px');const room=innerWidth-c.mw-(innerWidth>760?56:22);const bw=Math.min(innerWidth>760?320:260,room);el.style.setProperty('--bw',Math.max(0,Math.round(bw))+'px');return bw>=(innerWidth>760?190:140);}
-function mastyFits(pose){if(!masty.el||!POSES[pose])return false;const el=masty.el,was=el.hidden;el.hidden=false;el.style.visibility='hidden';masty.fig.innerHTML=mastyPicture(pose,'masty-pic');let ok=false;for(const c of layoutCandidates()){if(!applyLayout(c,pose))continue;if(!mastyCollides()){ok=true;break;}}el.style.visibility='';if(!el.classList.contains('is-on'))el.hidden=true;else el.hidden=was;return ok;}
+function applyLayout(c0,pose){const p=POSES[pose];const c={...c0};/* phones: landscape poses get the same height as the upright ones, so left-side poses don't sit lower */if(innerWidth<=760&&p.w/p.h>1.2)c.mw=Math.round(Math.min(c.mw*(p.w/p.h)/(1312/1199),innerWidth*.5));const h=c.mw*p.h/p.w;const vis=h*(1-c.sink);const el=masty.el;el.style.setProperty('--mw',c.mw+'px');el.style.setProperty('--sink',Math.round(h*c.sink)+'px');el.style.setProperty('--vis',Math.round(vis)+'px');const room=innerWidth-c.mw-(innerWidth>760?56:22);const bw=Math.min(innerWidth>760?320:260,room);el.style.setProperty('--bw',Math.max(0,Math.round(bw))+'px');return bw>=(innerWidth>760?190:140);}
+function mastyFits(pose){if(!masty.el||!POSES[pose])return false;const el=masty.el,was=el.hidden;el.hidden=false;el.style.visibility='hidden';masty.fig.innerHTML=mastyPicture(pose,'masty-pic');const ok=!!fitMasty(pose);el.style.visibility='';if(!el.classList.contains('is-on'))el.hidden=true;else el.hidden=was;return ok;}
+/* Bubble height beside him (fraction of his visible height): tried in order until it clears the page. */
+const BUBBLE_AT=()=>innerWidth>760?[.5,.42,.36,.3,.24,.6,.68,.82,.15]:[.3,.5,.15,.68];
+function fitMasty(pose){safeCache={};try{return fitMasty0(pose);}finally{safeCache=null;}}
+function fitMasty0(pose){const el=masty.el;for(const c of layoutCandidates()){if(!applyLayout(c,pose))continue;const bw0=parseFloat(el.style.getPropertyValue('--bw'));for(const bw of [bw0,Math.max(190,Math.round(bw0*.78))]){if(innerWidth<=760&&bw!==bw0)continue;el.style.setProperty('--bw',bw+'px');for(const bo of BUBBLE_AT()){el.style.setProperty('--bo',bo);if(!mastyCollides())return {...c,bo,bw};}}}return null;}
 /* The component: side, pose, message, visible, variant. */
 function mastyReact({key='',side='right',pose,message='',visible=true,variant='reaction',ms=4200}){
  if(!visible){hideMasty('api');return;}
@@ -549,7 +558,7 @@ function mastyReact({key='',side='right',pose,message='',visible=true,variant='r
  masty.key=key;el.dataset.side=side;el.dataset.pose=pose;el.dataset.variant=variant;el.dataset.key=key;
  masty.fig.innerHTML=mastyPicture(pose,'masty-pic');masty.text.textContent=message;
  el.hidden=false;el.style.visibility='hidden';
- let ok=null;for(const c of layoutCandidates()){if(!applyLayout(c,pose))continue;if(!mastyCollides()){ok=c;break;}}
+ let ok=null;ok=fitMasty(pose);
  masty.live.textContent='Masty: '+message;
  if(!ok){el.hidden=true;el.style.visibility='';return mastyFallback({key,side,pose,message,variant,ms});}
  el.style.visibility='';el.classList.add('is-on');
@@ -558,7 +567,7 @@ function mastyReact({key='',side='right',pose,message='',visible=true,variant='r
   pic.animate([{transform:`translate(${dir*18}%,62%) rotate(${dir*7}deg)`,opacity:0},{transform:`translate(${dir*-1.5}%,-3%) rotate(${dir*-1.2}deg)`,opacity:1,offset:.72},{transform:'none',opacity:1}],{duration:variant==='intro'?560:460,easing:'cubic-bezier(.22,1,.36,1)'});
   bub.animate([{transform:'scale(.86)',opacity:0},{transform:'none',opacity:1}],{duration:240,delay:140,easing:'cubic-bezier(.34,1.3,.64,1)',fill:'backwards'});
  }
- masty.log.push({key,side,pose,variant,shown:true,mw:ok.mw,sink:ok.sink});
+ masty.log.push({key,side,pose,variant,shown:true,mw:ok.mw,sink:ok.sink,bo:ok.bo});
  armMastyTimer(ms);
 }
 /* Last resort when even the smallest corner layout would touch a control: a small figure in a reserved slot. */
