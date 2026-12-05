@@ -1,6 +1,6 @@
 {
- "pass": 543,
- "total": 543,
+ "pass": 571,
+ "total": 571,
  "results": [
   {
    "vp": "1440",
@@ -553,7 +553,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 180ms"
+   "detail": "true 179ms"
   },
   {
    "vp": "1440",
@@ -655,6 +655,55 @@
   },
   {
    "vp": "1440",
+   "journey": "J13 sound",
+   "name": "sound toggle visible in header, >= 44px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J13 sound",
+   "name": "nothing plays before the first interaction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J13 sound",
+   "name": "soundtrack starts after the first click",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J13 sound",
+   "name": "toggle mutes everything and says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J13 sound",
+   "name": "mute is remembered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J13 sound",
+   "name": "no console errors or network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J13 sound",
+   "name": "no horizontal overflow: header with sound toggle",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
    "journey": "J12 bottom Back",
    "name": "bottom-left Back on questions",
    "ok": true,
@@ -707,14 +756,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.9041748046875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.904296875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.9041748046875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.904296875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -735,14 +784,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.796875,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965087890625,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.796875,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965087890625,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -777,14 +826,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.7964477539062,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.796630859375,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.7964477539062,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.796630859375,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -819,14 +868,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.79638671875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7965698242188,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.79638671875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7965698242188,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -854,14 +903,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no double Masty during a switch",
    "ok": true,
-   "detail": "111111111111111100000000000000000000000000000000000000"
+   "detail": "1111111111111111100000000000000000000000000000000000000"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no flicker (at most one out and one in)",
    "ok": true,
-   "detail": "111111111111111100000000000000000000000000000000000000"
+   "detail": "1111111111111111100000000000000000000000000000000000000"
   },
   {
    "vp": "1440",
@@ -1649,6 +1698,55 @@
   },
   {
    "vp": "768",
+   "journey": "J13 sound",
+   "name": "sound toggle visible in header, >= 44px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J13 sound",
+   "name": "nothing plays before the first interaction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J13 sound",
+   "name": "soundtrack starts after the first click",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J13 sound",
+   "name": "toggle mutes everything and says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J13 sound",
+   "name": "mute is remembered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J13 sound",
+   "name": "no console errors or network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J13 sound",
+   "name": "no horizontal overflow: header with sound toggle",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
    "journey": "J12 bottom Back",
    "name": "bottom-left Back on questions",
    "ok": true,
@@ -1694,14 +1792,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.90420532226562,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.90399169921875,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.90420532226562,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.90399169921875,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1736,14 +1834,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.7964172363281,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.79638671875,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.7964172363281,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.79638671875,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1778,14 +1876,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.6616516113281,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":267.81622314453125,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.6616516113281,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":267.81622314453125,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -2615,6 +2713,55 @@
   },
   {
    "vp": "390",
+   "journey": "J13 sound",
+   "name": "sound toggle visible in header, >= 44px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J13 sound",
+   "name": "nothing plays before the first interaction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J13 sound",
+   "name": "soundtrack starts after the first click",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J13 sound",
+   "name": "toggle mutes everything and says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J13 sound",
+   "name": "mute is remembered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J13 sound",
+   "name": "no console errors or network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J13 sound",
+   "name": "no horizontal overflow: header with sound toggle",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
    "journey": "J12 bottom Back",
    "name": "bottom-left Back on questions",
    "ok": true,
@@ -2667,14 +2814,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943588256835938,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943374633789062,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943588256835938,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943374633789062,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
@@ -2695,14 +2842,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.2891845703125,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289199829101562,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.2891845703125,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289199829101562,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
@@ -2737,14 +2884,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202407836914062,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202484130859375,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202407836914062,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.202484130859375,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
   },
   {
    "vp": "390",
@@ -2779,14 +2926,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":206,\"fr\":384,\"bl\":11.28521728515625,\"br\":202,\"fw\":172.66000000000003,\"vw\":390,\"fh\":142.296875,\"vh\":844,\"tail\":\"183px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":206,\"fr\":384,\"bl\":11.285552978515625,\"br\":202,\"fw\":172.66000000000003,\"vw\":390,\"fh\":142.296875,\"vh\":844,\"tail\":\"183px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":206,\"fr\":384,\"bl\":11.28521728515625,\"br\":202,\"fw\":172.66000000000003,\"vw\":390,\"fh\":142.296875,\"vh\":844,\"tail\":\"183px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":206,\"fr\":384,\"bl\":11.285552978515625,\"br\":202,\"fw\":172.66000000000003,\"vw\":390,\"fh\":142.296875,\"vh\":844,\"tail\":\"183px\"}"
   },
   {
    "vp": "390",
@@ -3479,7 +3626,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "false 181ms"
+   "detail": "false 179ms"
   },
   {
    "vp": "390-short",
@@ -3574,6 +3721,55 @@
   },
   {
    "vp": "390-short",
+   "journey": "J13 sound",
+   "name": "sound toggle visible in header, >= 44px",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J13 sound",
+   "name": "nothing plays before the first interaction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J13 sound",
+   "name": "soundtrack starts after the first click",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J13 sound",
+   "name": "toggle mutes everything and says so",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J13 sound",
+   "name": "mute is remembered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J13 sound",
+   "name": "no console errors or network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J13 sound",
+   "name": "no horizontal overflow: header with sound toggle",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
    "journey": "J12 bottom Back",
    "name": "bottom-left Back on questions",
    "ok": true,
@@ -3654,14 +3850,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no double Masty during a switch",
    "ok": true,
-   "detail": "000000000000000000000000000000000000000000000000000000000"
+   "detail": "00000000000000000000000000000000000000000000000000000000"
   },
   {
    "vp": "390-short",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no flicker (at most one out and one in)",
    "ok": true,
-   "detail": "000000000000000000000000000000000000000000000000000000000"
+   "detail": "00000000000000000000000000000000000000000000000000000000"
   },
   {
    "vp": "390-short",

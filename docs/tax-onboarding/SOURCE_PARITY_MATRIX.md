@@ -75,3 +75,20 @@ Safety rules: the dock is measured before it appears; if it would touch any butt
 1. V11's extra "guide" sentence above each question is not shown; the dark reference design dropped it for one-sentence screens, and Masty's reactions carry the personal tone. Easy to restore if wanted.
 2. V11 paused with a tap-to-continue Masty card after every answer; the brief forbids that, so reactions are non-blocking and only on some answers.
 3. The Escape key dismisses an open Masty bubble first, then goes back (the dark reference only went back).
+
+## Masty image loading (5 December)
+
+Each pose is served as one WebP sized for the screen (384, 768 or 1024 px wide, chosen from Masty's drawn width times pixel density), with the PNG as a fallback. On the welcome screen the intro pose loads first at high priority; after every step the poses for the next three questions (and the packages / confirmation poses near the end) are fetched in idle time and decoded in memory. Masty only appears once his image is decoded (waits at most 0.9 s). Simulated slow 4G (1.6 Mbps, 150 ms): before, his image was still loading when he appeared 8 of 9 times (0.6–1.4 s late); after, 9 of 9 were ready. Phone download for a full run: 961 KB before, 306 KB after.
+
+## Sound (5 December)
+
+| Event | Sound | Source / licence |
+|---|---|---|
+| Hover (mouse only, not on touch screens; at most every 90 ms) | hover-tick, volume 0.18 | Kenney, CC0, via soundcn |
+| Click on any button or answer | select-001, volume 0.45 | Kenney, CC0, via soundcn |
+| Back (header Back, bottom Back, Compare/Change package) | back-002, volume 0.45 | Kenney, CC0, via soundcn |
+| Soundtrack | a slow four-chord pad generated live with the Web Audio API, very quiet, fades in over 4 s | Original, no file |
+
+Nothing plays until the first click or key press (browser autoplay rules). A "Sound on / Sound off" toggle sits in the header (icon only on phones); the choice is remembered on this device, and `?sound=off` starts muted. Audio pauses when the tab is hidden. The three MP3s (about 4 KB) are embedded in `index.html`, so there are no extra requests and it works offline; licence notes are in `assets/sounds/LICENSE-sounds.txt`.
+
+Safety check of soundcn (github.com/kapishdima/soundcn): code is MIT; 703 sounds are CC0 (Kenney), 110 are Blizzard / World of Warcraft (all rights reserved) and were avoided. Nothing was installed (no npm, no shadcn CLI, no scripts run). The three chosen sound files contain only a base64 MP3 and metadata; the repo's player code makes no network calls and uses no eval, cookies or storage. We use our own ~40-line player instead of the repo's React hook. soundcn has no CC0 music longer than 2 s, so the soundtrack is generated instead.

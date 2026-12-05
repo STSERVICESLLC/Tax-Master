@@ -403,7 +403,15 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 .foot-back:hover{border-color:#B5A1FF;color:#fff;background:#251D38}
 .foot-back:focus-visible{outline:2px solid #B5A1FF;outline-offset:3px}
 @media (max-width:760px){.foot-note{display:none}.foot-back{font-size:14px}}
-</style></head><body><div class="shell"><header class="topbar"><div class="brand-group"><a class="brand" href="/" aria-label="Tax Master home" id="brandHome"><img src="assets/brand/tax-master-lockup-white.svg" width="449" height="99" alt="Tax Master"></a><span class="co-divider" aria-hidden="true"></span><span class="partner-mark" role="img" aria-label="Partner firm logo placeholder"><strong>YOUR FIRM</strong><span>Partner logo · Demo</span></span></div><div class="top-right"><span class="tag" id="partnerLabel">U.S. TAX & ACCOUNTING</span><span class="line"></span><span class="step-caption" id="topStep">BEGIN YOUR TAX JOURNEY</span><button class="top-back" id="backBtn" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button></div></header><div class="progress-track" role="progressbar" aria-label="Tax onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><main id="app" class="main-area"></main></div><aside id="masty" class="masty" hidden aria-label="Masty, your Tax Master guide"><div class="masty-bubble"><p class="masty-name">Masty · Your guide</p><p class="masty-text" id="mastyText"></p><button type="button" class="masty-close masty-btn" data-action="masty-close" aria-label="Dismiss Masty message">×</button></div><div class="masty-figure" id="mastyFigure" aria-hidden="true"></div></aside><div id="mastyLive" class="sr-only" aria-live="polite" aria-atomic="true"></div><template id="art-source"><svg aria-hidden="true" class="hero-svg" viewbox="0 0 760 630" xmlns="http://www.w3.org/2000/svg"><defs>
+/* Sound toggle (header) */
+.sound-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #3E3350;background:transparent;color:#E3DCFF;font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.sound-toggle:hover{border-color:#B5A1FF;color:#fff}
+.sound-toggle svg{width:17px;height:17px}
+.sound-toggle .snd-off,.sound-toggle.is-off .snd-on{display:none}
+.sound-toggle.is-off .snd-off{display:block}
+.sound-toggle.is-off{color:#A99CC4}
+@media (max-width:760px){.sound-toggle{width:44px;padding:0;justify-content:center}.sound-toggle .snd-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+</style></head><body><div class="shell"><header class="topbar"><div class="brand-group"><a class="brand" href="/" aria-label="Tax Master home" id="brandHome"><img src="assets/brand/tax-master-lockup-white.svg" width="449" height="99" alt="Tax Master"></a><span class="co-divider" aria-hidden="true"></span><span class="partner-mark" role="img" aria-label="Partner firm logo placeholder"><strong>YOUR FIRM</strong><span>Partner logo · Demo</span></span></div><div class="top-right"><span class="tag" id="partnerLabel">U.S. TAX & ACCOUNTING</span><span class="line"></span><span class="step-caption" id="topStep">BEGIN YOUR TAX JOURNEY</span><button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true" title="Turn sound on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span class="snd-label">Sound on</span></button><button class="top-back" id="backBtn" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button></div></header><div class="progress-track" role="progressbar" aria-label="Tax onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><main id="app" class="main-area"></main></div><aside id="masty" class="masty" hidden aria-label="Masty, your Tax Master guide"><div class="masty-bubble"><p class="masty-name">Masty · Your guide</p><p class="masty-text" id="mastyText"></p><button type="button" class="masty-close masty-btn" data-action="masty-close" aria-label="Dismiss Masty message">×</button></div><div class="masty-figure" id="mastyFigure" aria-hidden="true"></div></aside><div id="mastyLive" class="sr-only" aria-live="polite" aria-atomic="true"></div><template id="art-source"><svg aria-hidden="true" class="hero-svg" viewbox="0 0 760 630" xmlns="http://www.w3.org/2000/svg"><defs>
 <lineargradient id="f-dark" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#645886"></stop><stop offset=".52" stop-color="#35294F"></stop><stop offset="1" stop-color="#181526"></stop></lineargradient>
 <lineargradient id="f-mid" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#B4A3F9"></stop><stop offset=".42" stop-color="#6F5CAB"></stop><stop offset="1" stop-color="#30254A"></stop></lineargradient>
 <lineargradient id="f-light" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#D9D0FF"></stop><stop offset=".48" stop-color="#9E8BEF"></stop><stop offset="1" stop-color="#5E48A5"></stop></lineargradient>
@@ -516,8 +524,23 @@ const POSES={
  'celebrate':{file:'masty-11-celebrate',w:1536,h:1024,bands:[[.21, .9], [.08, .9], [.09, .84], [.19, .76]]},
  'ok':{file:'masty-extra-ok',w:1312,h:1199,bands:[[.19, .76], [.05, .81], [.03, .93], [.02, .99]]}
 };
-function mastyPicture(pose,cls=''){const p=POSES[pose];const b=MASTY_DIR+p.file;return `<picture class="${cls}" data-pose="${pose}"><source type="image/webp" srcset="${b}-384.webp 384w, ${b}-768.webp 768w, ${b}-1024.webp 1024w" sizes="(max-width:760px) 46vw, 30vw"><img src="${b}.png" width="${p.w}" height="${p.h}" alt="" decoding="async" draggable="false" onerror="this.closest('picture').classList.add('is-missing')"></picture>`;}
-const masty={hidden:false,timer:null,key:null,el:null,text:null,fig:null,live:null,log:[],seq:0};
+/* ---- Masty image loading: one right-sized WebP per pose, fetched ahead and decoded before he appears ---- */
+/* Width he is drawn at (CSS px) for this screen, times pixel density, picks the 384/768/1024 file. */
+function mastyFileWidth(small){const w=innerWidth,dpr=Math.min(window.devicePixelRatio||1,2);const css=small?150:w>1000?Math.min(480,w*.30):w>760?w*.33:w*.5;const need=css*dpr;return need<=400?384:need<=800?768:1024;}
+function mastySrc(pose,small){const p=POSES[pose];return MASTY_DIR+p.file+'-'+mastyFileWidth(small)+'.webp';}
+const mastyCache=new Map(); /* url -> {img, ready:Promise, done:bool} ; holding the Image keeps it decoded in memory */
+function warmMasty(pose,{small=false,high=false}={}){if(!POSES[pose])return null;const url=mastySrc(pose,small);let e=mastyCache.get(url);if(e)return e;const img=new Image();img.decoding='async';if('fetchPriority' in img)img.fetchPriority=high?'high':'low';e={img,done:false};e.ready=new Promise(res=>{img.onload=()=>{(img.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{e.done=true;res(true);});};img.onerror=()=>{e.done=true;e.failed=true;res(false);};});img.src=url;mastyCache.set(url,e);return e;}
+const idle=fn=>('requestIdleCallback' in window)?requestIdleCallback(fn,{timeout:1200}):setTimeout(fn,200);
+/* Poses the next moments can use, nearest first. */
+function upcomingPoses(){const out=[];const add=(...ps)=>ps.forEach(x=>{if(x&&!out.includes(x))out.push(x);});
+ const keyPoses={history:['thumbs-up'],activity:['thinking'],properties:['ok'],llcs:['reassuring'],ownership:['checklist'],books:['wave','reassuring'],taxId:['ok']};
+ if(page==='welcome'){add('open-arms','greeting-peek');}
+ else if(page==='question'){if(question==='name')add('greeting-peek');const p=path(),i=Math.max(0,p.indexOf(question));for(const k of p.slice(i,i+3))add(...(keyPoses[k]||[]));if(i>=p.length-3)add('lightbulb');}
+ else if(page==='pricing'||page==='checkout'){add('celebrate');}
+ return out;}
+function prefetchMasty(){if(masty.hidden)return;const ups=upcomingPoses();if(ups[0])warmMasty(ups[0],{high:page==='welcome'});idle(()=>ups.forEach(p=>warmMasty(p)));}
+function mastyPicture(pose,cls='',small=false){const p=POSES[pose];const b=MASTY_DIR+p.file;const url=mastySrc(pose,small);warmMasty(pose,{small});return `<picture class="${cls}" data-pose="${pose}"><img src="${url}" width="${p.w}" height="${p.h}" alt="" decoding="async" draggable="false" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${b}.png'}else{this.closest('picture').classList.add('is-missing')}"></picture>`;}
+const masty={req:0,hidden:false,timer:null,key:null,el:null,text:null,fig:null,live:null,log:[],seq:0};
 try{masty.hidden=sessionStorage.getItem('tmMastyHidden')==='1';}catch(_){}
 if(params.get('masty')==='off')masty.hidden=true;
 window.__masty=masty;
@@ -559,8 +582,12 @@ const BUBBLE_AT=()=>innerWidth>760?[.5,.42,.36,.3,.24,.6,.68,.82,.15]:[.3,.5,.15
 function fitMasty(pose){safeCache={};try{return fitMasty0(pose);}finally{safeCache=null;}}
 function fitMasty0(pose){const el=masty.el;for(const c of layoutCandidates()){if(!applyLayout(c,pose))continue;const bw0=parseFloat(el.style.getPropertyValue('--bw'));for(const bw of [bw0,Math.max(190,Math.round(bw0*.78))]){if(innerWidth<=760&&bw!==bw0)continue;el.style.setProperty('--bw',bw+'px');for(const bo of BUBBLE_AT()){el.style.setProperty('--bo',bo);if(!mastyCollides())return {...c,bo,bw};}}}return null;}
 /* The component: side, pose, message, visible, variant. */
-function mastyReact({key='',side='right',pose,message='',visible=true,variant='reaction',ms=4200}){
- if(!visible){hideMasty('api');return;}
+function mastyReact(o){const {pose,visible=true}=o;if(!visible){hideMasty('api');return;}
+ if(masty.hidden||!masty.el||!POSES[pose])return mastyShow(o);
+ const e=warmMasty(pose,{high:true});if(e.done)return mastyShow(o);
+ /* Not decoded yet: wait for it (at most 900 ms) so he never pops in half-drawn. A newer move cancels this one. */
+ const req=++masty.req;Promise.race([e.ready,new Promise(r=>setTimeout(r,900))]).then(()=>{if(masty.req===req)mastyShow(o);});}
+function mastyShow({key='',side='right',pose,message='',visible=true,variant='reaction',ms=4200}){
  if(masty.hidden||!masty.el){masty.log.push({key,side,pose,variant,shown:false,reason:masty.hidden?'hidden':'no-dock'});return;}
  const el=masty.el,P=POSES[pose];if(!P)return;
  /* Back now lives bottom-left, so Masty uses the right corner only (the left/right map is kept: set MASTY_SIDES='both' to restore 03L). */
@@ -586,9 +613,9 @@ function mastyReact({key='',side='right',pose,message='',visible=true,variant='r
 /* Last resort when even the smallest corner layout would touch a control: a small figure in a reserved slot. */
 function mastyFallback({key,side,pose,message,variant,ms}){
  const slot=root.querySelector('#mastyInline');
- if(slot){slot.innerHTML=`<span class="mi-fig">${mastyPicture(pose,'mi-pic')}</span><span class="mi-text"><b>Masty</b> ${E(message)}</span>`;slot.closest('.question-head').classList.add('has-masty');void slot.offsetWidth;slot.classList.add('is-on');masty.log.push({key,side,pose,variant,shown:true,inline:true});armMastyTimer(ms+800);return;}
+ if(slot){slot.innerHTML=`<span class="mi-fig">${mastyPicture(pose,'mi-pic',true)}</span><span class="mi-text"><b>Masty</b> ${E(message)}</span>`;slot.closest('.question-head').classList.add('has-masty');void slot.offsetWidth;slot.classList.add('is-on');masty.log.push({key,side,pose,variant,shown:true,inline:true});armMastyTimer(ms+800);return;}
  const still=root.querySelector('.masty-slot');
- if(still&&!still.querySelector('picture')){still.innerHTML=mastyPicture(pose,'slot-pic');still.classList.add('is-on');if(still.offsetParent){masty.log.push({key,side,pose,variant,shown:true,slot:true});return;}still.innerHTML='';still.classList.remove('is-on');}
+ if(still&&!still.querySelector('picture')){still.innerHTML=mastyPicture(pose,'slot-pic',true);still.classList.add('is-on');if(still.offsetParent){masty.log.push({key,side,pose,variant,shown:true,slot:true});return;}still.innerHTML='';still.classList.remove('is-on');}
  masty.log.push({key,side,pose,variant,shown:false,reason:'collision:'+masty.lastHit});
 }
 function initMasty(){
@@ -604,7 +631,7 @@ function initMasty(){
 function armMastyTimer(ms){clearTimeout(masty.timer);masty.timer=setTimeout(()=>hideMasty('timeout'),ms);}
 function hideInline(){const slot=root.querySelector('#mastyInline');if(slot&&slot.classList.contains('is-on')){slot.classList.remove('is-on');setTimeout(()=>{if(!slot.classList.contains('is-on')){slot.innerHTML='';slot.closest('.question-head')?.classList.remove('has-masty');}},reduce()?0:200);}}
 /* Exit: back toward the same corner; never blocks input (pointer-events off at once). */
-function hideMasty(reason='nav'){if(!masty.el)return;clearTimeout(masty.timer);hideInline();const el=masty.el;if(el.hidden||!el.classList.contains('is-on'))return;el.classList.remove('is-on');const seq=masty.seq;const done=()=>{if(masty.seq===seq&&!el.classList.contains('is-on')){el.hidden=true;}};
+function hideMasty(reason='nav'){masty.req=(masty.req||0)+1;if(!masty.el)return;clearTimeout(masty.timer);hideInline();const el=masty.el;if(el.hidden||!el.classList.contains('is-on'))return;el.classList.remove('is-on');const seq=masty.seq;const done=()=>{if(masty.seq===seq&&!el.classList.contains('is-on')){el.hidden=true;}};
  if(reduce()){done();return;}
  const dir=el.dataset.side==='right'?1:-1,pic=masty.fig.querySelector('.masty-pic'),bub=el.querySelector('.masty-bubble');
  bub.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
@@ -618,8 +645,9 @@ function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=
  if(next==='question'){requestAnimationFrame(()=>{const h=root.querySelector('.question-title');if(h)h.focus({preventScroll:true});if(window.matchMedia('(min-width:761px)').matches){const f=root.querySelector('#firstName, #email');if(f)f.focus({preventScroll:true});}});}
  if(next==='done'){requestAnimationFrame(()=>root.querySelector('.done-title')?.focus({preventScroll:true}));}
  const m=pendingMoment;pendingMoment=null;
- if(m&&(next==='pricing'||next==='done')&&!masty.hidden&&!mastyFits(m.pose)){mastyFallback(m);return;} /* decided before first paint: no layout shift */
- if(m)setTimeout(()=>{if(page===next)mastyReact(m);},reduce()?0:380);
+ if(m&&(next==='pricing'||next==='done')&&!masty.hidden&&!mastyFits(m.pose)){mastyFallback(m);prefetchMasty();return;} /* decided before first paint: no layout shift */
+ if(m){warmMasty(m.pose,{high:true});setTimeout(()=>{if(page===next)mastyReact(m);},reduce()?0:380);}
+ prefetchMasty();
 }
 /* Remove answers that the current path no longer asks for. */
 function prune(){const p=path();if(!p.includes('mix'))state.mix=[];if(!p.includes('deals'))state.deals=null;if(!p.includes('ownership'))state.ownership=null;}
@@ -652,8 +680,49 @@ back.addEventListener('click',goBack);
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(masty.el&&masty.el.classList.contains('is-on')){hideMasty('esc');return;}if(page!=='welcome'&&page!=='done'&&!(e.target instanceof HTMLInputElement))goBack();}});
 initMasty();
+prefetchMasty();
 document.body.classList.toggle('co-brand',params.get('partner')==='1');
 window.__tm={state,path,total,go,get page(){return page;},get question(){return question;}};
 const start=params.get('stage');if(start==='pricing')go('pricing');else if(start==='checkout'){state.plan=plans[params.get('plan')]?params.get('plan'):'basic';go('checkout');}else if(start==='done'){state.plan=plans[params.get('plan')]?params.get('plan'):'basic';go('done');}else if(start&&questions[start])go('question',start);else if(start==='name'||start==='contact')go('question',start);else go('welcome');
 })();
+
+/* ---------- Sound: UI effects (CC0, Kenney via soundcn) + a soft generated soundtrack ----------
+   Nothing plays until the person interacts (browser autoplay rules). Same-origin files only, no network beyond them.
+   One toggle in the header mutes everything; the choice is remembered on this device. */
+const sound=(()=>{
+ const FILES={hover:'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',click:'SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYyLjMuMTAwAAAAAAAAAAAAAAD/+1DAAAAAAAAAAAAAAAAAAAAAAABJbmZvAAAADwAAAAMAAANCAH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v////////////////////////////////////////////wAAAABMYXZjNjIuMTEAAAAAAAAAAAAAAAAkBEsAAAAAAAADQgdE388AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tQxAAACWxrZ1Q0ABGWmuzXMTAAQAKAAAAqVz3DgYGLgGBi3Pd3rl/QgUBuDcBcBcBcG59/8IiJ6ECgoKCiAmD4P8EJcHAQdn6v/Lh/8QAmH/6f8Rg+D77v5MEAx4nD/EAALEFqAdwByaBiJE3WdZtqrEf//KQy1eIWCMwEsK4EIhiUgInIrDuUQwPzJxMZwGh2OiOhkgGPEyRVJJM1etLmCRmKTIgXUUyI2l8irOxTNWHQW0eRiPrRVrdGmc6ZxYK36tWWaENVeEECCU3MBf/7UsQFAAt0k2f88wARgB7p9YSJegxAvhrVDRFyOouSdQ1QmSobp55E78Qx4NUnJSfkMEnpGozLxuzH/aH3UTiVf/d/tyksVRpphbBCFRjDyjow6bErToR3uneppgXaioUSCyP0Fkyl7fEAAAFOAoLKIYgWDGvOfZaKxJg0rCoPAbYTDfXSCyKbMkjJxGNEy7kSyHNppWSWpAlOMY9q41ZDI4UCFTBxNWAROFbdDalqX0fLLMBO1Cplb9Qz8ShoJAr1Hgat/LIJWgAAAUrRyNjk//tSxAUAipiZKUY9kkEuAA3AEI0xmlQDz1rbWvZb1pVJT7rT2HRKLcqRhD+Uwty0ujSQ7W80IQVDyamXMwLkwlKqnTEa1b29aFc9ZdC7bWqezw9ODQNfbxKV/Pf///aolVVdclVVVTTTKhK0001VVTJgaqoMt/+hCaYYGt/+FA1UQMRVVVRaaaRKUrTTRVVUsDEqohf//YSVphiP//JVVRB///0000////KqqkxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo=',back:'SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYyLjMuMTAwAAAAAAAAAAAAAAD/+1DAAAAAAAAAAAAAAAAAAAAAAABJbmZvAAAADwAAAAUAAATkAFVVVVVVVVVVVVVVVVVVVVVVVVV/f39/f39/f39/f39/f39/f39/f6qqqqqqqqqqqqqqqqqqqqqqqqqq1dXV1dXV1dXV1dXV1dXV1dXV1dX//////////////////////////wAAAABMYXZjNjIuMTEAAAAAAAAAAAAAAAAkBIAAAAAAAAAE5OVi6eEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//tQxAAACbAjTvWAgBFvkepDNvAAACCSSnQYwprr4ABDQo1IMgC4iuGvv+/7/v/G5fTg4CAIBiGOkH5cHwQBAEAQBMHwfB8HwQBAEAQAYPg/u/pBAEAx/BAEP/+f1g4GJQEDZboxkVN0WjbF5/E5jDA1OYzYMDA4wESYKoMu4wgEV49qVSlQ0SQpLJ5DW5mQ8vCnQ5mZn1XsFC3qjnljZbcWtmrPGeTwL1rnWv//ExE8QTKCj+Hg+H3Tv0kEISo4wzcoCgtg1FQS8VCQNyIRFv/7UsQIgAwYmVYZl4ABbRDrQzDwAMGWyBkihIvRFZOYQ6IBYCXx0eJqSIti8p6O4BxkqV7AxNsKZkzdQqVUrp893Gi33r0qxQ31596vumtZvfxYMWEWC4JizaIPEg0Ksd/CrBoxdb9CERlMYhA4DmGUYKNWhAIAg+zdgRf4FAbRWVHyPSPgWB+dCsLi3Mzo0FQyKNnj7xaE/QiCzvKa/gvXsKM4Q38V/733SkISnS4PlzQP8sJQUCwZDHqBrkClz4cQTCRzIRdtQAoe0GjMQ4lB//tSxAiAC3yNWBmHgAGUm2pnMSAATSi/wkoHMcmGoa8IQGellUTqdiMwhRkqmJRRQn1jzTaMQ9vg78kauNt7ZK9fZpjWa/NfWaLPEBMOlDgu6IAqBgH6uBAuKht3/QaWAgBB5x5hhhAAYGjqoAkUHeaYm1EMyn/AiRES9Tf4WOgbsZPgh8LmgCBLpie4N5AxSHtCU0lOvwy8M+N4QlIgtlfxmhyh3DknSC//kcakWKZeKJp//kyYGxkfLpiamX/hUGQRIh00ujE3MKUxpF4wgGP/+1LEBgML/GsIHdeACQUHng2XmCAwkDwxZBAwwDsRBUYRgSYTgcYFBCDASKArMEgJCoHFpxYEQCAAQoLsGKGcSseI9RsnAXE3lehKHMayol+Oytz9xfQ5n0k8WFeLCuhlJJaUspJLZvYCSciZj0HWQpiRiVNZWIUfw3S8sKoJArMCo6aChLcrAYkBnqdEUkLlkDNL20bPsq8g5XTt7G9+z/5Z/3UneGuWyFUAS4QMeNEX8YQkYEqohuq9EI8uMy8Jsj3HKmAUCYiEM58EQatYVf/7UsQTA83ooMYsPSNAAAA0gAAABCWyWxUAMBo0VAMAITJikUslgsKWaRInqkIpatVDkkSJFkpSuKFkaCoiBpdYKjAZLA1wVcWh33dmrf/4h5V+InowVfU8KAVIaHvVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'}; /* MP3s inlined as base64 at build time (about 6 KB): no requests, works offline */
+ const VOL={hover:.18,click:.45,back:.45};
+ let ctx=null,master=null,buffers={},loading=null,music=null,lastHover=0,lastEl=null;
+ let on=true;try{on=localStorage.getItem('tmSound')!=='off';}catch(_){}
+ if(new URLSearchParams(location.search).get('sound')==='off')on=false;
+ const getBytes=k=>{const bin=atob(FILES[k]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return Promise.resolve(u.buffer);};
+ const canHover=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
+ function ensure(){if(ctx)return ctx;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();master=ctx.createGain();master.gain.value=1;master.connect(ctx.destination);
+  loading=Promise.all(Object.entries(FILES).map(([k,u])=>getBytes(k).then(b=>ctx.decodeAudioData(b.slice(0))).then(buf=>{buffers[k]=buf;}).catch(()=>{})));return ctx;}
+ function play(name){if(!on||!ctx)return;if(ctx.state==='suspended')ctx.resume();const buf=buffers[name];if(!buf)return;const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buf;g.gain.value=VOL[name]||.4;s.connect(g);g.connect(master);s.start();}
+ /* Soundtrack: a slow, quiet pad made in the browser (no file, no licence question). Four chords, 8 s each, filtered and soft. */
+ const CHORDS=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,66]];
+ const hz=m=>440*Math.pow(2,(m-69)/12);
+ function startMusic(){if(!on||!ctx||music)return;const out=ctx.createGain();out.gain.value=0;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.Q.value=.4;lp.connect(out);out.connect(master);
+  const now=ctx.currentTime;out.gain.linearRampToValueAtTime(innerWidth<=760?.028:.035,now+4);
+  const voices=CHORDS[0].map(()=>{const o1=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o1.type='sine';o2.type='triangle';o2.detune.value=7;g.gain.value=.22;o1.connect(g);o2.connect(g);g.connect(lp);o1.start();o2.start();return {o1,o2};});
+  let i=0;const step=()=>{const t=ctx.currentTime;CHORDS[i%CHORDS.length].forEach((m,k)=>{voices[k].o1.frequency.setTargetAtTime(hz(m),t,1.2);voices[k].o2.frequency.setTargetAtTime(hz(m+12),t,1.2);});i++;};
+  step();const timer=setInterval(step,8000);music={out,voices,timer};}
+ function stopMusic(){if(!music||!ctx)return;const m=music;music=null;clearInterval(m.timer);const t=ctx.currentTime;m.out.gain.cancelScheduledValues(t);m.out.gain.setTargetAtTime(0,t,.4);setTimeout(()=>m.voices.forEach(v=>{try{v.o1.stop();v.o2.stop();}catch(_){}}),2000);}
+ function setOn(v,boot=false){on=v;try{localStorage.setItem('tmSound',v?'on':'off');}catch(_){}const b=document.getElementById('soundBtn');if(b){b.setAttribute('aria-pressed',String(v));b.querySelector('.snd-label').textContent=v?'Sound on':'Sound off';b.classList.toggle('is-off',!v);}
+  if(boot)return;
+  if(v){ensure();if(ctx.state==='suspended')ctx.resume();startMusic();}else stopMusic();}
+ /* First real interaction unlocks audio and starts the soundtrack. */
+ function unlock(){if(!on)return;ensure();if(ctx&&ctx.state==='suspended')ctx.resume();loading&&loading.then(()=>{});startMusic();}
+ document.addEventListener('pointerdown',unlock,{capture:true});document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')unlock();},{capture:true});
+ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b||b.id==='soundBtn')return;
+  const isBack=b.id==='backBtn'||b.dataset.action==='foot-back'||b.dataset.action==='back-to-plans';play(isBack?'back':'click');},true);
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||!canHover())return;const b=e.target.closest('.answer,.plan-button,.button-primary,.button-secondary,.foot-back,.top-back,.masty-toggle,.mode-btn,[data-action]');if(!b||b===lastEl||b.disabled)return;lastEl=b;const t=performance.now();if(t-lastHover<90)return;lastHover=t;play('hover');});
+ document.addEventListener('pointerout',e=>{if(lastEl&&!lastEl.contains(e.relatedTarget))lastEl=null;});
+ document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume();});
+ const btn=document.getElementById('soundBtn');if(btn){btn.addEventListener('click',()=>setOn(!on));}
+ setOn(on,true);
+ return {play,setOn,get on(){return on;},get playing(){return !!music;},get state(){return ctx?ctx.state:'none';}};
+})();
+window.__sound=sound;
 </script></body></html>

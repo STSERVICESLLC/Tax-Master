@@ -225,6 +225,20 @@ for (vp of VIEWPORTS) {
   await name(); await contact(); await pick('yes'); check(J, 'reduced motion: auto-advance still works', (await where()).q === 'activity');
 
   // J11 Option 03: left/right reactions
+  // J13 sound
+  await fresh(); J = 'J13 sound';
+  check(J, 'sound toggle visible in header, >= 44px', await page.$eval('#soundBtn', b => b.offsetParent !== null && b.getBoundingClientRect().height >= 44));
+  check(J, 'nothing plays before the first interaction', await page.evaluate(() => window.__sound.state === 'none' && !window.__sound.playing));
+  await start(); await page.waitForTimeout(300);
+  check(J, 'soundtrack starts after the first click', await page.evaluate(() => window.__sound.playing && window.__sound.state === 'running'));
+  await page.click('#soundBtn'); await page.waitForTimeout(100);
+  check(J, 'toggle mutes everything and says so', await page.evaluate(() => !window.__sound.on && !window.__sound.playing && document.getElementById('soundBtn').getAttribute('aria-pressed') === 'false'));
+  await page.reload(); await page.waitForTimeout(200);
+  check(J, 'mute is remembered', await page.evaluate(() => !window.__sound.on));
+  await page.evaluate(() => localStorage.removeItem('tmSound'));
+  check(J, 'no console errors or network requests', errors.length === 0, errors.join(' | '));
+  await noOverflow(J, 'header with sound toggle');
+
   // J12 bottom-left Back + right-only Masty (default)
   await fresh(); J = 'J12 bottom Back';
   await start(); await name(); await contact(); await pick('yes'); await page.waitForTimeout(700);

@@ -1,0 +1,9 @@
+UI sound effects in this folder
+
+hover-tick.mp3, select-001.mp3, back-002.mp3
+  Author: Kenney (https://kenney.nl). Licence: CC0 1.0 (public domain dedication).
+  Taken unchanged (byte-identical MP3 data, embedded in index.html as base64) from the soundcn collection (https://github.com/kapishdima/soundcn, MIT licence),
+  where each sound also ships as a base64 data URI.
+
+The background soundtrack is not a file: it is generated live in the browser with the Web Audio API
+(original, written for Tax Master).
