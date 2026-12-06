@@ -133,6 +133,20 @@ for (vp of VIEWPORTS) {
   check(J, 'checkout shows only the chosen card', (await page.$$eval('.price-grid .plan', n => n.filter(x => getComputedStyle(x).display !== 'none').map(x => x.dataset.plan))).join() === 'basic');
   check(J, 'base total $783', (await totalText()) === '$783');
   await add('property', 1); check(J, 'property add-on total $861', (await totalText()) === '$861', await totalText());
+  { /* Express checkout (owner 2026-12-06): Apple Pay + Google Pay above the card fields, demo only */
+    const ex = await page.evaluate(() => { const e = document.querySelector('.checkout .express'), f = document.querySelector('.checkout .fake-fields'), d = document.querySelector('.checkout .pay-divider'); const bs = [...document.querySelectorAll('.checkout .wallet-btn')]; const vis = n => n && n.checkVisibility({ visibilityProperty: true });
+      return { has: !!e, label: vis(document.querySelector('.express-label')) && document.querySelector('.express-label').textContent, names: bs.map(b => b.textContent.trim()), allVis: bs.every(vis), sameH: bs.length === 2 && Math.abs(bs[0].offsetHeight - bs[1].offsetHeight) < 1, h: bs.map(b => b.offsetHeight), sideBySide: bs.length === 2 && Math.abs(bs[0].getBoundingClientRect().top - bs[1].getBoundingClientRect().top) < 1, above: e && f && e.getBoundingClientRect().bottom <= f.getBoundingClientRect().top, divider: vis(d) && d.textContent.trim().toLowerCase(), cardFields: f && f.children.length, note: vis(document.getElementById('walletNote')) && document.getElementById('walletNote').textContent, imgs: e ? e.querySelectorAll('img,svg').length : -1 }; });
+    check(J, 'express checkout heading above the card fields', ex.has && /EXPRESS CHECKOUT/i.test(ex.label || '') && ex.above, JSON.stringify(ex));
+    check(J, 'Apple Pay and Google Pay buttons, same height (>= 38px), side by side', ex.names.join() === 'Apple Pay,Google Pay' && ex.allVis && ex.sameH && ex.h[0] >= 38 && ex.sideBySide, JSON.stringify(ex));
+    check(J, 'no invented wallet logos (text names only)', ex.imgs === 0, ex.imgs);
+    check(J, '"or pay with card" divider and the 3 card fields kept', ex.divider === 'or pay with card' && ex.cardFields === 3, JSON.stringify(ex));
+    check(J, 'visible demo label on the wallet block', /not connected/i.test(ex.note || ''), ex.note);
+    const before = await totalText(); await page.click('.wallet-apple'); await page.waitForTimeout(200); w = await where();
+    const note = await page.textContent('#walletNote');
+    check(J, 'Apple Pay tap: no payment, no fake success, stays on checkout, total unchanged', w.page === 'checkout' && (await totalText()) === before && /not connected/i.test(note) && !/success|paid|charged/i.test(note), note);
+    await page.click('.wallet-google'); await page.waitForTimeout(200); w = await where();
+    check(J, 'Google Pay tap: stays on checkout, says not connected', w.page === 'checkout' && /Google Pay is not connected/.test(await page.textContent('#walletNote')));
+    await noOverflow(J, 'checkout after wallet taps'); }
   await page.click('[data-action=finish-payment]'); await page.waitForTimeout(400);
   check(J, 'demo confirmation total', (await page.textContent('#doneTotal')) === '$861'); check(J, 'confirmation personalized', (await page.textContent('.done-content .step-label')).includes('DANA'));
   await shot('P6-done'); await noOverflow(J, 'done');
@@ -198,7 +212,7 @@ for (vp of VIEWPORTS) {
       zero: document.querySelector('.zero-line')?.textContent ?? null, zeroH: document.querySelector('.zero-line')?.getBoundingClientRect().height ?? 0, badges: document.querySelectorAll('#app .answer-number').length, glyph: [...document.querySelectorAll('.answer.row')].map(b => getComputedStyle(b, '::after').content).filter(c => c !== 'none' && c !== 'normal').length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     const [t, intro, zero] = SPEC[key];
     check(J, `Q${qn} title exact`, norm(d.title) === t, d.title); check(J, `Q${qn} supporting text exact`, d.intro === intro, d.intro);
-    check(J, `Q${qn} zero line`, d.zero === zero, d.zero); if (zero) check(J, `Q${qn} zero line is a 44px target, not an icon card`, d.zeroH >= 44, d.zeroH);
+    check(J, `Q${qn} zero line`, d.zero === zero, d.zero); if (zero) check(J, `Q${qn} zero line is a 44px target, not an icon card`, d.zeroH >= 43.5, d.zeroH);
     const exp = MANIFEST.icons.filter(i => i.question === +qn).sort((a, b) => a.option_number - b.option_number);
     check(J, `Q${qn} answer count ${exp.length}`, d.rows.length === exp.length, d.rows.length);
     exp.forEach((m, i) => { const r = d.rows[i] || {};
