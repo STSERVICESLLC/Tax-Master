@@ -1,8 +1,10 @@
-UI sound effects in this folder
+Sounds in the Tax Master onboarding
 
-hover-tick.mp3, select-001.mp3, back-002.mp3
-  Author: Kenney (https://kenney.nl). Licence: CC0 1.0 (public domain dedication).
-  Taken unchanged (byte-identical MP3 data, embedded in index.html as base64) from the soundcn collection (https://github.com/kapishdima/soundcn, MIT licence),
-  where each sound also ships as a base64 data URI.
+UI sound effects: the "Minimal" pack of UI SFX, version 0.4.0, by Yuki Capital
+  https://uisfx.com  ·  https://github.com/romainsimon/uisfx
+  Audio licence: CC0 1.0 Universal (public domain dedication); the project's code is MIT.
+  Files used, unchanged (embedded in index.html as base64): minimal/hover, press, select, forward, back,
+  toggle-on, toggle-off, progress-step, error, complete, purchase, reaction (.mp3).
 
-There is no background music.
+Background music: "Soft house", an original loop played live by the browser with the Web Audio API
+  (no audio file). Off by default; it only plays after the visitor turns Music on.

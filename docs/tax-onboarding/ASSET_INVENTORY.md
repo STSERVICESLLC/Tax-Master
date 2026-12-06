@@ -33,3 +33,7 @@ No logo was drawn, pasted or edited on Masty. The chest mark is exactly what the
 - `assets/brand/tax-master-lockup-white.svg`: `02_Logos/SVG/lockup-white.svg` from the brand kit, byte-identical (the same art the dark reference embedded as a data URI). Shown at 145–166px wide.
 - `assets/brand/favicon.svg`: `03_Icons/favicon.svg`, byte-identical.
 - Fonts: Fontsource 5.3.0 variable Latin WOFF2 for Funnel Display, Geist and Geist Mono, with their OFL licences.
+
+## Sounds
+- UI effects: twelve MP3s from the UI SFX "Minimal" pack, v0.4.0 (github.com/romainsimon/uisfx, CC0 1.0 audio): hover, press, select, forward, back, toggle-on, toggle-off, progress-step, error, complete, purchase, reaction. Unchanged, embedded in `index.html` as base64 (about 44 KB). Licence note: `assets/sounds/LICENSE-sounds.txt`.
+- Music: no file. "Soft house" is generated live in the browser (Web Audio) and is off until the visitor turns Music on.

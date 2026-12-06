@@ -80,15 +80,30 @@ Safety rules: the dock is measured before it appears; if it would touch any butt
 
 Each pose is served as one WebP sized for the screen (384, 768 or 1024 px wide, chosen from Masty's drawn width times pixel density), with the PNG as a fallback. On the welcome screen the intro pose loads first at high priority; after every step the poses for the next three questions (and the packages / confirmation poses near the end) are fetched in idle time and decoded in memory. Masty only appears once his image is decoded (waits at most 0.9 s). Simulated slow 4G (1.6 Mbps, 150 ms): before, his image was still loading when he appeared 8 of 9 times (0.6–1.4 s late); after, 9 of 9 were ready. Phone download for a full run: 961 KB before, 306 KB after.
 
-## Sound (5 December)
+## Sound (6 December): UI SFX "Minimal" pack + optional music
 
-| Event | Sound | Source / licence |
+Chosen by the owner from a side-by-side listening page (9 UI SFX packs, 11 interactions, following the owner's sound brief).
+
+| Event | Sound (UI SFX minimal/) | Level |
 |---|---|---|
-| Hover (mouse only, not on touch screens; at most every 90 ms) | hover-tick, volume 0.18 | Kenney, CC0, via soundcn |
-| Click on any button or answer | select-001, volume 0.45 | Kenney, CC0, via soundcn |
-| Back (header Back, bottom Back, Compare/Change package) | back-002, volume 0.45 | Kenney, CC0, via soundcn |
-| Background music | none for now (the first generated pad was removed at the owner's request; they will pick a track) | — |
+| Hover (mouse only, not on touch screens; at most every 90 ms) | hover | 0.55 |
+| Any other button | press | 0.85 |
+| Answer, package or mode chosen | select | 1.0 |
+| Start, Continue, Skip, a valid form | forward | 0.9 |
+| Back (header Back, bottom Back, Compare/Change package) | back | 0.9 |
+| Show/Hide Masty, Sound and Music switches | toggle-on / toggle-off | 0.85 |
+| Last question answered (questions complete) | progress-step | 1.0 |
+| Form with errors | error | 0.9 |
+| Request custom quote | complete | 1.0 |
+| Confirm payment (preview) | purchase | 1.0 |
+| Masty appears | reaction | 0.8 |
 
-Nothing plays until the first click or key press (browser autoplay rules). A "Sound on / Sound off" toggle sits in the header (icon only on phones); the choice is remembered on this device, and `?sound=off` starts muted. Audio pauses when the tab is hidden. The three MP3s (about 4 KB) are embedded in `index.html`, so there are no extra requests and it works offline; licence notes are in `assets/sounds/LICENSE-sounds.txt`.
+Sounds never stack: follow-on cues (step chime, Masty's pop) wait for the sound before them, and Masty's pop is skipped rather than layered when something else is still playing. An answer that auto-advances plays only its select sound.
 
-Safety check of soundcn (github.com/kapishdima/soundcn): code is MIT; 703 sounds are CC0 (Kenney), 110 are Blizzard / World of Warcraft (all rights reserved) and were avoided. Nothing was installed (no npm, no shadcn CLI, no scripts run). The three chosen sound files contain only a base64 MP3 and metadata; the repo's player code makes no network calls and uses no eval, cookies or storage. We use our own ~40-line player instead of the repo's React hook. soundcn has no CC0 music longer than 2 s, so a background track will need another source.
+Source: UI SFX v0.4.0 by Yuki Capital (github.com/romainsimon/uisfx). Audio CC0 1.0, code MIT. Only the twelve MP3 files are used, unchanged and embedded in `index.html` (about 44 KB, base64); each was checked to be a plain MP3 stream with no tags beyond the encoder name. Nothing from the package was installed or run; the player is our own.
+
+Music: "Soft house" (112 bpm), an original loop played live with Web Audio, no audio file. Off by default. A separate "Music on / Music off" switch sits beside "Sound on / Sound off" in the header (icons only on phones, both 44 px); each choice is remembered on this device. Music plays at the owner's chosen 22% level through a gentle compressor and fades in and out. `?sound=off` and `?music=off` force them off. Audio pauses when the tab is hidden. Nothing plays before the first click or key press (browser autoplay rules).
+
+Phone header: to fit both switches beside the logo, the step caption is shown only on question pages at 371 to 430 px wide, and hidden below 371 px (the progress bar still shows progress).
+
+Earlier (5 December): Kenney CC0 sounds from soundcn (hover-tick, select-001, back-002), replaced by the above at the owner's request. soundcn's 110 Blizzard / World of Warcraft sounds (all rights reserved) were never used.
