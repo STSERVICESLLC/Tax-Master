@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="It's been a busy year — 8 to 15">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<rect x="9" y="25" width="10" height="17" rx="2" fill="#BBA8FF"/>
+<rect x="21" y="17" width="10" height="25" rx="2" fill="#D7C8FF"/>
+<rect x="33" y="9" width="10" height="33" rx="2" fill="#F7F5FF"/>
+<path d="M9 30.8 L23 33.5 L42 15.5" fill="none" stroke="#6B4DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35 16 L42 15.5 L41.5 22.5" fill="none" stroke="#6B4DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

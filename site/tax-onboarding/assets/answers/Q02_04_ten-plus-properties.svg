@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="I'm the mayor — 10 or more!">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<path d="M12 15L19 19L26 10L33 19L40 15L37 29H15Z" fill="#F7F5FF" stroke="#D3BFFF" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="26" cy="17" r="2.2" fill="#6B4DFF"/>
+<path d="M9 39V32L16 26L23 32V43H9Z" fill="#B9A7FF"/>
+<path d="M29 32L36 26L43 32V43H29Z" fill="#CDBBFF"/>
+<rect x="15" y="35" width="4" height="8" fill="#6B4DFF"/>
+<rect x="35" y="35" width="4" height="8" fill="#6B4DFF"/>
+</svg>

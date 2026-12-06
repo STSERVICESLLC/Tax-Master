@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="I have 1 LLC">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<rect x="13" y="8" width="26" height="36" rx="4" fill="#E3DCFF"/>
+<path d="M19 17H33M19 23H33M19 29H28" fill="none" stroke="#A28CE5" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="33" cy="36" r="7" fill="#6B4DFF"/>
+<path d="M30 36L32 38L36 33" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

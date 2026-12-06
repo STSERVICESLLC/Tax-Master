@@ -1,0 +1,457 @@
+{
+  "brand": "Tax Master",
+  "version": "2026-12-06-reviewed-q1-q7",
+  "icon_count": 27,
+  "design": "Approved Royal Violet on-screen pictograms reproduced as standalone SVG assets",
+  "palette": {
+    "royal_violet": "#6B4DFF",
+    "lavender_tint": "#E3DCFF",
+    "soft_cream": "#F7F5FF",
+    "ink": "#191725",
+    "icon_tile": "#59439E"
+  },
+  "important": "The assets here are answer pictograms, not the official Tax Master logo or Masty character.",
+  "questions": {
+    "1": "How would you describe your real estate approach?",
+    "2": "How many properties do you own?",
+    "3": "How many LLCs are you involved in?",
+    "4": "How many deals did you complete this tax year?",
+    "5": "Are you investing alone or with partners?",
+    "6": "What happened in your real estate business this year?",
+    "7": "Do you have an SSN or ITIN?"
+  },
+  "icons": [
+    {
+      "id": "q01_01_rental-properties",
+      "question": 1,
+      "option_number": 1,
+      "label": "I buy and hold rental properties",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q01/Q01_01_rental-properties.svg",
+        "png_128": "assets/Q01/Q01_01_rental-properties_128.png",
+        "webp_128": "assets/Q01/Q01_01_rental-properties_128.webp",
+        "png_256": "assets/Q01/Q01_01_rental-properties_256.png",
+        "webp_256": "assets/Q01/Q01_01_rental-properties_256.webp",
+        "png_512": "assets/Q01/Q01_01_rental-properties_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q01_02_flip-houses",
+      "question": 1,
+      "option_number": 2,
+      "label": "I flip houses",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q01/Q01_02_flip-houses.svg",
+        "png_128": "assets/Q01/Q01_02_flip-houses_128.png",
+        "webp_128": "assets/Q01/Q01_02_flip-houses_128.webp",
+        "png_256": "assets/Q01/Q01_02_flip-houses_256.png",
+        "webp_256": "assets/Q01/Q01_02_flip-houses_256.webp",
+        "png_512": "assets/Q01/Q01_02_flip-houses_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q01_03_wholesale-properties",
+      "question": 1,
+      "option_number": 3,
+      "label": "I wholesale properties",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q01/Q01_03_wholesale-properties.svg",
+        "png_128": "assets/Q01/Q01_03_wholesale-properties_128.png",
+        "webp_128": "assets/Q01/Q01_03_wholesale-properties_128.webp",
+        "png_256": "assets/Q01/Q01_03_wholesale-properties_256.png",
+        "webp_256": "assets/Q01/Q01_03_wholesale-properties_256.webp",
+        "png_512": "assets/Q01/Q01_03_wholesale-properties_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q01_04_mixed-investing",
+      "question": 1,
+      "option_number": 4,
+      "label": "I do a bit of everything",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q01/Q01_04_mixed-investing.svg",
+        "png_128": "assets/Q01/Q01_04_mixed-investing_128.png",
+        "webp_128": "assets/Q01/Q01_04_mixed-investing_128.webp",
+        "png_256": "assets/Q01/Q01_04_mixed-investing_256.png",
+        "webp_256": "assets/Q01/Q01_04_mixed-investing_256.webp",
+        "png_512": "assets/Q01/Q01_04_mixed-investing_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q02_01_one-or-two-properties",
+      "question": 2,
+      "option_number": 1,
+      "label": "Just getting started — 1 or 2 properties",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q02/Q02_01_one-or-two-properties.svg",
+        "png_128": "assets/Q02/Q02_01_one-or-two-properties_128.png",
+        "webp_128": "assets/Q02/Q02_01_one-or-two-properties_128.webp",
+        "png_256": "assets/Q02/Q02_01_one-or-two-properties_256.png",
+        "webp_256": "assets/Q02/Q02_01_one-or-two-properties_256.webp",
+        "png_512": "assets/Q02/Q02_01_one-or-two-properties_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q02_02_three-to-five-properties",
+      "question": 2,
+      "option_number": 2,
+      "label": "Things are growing — 3 to 5 properties",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q02/Q02_02_three-to-five-properties.svg",
+        "png_128": "assets/Q02/Q02_02_three-to-five-properties_128.png",
+        "webp_128": "assets/Q02/Q02_02_three-to-five-properties_128.webp",
+        "png_256": "assets/Q02/Q02_02_three-to-five-properties_256.png",
+        "webp_256": "assets/Q02/Q02_02_three-to-five-properties_256.webp",
+        "png_512": "assets/Q02/Q02_02_three-to-five-properties_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q02_03_six-to-nine-properties",
+      "question": 2,
+      "option_number": 3,
+      "label": "I've built up 6 to 9 properties",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q02/Q02_03_six-to-nine-properties.svg",
+        "png_128": "assets/Q02/Q02_03_six-to-nine-properties_128.png",
+        "webp_128": "assets/Q02/Q02_03_six-to-nine-properties_128.webp",
+        "png_256": "assets/Q02/Q02_03_six-to-nine-properties_256.png",
+        "webp_256": "assets/Q02/Q02_03_six-to-nine-properties_256.webp",
+        "png_512": "assets/Q02/Q02_03_six-to-nine-properties_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q02_04_ten-plus-properties",
+      "question": 2,
+      "option_number": 4,
+      "label": "I'm the mayor — 10 or more!",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q02/Q02_04_ten-plus-properties.svg",
+        "png_128": "assets/Q02/Q02_04_ten-plus-properties_128.png",
+        "webp_128": "assets/Q02/Q02_04_ten-plus-properties_128.webp",
+        "png_256": "assets/Q02/Q02_04_ten-plus-properties_256.png",
+        "webp_256": "assets/Q02/Q02_04_ten-plus-properties_256.webp",
+        "png_512": "assets/Q02/Q02_04_ten-plus-properties_512.png"
+      },
+      "notes": "Zero choice is a separate pressable text line, no fifth icon."
+    },
+    {
+      "id": "q03_01_one-llc",
+      "question": 3,
+      "option_number": 1,
+      "label": "I have 1 LLC",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q03/Q03_01_one-llc.svg",
+        "png_128": "assets/Q03/Q03_01_one-llc_128.png",
+        "webp_128": "assets/Q03/Q03_01_one-llc_128.webp",
+        "png_256": "assets/Q03/Q03_01_one-llc_256.png",
+        "webp_256": "assets/Q03/Q03_01_one-llc_256.webp",
+        "png_512": "assets/Q03/Q03_01_one-llc_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q03_02_two-or-three-llcs",
+      "question": 3,
+      "option_number": 2,
+      "label": "I have 2 or 3 LLCs",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q03/Q03_02_two-or-three-llcs.svg",
+        "png_128": "assets/Q03/Q03_02_two-or-three-llcs_128.png",
+        "webp_128": "assets/Q03/Q03_02_two-or-three-llcs_128.webp",
+        "png_256": "assets/Q03/Q03_02_two-or-three-llcs_256.png",
+        "webp_256": "assets/Q03/Q03_02_two-or-three-llcs_256.webp",
+        "png_512": "assets/Q03/Q03_02_two-or-three-llcs_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q03_03_four-or-five-llcs",
+      "question": 3,
+      "option_number": 3,
+      "label": "I have 4 or 5 LLCs",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q03/Q03_03_four-or-five-llcs.svg",
+        "png_128": "assets/Q03/Q03_03_four-or-five-llcs_128.png",
+        "webp_128": "assets/Q03/Q03_03_four-or-five-llcs_128.webp",
+        "png_256": "assets/Q03/Q03_03_four-or-five-llcs_256.png",
+        "webp_256": "assets/Q03/Q03_03_four-or-five-llcs_256.webp",
+        "png_512": "assets/Q03/Q03_03_four-or-five-llcs_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q03_04_more-than-five-llcs",
+      "question": 3,
+      "option_number": 4,
+      "label": "I have more than 5 LLCs",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q03/Q03_04_more-than-five-llcs.svg",
+        "png_128": "assets/Q03/Q03_04_more-than-five-llcs_128.png",
+        "webp_128": "assets/Q03/Q03_04_more-than-five-llcs_128.webp",
+        "png_256": "assets/Q03/Q03_04_more-than-five-llcs_256.png",
+        "webp_256": "assets/Q03/Q03_04_more-than-five-llcs_256.webp",
+        "png_512": "assets/Q03/Q03_04_more-than-five-llcs_512.png"
+      },
+      "notes": "Zero choice is a separate pressable text line, no fifth icon."
+    },
+    {
+      "id": "q04_01_one-to-three-deals",
+      "question": 4,
+      "option_number": 1,
+      "label": "Just a few — 1 to 3 deals",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q04/Q04_01_one-to-three-deals.svg",
+        "png_128": "assets/Q04/Q04_01_one-to-three-deals_128.png",
+        "webp_128": "assets/Q04/Q04_01_one-to-three-deals_128.webp",
+        "png_256": "assets/Q04/Q04_01_one-to-three-deals_256.png",
+        "webp_256": "assets/Q04/Q04_01_one-to-three-deals_256.webp",
+        "png_512": "assets/Q04/Q04_01_one-to-three-deals_512.png"
+      },
+      "notes": "White right-pointing > arrow was explicitly removed."
+    },
+    {
+      "id": "q04_02_four-to-seven-deals",
+      "question": 4,
+      "option_number": 2,
+      "label": "I closed 4 to 7 deals",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q04/Q04_02_four-to-seven-deals.svg",
+        "png_128": "assets/Q04/Q04_02_four-to-seven-deals_128.png",
+        "webp_128": "assets/Q04/Q04_02_four-to-seven-deals_128.webp",
+        "png_256": "assets/Q04/Q04_02_four-to-seven-deals_256.png",
+        "webp_256": "assets/Q04/Q04_02_four-to-seven-deals_256.webp",
+        "png_512": "assets/Q04/Q04_02_four-to-seven-deals_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q04_03_eight-to-fifteen-deals",
+      "question": 4,
+      "option_number": 3,
+      "label": "It's been a busy year — 8 to 15",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q04/Q04_03_eight-to-fifteen-deals.svg",
+        "png_128": "assets/Q04/Q04_03_eight-to-fifteen-deals_128.png",
+        "webp_128": "assets/Q04/Q04_03_eight-to-fifteen-deals_128.webp",
+        "png_256": "assets/Q04/Q04_03_eight-to-fifteen-deals_256.png",
+        "webp_256": "assets/Q04/Q04_03_eight-to-fifteen-deals_256.webp",
+        "png_512": "assets/Q04/Q04_03_eight-to-fifteen-deals_512.png"
+      },
+      "notes": "Final approved growth arrow: 33% to 25% to 78% height (bottom-referenced); solid violet without white outline."
+    },
+    {
+      "id": "q04_04_sixteen-plus-deals",
+      "question": 4,
+      "option_number": 4,
+      "label": "More than 15 deals!",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q04/Q04_04_sixteen-plus-deals.svg",
+        "png_128": "assets/Q04/Q04_04_sixteen-plus-deals_128.png",
+        "webp_128": "assets/Q04/Q04_04_sixteen-plus-deals_128.webp",
+        "png_256": "assets/Q04/Q04_04_sixteen-plus-deals_256.png",
+        "webp_256": "assets/Q04/Q04_04_sixteen-plus-deals_256.webp",
+        "png_512": "assets/Q04/Q04_04_sixteen-plus-deals_512.png"
+      },
+      "notes": "The intended numeric range is 16+, preventing overlap with 8–15; question is conditional for flips/wholesaling only."
+    },
+    {
+      "id": "q05_01_solo",
+      "question": 5,
+      "option_number": 1,
+      "label": "Just me — I'm going solo",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q05/Q05_01_solo.svg",
+        "png_128": "assets/Q05/Q05_01_solo_128.png",
+        "webp_128": "assets/Q05/Q05_01_solo_128.webp",
+        "png_256": "assets/Q05/Q05_01_solo_256.png",
+        "webp_256": "assets/Q05/Q05_01_solo_256.webp",
+        "png_512": "assets/Q05/Q05_01_solo_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q05_02_one-partner",
+      "question": 5,
+      "option_number": 2,
+      "label": "I have 1 partner",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q05/Q05_02_one-partner.svg",
+        "png_128": "assets/Q05/Q05_02_one-partner_128.png",
+        "webp_128": "assets/Q05/Q05_02_one-partner_128.webp",
+        "png_256": "assets/Q05/Q05_02_one-partner_256.png",
+        "webp_256": "assets/Q05/Q05_02_one-partner_256.webp",
+        "png_512": "assets/Q05/Q05_02_one-partner_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q05_03_two-plus-partners",
+      "question": 5,
+      "option_number": 3,
+      "label": "We're a team — 2 or more partners",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q05/Q05_03_two-plus-partners.svg",
+        "png_128": "assets/Q05/Q05_03_two-plus-partners_128.png",
+        "webp_128": "assets/Q05/Q05_03_two-plus-partners_128.webp",
+        "png_256": "assets/Q05/Q05_03_two-plus-partners_256.png",
+        "webp_256": "assets/Q05/Q05_03_two-plus-partners_256.webp",
+        "png_512": "assets/Q05/Q05_03_two-plus-partners_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q06_01_rental-income",
+      "question": 6,
+      "option_number": 1,
+      "label": "I collected rental income",
+      "selection_type": "multi",
+      "assets": {
+        "svg": "assets/Q06/Q06_01_rental-income.svg",
+        "png_128": "assets/Q06/Q06_01_rental-income_128.png",
+        "webp_128": "assets/Q06/Q06_01_rental-income_128.webp",
+        "png_256": "assets/Q06/Q06_01_rental-income_256.png",
+        "webp_256": "assets/Q06/Q06_01_rental-income_256.webp",
+        "png_512": "assets/Q06/Q06_01_rental-income_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q06_02_bought-property",
+      "question": 6,
+      "option_number": 2,
+      "label": "I bought a property",
+      "selection_type": "multi",
+      "assets": {
+        "svg": "assets/Q06/Q06_02_bought-property.svg",
+        "png_128": "assets/Q06/Q06_02_bought-property_128.png",
+        "webp_128": "assets/Q06/Q06_02_bought-property_128.webp",
+        "png_256": "assets/Q06/Q06_02_bought-property_256.png",
+        "webp_256": "assets/Q06/Q06_02_bought-property_256.webp",
+        "png_512": "assets/Q06/Q06_02_bought-property_512.png"
+      },
+      "notes": "Approved plus (+) sign for property purchase."
+    },
+    {
+      "id": "q06_03_sold-property",
+      "question": 6,
+      "option_number": 3,
+      "label": "I sold a property",
+      "selection_type": "multi",
+      "assets": {
+        "svg": "assets/Q06/Q06_03_sold-property.svg",
+        "png_128": "assets/Q06/Q06_03_sold-property_128.png",
+        "webp_128": "assets/Q06/Q06_03_sold-property_128.webp",
+        "png_256": "assets/Q06/Q06_03_sold-property_256.png",
+        "webp_256": "assets/Q06/Q06_03_sold-property_256.webp",
+        "png_512": "assets/Q06/Q06_03_sold-property_512.png"
+      },
+      "notes": "Approved minus (-) sign for property sale."
+    },
+    {
+      "id": "q06_04_business-expenses",
+      "question": 6,
+      "option_number": 4,
+      "label": "I had business expenses",
+      "selection_type": "multi",
+      "assets": {
+        "svg": "assets/Q06/Q06_04_business-expenses.svg",
+        "png_128": "assets/Q06/Q06_04_business-expenses_128.png",
+        "webp_128": "assets/Q06/Q06_04_business-expenses_128.webp",
+        "png_256": "assets/Q06/Q06_04_business-expenses_256.png",
+        "webp_256": "assets/Q06/Q06_04_business-expenses_256.webp",
+        "png_512": "assets/Q06/Q06_04_business-expenses_512.png"
+      },
+      "notes": "The separate no-activity text line is mutually exclusive with all four choices."
+    },
+    {
+      "id": "q07_01_has-ssn",
+      "question": 7,
+      "option_number": 1,
+      "label": "I have a Social Security number (SSN)",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q07/Q07_01_has-ssn.svg",
+        "png_128": "assets/Q07/Q07_01_has-ssn_128.png",
+        "webp_128": "assets/Q07/Q07_01_has-ssn_128.webp",
+        "png_256": "assets/Q07/Q07_01_has-ssn_256.png",
+        "webp_256": "assets/Q07/Q07_01_has-ssn_256.webp",
+        "png_512": "assets/Q07/Q07_01_has-ssn_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q07_02_has-itin",
+      "question": 7,
+      "option_number": 2,
+      "label": "I've got an ITIN",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q07/Q07_02_has-itin.svg",
+        "png_128": "assets/Q07/Q07_02_has-itin_128.png",
+        "webp_128": "assets/Q07/Q07_02_has-itin_128.webp",
+        "png_256": "assets/Q07/Q07_02_has-itin_256.png",
+        "webp_256": "assets/Q07/Q07_02_has-itin_256.webp",
+        "png_512": "assets/Q07/Q07_02_has-itin_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q07_03_neither-ssn-nor-itin",
+      "question": 7,
+      "option_number": 3,
+      "label": "I don't have either one",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q07/Q07_03_neither-ssn-nor-itin.svg",
+        "png_128": "assets/Q07/Q07_03_neither-ssn-nor-itin_128.png",
+        "webp_128": "assets/Q07/Q07_03_neither-ssn-nor-itin_128.webp",
+        "png_256": "assets/Q07/Q07_03_neither-ssn-nor-itin_256.png",
+        "webp_256": "assets/Q07/Q07_03_neither-ssn-nor-itin_256.webp",
+        "png_512": "assets/Q07/Q07_03_neither-ssn-nor-itin_512.png"
+      },
+      "notes": null
+    },
+    {
+      "id": "q07_04_tax-id-unknown",
+      "question": 7,
+      "option_number": 4,
+      "label": "I'm not really sure",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q07/Q07_04_tax-id-unknown.svg",
+        "png_128": "assets/Q07/Q07_04_tax-id-unknown_128.png",
+        "webp_128": "assets/Q07/Q07_04_tax-id-unknown_128.webp",
+        "png_256": "assets/Q07/Q07_04_tax-id-unknown_256.png",
+        "webp_256": "assets/Q07/Q07_04_tax-id-unknown_256.webp",
+        "png_512": "assets/Q07/Q07_04_tax-id-unknown_512.png"
+      },
+      "notes": null
+    }
+  ]
+}

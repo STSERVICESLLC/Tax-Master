@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="Just a few — 1 to 3 deals">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<rect x="10" y="9" width="27" height="33" rx="3" fill="#E3DCFF"/>
+<path d="M16 18H30M16 24H28" stroke="#9780D6" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M16 33L20 37L28 29" fill="none" stroke="#6B4DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

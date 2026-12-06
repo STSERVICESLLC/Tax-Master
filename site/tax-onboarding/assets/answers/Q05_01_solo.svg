@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="Just me — I'm going solo">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<circle cx="26" cy="17" r="8" fill="#F7F5FF"/>
+<path d="M11 43C11 30 17 27 26 27C35 27 41 30 41 43" fill="#C6B4FF"/>
+<path d="M18 36L26 43L34 36" fill="none" stroke="#6B4DFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="I buy and hold rental properties">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<path d="M8 25L26 10L44 25" fill="none" stroke="#F7F5FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 24V41H38V24" fill="#C9B8FF"/>
+<rect x="22" y="30" width="8" height="11" rx="1.5" fill="#6B4DFF"/>
+<rect x="16" y="28" width="5" height="6" rx="1" fill="#FFFFFF"/>
+<circle cx="39" cy="38" r="10" fill="#F7F5FF" stroke="#59439E" stroke-width="2"/>
+<path d="M39 33V43M42 35H37.5A2 2 0 0037.5 39H40A2 2 0 0140 42H36" fill="none" stroke="#6B4DFF" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

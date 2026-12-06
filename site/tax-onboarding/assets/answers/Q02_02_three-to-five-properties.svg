@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="Things are growing — 3 to 5 properties">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<path d="M4 27L15 18L26 27M26 24L37 14L48 24" fill="none" stroke="#F7F5FF" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M7 26V39H23V26" fill="#E3DCFF"/>
+<path d="M29 23V39H45V23" fill="#B5A0FF"/>
+<rect x="12" y="31" width="6" height="8" fill="#6B4DFF"/>
+<rect x="35" y="29" width="6" height="10" fill="#6B4DFF"/>
+<path d="M9 44H43" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

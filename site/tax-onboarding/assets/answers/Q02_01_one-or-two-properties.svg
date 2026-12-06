@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="Just getting started — 1 or 2 properties">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<path d="M9 26L26 11L43 26" fill="none" stroke="#F7F5FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 24V41H38V24" fill="#CBB9FF"/>
+<rect x="22" y="30" width="9" height="11" rx="1" fill="#6B4DFF"/>
+<rect x="16" y="28" width="5" height="6" rx="1" fill="#F7F5FF"/>
+<path d="M36 10V16M33 13H39" stroke="#E3DCFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

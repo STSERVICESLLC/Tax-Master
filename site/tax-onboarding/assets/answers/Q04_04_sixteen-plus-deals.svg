@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="More than 15 deals!">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<path d="M26 6L30 17L42 18L33 25L36 37L26 30L16 37L19 25L10 18L22 17Z" fill="#F7F5FF" stroke="#BBA8FF" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="26" cy="22" r="7" fill="#6B4DFF"/>
+<path d="M23 22H29M26 19V25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+<path d="M12 40H40" stroke="#BBA8FF" stroke-width="3" stroke-linecap="round"/>
+</svg>

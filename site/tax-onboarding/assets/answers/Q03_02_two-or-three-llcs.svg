@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="I have 2 or 3 LLCs">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<rect x="7" y="13" width="24" height="30" rx="3" fill="#B7A3FF" transform="rotate(-10 19 28)"/>
+<rect x="22" y="8" width="23" height="31" rx="3" fill="#E3DCFF" transform="rotate(8 33 23)"/>
+<path d="M27 17H38M27 22H38M27 27H34" stroke="#6B4DFF" stroke-width="2" stroke-linecap="round"/>
+<path d="M12 23H20M12 28H18" stroke="#F7F5FF" stroke-width="2" stroke-linecap="round"/>
+</svg>

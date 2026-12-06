@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="I have 1 partner">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<circle cx="18" cy="17" r="7" fill="#F7F5FF"/>
+<circle cx="35" cy="17" r="7" fill="#C7B3FF"/>
+<path d="M5 42C5 29 11 27 18 27S31 29 31 42" fill="#E3DCFF"/>
+<path d="M23 42C23 29 29 27 35 27S47 29 47 42" fill="#A994F8"/>
+<path d="M22 34L26 37L30 34" fill="none" stroke="#6B4DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

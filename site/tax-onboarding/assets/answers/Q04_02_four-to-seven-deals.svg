@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="I closed 4 to 7 deals">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<rect x="9" y="10" width="16" height="15" rx="3" fill="#E3DCFF"/>
+<path d="M13 18 l3 3 l5 -6" stroke="#6B4DFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="27" y="10" width="16" height="15" rx="3" fill="#BBA8FF"/>
+<path d="M31 18 l3 3 l5 -6" stroke="#6B4DFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="9" y="27" width="16" height="15" rx="3" fill="#E3DCFF"/>
+<path d="M13 35 l3 3 l5 -6" stroke="#6B4DFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="27" y="27" width="16" height="15" rx="3" fill="#BBA8FF"/>
+<path d="M31 35 l3 3 l5 -6" stroke="#6B4DFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

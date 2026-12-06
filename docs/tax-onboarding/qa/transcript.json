@@ -1,98 +1,28 @@
 [
  {
   "vp": "1440",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "1440",
   "q": "activity",
   "a": "rentals"
  },
  {
   "vp": "1440",
   "q": "properties",
-  "a": "1–2"
+  "a": "1-2"
  },
  {
   "vp": "1440",
   "q": "llcs",
-  "a": "1–2"
+  "a": "1"
  },
  {
   "vp": "1440",
-  "q": "ownership",
+  "q": "partners",
   "a": "solo"
- },
- {
-  "vp": "1440",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "ready"
  },
  {
   "vp": "1440",
   "q": "taxId",
   "a": "ssn"
- },
- {
-  "vp": "1440",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "1440",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "1440",
-  "q": "properties",
-  "a": "6–9"
- },
- {
-  "vp": "1440",
-  "q": "llcs",
-  "a": "3–5"
- },
- {
-  "vp": "1440",
-  "q": "ownership",
-  "a": "partners"
- },
- {
-  "vp": "1440",
-  "q": "year",
-  "a": "income+buy"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "mostly"
- },
- {
-  "vp": "1440",
-  "q": "taxId",
-  "a": "itin"
- },
- {
-  "vp": "1440",
-  "q": "returns",
-  "a": "2"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
  },
  {
   "vp": "1440",
@@ -102,27 +32,67 @@
  {
   "vp": "1440",
   "q": "properties",
-  "a": "skip"
- },
- {
-  "vp": "1440",
-  "q": "deals",
-  "a": "3–5"
+  "a": "zero"
  },
  {
   "vp": "1440",
   "q": "llcs",
-  "a": "skip"
+  "a": "zero"
+ },
+ {
+  "vp": "1440",
+  "q": "deals",
+  "a": "zero"
+ },
+ {
+  "vp": "1440",
+  "q": "deals",
+  "a": "8-15"
+ },
+ {
+  "vp": "1440",
+  "q": "partners",
+  "a": "team"
+ },
+ {
+  "vp": "1440",
+  "q": "taxId",
+  "a": "itin"
  },
  {
   "vp": "1440",
   "q": "activity",
-  "a": "wholesale"
+  "a": "flips"
  },
  {
   "vp": "1440",
-  "q": "history",
-  "a": "yes"
+  "q": "properties",
+  "a": "zero"
+ },
+ {
+  "vp": "1440",
+  "q": "llcs",
+  "a": "zero"
+ },
+ {
+  "vp": "1440",
+  "q": "deals",
+  "a": "16+"
+ },
+ {
+  "vp": "1440",
+  "q": "partners",
+  "a": "one"
+ },
+ {
+  "vp": "1440",
+  "q": "year",
+  "a": "buy"
+ },
+ {
+  "vp": "1440",
+  "q": "taxId",
+  "a": "neither"
  },
  {
   "vp": "1440",
@@ -137,17 +107,22 @@
  {
   "vp": "1440",
   "q": "properties",
-  "a": "3–5"
+  "a": "3-5"
+ },
+ {
+  "vp": "1440",
+  "q": "llcs",
+  "a": "2-3"
  },
  {
   "vp": "1440",
   "q": "deals",
-  "a": "1–2"
+  "a": "4-7"
  },
  {
   "vp": "1440",
-  "q": "history",
-  "a": "no"
+  "q": "activity",
+  "a": "wholesale"
  },
  {
   "vp": "1440",
@@ -157,37 +132,42 @@
  {
   "vp": "1440",
   "q": "properties",
-  "a": "skip"
+  "a": "10+"
  },
  {
   "vp": "1440",
   "q": "llcs",
-  "a": "skip"
+  "a": "6+"
+ },
+ {
+  "vp": "1440",
+  "q": "partners",
+  "a": "team"
+ },
+ {
+  "vp": "1440",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "1440",
+  "q": "properties",
+  "a": "1-2"
+ },
+ {
+  "vp": "1440",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "1440",
+  "q": "partners",
+  "a": "solo"
  },
  {
   "vp": "1440",
   "q": "year",
-  "a": "skip"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "notstarted"
- },
- {
-  "vp": "1440",
-  "q": "taxId",
-  "a": "neither"
- },
- {
-  "vp": "1440",
-  "q": "returns",
-  "a": "unsure"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
+  "a": "income"
  },
  {
   "vp": "1440",
@@ -197,387 +177,102 @@
  {
   "vp": "1440",
   "q": "properties",
-  "a": "3–5"
+  "a": "1-2"
  },
  {
   "vp": "1440",
   "q": "llcs",
-  "a": "1–2"
+  "a": "1"
  },
  {
   "vp": "1440",
-  "q": "ownership",
-  "a": "company"
+  "q": "partners",
+  "a": "solo"
  },
  {
   "vp": "1440",
-  "q": "llcs",
-  "a": "skip"
+  "q": "year",
+  "a": "income"
  },
  {
   "vp": "1440",
   "q": "activity",
-  "a": "flips"
+  "a": "rentals"
  },
  {
   "vp": "1440",
   "q": "properties",
-  "a": "3–5"
+  "a": "1-2"
  },
  {
   "vp": "1440",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "1440",
+  "q": "partners",
+  "a": "solo"
+ },
+ {
+  "vp": "1440",
+  "q": "year",
+  "a": "income"
+ },
+ {
+  "vp": "768",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "768",
+  "q": "properties",
+  "a": "1-2"
+ },
+ {
+  "vp": "768",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "768",
+  "q": "partners",
+  "a": "solo"
+ },
+ {
+  "vp": "768",
+  "q": "taxId",
+  "a": "ssn"
+ },
+ {
+  "vp": "768",
+  "q": "activity",
+  "a": "flips"
+ },
+ {
+  "vp": "768",
+  "q": "properties",
+  "a": "zero"
+ },
+ {
+  "vp": "768",
+  "q": "llcs",
+  "a": "zero"
+ },
+ {
+  "vp": "768",
   "q": "deals",
-  "a": "6–9"
+  "a": "zero"
  },
  {
-  "vp": "1440",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "1440",
-  "q": "year",
-  "a": "sold"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "help"
- },
- {
-  "vp": "1440",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "1440",
-  "q": "returns",
-  "a": "3+"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "1440",
-  "q": "activity",
-  "a": "mix"
- },
- {
-  "vp": "1440",
-  "q": "mix",
-  "a": "flips"
- },
- {
-  "vp": "1440",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
+  "vp": "768",
   "q": "deals",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "1440",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "1440",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "1440",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "1440",
-  "q": "activity",
-  "a": "flips"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "1440",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "1440",
-  "q": "properties",
-  "a": "3–5"
- },
- {
-  "vp": "1440",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "1440",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "1440",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "1440",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "1440",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "1440",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "1440",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "1440",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "1440",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "1440",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "1440",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "1440",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "1440",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "1440",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "1440",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "1440",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "1440",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "1440",
-  "q": "taxId",
-  "a": "ssn"
+  "a": "8-15"
  },
  {
   "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "768",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "768",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "768",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "768",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "768",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "768",
-  "q": "properties",
-  "a": "6–9"
- },
- {
-  "vp": "768",
-  "q": "llcs",
-  "a": "3–5"
- },
- {
-  "vp": "768",
-  "q": "ownership",
-  "a": "partners"
- },
- {
-  "vp": "768",
-  "q": "year",
-  "a": "income+buy"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "mostly"
+  "q": "partners",
+  "a": "team"
  },
  {
   "vp": "768",
@@ -586,43 +281,38 @@
  },
  {
   "vp": "768",
-  "q": "returns",
-  "a": "2"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
   "q": "activity",
   "a": "flips"
  },
  {
   "vp": "768",
   "q": "properties",
-  "a": "skip"
- },
- {
-  "vp": "768",
-  "q": "deals",
-  "a": "3–5"
+  "a": "zero"
  },
  {
   "vp": "768",
   "q": "llcs",
-  "a": "skip"
+  "a": "zero"
  },
  {
   "vp": "768",
-  "q": "activity",
-  "a": "wholesale"
+  "q": "deals",
+  "a": "16+"
  },
  {
   "vp": "768",
-  "q": "history",
-  "a": "yes"
+  "q": "partners",
+  "a": "one"
+ },
+ {
+  "vp": "768",
+  "q": "year",
+  "a": "buy"
+ },
+ {
+  "vp": "768",
+  "q": "taxId",
+  "a": "neither"
  },
  {
   "vp": "768",
@@ -637,17 +327,22 @@
  {
   "vp": "768",
   "q": "properties",
-  "a": "3–5"
+  "a": "3-5"
+ },
+ {
+  "vp": "768",
+  "q": "llcs",
+  "a": "2-3"
  },
  {
   "vp": "768",
   "q": "deals",
-  "a": "1–2"
+  "a": "4-7"
  },
  {
   "vp": "768",
-  "q": "history",
-  "a": "no"
+  "q": "activity",
+  "a": "wholesale"
  },
  {
   "vp": "768",
@@ -657,37 +352,42 @@
  {
   "vp": "768",
   "q": "properties",
-  "a": "skip"
+  "a": "10+"
  },
  {
   "vp": "768",
   "q": "llcs",
-  "a": "skip"
+  "a": "6+"
+ },
+ {
+  "vp": "768",
+  "q": "partners",
+  "a": "team"
+ },
+ {
+  "vp": "768",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "768",
+  "q": "properties",
+  "a": "1-2"
+ },
+ {
+  "vp": "768",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "768",
+  "q": "partners",
+  "a": "solo"
  },
  {
   "vp": "768",
   "q": "year",
-  "a": "skip"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "notstarted"
- },
- {
-  "vp": "768",
-  "q": "taxId",
-  "a": "neither"
- },
- {
-  "vp": "768",
-  "q": "returns",
-  "a": "unsure"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
+  "a": "income"
  },
  {
   "vp": "768",
@@ -697,387 +397,102 @@
  {
   "vp": "768",
   "q": "properties",
-  "a": "3–5"
+  "a": "1-2"
  },
  {
   "vp": "768",
   "q": "llcs",
-  "a": "1–2"
+  "a": "1"
  },
  {
   "vp": "768",
-  "q": "ownership",
-  "a": "company"
+  "q": "partners",
+  "a": "solo"
  },
  {
   "vp": "768",
-  "q": "llcs",
-  "a": "skip"
+  "q": "year",
+  "a": "income"
  },
  {
   "vp": "768",
   "q": "activity",
-  "a": "flips"
+  "a": "rentals"
  },
  {
   "vp": "768",
   "q": "properties",
-  "a": "3–5"
+  "a": "1-2"
  },
  {
   "vp": "768",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "768",
+  "q": "partners",
+  "a": "solo"
+ },
+ {
+  "vp": "768",
+  "q": "year",
+  "a": "income"
+ },
+ {
+  "vp": "390",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "390",
+  "q": "properties",
+  "a": "1-2"
+ },
+ {
+  "vp": "390",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "390",
+  "q": "partners",
+  "a": "solo"
+ },
+ {
+  "vp": "390",
+  "q": "taxId",
+  "a": "ssn"
+ },
+ {
+  "vp": "390",
+  "q": "activity",
+  "a": "flips"
+ },
+ {
+  "vp": "390",
+  "q": "properties",
+  "a": "zero"
+ },
+ {
+  "vp": "390",
+  "q": "llcs",
+  "a": "zero"
+ },
+ {
+  "vp": "390",
   "q": "deals",
-  "a": "6–9"
+  "a": "zero"
  },
  {
-  "vp": "768",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "768",
-  "q": "year",
-  "a": "sold"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "help"
- },
- {
-  "vp": "768",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "768",
-  "q": "returns",
-  "a": "3+"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
-  "q": "activity",
-  "a": "mix"
- },
- {
-  "vp": "768",
-  "q": "mix",
-  "a": "flips"
- },
- {
-  "vp": "768",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "768",
+  "vp": "390",
   "q": "deals",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "768",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "768",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "768",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "768",
-  "q": "activity",
-  "a": "flips"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "768",
-  "q": "properties",
-  "a": "3–5"
- },
- {
-  "vp": "768",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "768",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "768",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "768",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "768",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "768",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "768",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "768",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "768",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "768",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "768",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "768",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "768",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "768",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "768",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "768",
-  "q": "taxId",
-  "a": "ssn"
+  "a": "8-15"
  },
  {
   "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "390",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390",
-  "q": "properties",
-  "a": "6–9"
- },
- {
-  "vp": "390",
-  "q": "llcs",
-  "a": "3–5"
- },
- {
-  "vp": "390",
-  "q": "ownership",
-  "a": "partners"
- },
- {
-  "vp": "390",
-  "q": "year",
-  "a": "income+buy"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "mostly"
+  "q": "partners",
+  "a": "team"
  },
  {
   "vp": "390",
@@ -1086,43 +501,38 @@
  },
  {
   "vp": "390",
-  "q": "returns",
-  "a": "2"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
   "q": "activity",
   "a": "flips"
  },
  {
   "vp": "390",
   "q": "properties",
-  "a": "skip"
- },
- {
-  "vp": "390",
-  "q": "deals",
-  "a": "3–5"
+  "a": "zero"
  },
  {
   "vp": "390",
   "q": "llcs",
-  "a": "skip"
+  "a": "zero"
  },
  {
   "vp": "390",
-  "q": "activity",
-  "a": "wholesale"
+  "q": "deals",
+  "a": "16+"
  },
  {
   "vp": "390",
-  "q": "history",
-  "a": "yes"
+  "q": "partners",
+  "a": "one"
+ },
+ {
+  "vp": "390",
+  "q": "year",
+  "a": "buy"
+ },
+ {
+  "vp": "390",
+  "q": "taxId",
+  "a": "neither"
  },
  {
   "vp": "390",
@@ -1137,17 +547,22 @@
  {
   "vp": "390",
   "q": "properties",
-  "a": "3–5"
+  "a": "3-5"
+ },
+ {
+  "vp": "390",
+  "q": "llcs",
+  "a": "2-3"
  },
  {
   "vp": "390",
   "q": "deals",
-  "a": "1–2"
+  "a": "4-7"
  },
  {
   "vp": "390",
-  "q": "history",
-  "a": "no"
+  "q": "activity",
+  "a": "wholesale"
  },
  {
   "vp": "390",
@@ -1157,37 +572,42 @@
  {
   "vp": "390",
   "q": "properties",
-  "a": "skip"
+  "a": "10+"
  },
  {
   "vp": "390",
   "q": "llcs",
-  "a": "skip"
+  "a": "6+"
+ },
+ {
+  "vp": "390",
+  "q": "partners",
+  "a": "team"
+ },
+ {
+  "vp": "390",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "390",
+  "q": "properties",
+  "a": "1-2"
+ },
+ {
+  "vp": "390",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "390",
+  "q": "partners",
+  "a": "solo"
  },
  {
   "vp": "390",
   "q": "year",
-  "a": "skip"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "notstarted"
- },
- {
-  "vp": "390",
-  "q": "taxId",
-  "a": "neither"
- },
- {
-  "vp": "390",
-  "q": "returns",
-  "a": "unsure"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
+  "a": "income"
  },
  {
   "vp": "390",
@@ -1197,387 +617,102 @@
  {
   "vp": "390",
   "q": "properties",
-  "a": "3–5"
+  "a": "1-2"
  },
  {
   "vp": "390",
   "q": "llcs",
-  "a": "1–2"
+  "a": "1"
  },
  {
   "vp": "390",
-  "q": "ownership",
-  "a": "company"
+  "q": "partners",
+  "a": "solo"
  },
  {
   "vp": "390",
-  "q": "llcs",
-  "a": "skip"
+  "q": "year",
+  "a": "income"
  },
  {
   "vp": "390",
   "q": "activity",
-  "a": "flips"
+  "a": "rentals"
  },
  {
   "vp": "390",
   "q": "properties",
-  "a": "3–5"
+  "a": "1-2"
  },
  {
   "vp": "390",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "390",
+  "q": "partners",
+  "a": "solo"
+ },
+ {
+  "vp": "390",
+  "q": "year",
+  "a": "income"
+ },
+ {
+  "vp": "390-short",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
+  "vp": "390-short",
+  "q": "properties",
+  "a": "1-2"
+ },
+ {
+  "vp": "390-short",
+  "q": "llcs",
+  "a": "1"
+ },
+ {
+  "vp": "390-short",
+  "q": "partners",
+  "a": "solo"
+ },
+ {
+  "vp": "390-short",
+  "q": "taxId",
+  "a": "ssn"
+ },
+ {
+  "vp": "390-short",
+  "q": "activity",
+  "a": "flips"
+ },
+ {
+  "vp": "390-short",
+  "q": "properties",
+  "a": "zero"
+ },
+ {
+  "vp": "390-short",
+  "q": "llcs",
+  "a": "zero"
+ },
+ {
+  "vp": "390-short",
   "q": "deals",
-  "a": "6–9"
+  "a": "zero"
  },
  {
-  "vp": "390",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390",
-  "q": "year",
-  "a": "sold"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "help"
- },
- {
-  "vp": "390",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390",
-  "q": "returns",
-  "a": "3+"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
-  "q": "activity",
-  "a": "mix"
- },
- {
-  "vp": "390",
-  "q": "mix",
-  "a": "flips"
- },
- {
-  "vp": "390",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390",
+  "vp": "390-short",
   "q": "deals",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "390",
-  "q": "activity",
-  "a": "flips"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390",
-  "q": "properties",
-  "a": "3–5"
- },
- {
-  "vp": "390",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390",
-  "q": "taxId",
-  "a": "ssn"
+  "a": "8-15"
  },
  {
   "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390-short",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390-short",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390-short",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390-short",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390-short",
-  "q": "properties",
-  "a": "6–9"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "3–5"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
-  "a": "partners"
- },
- {
-  "vp": "390-short",
-  "q": "year",
-  "a": "income+buy"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "mostly"
+  "q": "partners",
+  "a": "team"
  },
  {
   "vp": "390-short",
@@ -1586,43 +721,38 @@
  },
  {
   "vp": "390-short",
-  "q": "returns",
-  "a": "2"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
   "q": "activity",
   "a": "flips"
  },
  {
   "vp": "390-short",
   "q": "properties",
-  "a": "skip"
- },
- {
-  "vp": "390-short",
-  "q": "deals",
-  "a": "3–5"
+  "a": "zero"
  },
  {
   "vp": "390-short",
   "q": "llcs",
-  "a": "skip"
+  "a": "zero"
  },
  {
   "vp": "390-short",
-  "q": "activity",
-  "a": "wholesale"
+  "q": "deals",
+  "a": "16+"
  },
  {
   "vp": "390-short",
-  "q": "history",
-  "a": "yes"
+  "q": "partners",
+  "a": "one"
+ },
+ {
+  "vp": "390-short",
+  "q": "year",
+  "a": "buy"
+ },
+ {
+  "vp": "390-short",
+  "q": "taxId",
+  "a": "neither"
  },
  {
   "vp": "390-short",
@@ -1637,17 +767,22 @@
  {
   "vp": "390-short",
   "q": "properties",
-  "a": "3–5"
+  "a": "3-5"
+ },
+ {
+  "vp": "390-short",
+  "q": "llcs",
+  "a": "2-3"
  },
  {
   "vp": "390-short",
   "q": "deals",
-  "a": "1–2"
+  "a": "4-7"
  },
  {
   "vp": "390-short",
-  "q": "history",
-  "a": "no"
+  "q": "activity",
+  "a": "wholesale"
  },
  {
   "vp": "390-short",
@@ -1657,37 +792,17 @@
  {
   "vp": "390-short",
   "q": "properties",
-  "a": "skip"
+  "a": "10+"
  },
  {
   "vp": "390-short",
   "q": "llcs",
-  "a": "skip"
+  "a": "6+"
  },
  {
   "vp": "390-short",
-  "q": "year",
-  "a": "skip"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "notstarted"
- },
- {
-  "vp": "390-short",
-  "q": "taxId",
-  "a": "neither"
- },
- {
-  "vp": "390-short",
-  "q": "returns",
-  "a": "unsure"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
+  "q": "partners",
+  "a": "team"
  },
  {
   "vp": "390-short",
@@ -1697,306 +812,21 @@
  {
   "vp": "390-short",
   "q": "properties",
-  "a": "3–5"
+  "a": "1-2"
  },
  {
   "vp": "390-short",
   "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
-  "a": "company"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "skip"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "flips"
- },
- {
-  "vp": "390-short",
-  "q": "properties",
-  "a": "3–5"
- },
- {
-  "vp": "390-short",
-  "q": "deals",
-  "a": "6–9"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390-short",
-  "q": "year",
-  "a": "sold"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "help"
- },
- {
-  "vp": "390-short",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390-short",
-  "q": "returns",
-  "a": "3+"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "mix"
- },
- {
-  "vp": "390-short",
-  "q": "mix",
-  "a": "flips"
- },
- {
-  "vp": "390-short",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "deals",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390-short",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390-short",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390-short",
-  "q": "returns",
   "a": "1"
  },
  {
   "vp": "390-short",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "no"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "flips"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390-short",
-  "q": "properties",
-  "a": "3–5"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390-short",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390-short",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
+  "q": "partners",
   "a": "solo"
  },
  {
   "vp": "390-short",
   "q": "year",
   "a": "income"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390-short",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390-short",
-  "q": "returns",
-  "a": "1"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390-short",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390-short",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390-short",
-  "q": "taxId",
-  "a": "ssn"
- },
- {
-  "vp": "390-short",
-  "q": "history",
-  "a": "yes"
- },
- {
-  "vp": "390-short",
-  "q": "activity",
-  "a": "rentals"
- },
- {
-  "vp": "390-short",
-  "q": "properties",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "llcs",
-  "a": "1–2"
- },
- {
-  "vp": "390-short",
-  "q": "ownership",
-  "a": "solo"
- },
- {
-  "vp": "390-short",
-  "q": "year",
-  "a": "income"
- },
- {
-  "vp": "390-short",
-  "q": "books",
-  "a": "ready"
- },
- {
-  "vp": "390-short",
-  "q": "taxId",
-  "a": "ssn"
  }
 ]

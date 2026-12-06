@@ -1,5 +1,28 @@
 # QA report
 
+## 6 December 2026: approved 7-question flow, 27 SVG answer icons, value-first order
+
+**Result: 1,359 of 1,359 automated checks passed** (headless Chromium via Playwright, over HTTP from `site/`, at 1440×900, 768×1024, 390×844 and 390×667, plus reduced motion). Script `qa/run.mjs` (rewritten for the new flow), results `qa/results.json`, transcript `qa/transcript.json`, icon mapping source `qa/answer-icons-manifest.json` (copy of the approved kit's manifest).
+
+Flow: Welcome → Q1 approach → (activity selection, only for "I do a bit of everything") → Q2 properties → Q3 LLCs → Q4 deals (only with flipping or wholesaling) → Q5 partners → Q6 this year (multi) → Q7 SSN/ITIN → Vortex clip (unchanged) → Your tax picture → Packages → First/last name → Email/phone → Checkout or consultation → Confirmation. Questions counted: 6 (rentals only), 7 (flips or wholesale), up to 8 (mix with the activity selection).
+
+| Journey | Key checks |
+|---|---|
+| J1 rentals → Basic | Start goes straight to Q1, no fields before the questions; rentals skip deals; multi-select does not auto-advance; tax picture lists the real answers and makes no guarantees; prices $250/$783/$1,783/Contact us; choosing a package asks for name, then email/phone (Masty greets by first name), then checkout; $783 → $861; confirmation with name; answers saved with stable ids |
+| J2 flips, zeros, complex | Deals shown; zero lines save numeric 0 for properties, LLCs and deals; Back keeps the zero choice; "Nothing happened" clears other selections and a regular activity clears it; Back walks every step back to Q1 and the welcome screen with selections kept; complex → consultation after contact, quote shows 0 / 0 |
+| J3 a bit of everything | Activity selection appears; Continue disabled until a choice; rentals + wholesale adds deals; Back keeps both; dropping wholesale removes deals and clears the stale answer |
+| J4 content & icons | Each of the 7 titles, supporting texts, answers and zero lines match the spec exactly; each of the 27 icons is the manifest's file for that answer, loads, renders square at 40–56 px inside its row, is decorative (alt="") while the answer text is the button name; icon / text / indicator order; rows ≥44 px; no number badges, arrow glyphs or emoji; removed questions and their copy are gone |
+| J5 packages & add-ons | Medium + add-ons $3,005 → $2,755; a second package choice goes straight to the same-page checkout and keeps add-ons ($1,755); Back: checkout → packages → tax picture; email/phone → name (values kept) → packages |
+| J6 keyboard, reduced motion | Rows and zero line reachable by Tab with a visible focus ring; Space/Enter select and advance; reduced motion keeps auto-advance with no row transitions and no clip |
+| J7 Masty, co-brand | Intro once on Q1; approach and partner reactions; never more than one Masty; Masty covers no control, answer or tax-picture row on any screen; partner placeholder; buttons ≥44 px |
+| JV Vortex | Approved clip plays (and Esc skips) after Q7, tax picture underneath, packages reachable after |
+
+Also fixed: a pre-existing script error (`mq is not defined`) whenever a form field got focus while Masty was showing.
+
+---
+
+## Earlier runs
+
 Run: 4 December 2026, headless Google Chrome via Playwright 1.63, against the local `index.html` (file URL). Script: `qa/run.mjs`. Raw results: `qa/results.json`; answer transcript: `qa/transcript.json`; screenshots: `qa/screens/`.
 
 **Result: 591 of 591 automated checks passed** (6 December 2026, after the UI SFX "Minimal" sound pack and the separate Music switch). The sound flow was also re-checked over HTTP from `site/` at 1440, 390 and 360: every interaction plays its cue (forward, error, select, back, step chime, purchase, Masty pop), music starts and stops with its own switch, no console errors, only same-origin requests. Earlier: 571 of 571 on 5 December after Masty preloading and the first sounds.

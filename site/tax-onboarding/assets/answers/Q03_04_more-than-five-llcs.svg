@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="I have more than 5 LLCs">
+<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
+<path d="M26 13L13 26L26 39L39 26L26 13M13 26H39M26 13V39" stroke="#D8C7FF" stroke-width="2" stroke-linecap="round" fill="none"/>
+<rect x="21" y="8" width="10" height="10" rx="2.5" fill="#BBA6FF" stroke="#6B4DFF" stroke-width="1"/>
+<rect x="8" y="21" width="10" height="10" rx="2.5" fill="#BBA6FF" stroke="#6B4DFF" stroke-width="1"/>
+<rect x="34" y="21" width="10" height="10" rx="2.5" fill="#BBA6FF" stroke="#6B4DFF" stroke-width="1"/>
+<rect x="21" y="34" width="10" height="10" rx="2.5" fill="#BBA6FF" stroke="#6B4DFF" stroke-width="1"/>
+<rect x="21" y="21" width="10" height="10" rx="2.5" fill="#FFFFFF" stroke="#6B4DFF" stroke-width="1"/>
+<path d="M23 26H29" stroke="#6B4DFF" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
