@@ -1,6 +1,6 @@
 {
- "pass": 1516,
- "total": 1516,
+ "pass": 1519,
+ "total": 1519,
  "results": [
   {
    "vp": "1440",
@@ -441,28 +441,28 @@
    "journey": "J1 rentals basic",
    "name": "express checkout heading above the card fields",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
    "name": "Apple Pay and Google Pay buttons, same height (>= 38px), side by side",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "no invented wallet logos (text names only)",
+   "name": "wallet logos are the official provider artwork files, loaded, decorative (button name is the label)",
    "ok": true,
-   "detail": "0"
+   "detail": "[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]]"
   },
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
    "name": "\"or pay with card\" divider and the 3 card fields kept",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "1440",
@@ -718,6 +718,13 @@
   },
   {
    "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -924,7 +931,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -938,7 +945,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -980,7 +987,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1204,7 +1211,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1428,7 +1435,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "1440",
@@ -1771,7 +1778,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.999969482421875"
   },
   {
    "vp": "1440",
@@ -1785,7 +1792,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "1440",
@@ -1813,7 +1820,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x52.00006103515625"
   },
   {
    "vp": "1440",
@@ -1827,7 +1834,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00006103515625}"
   },
   {
    "vp": "1440",
@@ -2720,6 +2727,13 @@
   },
   {
    "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
    "journey": "JV vortex play",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -2750,6 +2764,13 @@
    "vp": "1440",
    "journey": "JV vortex play",
    "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -3248,28 +3269,28 @@
    "journey": "J1 rentals basic",
    "name": "express checkout heading above the card fields",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "768",
    "journey": "J1 rentals basic",
    "name": "Apple Pay and Google Pay buttons, same height (>= 38px), side by side",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "no invented wallet logos (text names only)",
+   "name": "wallet logos are the official provider artwork files, loaded, decorative (button name is the label)",
    "ok": true,
-   "detail": "0"
+   "detail": "[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]]"
   },
   {
    "vp": "768",
    "journey": "J1 rentals basic",
    "name": "\"or pay with card\" divider and the 3 card fields kept",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "768",
@@ -3525,6 +3546,13 @@
   },
   {
    "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -3731,7 +3759,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.99993896484375"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -3745,7 +3773,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -3969,7 +3997,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4193,7 +4221,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4578,7 +4606,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.000030517578125"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -4592,7 +4620,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4802,7 +4830,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "768",
@@ -4816,7 +4844,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -4844,7 +4872,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.00006103515625"
+   "detail": "52x51.99993896484375"
   },
   {
    "vp": "768",
@@ -4858,7 +4886,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "768",
@@ -5401,13 +5429,6 @@
   },
   {
    "vp": "768",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
    "journey": "JV vortex skip",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -5887,28 +5908,28 @@
    "journey": "J1 rentals basic",
    "name": "express checkout heading above the card fields",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "Apple Pay and Google Pay buttons, same height (>= 38px), side by side",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "no invented wallet logos (text names only)",
+   "name": "wallet logos are the official provider artwork files, loaded, decorative (button name is the label)",
    "ok": true,
-   "detail": "0"
+   "detail": "[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]]"
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "\"or pay with card\" divider and the 3 card fields kept",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390",
@@ -6363,7 +6384,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x45.999969482421875"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -6377,7 +6398,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -6867,7 +6888,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7049,7 +7070,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7077,7 +7098,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x45.99993896484375"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -7091,7 +7112,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.99993896484375}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7693,7 +7714,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x46.00006103515625"
   },
   {
    "vp": "390",
@@ -7707,7 +7728,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00006103515625}"
   },
   {
    "vp": "390",
@@ -8470,28 +8491,28 @@
    "journey": "J1 rentals basic",
    "name": "express checkout heading above the card fields",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "Apple Pay and Google Pay buttons, same height (>= 38px), side by side",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "no invented wallet logos (text names only)",
+   "name": "wallet logos are the official provider artwork files, loaded, decorative (button name is the label)",
    "ok": true,
-   "detail": "0"
+   "detail": "[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]]"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "\"or pay with card\" divider and the 3 card fields kept",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3,\"note\":\"Placement preview. Not connected.\",\"imgs\":0}"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390-short",
@@ -9030,7 +9051,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42"
+   "detail": "42x41.999969482421875"
   },
   {
    "vp": "390-short",
@@ -9044,7 +9065,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":55.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -9142,7 +9163,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":55.99998474121094}"
   },
   {
    "vp": "390-short",
@@ -9184,7 +9205,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":56.000030517578125}"
   },
   {
    "vp": "390-short",
@@ -9317,7 +9338,7 @@
    "journey": "J4 content & icons",
    "name": "Q3 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44"
+   "detail": "43.999969482421875"
   },
   {
    "vp": "390-short",
@@ -9541,7 +9562,7 @@
    "journey": "J4 content & icons",
    "name": "Q4 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44"
+   "detail": "44.00006103515625"
   },
   {
    "vp": "390-short",
@@ -9702,7 +9723,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42"
+   "detail": "42x41.999969482421875"
   },
   {
    "vp": "390-short",
@@ -9716,7 +9737,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":55.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -10332,7 +10353,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390-short",
