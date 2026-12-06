@@ -66,8 +66,8 @@ const SPEC = {
   llcs: ['How many LLCs are you involved in?', 'Include LLCs you own yourself or with partners.', "I don't have any LLCs yet"],
   deals: ['How many deals did you complete this tax year?', 'Think about your flips and wholesale deals.', "I haven't closed any deals yet"],
   partners: ['Are you investing alone or with partners?', "Tell us who's part of your investment journey.", null],
-  year: ['What happened in your real estate business this year?', 'Select everything that applies to you.', 'Nothing happened in my business this year'],
-  taxId: ['Do you have an SSN or ITIN?', 'Just choose what applies to you. No need to enter any numbers.', null],
+  year: ['What happened in your real estate business this year?', 'Choose all that apply.', null],
+  taxId: ['Do you have an SSN or ITIN?', 'Just let us know.', null],
 };
 const norm = s => String(s).replace(/\s+/g, ' ').trim();
 async function start() { await page.click('[data-action=start]'); await page.waitForTimeout(60); }
@@ -107,16 +107,19 @@ for (vp of VIEWPORTS) {
   await page.click('[data-action=continue-multi]'); await page.waitForTimeout(700);
   await shot('Q7-ssn-itin'); await mastySafe(J, 'Q7'); await noOverflow(J, 'Q7');
   check(J, 'Q7 has no number inputs', (await page.$$('#app input')).length === 0);
-  await pick('ssn'); await page.waitForTimeout(800);
+  await pick('yes'); await page.waitForTimeout(800);
   w = await where(); check(J, 'tax picture after Q7', w.page === 'question' && w.q === 'picture', JSON.stringify(w));
   const pic = await page.$$eval('.picture-row', n => n.map(r => r.dataset.key + '=' + r.querySelector('strong').textContent));
-  check(J, 'tax picture lists the actual answers', JSON.stringify(pic) === JSON.stringify(['activity=I buy and hold rental properties', 'properties=Just getting started — 1 or 2 properties', 'llcs=I have 1 LLC', 'partners=Just me — I\'m going solo', 'year=I collected rental income · I had business expenses', 'taxId=I have a Social Security number (SSN)']), JSON.stringify(pic));
+  check(J, 'tax picture lists the actual answers', JSON.stringify(pic) === JSON.stringify(['activity=I buy and hold rental properties', 'properties=Just getting started — 1 or 2 properties', 'llcs=I have 1 LLC', 'partners=Just me — I\'m going solo', 'year=I collected rental income · I had business expenses', 'taxId=Yes, I have an SSN or ITIN']), JSON.stringify(pic));
   check(J, 'tax picture makes no guarantees', !/(you (must|need to) file|required to file|guarantee)/i.test(await bodyText()));
   await shot('P1-tax-picture'); await mastySafe(J, 'tax picture'); await noOverflow(J, 'tax picture');
   await toPackages(); w = await where(); check(J, 'See your packages opens the contact screen first', w.page === 'question' && w.q === 'contact', JSON.stringify(w));
   await page.waitForTimeout(300); await shot('P2-just-one-last-thing'); await noOverflow(J, 'contact'); await titleCheck(J, 'contact');
   check(J, 'contact header "Just one last thing"', norm(await page.textContent('.question-title')) === 'Just one last thing.', await page.textContent('.question-title'));
   check(J, 'first, last, email, phone on one screen', (await page.$$eval('#contactForm input', n => n.map(x => x.id))).join() === 'firstName,lastName,email,phone');
+  { const cb = await page.evaluate(() => { const b = document.querySelector('#contactForm button[type=submit]'), f = document.querySelector('#contactForm .fields').getBoundingClientRect(), r = b.getBoundingClientRect(); return { t: b.textContent.trim(), arrow: !!b.querySelector('svg'), dc: Math.abs((r.left + r.right) / 2 - (f.left + f.right) / 2), w: r.width, fw: f.width, h: r.height, below: r.top >= f.bottom }; });
+    check(J, 'contact CTA reads "Explore my options" with the arrow', cb.t === 'Explore my options' && cb.arrow, JSON.stringify(cb));
+    check(J, 'contact CTA centered below the form, content width, >= 44px tall', cb.dc <= 1 && cb.below && cb.h >= 44 && cb.w < cb.fw * .8, JSON.stringify(cb)); }
   await page.click('#contactForm button[type=submit]');
   check(J, 'all four required', ['firstName', 'lastName', 'email', 'phone'].every(id => true) && (await page.textContent('#err-firstName')) === 'Required' && (await page.textContent('#err-phone')) === 'Required');
   check(J, 'focus moves to first invalid', await page.evaluate(() => document.activeElement.id) === 'firstName');
@@ -150,7 +153,7 @@ for (vp of VIEWPORTS) {
   await page.click('[data-action=finish-payment]'); await page.waitForTimeout(400);
   check(J, 'demo confirmation total', (await page.textContent('#doneTotal')) === '$861'); check(J, 'confirmation personalized', (await page.textContent('.done-content .step-label')).includes('DANA'));
   await shot('P6-done'); await noOverflow(J, 'done');
-  const st1 = await st(); check(J, 'saved answers keep stable ids', st1.activity === 'rentals' && st1.properties === '1-2' && st1.llcs === '1' && st1.deals === null && st1.partners === 'solo' && st1.year.join() === 'income,expenses' && st1.taxId === 'ssn', JSON.stringify(st1));
+  const st1 = await st(); check(J, 'saved answers keep stable ids', st1.activity === 'rentals' && st1.properties === '1-2' && st1.llcs === '1' && st1.deals === null && st1.partners === 'solo' && st1.year.join() === 'income,expenses' && st1.taxId === 'yes', JSON.stringify(st1));
   check(J, 'no console errors or network requests', errors.length === 0, errors.join(' | '));
 
   // ---------- J2 flips: zero choices, deals, none-of-the-above, back, complex consultation ----------
@@ -165,21 +168,23 @@ for (vp of VIEWPORTS) {
   await goBackHeader(); check(J, 'Back keeps the zero choice selected', (await page.getAttribute('[data-action=skip]', 'aria-pressed')) === 'true');
   await pick('8-15'); await pick('team');
   await page.click('.answer[data-answer="income"]'); await page.click('.answer[data-answer="buy"]');
-  await page.click('[data-action=skip]'); await page.waitForTimeout(40);
+  await page.click('.answer[data-answer="none"]'); await page.waitForTimeout(40);
   s2 = await st(); check(J, 'none clears the other activity selections', JSON.stringify(s2.year) === '["none"]', JSON.stringify(s2.year));
-  await page.waitForTimeout(400); w = await where(); check(J, 'none continues to Q7', w.q === 'taxId', w.q);
-  await goBackHeader(); check(J, 'Back keeps none selected', (await page.getAttribute('[data-action=skip]', 'aria-pressed')) === 'true' && (await page.$$('.answer[aria-pressed=true]')).length === 0);
-  check(J, 'Continue disabled with only none', await page.$eval('[data-action=continue-multi]', b => b.disabled));
-  await page.click('.answer[data-answer="sold"]'); s2 = await st();
-  check(J, 'a regular activity clears none', JSON.stringify(s2.year) === '["sold"]' && (await page.getAttribute('[data-action=skip]', 'aria-pressed')) === 'false', JSON.stringify(s2.year));
+  check(J, 'Q6 none is a card with its own icon, shown selected alone', (await page.$$eval('.answer[aria-pressed=true]', n => n.map(x => x.dataset.answer))).join() === 'none');
+  check(J, 'Q6 two columns on desktop, one on phones', await page.evaluate(() => { const r = [...document.querySelectorAll('.answers.rows .answer.row')].map(b => b.getBoundingClientRect()); const cols = new Set(r.map(x => Math.round(x.left))).size; return innerWidth > 760 ? cols === 2 : cols === 1; }));
+  check(J, 'Continue enabled with only none', await page.$eval('[data-action=continue-multi]', b => !b.disabled));
+  await page.click('[data-action=continue-multi]'); await page.waitForTimeout(400); w = await where(); check(J, 'none continues to Q7', w.q === 'taxId', w.q);
+  await goBackHeader(); check(J, 'Back keeps none selected', (await page.$$eval('.answer[aria-pressed=true]', n => n.map(x => x.dataset.answer))).join() === 'none');
+  await page.click('.answer[data-answer="sold"]'); await page.click('.answer[data-answer="loan"]'); s2 = await st();
+  check(J, 'a regular activity clears none; loan/mortgage selectable', JSON.stringify(s2.year) === '["sold","loan"]' && (await page.getAttribute('.answer[data-answer="none"]', 'aria-pressed')) === 'false', JSON.stringify(s2.year));
   await page.click('[data-action=continue-multi]'); await page.waitForTimeout(60);
-  await pick('itin'); await page.waitForTimeout(300);
+  await pick('no'); await page.waitForTimeout(300);
   const pic2 = await page.$$eval('.picture-row', n => n.map(r => r.dataset.key + '=' + r.querySelector('strong').textContent));
-  check(J, 'tax picture shows zero and deals answers', pic2.includes("properties=I don't own any properties yet") && pic2.includes("llcs=I don't have any LLCs yet") && pic2.includes("deals=It's been a busy year — 8 to 15") && pic2.includes("partners=We're a team — 2 or more partners") && pic2.includes("taxId=I've got an ITIN"), JSON.stringify(pic2));
+  check(J, 'tax picture shows zero and deals answers', pic2.includes("properties=I don't own any properties yet") && pic2.includes("llcs=I don't have any LLCs yet") && pic2.includes("deals=It's been a busy year — 8 to 15") && pic2.includes("partners=We're a team — 2 or more partners") && pic2.includes("taxId=No, I don't have an SSN or ITIN") && pic2.includes('year=I sold a property · I took a loan / mortgage'), JSON.stringify(pic2));
   for (const expectQ of ['taxId', 'year', 'partners', 'deals', 'llcs', 'properties', 'activity']) { await goBackHeader(); w = await where(); check(J, `Back walks to ${expectQ}`, w.q === expectQ, w.q); }
   check(J, 'Q1 selection restored on Back', (await page.getAttribute('.answer[data-answer="flips"]', 'aria-pressed')) === 'true');
   await goBackHeader(); w = await where(); check(J, 'Back from Q1 -> welcome', w.page === 'welcome');
-  await start(); await pick('flips'); await skip(); await skip(); await pick('16+'); await pick('one'); await multi(['buy']); await pick('neither');
+  await start(); await pick('flips'); await skip(); await skip(); await pick('16+'); await pick('one'); await multi(['buy']); await pick('no');
   await toPackages(); await contact('Ari', 'Cohen'); await plan('complex');
   w = await where(); check(J, 'complex -> consultation route after contact', w.page === 'checkout' && (await page.textContent('.checkout')).includes('Custom quote'));
   check(J, 'quote shows 0 properties / 0 LLCs honestly', (await page.textContent('#quoteProperties')) === '0' && (await page.textContent('#quoteLlcs')) === '0');
@@ -227,7 +232,7 @@ for (vp of VIEWPORTS) {
     check(J, `Q${qn} no emoji`, !/\p{Extended_Pictographic}/u.test(d.title + d.rows.map(r => r.label).join('') + (d.zero || '')));
     check(J, `Q${qn} no horizontal overflow`, d.overflow <= 0, d.overflow);
   }
-  check(J, 'all 27 icons loaded at least once', new Set(naturalOk).size === 27, new Set(naturalOk).size);
+  check(J, 'all 28 icons loaded at least once', new Set(naturalOk).size === 28, new Set(naturalOk).size);
   check(J, 'removed questions are gone', await page.evaluate(() => ['history', 'books', 'returns', 'ownership'].every(k => !(k in window.__tm.questions))));
   const allText = JSON.stringify(await page.evaluate(() => window.__tm.questions));
   check(J, 'removed question copy not present', !/filed U\.S\. taxes|books and records|personal returns\?|Anything else/i.test(allText));
@@ -293,7 +298,7 @@ for (vp of VIEWPORTS) {
     if (short && mode !== 'skip') continue;
     await fresh({ vortex: true, reduced: mode === 'reduced' }); J = 'JV vortex ' + mode;
     await start(); await pick('rentals'); await pick('1-2'); await pick('1'); await pick('solo'); await multi(['income']);
-    await page.click('.answer[data-answer="ssn"]'); await page.waitForFunction(() => window.__tm.question === 'picture', null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
+    await page.click('.answer[data-answer="yes"]'); await page.waitForFunction(() => window.__tm.question === 'picture', null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
     const v = await page.evaluate(() => ({ on: !!document.querySelector('.vortex'), q: window.__tm.question }));
     check(J, 'tax picture ready underneath', v.q === 'picture', v.q);
     if (mode === 'reduced') { check(J, 'reduced motion: no clip', !v.on); continue; }

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" role="img" aria-label="I have a Social Security number (SSN)">
-<rect x="1" y="1" width="50" height="50" rx="12" fill="#59439E"/>
-<rect x="7" y="14" width="38" height="26" rx="4" fill="#E3DCFF"/>
-<circle cx="19" cy="25" r="5" fill="#987BE4"/>
-<path d="M11 35C11 29 27 29 27 35" fill="#BCA8FF"/>
-<path d="M30 23H40M30 28H40M30 33H37" stroke="#6B4DFF" stroke-width="2" stroke-linecap="round"/>
-<rect x="12" y="10" width="15" height="6" rx="3" fill="#BCA8FF"/>
-</svg>

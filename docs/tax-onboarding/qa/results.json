@@ -1,6 +1,6 @@
 {
- "pass": 1519,
- "total": 1519,
+ "pass": 1556,
+ "total": 1556,
  "results": [
   {
    "vp": "1440",
@@ -189,7 +189,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: Q6",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"1\"}"
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "1440",
@@ -231,7 +231,7 @@
    "journey": "J1 rentals basic",
    "name": "tax picture lists the actual answers",
    "ok": true,
-   "detail": "[\"activity=I buy and hold rental properties\",\"properties=Just getting started — 1 or 2 properties\",\"llcs=I have 1 LLC\",\"partners=Just me — I'm going solo\",\"year=I collected rental income · I had business expenses\",\"taxId=I have a Social Security number (SSN)\"]"
+   "detail": "[\"activity=I buy and hold rental properties\",\"properties=Just getting started — 1 or 2 properties\",\"llcs=I have 1 LLC\",\"partners=Just me — I'm going solo\",\"year=I collected rental income · I had business expenses\",\"taxId=Yes, I have an SSN or ITIN\"]"
   },
   {
    "vp": "1440",
@@ -323,6 +323,20 @@
    "name": "first, last, email, phone on one screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "contact CTA reads \"Explore my options\" with the arrow",
+   "ok": true,
+   "detail": "{\"t\":\"Explore my options\",\"arrow\":true,\"dc\":0,\"w\":211.28125,\"fw\":660,\"h\":48,\"below\":true}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "contact CTA centered below the form, content width, >= 44px tall",
+   "ok": true,
+   "detail": "{\"t\":\"Explore my options\",\"arrow\":true,\"dc\":0,\"w\":211.28125,\"fw\":660,\"h\":48,\"below\":true}"
   },
   {
    "vp": "1440",
@@ -532,7 +546,7 @@
    "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
-   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"ssn\",\"plan\":\"basic\",\"addons\":{\"property"
+   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"basic\",\"addons\":{\"property"
   },
   {
    "vp": "1440",
@@ -621,6 +635,27 @@
   {
    "vp": "1440",
    "journey": "J2 flips zeros complex",
+   "name": "Q6 none is a card with its own icon, shown selected alone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 flips zeros complex",
+   "name": "Q6 two columns on desktop, one on phones",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 flips zeros complex",
+   "name": "Continue enabled with only none",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 flips zeros complex",
    "name": "none continues to Q7",
    "ok": true,
    "detail": "taxId"
@@ -635,23 +670,16 @@
   {
    "vp": "1440",
    "journey": "J2 flips zeros complex",
-   "name": "Continue disabled with only none",
+   "name": "a regular activity clears none; loan/mortgage selectable",
    "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J2 flips zeros complex",
-   "name": "a regular activity clears none",
-   "ok": true,
-   "detail": "[\"sold\"]"
+   "detail": "[\"sold\",\"loan\"]"
   },
   {
    "vp": "1440",
    "journey": "J2 flips zeros complex",
    "name": "tax picture shows zero and deals answers",
    "ok": true,
-   "detail": "[\"activity=I flip houses\",\"properties=I don't own any properties yet\",\"llcs=I don't have any LLCs yet\",\"deals=It's been a busy year — 8 to 15\",\"partners=We're a team — 2 or more partners\",\"year=I sold a property\",\"taxId=I've got an ITIN\"]"
+   "detail": "[\"activity=I flip houses\",\"properties=I don't own any properties yet\",\"llcs=I don't have any LLCs yet\",\"deals=It's been a busy year — 8 to 15\",\"partners=We're a team — 2 or more partners\",\"year=I sold a property · I took a loan / mortgage\",\"taxId=No, I don't have an SSN or ITIN\"]"
   },
   {
    "vp": "1440",
@@ -713,13 +741,6 @@
    "vp": "1440",
    "journey": "J2 flips zeros complex",
    "name": "Back from Q1 -> welcome",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -1211,7 +1232,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00006103515625}"
   },
   {
    "vp": "1440",
@@ -1435,7 +1456,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1617,7 +1638,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1778,7 +1799,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -1792,7 +1813,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1820,7 +1841,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.00006103515625"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -1834,7 +1855,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1911,28 +1932,21 @@
    "journey": "J4 content & icons",
    "name": "Q6 supporting text exact",
    "ok": true,
-   "detail": "Select everything that applies to you."
+   "detail": "Choose all that apply."
   },
   {
    "vp": "1440",
    "journey": "J4 content & icons",
    "name": "Q6 zero line",
    "ok": true,
-   "detail": "Nothing happened in my business this year"
+   "detail": "null"
   },
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q6 zero line is a 44px target, not an icon card",
+   "name": "Q6 answer count 6",
    "ok": true,
-   "detail": "44"
-  },
-  {
-   "vp": "1440",
-   "journey": "J4 content & icons",
-   "name": "Q6 answer count 4",
-   "ok": true,
-   "detail": "4"
+   "detail": "6"
   },
   {
    "vp": "1440",
@@ -2105,6 +2119,90 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
+   "name": "Q6.5 label exact",
+   "ok": true,
+   "detail": "I took a loan / mortgage"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon from manifest",
+   "ok": true,
+   "detail": "assets/answers/Q06_05_loan-mortgage.svg"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon loads",
+   "ok": true,
+   "detail": "150"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon square, 28-56px (smaller only when fitting a short screen), inside row",
+   "ok": true,
+   "detail": "52x52"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon decorative, text is the accessible name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon | text | indicator, full row button >= 44px",
+   "ok": true,
+   "detail": "{\"o\":true,\"h\":74}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 label exact",
+   "ok": true,
+   "detail": "Nothing happened in my business this year"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon from manifest",
+   "ok": true,
+   "detail": "assets/answers/Q06_06_no-activity.svg"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon loads",
+   "ok": true,
+   "detail": "150"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon square, 28-56px (smaller only when fitting a short screen), inside row",
+   "ok": true,
+   "detail": "52x52"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon decorative, text is the accessible name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon | text | indicator, full row button >= 44px",
+   "ok": true,
+   "detail": "{\"o\":true,\"h\":74}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J4 content & icons",
    "name": "Q6 no A/B/C/D or number badges, no arrow glyphs",
    "ok": true,
    "detail": ""
@@ -2135,7 +2233,7 @@
    "journey": "J4 content & icons",
    "name": "Q7 supporting text exact",
    "ok": true,
-   "detail": "Just choose what applies to you. No need to enter any numbers."
+   "detail": "Just let us know."
   },
   {
    "vp": "1440",
@@ -2147,23 +2245,23 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q7 answer count 4",
+   "name": "Q7 answer count 3",
    "ok": true,
-   "detail": "4"
+   "detail": "3"
   },
   {
    "vp": "1440",
    "journey": "J4 content & icons",
    "name": "Q7.1 label exact",
    "ok": true,
-   "detail": "I have a Social Security number (SSN)"
+   "detail": "Yes, I have an SSN or ITIN"
   },
   {
    "vp": "1440",
    "journey": "J4 content & icons",
    "name": "Q7.1 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_01_has-ssn.svg"
+   "detail": "assets/answers/Q07_05_has-ssn-or-itin.svg"
   },
   {
    "vp": "1440",
@@ -2177,7 +2275,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.999969482421875"
   },
   {
    "vp": "1440",
@@ -2191,21 +2289,21 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "1440",
    "journey": "J4 content & icons",
    "name": "Q7.2 label exact",
    "ok": true,
-   "detail": "I've got an ITIN"
+   "detail": "No, I don't have an SSN or ITIN"
   },
   {
    "vp": "1440",
    "journey": "J4 content & icons",
    "name": "Q7.2 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_02_has-itin.svg"
+   "detail": "assets/answers/Q07_03_neither-ssn-nor-itin.svg"
   },
   {
    "vp": "1440",
@@ -2240,14 +2338,14 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 label exact",
    "ok": true,
-   "detail": "I don't have either one"
+   "detail": "I'm not sure"
   },
   {
    "vp": "1440",
    "journey": "J4 content & icons",
    "name": "Q7.3 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_03_neither-ssn-nor-itin.svg"
+   "detail": "assets/answers/Q07_04_tax-id-unknown.svg"
   },
   {
    "vp": "1440",
@@ -2280,48 +2378,6 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q7.4 label exact",
-   "ok": true,
-   "detail": "I'm not really sure"
-  },
-  {
-   "vp": "1440",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon from manifest",
-   "ok": true,
-   "detail": "assets/answers/Q07_04_tax-id-unknown.svg"
-  },
-  {
-   "vp": "1440",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon loads",
-   "ok": true,
-   "detail": "150"
-  },
-  {
-   "vp": "1440",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
-   "ok": true,
-   "detail": "52x52"
-  },
-  {
-   "vp": "1440",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon decorative, text is the accessible name",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon | text | indicator, full row button >= 44px",
-   "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J4 content & icons",
    "name": "Q7 no A/B/C/D or number badges, no arrow glyphs",
    "ok": true,
    "detail": ""
@@ -2343,9 +2399,9 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "all 27 icons loaded at least once",
+   "name": "all 28 icons loaded at least once",
    "ok": true,
-   "detail": "27"
+   "detail": "28"
   },
   {
    "vp": "1440",
@@ -2716,14 +2772,14 @@
    "journey": "J8 Masty corner 1280x720",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:384\",\"activity:333\",\"properties:282\",\"llcs:384\",\"partners:333\",\"taxId:333\"]"
+   "detail": "[\"intro:384\",\"activity:333\",\"properties:282\",\"llcs:384\",\"partners:282\",\"taxId:333\"]"
   },
   {
    "vp": "1280x720",
    "journey": "J8 Masty corner 1280x720",
    "name": "Masty stays large (>= 20% of the width)",
    "ok": true,
-   "detail": "[384,333,282,384,333,333]"
+   "detail": "[384,333,282,384,282,333]"
   },
   {
    "vp": "1440",
@@ -3059,7 +3115,7 @@
    "journey": "J1 rentals basic",
    "name": "tax picture lists the actual answers",
    "ok": true,
-   "detail": "[\"activity=I buy and hold rental properties\",\"properties=Just getting started — 1 or 2 properties\",\"llcs=I have 1 LLC\",\"partners=Just me — I'm going solo\",\"year=I collected rental income · I had business expenses\",\"taxId=I have a Social Security number (SSN)\"]"
+   "detail": "[\"activity=I buy and hold rental properties\",\"properties=Just getting started — 1 or 2 properties\",\"llcs=I have 1 LLC\",\"partners=Just me — I'm going solo\",\"year=I collected rental income · I had business expenses\",\"taxId=Yes, I have an SSN or ITIN\"]"
   },
   {
    "vp": "768",
@@ -3151,6 +3207,20 @@
    "name": "first, last, email, phone on one screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "contact CTA reads \"Explore my options\" with the arrow",
+   "ok": true,
+   "detail": "{\"t\":\"Explore my options\",\"arrow\":true,\"dc\":0,\"w\":211.28125,\"fw\":660,\"h\":48,\"below\":true}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "contact CTA centered below the form, content width, >= 44px tall",
+   "ok": true,
+   "detail": "{\"t\":\"Explore my options\",\"arrow\":true,\"dc\":0,\"w\":211.28125,\"fw\":660,\"h\":48,\"below\":true}"
   },
   {
    "vp": "768",
@@ -3360,7 +3430,7 @@
    "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
-   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"ssn\",\"plan\":\"basic\",\"addons\":{\"property"
+   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"basic\",\"addons\":{\"property"
   },
   {
    "vp": "768",
@@ -3449,6 +3519,27 @@
   {
    "vp": "768",
    "journey": "J2 flips zeros complex",
+   "name": "Q6 none is a card with its own icon, shown selected alone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J2 flips zeros complex",
+   "name": "Q6 two columns on desktop, one on phones",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J2 flips zeros complex",
+   "name": "Continue enabled with only none",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J2 flips zeros complex",
    "name": "none continues to Q7",
    "ok": true,
    "detail": "taxId"
@@ -3463,23 +3554,16 @@
   {
    "vp": "768",
    "journey": "J2 flips zeros complex",
-   "name": "Continue disabled with only none",
+   "name": "a regular activity clears none; loan/mortgage selectable",
    "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J2 flips zeros complex",
-   "name": "a regular activity clears none",
-   "ok": true,
-   "detail": "[\"sold\"]"
+   "detail": "[\"sold\",\"loan\"]"
   },
   {
    "vp": "768",
    "journey": "J2 flips zeros complex",
    "name": "tax picture shows zero and deals answers",
    "ok": true,
-   "detail": "[\"activity=I flip houses\",\"properties=I don't own any properties yet\",\"llcs=I don't have any LLCs yet\",\"deals=It's been a busy year — 8 to 15\",\"partners=We're a team — 2 or more partners\",\"year=I sold a property\",\"taxId=I've got an ITIN\"]"
+   "detail": "[\"activity=I flip houses\",\"properties=I don't own any properties yet\",\"llcs=I don't have any LLCs yet\",\"deals=It's been a busy year — 8 to 15\",\"partners=We're a team — 2 or more partners\",\"year=I sold a property · I took a loan / mortgage\",\"taxId=No, I don't have an SSN or ITIN\"]"
   },
   {
    "vp": "768",
@@ -3541,13 +3625,6 @@
    "vp": "768",
    "journey": "J2 flips zeros complex",
    "name": "Back from Q1 -> welcome",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -4221,7 +4298,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "768",
@@ -4403,7 +4480,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -4739,28 +4816,21 @@
    "journey": "J4 content & icons",
    "name": "Q6 supporting text exact",
    "ok": true,
-   "detail": "Select everything that applies to you."
+   "detail": "Choose all that apply."
   },
   {
    "vp": "768",
    "journey": "J4 content & icons",
    "name": "Q6 zero line",
    "ok": true,
-   "detail": "Nothing happened in my business this year"
+   "detail": "null"
   },
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q6 zero line is a 44px target, not an icon card",
+   "name": "Q6 answer count 6",
    "ok": true,
-   "detail": "44"
-  },
-  {
-   "vp": "768",
-   "journey": "J4 content & icons",
-   "name": "Q6 answer count 4",
-   "ok": true,
-   "detail": "4"
+   "detail": "6"
   },
   {
    "vp": "768",
@@ -4788,7 +4858,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.999969482421875"
   },
   {
    "vp": "768",
@@ -4802,7 +4872,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "768",
@@ -4830,7 +4900,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.000030517578125"
+   "detail": "52x51.999969482421875"
   },
   {
    "vp": "768",
@@ -4844,7 +4914,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "768",
@@ -4872,7 +4942,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.99993896484375"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -4886,7 +4956,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4933,6 +5003,90 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
+   "name": "Q6.5 label exact",
+   "ok": true,
+   "detail": "I took a loan / mortgage"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon from manifest",
+   "ok": true,
+   "detail": "assets/answers/Q06_05_loan-mortgage.svg"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon loads",
+   "ok": true,
+   "detail": "150"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon square, 28-56px (smaller only when fitting a short screen), inside row",
+   "ok": true,
+   "detail": "52x52"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon decorative, text is the accessible name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon | text | indicator, full row button >= 44px",
+   "ok": true,
+   "detail": "{\"o\":true,\"h\":74}"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 label exact",
+   "ok": true,
+   "detail": "Nothing happened in my business this year"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon from manifest",
+   "ok": true,
+   "detail": "assets/answers/Q06_06_no-activity.svg"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon loads",
+   "ok": true,
+   "detail": "150"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon square, 28-56px (smaller only when fitting a short screen), inside row",
+   "ok": true,
+   "detail": "52x52"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon decorative, text is the accessible name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon | text | indicator, full row button >= 44px",
+   "ok": true,
+   "detail": "{\"o\":true,\"h\":74}"
+  },
+  {
+   "vp": "768",
+   "journey": "J4 content & icons",
    "name": "Q6 no A/B/C/D or number badges, no arrow glyphs",
    "ok": true,
    "detail": ""
@@ -4963,7 +5117,7 @@
    "journey": "J4 content & icons",
    "name": "Q7 supporting text exact",
    "ok": true,
-   "detail": "Just choose what applies to you. No need to enter any numbers."
+   "detail": "Just let us know."
   },
   {
    "vp": "768",
@@ -4975,23 +5129,23 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q7 answer count 4",
+   "name": "Q7 answer count 3",
    "ok": true,
-   "detail": "4"
+   "detail": "3"
   },
   {
    "vp": "768",
    "journey": "J4 content & icons",
    "name": "Q7.1 label exact",
    "ok": true,
-   "detail": "I have a Social Security number (SSN)"
+   "detail": "Yes, I have an SSN or ITIN"
   },
   {
    "vp": "768",
    "journey": "J4 content & icons",
    "name": "Q7.1 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_01_has-ssn.svg"
+   "detail": "assets/answers/Q07_05_has-ssn-or-itin.svg"
   },
   {
    "vp": "768",
@@ -5026,14 +5180,14 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 label exact",
    "ok": true,
-   "detail": "I've got an ITIN"
+   "detail": "No, I don't have an SSN or ITIN"
   },
   {
    "vp": "768",
    "journey": "J4 content & icons",
    "name": "Q7.2 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_02_has-itin.svg"
+   "detail": "assets/answers/Q07_03_neither-ssn-nor-itin.svg"
   },
   {
    "vp": "768",
@@ -5068,14 +5222,14 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 label exact",
    "ok": true,
-   "detail": "I don't have either one"
+   "detail": "I'm not sure"
   },
   {
    "vp": "768",
    "journey": "J4 content & icons",
    "name": "Q7.3 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_03_neither-ssn-nor-itin.svg"
+   "detail": "assets/answers/Q07_04_tax-id-unknown.svg"
   },
   {
    "vp": "768",
@@ -5108,48 +5262,6 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q7.4 label exact",
-   "ok": true,
-   "detail": "I'm not really sure"
-  },
-  {
-   "vp": "768",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon from manifest",
-   "ok": true,
-   "detail": "assets/answers/Q07_04_tax-id-unknown.svg"
-  },
-  {
-   "vp": "768",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon loads",
-   "ok": true,
-   "detail": "150"
-  },
-  {
-   "vp": "768",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
-   "ok": true,
-   "detail": "52x52"
-  },
-  {
-   "vp": "768",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon decorative, text is the accessible name",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon | text | indicator, full row button >= 44px",
-   "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
-  },
-  {
-   "vp": "768",
-   "journey": "J4 content & icons",
    "name": "Q7 no A/B/C/D or number badges, no arrow glyphs",
    "ok": true,
    "detail": ""
@@ -5171,9 +5283,9 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "all 27 icons loaded at least once",
+   "name": "all 28 icons loaded at least once",
    "ok": true,
-   "detail": "27"
+   "detail": "28"
   },
   {
    "vp": "768",
@@ -5429,6 +5541,13 @@
   },
   {
    "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
    "journey": "JV vortex skip",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -5647,6 +5766,13 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q6",
    "ok": true,
    "detail": "0"
@@ -5656,7 +5782,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: Q6",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"1\"}"
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
   },
   {
    "vp": "390",
@@ -5698,7 +5824,7 @@
    "journey": "J1 rentals basic",
    "name": "tax picture lists the actual answers",
    "ok": true,
-   "detail": "[\"activity=I buy and hold rental properties\",\"properties=Just getting started — 1 or 2 properties\",\"llcs=I have 1 LLC\",\"partners=Just me — I'm going solo\",\"year=I collected rental income · I had business expenses\",\"taxId=I have a Social Security number (SSN)\"]"
+   "detail": "[\"activity=I buy and hold rental properties\",\"properties=Just getting started — 1 or 2 properties\",\"llcs=I have 1 LLC\",\"partners=Just me — I'm going solo\",\"year=I collected rental income · I had business expenses\",\"taxId=Yes, I have an SSN or ITIN\"]"
   },
   {
    "vp": "390",
@@ -5790,6 +5916,20 @@
    "name": "first, last, email, phone on one screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "contact CTA reads \"Explore my options\" with the arrow",
+   "ok": true,
+   "detail": "{\"t\":\"Explore my options\",\"arrow\":true,\"dc\":0,\"w\":211.28125,\"fw\":354,\"h\":48,\"below\":true}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "contact CTA centered below the form, content width, >= 44px tall",
+   "ok": true,
+   "detail": "{\"t\":\"Explore my options\",\"arrow\":true,\"dc\":0,\"w\":211.28125,\"fw\":354,\"h\":48,\"below\":true}"
   },
   {
    "vp": "390",
@@ -5999,7 +6139,7 @@
    "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
-   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"ssn\",\"plan\":\"basic\",\"addons\":{\"property"
+   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"basic\",\"addons\":{\"property"
   },
   {
    "vp": "390",
@@ -6081,6 +6221,27 @@
   {
    "vp": "390",
    "journey": "J2 flips zeros complex",
+   "name": "Q6 none is a card with its own icon, shown selected alone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J2 flips zeros complex",
+   "name": "Q6 two columns on desktop, one on phones",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J2 flips zeros complex",
+   "name": "Continue enabled with only none",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J2 flips zeros complex",
    "name": "none continues to Q7",
    "ok": true,
    "detail": "taxId"
@@ -6095,23 +6256,16 @@
   {
    "vp": "390",
    "journey": "J2 flips zeros complex",
-   "name": "Continue disabled with only none",
+   "name": "a regular activity clears none; loan/mortgage selectable",
    "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J2 flips zeros complex",
-   "name": "a regular activity clears none",
-   "ok": true,
-   "detail": "[\"sold\"]"
+   "detail": "[\"sold\",\"loan\"]"
   },
   {
    "vp": "390",
    "journey": "J2 flips zeros complex",
    "name": "tax picture shows zero and deals answers",
    "ok": true,
-   "detail": "[\"activity=I flip houses\",\"properties=I don't own any properties yet\",\"llcs=I don't have any LLCs yet\",\"deals=It's been a busy year — 8 to 15\",\"partners=We're a team — 2 or more partners\",\"year=I sold a property\",\"taxId=I've got an ITIN\"]"
+   "detail": "[\"activity=I flip houses\",\"properties=I don't own any properties yet\",\"llcs=I don't have any LLCs yet\",\"deals=It's been a busy year — 8 to 15\",\"partners=We're a team — 2 or more partners\",\"year=I sold a property · I took a loan / mortgage\",\"taxId=No, I don't have an SSN or ITIN\"]"
   },
   {
    "vp": "390",
@@ -6173,6 +6327,13 @@
    "vp": "390",
    "journey": "J2 flips zeros complex",
    "name": "Back from Q1 -> welcome",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -6384,7 +6545,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x46.000030517578125"
   },
   {
    "vp": "390",
@@ -6398,7 +6559,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390",
@@ -7070,7 +7231,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390",
@@ -7098,7 +7259,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x46.00006103515625"
   },
   {
    "vp": "390",
@@ -7112,7 +7273,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00006103515625}"
   },
   {
    "vp": "390",
@@ -7364,28 +7525,21 @@
    "journey": "J4 content & icons",
    "name": "Q6 supporting text exact",
    "ok": true,
-   "detail": "Select everything that applies to you."
+   "detail": "Choose all that apply."
   },
   {
    "vp": "390",
    "journey": "J4 content & icons",
    "name": "Q6 zero line",
    "ok": true,
-   "detail": "Nothing happened in my business this year"
+   "detail": "null"
   },
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q6 zero line is a 44px target, not an icon card",
+   "name": "Q6 answer count 6",
    "ok": true,
-   "detail": "44"
-  },
-  {
-   "vp": "390",
-   "journey": "J4 content & icons",
-   "name": "Q6 answer count 4",
-   "ok": true,
-   "detail": "4"
+   "detail": "6"
   },
   {
    "vp": "390",
@@ -7413,7 +7567,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x41.999969482421875"
   },
   {
    "vp": "390",
@@ -7427,7 +7581,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":55.999969482421875}"
   },
   {
    "vp": "390",
@@ -7455,7 +7609,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390",
@@ -7469,7 +7623,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390",
@@ -7497,7 +7651,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390",
@@ -7511,7 +7665,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390",
@@ -7539,7 +7693,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x41.999969482421875"
   },
   {
    "vp": "390",
@@ -7553,7 +7707,91 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":55.999969482421875}"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 label exact",
+   "ok": true,
+   "detail": "I took a loan / mortgage"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon from manifest",
+   "ok": true,
+   "detail": "assets/answers/Q06_05_loan-mortgage.svg"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon loads",
+   "ok": true,
+   "detail": "150"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon square, 28-56px (smaller only when fitting a short screen), inside row",
+   "ok": true,
+   "detail": "42x42.00006103515625"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon decorative, text is the accessible name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon | text | indicator, full row button >= 44px",
+   "ok": true,
+   "detail": "{\"o\":true,\"h\":56.00006103515625}"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 label exact",
+   "ok": true,
+   "detail": "Nothing happened in my business this year"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon from manifest",
+   "ok": true,
+   "detail": "assets/answers/Q06_06_no-activity.svg"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon loads",
+   "ok": true,
+   "detail": "150"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon square, 28-56px (smaller only when fitting a short screen), inside row",
+   "ok": true,
+   "detail": "42x42"
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon decorative, text is the accessible name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon | text | indicator, full row button >= 44px",
+   "ok": true,
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390",
@@ -7588,7 +7826,7 @@
    "journey": "J4 content & icons",
    "name": "Q7 supporting text exact",
    "ok": true,
-   "detail": "Just choose what applies to you. No need to enter any numbers."
+   "detail": "Just let us know."
   },
   {
    "vp": "390",
@@ -7600,23 +7838,23 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q7 answer count 4",
+   "name": "Q7 answer count 3",
    "ok": true,
-   "detail": "4"
+   "detail": "3"
   },
   {
    "vp": "390",
    "journey": "J4 content & icons",
    "name": "Q7.1 label exact",
    "ok": true,
-   "detail": "I have a Social Security number (SSN)"
+   "detail": "Yes, I have an SSN or ITIN"
   },
   {
    "vp": "390",
    "journey": "J4 content & icons",
    "name": "Q7.1 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_01_has-ssn.svg"
+   "detail": "assets/answers/Q07_05_has-ssn-or-itin.svg"
   },
   {
    "vp": "390",
@@ -7651,14 +7889,14 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 label exact",
    "ok": true,
-   "detail": "I've got an ITIN"
+   "detail": "No, I don't have an SSN or ITIN"
   },
   {
    "vp": "390",
    "journey": "J4 content & icons",
    "name": "Q7.2 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_02_has-itin.svg"
+   "detail": "assets/answers/Q07_03_neither-ssn-nor-itin.svg"
   },
   {
    "vp": "390",
@@ -7672,7 +7910,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x46.000030517578125"
   },
   {
    "vp": "390",
@@ -7686,21 +7924,21 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390",
    "journey": "J4 content & icons",
    "name": "Q7.3 label exact",
    "ok": true,
-   "detail": "I don't have either one"
+   "detail": "I'm not sure"
   },
   {
    "vp": "390",
    "journey": "J4 content & icons",
    "name": "Q7.3 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_03_neither-ssn-nor-itin.svg"
+   "detail": "assets/answers/Q07_04_tax-id-unknown.svg"
   },
   {
    "vp": "390",
@@ -7714,7 +7952,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46.00006103515625"
+   "detail": "46x45.99993896484375"
   },
   {
    "vp": "390",
@@ -7728,49 +7966,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00006103515625}"
-  },
-  {
-   "vp": "390",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 label exact",
-   "ok": true,
-   "detail": "I'm not really sure"
-  },
-  {
-   "vp": "390",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon from manifest",
-   "ok": true,
-   "detail": "assets/answers/Q07_04_tax-id-unknown.svg"
-  },
-  {
-   "vp": "390",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon loads",
-   "ok": true,
-   "detail": "150"
-  },
-  {
-   "vp": "390",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
-   "ok": true,
-   "detail": "46x46"
-  },
-  {
-   "vp": "390",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon decorative, text is the accessible name",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon | text | indicator, full row button >= 44px",
-   "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.99993896484375}"
   },
   {
    "vp": "390",
@@ -7796,9 +7992,9 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "all 27 icons loaded at least once",
+   "name": "all 28 icons loaded at least once",
    "ok": true,
-   "detail": "27"
+   "detail": "28"
   },
   {
    "vp": "390",
@@ -7977,6 +8173,13 @@
   },
   {
    "vp": "390",
+   "journey": "J7 Masty",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q6 with Masty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
    "journey": "J7 co-brand",
    "name": "partner placeholder visible",
    "ok": true,
@@ -8005,6 +8208,13 @@
   },
   {
    "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
    "journey": "JV vortex play",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -8040,6 +8250,13 @@
   },
   {
    "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
    "journey": "JV vortex skip",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -8070,6 +8287,13 @@
    "vp": "390",
    "journey": "JV vortex skip",
    "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -8237,13 +8461,6 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q6",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q6",
    "ok": true,
    "detail": "0"
@@ -8253,7 +8470,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: Q6",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"3\"}"
+   "detail": "{\"over\":0,\"fit\":\"4\"}"
   },
   {
    "vp": "390-short",
@@ -8274,7 +8491,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: Q7",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"1\"}"
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "390-short",
@@ -8295,7 +8512,7 @@
    "journey": "J1 rentals basic",
    "name": "tax picture lists the actual answers",
    "ok": true,
-   "detail": "[\"activity=I buy and hold rental properties\",\"properties=Just getting started — 1 or 2 properties\",\"llcs=I have 1 LLC\",\"partners=Just me — I'm going solo\",\"year=I collected rental income · I had business expenses\",\"taxId=I have a Social Security number (SSN)\"]"
+   "detail": "[\"activity=I buy and hold rental properties\",\"properties=Just getting started — 1 or 2 properties\",\"llcs=I have 1 LLC\",\"partners=Just me — I'm going solo\",\"year=I collected rental income · I had business expenses\",\"taxId=Yes, I have an SSN or ITIN\"]"
   },
   {
    "vp": "390-short",
@@ -8337,28 +8554,28 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: contact",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"3\"}"
+   "detail": "{\"over\":0,\"fit\":\"4\"}"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "editorial two-level headline: contact",
    "ok": true,
-   "detail": "{\"two\":true,\"fs\":26.68,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+   "detail": "{\"two\":true,\"fs\":21,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "headline size 20-78px: contact",
    "ok": true,
-   "detail": "26.68"
+   "detail": "21"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "headline not clipped: contact",
    "ok": true,
-   "detail": "{\"two\":true,\"fs\":26.68,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+   "detail": "{\"two\":true,\"fs\":21,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
   },
   {
    "vp": "390-short",
@@ -8380,6 +8597,20 @@
    "name": "first, last, email, phone on one screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "contact CTA reads \"Explore my options\" with the arrow",
+   "ok": true,
+   "detail": "{\"t\":\"Explore my options\",\"arrow\":true,\"dc\":0,\"w\":211.28125,\"fw\":354,\"h\":48,\"below\":true}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "contact CTA centered below the form, content width, >= 44px tall",
+   "ok": true,
+   "detail": "{\"t\":\"Explore my options\",\"arrow\":true,\"dc\":0,\"w\":211.28125,\"fw\":354,\"h\":48,\"below\":true}"
   },
   {
    "vp": "390-short",
@@ -8582,7 +8813,7 @@
    "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
-   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"ssn\",\"plan\":\"basic\",\"addons\":{\"property"
+   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"basic\",\"addons\":{\"property"
   },
   {
    "vp": "390-short",
@@ -8664,6 +8895,27 @@
   {
    "vp": "390-short",
    "journey": "J2 flips zeros complex",
+   "name": "Q6 none is a card with its own icon, shown selected alone",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 flips zeros complex",
+   "name": "Q6 two columns on desktop, one on phones",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 flips zeros complex",
+   "name": "Continue enabled with only none",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 flips zeros complex",
    "name": "none continues to Q7",
    "ok": true,
    "detail": "taxId"
@@ -8678,23 +8930,16 @@
   {
    "vp": "390-short",
    "journey": "J2 flips zeros complex",
-   "name": "Continue disabled with only none",
+   "name": "a regular activity clears none; loan/mortgage selectable",
    "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J2 flips zeros complex",
-   "name": "a regular activity clears none",
-   "ok": true,
-   "detail": "[\"sold\"]"
+   "detail": "[\"sold\",\"loan\"]"
   },
   {
    "vp": "390-short",
    "journey": "J2 flips zeros complex",
    "name": "tax picture shows zero and deals answers",
    "ok": true,
-   "detail": "[\"activity=I flip houses\",\"properties=I don't own any properties yet\",\"llcs=I don't have any LLCs yet\",\"deals=It's been a busy year — 8 to 15\",\"partners=We're a team — 2 or more partners\",\"year=I sold a property\",\"taxId=I've got an ITIN\"]"
+   "detail": "[\"activity=I flip houses\",\"properties=I don't own any properties yet\",\"llcs=I don't have any LLCs yet\",\"deals=It's been a busy year — 8 to 15\",\"partners=We're a team — 2 or more partners\",\"year=I sold a property · I took a loan / mortgage\",\"taxId=No, I don't have an SSN or ITIN\"]"
   },
   {
    "vp": "390-short",
@@ -8756,13 +9001,6 @@
    "vp": "390-short",
    "journey": "J2 flips zeros complex",
    "name": "Back from Q1 -> welcome",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -9051,7 +9289,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x41.999969482421875"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -9065,7 +9303,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":55.999969482421875}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -9114,7 +9352,7 @@
    "journey": "J4 content & icons",
    "name": "Q2 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44.000030517578125"
+   "detail": "44"
   },
   {
    "vp": "390-short",
@@ -9163,7 +9401,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":55.99998474121094}"
+   "detail": "{\"o\":true,\"h\":56.00001525878906}"
   },
   {
    "vp": "390-short",
@@ -9205,7 +9443,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56.000030517578125}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -9338,7 +9576,7 @@
    "journey": "J4 content & icons",
    "name": "Q3 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "43.999969482421875"
+   "detail": "44"
   },
   {
    "vp": "390-short",
@@ -9562,7 +9800,7 @@
    "journey": "J4 content & icons",
    "name": "Q4 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44.00006103515625"
+   "detail": "44"
   },
   {
    "vp": "390-short",
@@ -9898,7 +10136,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x45.999969482421875"
   },
   {
    "vp": "390-short",
@@ -9912,7 +10150,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -9947,28 +10185,21 @@
    "journey": "J4 content & icons",
    "name": "Q6 supporting text exact",
    "ok": true,
-   "detail": "Select everything that applies to you."
+   "detail": "Choose all that apply."
   },
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
    "name": "Q6 zero line",
    "ok": true,
-   "detail": "Nothing happened in my business this year"
+   "detail": "null"
   },
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q6 zero line is a 44px target, not an icon card",
+   "name": "Q6 answer count 6",
    "ok": true,
-   "detail": "44"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J4 content & icons",
-   "name": "Q6 answer count 4",
-   "ok": true,
-   "detail": "4"
+   "detail": "6"
   },
   {
    "vp": "390-short",
@@ -9996,7 +10227,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "38x38"
+   "detail": "34x34"
   },
   {
    "vp": "390-short",
@@ -10010,7 +10241,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":48}"
+   "detail": "{\"o\":true,\"h\":45}"
   },
   {
    "vp": "390-short",
@@ -10038,7 +10269,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "38x38"
+   "detail": "34x34"
   },
   {
    "vp": "390-short",
@@ -10052,7 +10283,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":48}"
+   "detail": "{\"o\":true,\"h\":45}"
   },
   {
    "vp": "390-short",
@@ -10080,7 +10311,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "38x38"
+   "detail": "34x34"
   },
   {
    "vp": "390-short",
@@ -10094,7 +10325,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":48}"
+   "detail": "{\"o\":true,\"h\":45}"
   },
   {
    "vp": "390-short",
@@ -10122,7 +10353,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "38x38"
+   "detail": "34x34"
   },
   {
    "vp": "390-short",
@@ -10136,7 +10367,91 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":48}"
+   "detail": "{\"o\":true,\"h\":45}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 label exact",
+   "ok": true,
+   "detail": "I took a loan / mortgage"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon from manifest",
+   "ok": true,
+   "detail": "assets/answers/Q06_05_loan-mortgage.svg"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon loads",
+   "ok": true,
+   "detail": "150"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon square, 28-56px (smaller only when fitting a short screen), inside row",
+   "ok": true,
+   "detail": "34x34"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon decorative, text is the accessible name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.5 icon | text | indicator, full row button >= 44px",
+   "ok": true,
+   "detail": "{\"o\":true,\"h\":45}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 label exact",
+   "ok": true,
+   "detail": "Nothing happened in my business this year"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon from manifest",
+   "ok": true,
+   "detail": "assets/answers/Q06_06_no-activity.svg"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon loads",
+   "ok": true,
+   "detail": "150"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon square, 28-56px (smaller only when fitting a short screen), inside row",
+   "ok": true,
+   "detail": "34x34"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon decorative, text is the accessible name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J4 content & icons",
+   "name": "Q6.6 icon | text | indicator, full row button >= 44px",
+   "ok": true,
+   "detail": "{\"o\":true,\"h\":45}"
   },
   {
    "vp": "390-short",
@@ -10171,7 +10486,7 @@
    "journey": "J4 content & icons",
    "name": "Q7 supporting text exact",
    "ok": true,
-   "detail": "Just choose what applies to you. No need to enter any numbers."
+   "detail": "Just let us know."
   },
   {
    "vp": "390-short",
@@ -10183,23 +10498,23 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q7 answer count 4",
+   "name": "Q7 answer count 3",
    "ok": true,
-   "detail": "4"
+   "detail": "3"
   },
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
    "name": "Q7.1 label exact",
    "ok": true,
-   "detail": "I have a Social Security number (SSN)"
+   "detail": "Yes, I have an SSN or ITIN"
   },
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
    "name": "Q7.1 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_01_has-ssn.svg"
+   "detail": "assets/answers/Q07_05_has-ssn-or-itin.svg"
   },
   {
    "vp": "390-short",
@@ -10234,14 +10549,14 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 label exact",
    "ok": true,
-   "detail": "I've got an ITIN"
+   "detail": "No, I don't have an SSN or ITIN"
   },
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
    "name": "Q7.2 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_02_has-itin.svg"
+   "detail": "assets/answers/Q07_03_neither-ssn-nor-itin.svg"
   },
   {
    "vp": "390-short",
@@ -10276,14 +10591,14 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 label exact",
    "ok": true,
-   "detail": "I don't have either one"
+   "detail": "I'm not sure"
   },
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
    "name": "Q7.3 icon from manifest",
    "ok": true,
-   "detail": "assets/answers/Q07_03_neither-ssn-nor-itin.svg"
+   "detail": "assets/answers/Q07_04_tax-id-unknown.svg"
   },
   {
    "vp": "390-short",
@@ -10316,48 +10631,6 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q7.4 label exact",
-   "ok": true,
-   "detail": "I'm not really sure"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon from manifest",
-   "ok": true,
-   "detail": "assets/answers/Q07_04_tax-id-unknown.svg"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon loads",
-   "ok": true,
-   "detail": "150"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
-   "ok": true,
-   "detail": "46x46"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon decorative, text is the accessible name",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J4 content & icons",
-   "name": "Q7.4 icon | text | indicator, full row button >= 44px",
-   "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J4 content & icons",
    "name": "Q7 no A/B/C/D or number badges, no arrow glyphs",
    "ok": true,
    "detail": ""
@@ -10379,9 +10652,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "all 27 icons loaded at least once",
+   "name": "all 28 icons loaded at least once",
    "ok": true,
-   "detail": "27"
+   "detail": "28"
   },
   {
    "vp": "390-short",
@@ -10560,13 +10833,6 @@
   },
   {
    "vp": "390-short",
-   "journey": "J7 Masty",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q6 with Masty",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
    "journey": "J7 co-brand",
    "name": "partner placeholder visible",
    "ok": true,
@@ -10590,13 +10856,6 @@
    "vp": "390-short",
    "journey": "J7 co-brand",
    "name": "buttons >= 44px tall on Q1",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },

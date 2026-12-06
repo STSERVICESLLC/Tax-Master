@@ -1,8 +1,12 @@
 {
   "brand": "Tax Master",
-  "version": "2026-12-06-reviewed-q1-q7",
-  "icon_count": 27,
-  "design": "Approved Royal Violet on-screen pictograms reproduced as standalone SVG assets",
+  "version": "2026-12-06-final-no-ssn-itin-followup",
+  "icon_count": 28,
+  "format": [
+    "SVG",
+    "PNG 128/256/512",
+    "WebP 128/256"
+  ],
   "palette": {
     "royal_violet": "#6B4DFF",
     "lavender_tint": "#E3DCFF",
@@ -10,7 +14,7 @@
     "ink": "#191725",
     "icon_tile": "#59439E"
   },
-  "important": "The assets here are answer pictograms, not the official Tax Master logo or Masty character.",
+  "source": "Previous approved 27-icon set and reviewed Q6 feedback icons; generic Yes tax-ID icon newly drawn in matching style.",
   "questions": {
     "1": "How would you describe your real estate approach?",
     "2": "How many properties do you own?",
@@ -18,7 +22,7 @@
     "4": "How many deals did you complete this tax year?",
     "5": "Are you investing alone or with partners?",
     "6": "What happened in your real estate business this year?",
-    "7": "Do you have an SSN or ITIN?"
+    "7": "Do you have an SSN or ITIN? (Yes / No / I am not sure; no follow-up)"
   },
   "icons": [
     {
@@ -390,42 +394,10 @@
       "notes": "The separate no-activity text line is mutually exclusive with all four choices."
     },
     {
-      "id": "q07_01_has-ssn",
-      "question": 7,
-      "option_number": 1,
-      "label": "I have a Social Security number (SSN)",
-      "selection_type": "single",
-      "assets": {
-        "svg": "assets/Q07/Q07_01_has-ssn.svg",
-        "png_128": "assets/Q07/Q07_01_has-ssn_128.png",
-        "webp_128": "assets/Q07/Q07_01_has-ssn_128.webp",
-        "png_256": "assets/Q07/Q07_01_has-ssn_256.png",
-        "webp_256": "assets/Q07/Q07_01_has-ssn_256.webp",
-        "png_512": "assets/Q07/Q07_01_has-ssn_512.png"
-      },
-      "notes": null
-    },
-    {
-      "id": "q07_02_has-itin",
-      "question": 7,
-      "option_number": 2,
-      "label": "I've got an ITIN",
-      "selection_type": "single",
-      "assets": {
-        "svg": "assets/Q07/Q07_02_has-itin.svg",
-        "png_128": "assets/Q07/Q07_02_has-itin_128.png",
-        "webp_128": "assets/Q07/Q07_02_has-itin_128.webp",
-        "png_256": "assets/Q07/Q07_02_has-itin_256.png",
-        "webp_256": "assets/Q07/Q07_02_has-itin_256.webp",
-        "png_512": "assets/Q07/Q07_02_has-itin_512.png"
-      },
-      "notes": null
-    },
-    {
       "id": "q07_03_neither-ssn-nor-itin",
       "question": 7,
-      "option_number": 3,
-      "label": "I don't have either one",
+      "option_number": 2,
+      "label": "No, I don't have an SSN or ITIN",
       "selection_type": "single",
       "assets": {
         "svg": "assets/Q07/Q07_03_neither-ssn-nor-itin.svg",
@@ -435,13 +407,13 @@
         "webp_256": "assets/Q07/Q07_03_neither-ssn-nor-itin_256.webp",
         "png_512": "assets/Q07/Q07_03_neither-ssn-nor-itin_512.png"
       },
-      "notes": null
+      "notes": "Reuses original approved illustration."
     },
     {
       "id": "q07_04_tax-id-unknown",
       "question": 7,
-      "option_number": 4,
-      "label": "I'm not really sure",
+      "option_number": 3,
+      "label": "I'm not sure",
       "selection_type": "single",
       "assets": {
         "svg": "assets/Q07/Q07_04_tax-id-unknown.svg",
@@ -451,7 +423,121 @@
         "webp_256": "assets/Q07/Q07_04_tax-id-unknown_256.webp",
         "png_512": "assets/Q07/Q07_04_tax-id-unknown_512.png"
       },
-      "notes": null
+      "notes": "Reuses original approved illustration."
+    },
+    {
+      "id": "q06_05_loan-mortgage",
+      "question": 6,
+      "option_number": 5,
+      "label": "I took a loan / mortgage",
+      "selection_type": "multi",
+      "assets": {
+        "svg": "assets/Q06/Q06_05_loan-mortgage.svg",
+        "png_128": "assets/Q06/Q06_05_loan-mortgage_128.png",
+        "webp_128": "assets/Q06/Q06_05_loan-mortgage_128.webp",
+        "png_256": "assets/Q06/Q06_05_loan-mortgage_256.png",
+        "webp_256": "assets/Q06/Q06_05_loan-mortgage_256.webp",
+        "png_512": "assets/Q06/Q06_05_loan-mortgage_512.png"
+      },
+      "notes": "reviewed-preview; added after initial icon kit"
+    },
+    {
+      "id": "q06_06_no-activity",
+      "question": 6,
+      "option_number": 6,
+      "label": "Nothing happened in my business this year",
+      "selection_type": "multi",
+      "assets": {
+        "svg": "assets/Q06/Q06_06_no-activity.svg",
+        "png_128": "assets/Q06/Q06_06_no-activity_128.png",
+        "webp_128": "assets/Q06/Q06_06_no-activity_128.webp",
+        "png_256": "assets/Q06/Q06_06_no-activity_256.png",
+        "webp_256": "assets/Q06/Q06_06_no-activity_256.webp",
+        "png_512": "assets/Q06/Q06_06_no-activity_512.png"
+      },
+      "notes": "reviewed-preview; mutually exclusive option"
+    },
+    {
+      "id": "q07_05_has-ssn-or-itin",
+      "question": 7,
+      "option_number": 1,
+      "label": "Yes, I have an SSN or ITIN",
+      "selection_type": "single",
+      "assets": {
+        "svg": "assets/Q07/Q07_05_has-ssn-or-itin.svg",
+        "png_128": "assets/Q07/Q07_05_has-ssn-or-itin_128.png",
+        "webp_128": "assets/Q07/Q07_05_has-ssn-or-itin_128.webp",
+        "png_256": "assets/Q07/Q07_05_has-ssn-or-itin_256.png",
+        "webp_256": "assets/Q07/Q07_05_has-ssn-or-itin_256.webp",
+        "png_512": "assets/Q07/Q07_05_has-ssn-or-itin_512.png"
+      },
+      "notes": "New combined-ID illustration, suitable for the generic Yes option; confirm its exact appearance before release."
     }
-  ]
+  ],
+  "flows": {
+    "question_6": {
+      "question": "What happened in your real estate business this year?",
+      "mode": "multi_select",
+      "answers": [
+        {
+          "value": "rental_income",
+          "text": "I collected rental income",
+          "icon": "assets/Q06/Q06_01_rental-income.svg"
+        },
+        {
+          "value": "bought_property",
+          "text": "I bought a property",
+          "icon": "assets/Q06/Q06_02_bought-property.svg"
+        },
+        {
+          "value": "sold_property",
+          "text": "I sold a property",
+          "icon": "assets/Q06/Q06_03_sold-property.svg"
+        },
+        {
+          "value": "expenses",
+          "text": "I had business expenses",
+          "icon": "assets/Q06/Q06_04_business-expenses.svg"
+        },
+        {
+          "value": "loan_mortgage",
+          "text": "I took a loan / mortgage",
+          "icon": "assets/Q06/Q06_05_loan-mortgage.svg"
+        },
+        {
+          "value": "no_activity",
+          "text": "Nothing happened in my business this year",
+          "icon": "assets/Q06/Q06_06_no-activity.svg",
+          "exclusive": true
+        }
+      ],
+      "continue_button": true,
+      "condition": "Choosing no_activity clears all other options; selecting any other option clears no_activity."
+    },
+    "question_7": {
+      "question": "Do you have an SSN or ITIN?",
+      "mode": "single_select",
+      "supporting_text": "Just let us know.",
+      "answers": [
+        {
+          "value": "yes",
+          "text": "Yes, I have an SSN or ITIN",
+          "icon": "assets/Q07/Q07_05_has-ssn-or-itin.svg"
+        },
+        {
+          "value": "no",
+          "text": "No, I don't have an SSN or ITIN",
+          "icon": "assets/Q07/Q07_03_neither-ssn-nor-itin.svg"
+        },
+        {
+          "value": "unsure",
+          "text": "I'm not sure",
+          "icon": "assets/Q07/Q07_04_tax-id-unknown.svg"
+        }
+      ],
+      "on_select": "save answer and continue to the existing next step; no conditional question",
+      "do_not_collect": "actual SSN or ITIN numbers",
+      "no_followup": true
+    }
+  }
 }
