@@ -1,5 +1,10 @@
 # QA report
 
+## 6 December 2026 (later): "Just one last thing" contact screen + Masty corner fix
+
+**Result: 1,414 of 1,414 checks passed.** Flow is now: questions → Vortex → tax picture → "Just one last thing" (first name, last name, email, phone on one screen) → packages (Masty greets by first name) → same-page checkout → confirmation. Masty now keeps the bottom-right corner at large size on every question at 1470×723, 1440×900 and 1280×720 (new J8): when there is no room for the speech bubble beside him, it moves above his head instead of Masty dropping into the header. Also fixed: his collision check now sees the new answer icons and tick boxes, and the screen-reader announcement is set when he falls back on packages.
+
+
 ## 6 December 2026: approved 7-question flow, 27 SVG answer icons, value-first order
 
 **Result: 1,359 of 1,359 automated checks passed** (headless Chromium via Playwright, over HTTP from `site/`, at 1440×900, 768×1024, 390×844 and 390×667, plus reduced motion). Script `qa/run.mjs` (rewritten for the new flow), results `qa/results.json`, transcript `qa/transcript.json`, icon mapping source `qa/answer-icons-manifest.json` (copy of the approved kit's manifest).

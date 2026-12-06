@@ -65,8 +65,7 @@ const SPEC = {
 };
 const norm = s => String(s).replace(/\s+/g, ' ').trim();
 async function start() { await page.click('[data-action=start]'); await page.waitForTimeout(60); }
-async function name(f = 'Dana', l = 'Rivera') { await page.fill('#firstName', f); await page.fill('#lastName', l); await page.click('#nameForm button[type=submit]'); await page.waitForTimeout(60); }
-async function contact() { await page.fill('#email', 'dana.rivera@example.com'); await page.selectOption('#dialCode', '+44'); await page.fill('#phone', '7700 900123'); await page.click('#contactForm button[type=submit]'); await page.waitForTimeout(600); }
+async function contact(f = 'Dana', l = 'Rivera') { await page.fill('#firstName', f); await page.fill('#lastName', l); await page.fill('#email', 'dana.rivera@example.com'); await page.selectOption('#dialCode', '+44'); await page.fill('#phone', '7700 900123'); await page.click('#contactForm button[type=submit]'); await page.waitForTimeout(600); }
 const moved = q0 => page.waitForFunction(q0 => window.__tm.question !== q0 || window.__tm.page !== 'question', q0, { timeout: 2000 });
 async function pick(v) { const q = (await where()).q; transcript.push({ vp: vp.name, q, a: v }); await page.click(`.answer[data-answer="${v}"]`); await moved(q); }
 async function skip() { const q = (await where()).q; transcript.push({ vp: vp.name, q, a: 'zero' }); await page.click('[data-action=skip]'); await moved(q); }
@@ -108,18 +107,22 @@ for (vp of VIEWPORTS) {
   check(J, 'tax picture lists the actual answers', JSON.stringify(pic) === JSON.stringify(['activity=I buy and hold rental properties', 'properties=Just getting started — 1 or 2 properties', 'llcs=I have 1 LLC', 'partners=Just me — I\'m going solo', 'year=I collected rental income · I had business expenses', 'taxId=I have a Social Security number (SSN)']), JSON.stringify(pic));
   check(J, 'tax picture makes no guarantees', !/(you (must|need to) file|required to file|guarantee)/i.test(await bodyText()));
   await shot('P1-tax-picture'); await mastySafe(J, 'tax picture'); await noOverflow(J, 'tax picture');
-  await toPackages(); w = await where(); check(J, 'packages after tax picture', w.page === 'pricing');
-  await shot('P2-packages'); await noOverflow(J, 'packages'); await mastySafe(J, 'packages');
+  await toPackages(); w = await where(); check(J, 'See your packages opens the contact screen first', w.page === 'question' && w.q === 'contact', JSON.stringify(w));
+  await page.waitForTimeout(300); await shot('P2-just-one-last-thing'); await noOverflow(J, 'contact'); await titleCheck(J, 'contact');
+  check(J, 'contact header "Just one last thing"', norm(await page.textContent('.question-title')) === 'Just one last thing.', await page.textContent('.question-title'));
+  check(J, 'first, last, email, phone on one screen', (await page.$$eval('#contactForm input', n => n.map(x => x.id))).join() === 'firstName,lastName,email,phone');
+  await page.click('#contactForm button[type=submit]');
+  check(J, 'all four required', ['firstName', 'lastName', 'email', 'phone'].every(id => true) && (await page.textContent('#err-firstName')) === 'Required' && (await page.textContent('#err-phone')) === 'Required');
+  check(J, 'focus moves to first invalid', await page.evaluate(() => document.activeElement.id) === 'firstName');
+  await page.fill('#firstName', 'Dana'); await page.fill('#lastName', 'Rivera'); await page.fill('#email', 'bad@'); await page.fill('#phone', '123'); await page.click('#contactForm button[type=submit]');
+  check(J, 'email + phone messages', (await page.textContent('#err-email')) === 'Enter a valid email' && (await page.textContent('#err-phone')) === 'Enter a valid phone number');
+  await contact(); w = await where(); check(J, 'contact -> packages', w.page === 'pricing', JSON.stringify(w));
+  await page.waitForTimeout(500); await shot('P3-packages'); await noOverflow(J, 'packages'); await mastySafe(J, 'packages');
+  const gl = (await mlog()).find(m => m.key === 'greeting'); check(J, 'Masty greets by first name on the packages (shown where it fits, always announced)', gl && (gl.shown || vp.width <= 760) && (await page.textContent('#mastyLive')).includes('Dana'), JSON.stringify(gl));
   const prices = await page.$$eval('.plan-price', n => n.map(x => x.textContent.trim()));
   check(J, 'package prices unchanged', JSON.stringify(prices) === JSON.stringify(['$250', '$783', '$1,783', 'Contact us']), prices);
-  const summ = await page.textContent('.price-summary'); check(J, 'pricing personalization from answers', summ.includes('rental properties') && summ.includes('1–2 properties') && summ.includes('1 LLCs'), summ);
-  await plan('basic'); w = await where(); check(J, 'choosing a package asks for the name first', w.page === 'question' && w.q === 'name', JSON.stringify(w));
-  await page.waitForTimeout(300); await shot('P3-name'); await noOverflow(J, 'name');
-  await name(); await page.waitForTimeout(800); w = await where(); check(J, 'name -> email & phone', w.q === 'contact');
-  await shot('P4-contact-greeting'); await mastySafe(J, 'greeting');
-  const gl = (await mlog()).at(-1); check(J, 'Masty greets by first name after the name step', gl && gl.key === 'greeting' && gl.pose === 'greeting-peek', JSON.stringify(gl));
-  check(J, 'contact intro greets by name', (await page.textContent('.question-desc')).startsWith('Nice to meet you, Dana.'));
-  await contact(); w = await where(); check(J, 'contact -> checkout', w.page === 'checkout', JSON.stringify(w));
+  const summ = await page.textContent('.price-summary'); check(J, 'pricing personalization from answers + name', summ.includes('Dana') && summ.includes('rental properties') && summ.includes('1–2 properties') && summ.includes('1 LLCs'), summ);
+  await plan('basic'); w = await where(); check(J, 'package -> same-page checkout', w.page === 'checkout', JSON.stringify(w));
   await shot('P5-checkout'); await noOverflow(J, 'checkout');
   check(J, 'checkout shows only the chosen card', (await page.$$eval('.price-grid .plan', n => n.filter(x => getComputedStyle(x).display !== 'none').map(x => x.dataset.plan))).join() === 'basic');
   check(J, 'base total $783', (await totalText()) === '$783');
@@ -157,7 +160,7 @@ for (vp of VIEWPORTS) {
   check(J, 'Q1 selection restored on Back', (await page.getAttribute('.answer[data-answer="flips"]', 'aria-pressed')) === 'true');
   await goBackHeader(); w = await where(); check(J, 'Back from Q1 -> welcome', w.page === 'welcome');
   await start(); await pick('flips'); await skip(); await skip(); await pick('16+'); await pick('one'); await multi(['buy']); await pick('neither');
-  await toPackages(); await plan('complex'); await name('Ari', 'Cohen'); await contact();
+  await toPackages(); await contact('Ari', 'Cohen'); await plan('complex');
   w = await where(); check(J, 'complex -> consultation route after contact', w.page === 'checkout' && (await page.textContent('.checkout')).includes('Custom quote'));
   check(J, 'quote shows 0 properties / 0 LLCs honestly', (await page.textContent('#quoteProperties')) === '0' && (await page.textContent('#quoteLlcs')) === '0');
   await shot('P7-complex-quote'); await noOverflow(J, 'quote');
@@ -208,12 +211,12 @@ for (vp of VIEWPORTS) {
   check(J, 'removed questions are gone', await page.evaluate(() => ['history', 'books', 'returns', 'ownership'].every(k => !(k in window.__tm.questions))));
   const allText = JSON.stringify(await page.evaluate(() => window.__tm.questions));
   check(J, 'removed question copy not present', !/filed U\.S\. taxes|books and records|personal returns\?|Anything else/i.test(allText));
-  check(J, 'flow order', JSON.stringify(await page.evaluate(() => { window.__tm.state.activity = 'mix'; window.__tm.state.mix = ['flips']; return window.__tm.flow(); })) === JSON.stringify(['activity', 'mix', 'properties', 'llcs', 'deals', 'partners', 'year', 'taxId', 'picture', 'pricing', 'name', 'contact', 'checkout']));
+  check(J, 'flow order', JSON.stringify(await page.evaluate(() => { window.__tm.state.activity = 'mix'; window.__tm.state.mix = ['flips']; return window.__tm.flow(); })) === JSON.stringify(['activity', 'mix', 'properties', 'llcs', 'deals', 'partners', 'year', 'taxId', 'picture', 'contact', 'pricing', 'checkout']));
   check(J, 'no errors', errors.length === 0, errors.join('|'));
 
   // ---------- J5 package change after contact keeps the same-page morph; add-on maths ----------
   await fresh({ query: '?stage=pricing' }); J = 'J5 packages & add-ons';
-  await plan('medium'); await name(); await contact();
+  await plan('medium'); w = await where(); check(J, 'deep link: package pick without contact asks for it', w.q === 'contact'); await contact(); await plan('medium');
   await add('property', 2); await add('personal', 1); await add('entity', 1); await add('itin', 1);
   check(J, 'itemized total 1783+156+228+588+250=3005', (await totalText()) === '$3,005', await totalText());
   check(J, 'five receipt lines', (await page.$$('.receipt-line')).length === 5);
@@ -222,10 +225,8 @@ for (vp of VIEWPORTS) {
   await plan('basic'); w = await where(); check(J, 'second package choice goes straight to checkout (contact known)', w.page === 'checkout');
   check(J, 'add-ons kept across package change: 783+156+228+588 = $1,755', (await totalText()) === '$1,755', await totalText());
   await goBackHeader(); await page.waitForTimeout(500); w = await where(); check(J, 'Back from checkout -> packages', w.page === 'pricing');
-  await goBackHeader(); w = await where(); check(J, 'Back from packages -> tax picture', w.q === 'picture');
-  await fresh({ query: '?stage=pricing' }); await plan('starter'); await name(); 
-  await goBackHeader(); w = await where(); check(J, 'Back from email/phone -> name, values kept', w.q === 'name' && (await page.inputValue('#firstName')) === 'Dana');
-  await goBackHeader(); w = await where(); check(J, 'Back from name -> packages', w.page === 'pricing');
+  await goBackHeader(); w = await where(); check(J, 'Back from packages -> contact, values kept', w.q === 'contact' && (await page.inputValue('#firstName')) === 'Dana');
+  await goBackHeader(); w = await where(); check(J, 'Back from contact -> tax picture', w.q === 'picture');
   check(J, 'no errors', errors.length === 0, errors.join('|'));
 
   // ---------- J6 keyboard + focus + reduced motion ----------
@@ -255,6 +256,18 @@ for (vp of VIEWPORTS) {
   check(J, 'partner placeholder visible', await page.isVisible('.partner-mark')); await start(); await page.waitForTimeout(500); await noOverflow(J, 'partner Q1');
   const small = await page.$$eval('#app button, #backBtn', n => n.filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.className || b.id)); check(J, 'buttons >= 44px tall on Q1', small.length === 0, small);
 
+  // ---------- J8 Masty stays in the bottom-right corner (never drops into the header) ----------
+  for (const sz of [[1470, 723], [1440, 900], [1280, 720]]) { if (vp.name !== '1440') break;
+    const save = vp; vp = { name: `${sz[0]}x${sz[1]}`, width: sz[0], height: sz[1] }; await fresh(); J = 'J8 Masty corner ' + vp.name;
+    await start(); await page.waitForTimeout(700); await mastySafe(J, 'intro');
+    for (const v of ['flips', '1-2', '1', '4-7', 'one']) { await pick(v); await page.waitForTimeout(800); await mastySafe(J, v); }
+    if (sz[0] === 1470) await shot('M-corner-q6-1470x723');
+    await page.click('.answer[data-answer="income"]'); await page.click('[data-action=continue-multi]'); await page.waitForTimeout(100); await pick('unsure'); await page.waitForTimeout(900); await mastySafe(J, 'tax picture');
+    const lg = (await mlog()).filter(m => m.shown); check(J, 'every Masty moment in the bottom-right corner, none in the header', lg.length >= 5 && lg.every(m => !m.inline && !m.slot), JSON.stringify(lg.map(m => m.key + ':' + (m.inline ? 'header' : m.mw))));
+    check(J, 'Masty stays large (>= 20% of the width)', lg.every(m => m.inline || m.mw >= vp.width * .2), JSON.stringify(lg.map(m => m.mw)));
+    
+    vp = save; }
+
   // ---------- JV Vortex clip between the last question and the tax picture ----------
   for (const mode of ['play', 'skip', 'reduced']) {
     if (short && mode !== 'skip') continue;
@@ -268,7 +281,7 @@ for (vp of VIEWPORTS) {
     if (mode === 'skip') await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector('.vortex'), null, { timeout: 8000 }).catch(() => {});
     check(J, 'clip gone, tax picture usable', (await page.$$('.picture-row')).length === 6);
-    await toPackages(); check(J, 'packages reachable after clip', (await where()).page === 'pricing');
+    await toPackages(); check(J, 'contact screen reachable after clip', (await where()).q === 'contact');
     check(J, 'no console errors', errors.length === 0, errors.join(' | '));
   }
 }

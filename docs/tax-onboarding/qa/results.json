@@ -1,6 +1,6 @@
 {
- "pass": 1359,
- "total": 1359,
+ "pass": 1414,
+ "total": 1414,
  "results": [
   {
    "vp": "1440",
@@ -194,6 +194,13 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: tax picture",
    "ok": true,
    "detail": "0"
@@ -201,9 +208,86 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "packages after tax picture",
+   "name": "See your packages opens the contact screen first",
+   "ok": true,
+   "detail": "{\"page\":\"question\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "no horizontal overflow: contact",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "editorial two-level headline: contact",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "headline size 56-78px: contact",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "headline not clipped: contact",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "emphasis glow is a static soft drop-shadow: contact",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "contact header \"Just one last thing\"",
+   "ok": true,
+   "detail": "Just one last thing."
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "first, last, email, phone on one screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "all four required",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "focus moves to first invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "email + phone messages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "contact -> packages",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
   },
   {
    "vp": "1440",
@@ -215,6 +299,13 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
+   "ok": true,
+   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"slot\":true}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "package prices unchanged",
    "ok": true,
    "detail": "$250,$783,$1,783,Contact us"
@@ -222,56 +313,14 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "pricing personalization from answers",
+   "name": "pricing personalization from answers + name",
    "ok": true,
-   "detail": "Here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
   },
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "choosing a package asks for the name first",
-   "ok": true,
-   "detail": "{\"page\":\"question\",\"q\":\"name\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "no horizontal overflow: name",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "name -> email & phone",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "Masty greets by first name after the name step",
-   "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"greeting-peek\",\"variant\":\"greeting\",\"shown\":true,\"mw\":432,\"sink\":0.18,\"bo\":0.24}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "contact intro greets by name",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "contact -> checkout",
+   "name": "package -> same-page checkout",
    "ok": true,
    "detail": "{\"page\":\"checkout\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
   },
@@ -508,6 +557,13 @@
   },
   {
    "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -707,7 +763,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x52.000030517578125"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -721,7 +777,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -763,7 +819,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -931,7 +987,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x52.000030517578125"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -945,7 +1001,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -973,7 +1029,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x51.99993896484375"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -987,7 +1043,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1197,7 +1253,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x52.00006103515625"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -1211,7 +1267,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1554,7 +1610,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "1440",
@@ -1568,7 +1624,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -1596,7 +1652,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.99993896484375"
   },
   {
    "vp": "1440",
@@ -1610,7 +1666,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "1440",
@@ -2154,6 +2210,13 @@
   {
    "vp": "1440",
    "journey": "J5 packages & add-ons",
+   "name": "deep link: package pick without contact asks for it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J5 packages & add-ons",
    "name": "itemized total 1783+156+228+588+250=3005",
    "ok": true,
    "detail": "$3,005"
@@ -2196,21 +2259,14 @@
   {
    "vp": "1440",
    "journey": "J5 packages & add-ons",
-   "name": "Back from packages -> tax picture",
+   "name": "Back from packages -> contact, values kept",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
    "journey": "J5 packages & add-ons",
-   "name": "Back from email/phone -> name, values kept",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J5 packages & add-ons",
-   "name": "Back from name -> packages",
+   "name": "Back from contact -> tax picture",
    "ok": true,
    "detail": ""
   },
@@ -2275,7 +2331,7 @@
    "journey": "J7 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":216,\"sink\":0,\"bo\":0.3}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":\"stack\"}]"
   },
   {
    "vp": "1440",
@@ -2327,6 +2383,174 @@
    "detail": ""
   },
   {
+   "vp": "1470x723",
+   "journey": "J8 Masty corner 1470x723",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1470x723",
+   "journey": "J8 Masty corner 1470x723",
+   "name": "Masty covers no control or answer text, and clicks pass through him: flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1470x723",
+   "journey": "J8 Masty corner 1470x723",
+   "name": "Masty covers no control or answer text, and clicks pass through him: 1-2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1470x723",
+   "journey": "J8 Masty corner 1470x723",
+   "name": "Masty covers no control or answer text, and clicks pass through him: 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1470x723",
+   "journey": "J8 Masty corner 1470x723",
+   "name": "Masty covers no control or answer text, and clicks pass through him: one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1470x723",
+   "journey": "J8 Masty corner 1470x723",
+   "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1470x723",
+   "journey": "J8 Masty corner 1470x723",
+   "name": "every Masty moment in the bottom-right corner, none in the header",
+   "ok": true,
+   "detail": "[\"intro:382\",\"activity:323\",\"properties:323\",\"llcs:441\",\"partners:382\",\"taxId:323\"]"
+  },
+  {
+   "vp": "1470x723",
+   "journey": "J8 Masty corner 1470x723",
+   "name": "Masty stays large (>= 20% of the width)",
+   "ok": true,
+   "detail": "[382,323,323,441,382,323]"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "J8 Masty corner 1440x900",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440x900",
+   "journey": "J8 Masty corner 1440x900",
+   "name": "Masty covers no control or answer text, and clicks pass through him: flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440x900",
+   "journey": "J8 Masty corner 1440x900",
+   "name": "Masty covers no control or answer text, and clicks pass through him: 1-2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440x900",
+   "journey": "J8 Masty corner 1440x900",
+   "name": "Masty covers no control or answer text, and clicks pass through him: 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440x900",
+   "journey": "J8 Masty corner 1440x900",
+   "name": "Masty covers no control or answer text, and clicks pass through him: one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440x900",
+   "journey": "J8 Masty corner 1440x900",
+   "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440x900",
+   "journey": "J8 Masty corner 1440x900",
+   "name": "every Masty moment in the bottom-right corner, none in the header",
+   "ok": true,
+   "detail": "[\"intro:432\",\"activity:432\",\"properties:374\",\"llcs:432\",\"partners:374\",\"taxId:432\"]"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "J8 Masty corner 1440x900",
+   "name": "Masty stays large (>= 20% of the width)",
+   "ok": true,
+   "detail": "[432,432,374,432,374,432]"
+  },
+  {
+   "vp": "1280x720",
+   "journey": "J8 Masty corner 1280x720",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1280x720",
+   "journey": "J8 Masty corner 1280x720",
+   "name": "Masty covers no control or answer text, and clicks pass through him: flips",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1280x720",
+   "journey": "J8 Masty corner 1280x720",
+   "name": "Masty covers no control or answer text, and clicks pass through him: 1-2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1280x720",
+   "journey": "J8 Masty corner 1280x720",
+   "name": "Masty covers no control or answer text, and clicks pass through him: 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1280x720",
+   "journey": "J8 Masty corner 1280x720",
+   "name": "Masty covers no control or answer text, and clicks pass through him: one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1280x720",
+   "journey": "J8 Masty corner 1280x720",
+   "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1280x720",
+   "journey": "J8 Masty corner 1280x720",
+   "name": "every Masty moment in the bottom-right corner, none in the header",
+   "ok": true,
+   "detail": "[\"intro:282\",\"activity:282\",\"properties:282\",\"llcs:333\",\"partners:282\",\"taxId:384\"]"
+  },
+  {
+   "vp": "1280x720",
+   "journey": "J8 Masty corner 1280x720",
+   "name": "Masty stays large (>= 20% of the width)",
+   "ok": true,
+   "detail": "[282,282,282,333,282,384]"
+  },
+  {
    "vp": "1440",
    "journey": "multi-select",
    "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
@@ -2357,7 +2581,7 @@
   {
    "vp": "1440",
    "journey": "JV vortex play",
-   "name": "packages reachable after clip",
+   "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
   },
@@ -2392,7 +2616,7 @@
   {
    "vp": "1440",
    "journey": "JV vortex skip",
-   "name": "packages reachable after clip",
+   "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
   },
@@ -2442,6 +2666,13 @@
    "vp": "768",
    "journey": "J1 rentals basic",
    "name": "no name/email/phone fields before the questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro on Q1",
    "ok": true,
    "detail": ""
   },
@@ -2609,6 +2840,13 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: tax picture",
    "ok": true,
    "detail": "0"
@@ -2616,9 +2854,86 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "packages after tax picture",
+   "name": "See your packages opens the contact screen first",
+   "ok": true,
+   "detail": "{\"page\":\"question\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "no horizontal overflow: contact",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "editorial two-level headline: contact",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "headline size 42-60px: contact",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "headline not clipped: contact",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "emphasis glow is a static soft drop-shadow: contact",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "contact header \"Just one last thing\"",
+   "ok": true,
+   "detail": "Just one last thing."
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "first, last, email, phone on one screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "all four required",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "focus moves to first invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "email + phone messages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "contact -> packages",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
   },
   {
    "vp": "768",
@@ -2630,6 +2945,13 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
+   "ok": true,
+   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"slot\":true}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "package prices unchanged",
    "ok": true,
    "detail": "$250,$783,$1,783,Contact us"
@@ -2637,56 +2959,14 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "pricing personalization from answers",
+   "name": "pricing personalization from answers + name",
    "ok": true,
-   "detail": "Here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
   },
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "choosing a package asks for the name first",
-   "ok": true,
-   "detail": "{\"page\":\"question\",\"q\":\"name\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "no horizontal overflow: name",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "name -> email & phone",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "Masty greets by first name after the name step",
-   "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"greeting-peek\",\"variant\":\"greeting\",\"shown\":true,\"mw\":184,\"sink\":0,\"bo\":0.5}"
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "contact intro greets by name",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "contact -> checkout",
+   "name": "package -> same-page checkout",
    "ok": true,
    "detail": "{\"page\":\"checkout\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
   },
@@ -2923,6 +3203,13 @@
   },
   {
    "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -3122,7 +3409,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x51.99993896484375"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -3136,7 +3423,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -3360,7 +3647,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -3584,7 +3871,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -3766,7 +4053,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "768",
@@ -3794,7 +4081,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x52.00006103515625"
   },
   {
    "vp": "768",
@@ -3808,7 +4095,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00006103515625}"
   },
   {
    "vp": "768",
@@ -4235,7 +4522,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x52.00006103515625"
   },
   {
    "vp": "768",
@@ -4249,7 +4536,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00006103515625}"
   },
   {
    "vp": "768",
@@ -4569,6 +4856,13 @@
   {
    "vp": "768",
    "journey": "J5 packages & add-ons",
+   "name": "deep link: package pick without contact asks for it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J5 packages & add-ons",
    "name": "itemized total 1783+156+228+588+250=3005",
    "ok": true,
    "detail": "$3,005"
@@ -4611,21 +4905,14 @@
   {
    "vp": "768",
    "journey": "J5 packages & add-ons",
-   "name": "Back from packages -> tax picture",
+   "name": "Back from packages -> contact, values kept",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "768",
    "journey": "J5 packages & add-ons",
-   "name": "Back from email/phone -> name, values kept",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J5 packages & add-ons",
-   "name": "Back from name -> packages",
+   "name": "Back from contact -> tax picture",
    "ok": true,
    "detail": ""
   },
@@ -4690,7 +4977,7 @@
    "journey": "J7 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":154,\"sink\":0.32,\"bo\":\"stack\"}]"
   },
   {
    "vp": "768",
@@ -4772,7 +5059,7 @@
   {
    "vp": "768",
    "journey": "JV vortex play",
-   "name": "packages reachable after clip",
+   "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
   },
@@ -4814,7 +5101,7 @@
   {
    "vp": "768",
    "journey": "JV vortex skip",
-   "name": "packages reachable after clip",
+   "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
   },
@@ -4857,6 +5144,13 @@
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "no name/email/phone fields before the questions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro on Q1",
    "ok": true,
    "detail": ""
   },
@@ -5024,9 +5318,86 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "packages after tax picture",
+   "name": "See your packages opens the contact screen first",
+   "ok": true,
+   "detail": "{\"page\":\"question\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "no horizontal overflow: contact",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "editorial two-level headline: contact",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "headline size 33-46px: contact",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "headline not clipped: contact",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "emphasis glow is a static soft drop-shadow: contact",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "contact header \"Just one last thing\"",
+   "ok": true,
+   "detail": "Just one last thing."
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "first, last, email, phone on one screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "all four required",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "focus moves to first invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "email + phone messages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "contact -> packages",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
   },
   {
    "vp": "390",
@@ -5038,6 +5409,13 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
+   "ok": true,
+   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":false,\"reason\":\"collision:.plan-features\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "package prices unchanged",
    "ok": true,
    "detail": "$250,$783,$1,783,Contact us"
@@ -5045,56 +5423,14 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "pricing personalization from answers",
+   "name": "pricing personalization from answers + name",
    "ok": true,
-   "detail": "Here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "choosing a package asks for the name first",
-   "ok": true,
-   "detail": "{\"page\":\"question\",\"q\":\"name\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "no horizontal overflow: name",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "name -> email & phone",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: greeting",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "Masty greets by first name after the name step",
-   "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"greeting-peek\",\"variant\":\"greeting\",\"shown\":true,\"mw\":179,\"sink\":0,\"bo\":0.5}"
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "contact intro greets by name",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "contact -> checkout",
+   "name": "package -> same-page checkout",
    "ok": true,
    "detail": "{\"page\":\"checkout\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
   },
@@ -5523,7 +5859,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "46x46.000030517578125"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -5537,7 +5873,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -5565,7 +5901,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.3 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "46x45.99993896484375"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -5579,7 +5915,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.99993896484375}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -6027,7 +6363,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390",
@@ -6209,7 +6545,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390",
@@ -6650,7 +6986,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.99993896484375}"
   },
   {
    "vp": "390",
@@ -6825,7 +7161,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -6853,7 +7189,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "46x46.00006103515625"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -6867,7 +7203,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00006103515625}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -6970,6 +7306,13 @@
   {
    "vp": "390",
    "journey": "J5 packages & add-ons",
+   "name": "deep link: package pick without contact asks for it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J5 packages & add-ons",
    "name": "itemized total 1783+156+228+588+250=3005",
    "ok": true,
    "detail": "$3,005"
@@ -7012,21 +7355,14 @@
   {
    "vp": "390",
    "journey": "J5 packages & add-ons",
-   "name": "Back from packages -> tax picture",
+   "name": "Back from packages -> contact, values kept",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
    "journey": "J5 packages & add-ons",
-   "name": "Back from email/phone -> name, values kept",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J5 packages & add-ons",
-   "name": "Back from name -> packages",
+   "name": "Back from contact -> tax picture",
    "ok": true,
    "detail": ""
   },
@@ -7091,7 +7427,7 @@
    "journey": "J7 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":179,\"sink\":0.58,\"bo\":\"stack\"}]"
   },
   {
    "vp": "390",
@@ -7159,7 +7495,7 @@
   {
    "vp": "390",
    "journey": "JV vortex play",
-   "name": "packages reachable after clip",
+   "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
   },
@@ -7194,7 +7530,7 @@
   {
    "vp": "390",
    "journey": "JV vortex skip",
-   "name": "packages reachable after clip",
+   "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
   },
@@ -7383,9 +7719,86 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "packages after tax picture",
+   "name": "See your packages opens the contact screen first",
+   "ok": true,
+   "detail": "{\"page\":\"question\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "no horizontal overflow: contact",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "editorial two-level headline: contact",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "headline size 33-46px: contact",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "headline not clipped: contact",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "emphasis glow is a static soft drop-shadow: contact",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "contact header \"Just one last thing\"",
+   "ok": true,
+   "detail": "Just one last thing."
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "first, last, email, phone on one screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "all four required",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "focus moves to first invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "email + phone messages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "contact -> packages",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
   },
   {
    "vp": "390-short",
@@ -7397,6 +7810,13 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
+   "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
+   "ok": true,
+   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":false,\"reason\":\"collision:.plan-features\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
    "name": "package prices unchanged",
    "ok": true,
    "detail": "$250,$783,$1,783,Contact us"
@@ -7404,49 +7824,14 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "pricing personalization from answers",
+   "name": "pricing personalization from answers + name",
    "ok": true,
-   "detail": "Here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "choosing a package asks for the name first",
-   "ok": true,
-   "detail": "{\"page\":\"question\",\"q\":\"name\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rentals basic",
-   "name": "no horizontal overflow: name",
-   "ok": true,
-   "detail": "0"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rentals basic",
-   "name": "name -> email & phone",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rentals basic",
-   "name": "Masty greets by first name after the name step",
-   "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"greeting-peek\",\"variant\":\"greeting\",\"shown\":true,\"inline\":true}"
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rentals basic",
-   "name": "contact intro greets by name",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rentals basic",
-   "name": "contact -> checkout",
+   "name": "package -> same-page checkout",
    "ok": true,
    "detail": "{\"page\":\"checkout\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
   },
@@ -7924,7 +8309,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00006103515625}"
   },
   {
    "vp": "390-short",
@@ -8134,7 +8519,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "46x46.000030517578125"
+   "detail": "46x46"
   },
   {
    "vp": "390-short",
@@ -8148,7 +8533,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390-short",
@@ -8400,7 +8785,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.4 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x46.00006103515625"
   },
   {
    "vp": "390-short",
@@ -8414,7 +8799,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00006103515625}"
   },
   {
    "vp": "390-short",
@@ -8799,7 +9184,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x45.999969482421875"
   },
   {
    "vp": "390-short",
@@ -8813,7 +9198,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -9240,7 +9625,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.4 icon square, 40-56px, inside row",
    "ok": true,
-   "detail": "46x46.00006103515625"
+   "detail": "46x46"
   },
   {
    "vp": "390-short",
@@ -9254,7 +9639,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00006103515625}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390-short",
@@ -9315,6 +9700,13 @@
   {
    "vp": "390-short",
    "journey": "J5 packages & add-ons",
+   "name": "deep link: package pick without contact asks for it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J5 packages & add-ons",
    "name": "itemized total 1783+156+228+588+250=3005",
    "ok": true,
    "detail": "$3,005"
@@ -9357,21 +9749,14 @@
   {
    "vp": "390-short",
    "journey": "J5 packages & add-ons",
-   "name": "Back from packages -> tax picture",
+   "name": "Back from packages -> contact, values kept",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390-short",
    "journey": "J5 packages & add-ons",
-   "name": "Back from email/phone -> name, values kept",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J5 packages & add-ons",
-   "name": "Back from name -> packages",
+   "name": "Back from contact -> tax picture",
    "ok": true,
    "detail": ""
   },
@@ -9504,7 +9889,7 @@
   {
    "vp": "390-short",
    "journey": "JV vortex skip",
-   "name": "packages reachable after clip",
+   "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
   },
