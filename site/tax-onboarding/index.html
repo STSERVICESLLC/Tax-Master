@@ -928,6 +928,24 @@ body.fit3 #app .pay-divider{margin:6px 0 6px}
 body.fit2 #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-name{font-size:16px}
 #app .plan-per{font:500 .3em/1 var(--body);letter-spacing:0;color:#A6A1C1;margin-left:.1em;vertical-align:.35em;white-space:nowrap}
 #app .plan.recommended .plan-per{color:#C9BCFF}
+
+/* Q07 ITIN explanation (desktop only; mobile treatment reviewed separately). Informational only: adds no service, no charge. */
+.itin-note{display:none}
+@media(min-width:1100px){
+#app .itin-note{display:flex;position:absolute;z-index:3;gap:10px;align-items:flex-start;box-sizing:border-box;padding:14px 16px 15px 14px;background:#EFEAFF;border:1px solid rgba(107,77,255,.42);border-radius:18px;color:#2A2145;font:400 14px/1.48 var(--body);letter-spacing:0;text-align:left;box-shadow:0 14px 34px -18px rgba(10,6,26,.7);opacity:0;visibility:hidden;pointer-events:none}
+#app .itin-note p{margin:0;font-weight:400}
+#app .itin-note::after{content:"";position:absolute;left:26px;bottom:-7px;width:12px;height:12px;background:#EFEAFF;border-right:1px solid rgba(107,77,255,.42);border-bottom:1px solid rgba(107,77,255,.42);transform:rotate(45deg);border-bottom-right-radius:3px}
+#app .itin-note-icon{flex:0 0 auto;width:18px;height:18px;margin-top:1px;color:#6B4DFF}
+#app .itin-arrow{display:block;position:absolute;z-index:3;overflow:visible;pointer-events:none;opacity:0;visibility:hidden;color:#C9BBFF}
+#app .itin-arrow path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#app .itin-note.is-placed{visibility:visible;animation:itinFloatIn .7s cubic-bezier(.2,.7,.2,1) both}
+#app .itin-arrow.is-placed{visibility:visible;animation:itinArrowIn .5s ease-out .38s both}
+#app .itin-arrow.is-placed .itin-curve{stroke-dasharray:1;stroke-dashoffset:1;animation:itinDraw .55s ease-out .38s forwards}
+}
+@keyframes itinFloatIn{0%{opacity:0;transform:translateY(10px) scale(.97)}70%{opacity:1;transform:translateY(-2px) scale(1)}100%{opacity:1;transform:none}}
+@keyframes itinArrowIn{from{opacity:0}to{opacity:.9}}
+@keyframes itinDraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#app .itin-note.is-placed{animation:none!important;opacity:1}#app .itin-arrow.is-placed{animation:none!important;opacity:.9}#app .itin-arrow.is-placed .itin-curve{animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}}
 </style></head><body><div class="shell"><header class="topbar"><div class="brand-group"><a class="brand" href="/" aria-label="Tax Master home" id="brandHome"><img src="assets/brand/tax-master-lockup-white.svg" width="449" height="99" alt="Tax Master"></a><span class="co-divider" aria-hidden="true"></span><span class="partner-mark" role="img" aria-label="Partner firm logo placeholder"><strong>YOUR FIRM</strong><span>Partner logo · Demo</span></span></div><div class="top-right"><span class="tag" id="partnerLabel">U.S. TAX & ACCOUNTING</span><span class="line"></span><span class="step-caption" id="topStep">BEGIN YOUR TAX JOURNEY</span><button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true" title="Turn sound on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span class="snd-label">Sound on</span></button><button class="sound-toggle music-toggle" id="musicBtn" type="button" aria-pressed="false" title="Turn background music on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg><span class="snd-label">Music off</span></button><button class="top-back" id="backBtn" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button></div></header><div class="progress-track" role="progressbar" aria-label="Tax onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><main id="app" class="main-area"></main></div><aside id="masty" class="masty" hidden aria-label="Masty, your Tax Master guide"><div class="masty-bubble"><p class="masty-name">Masty · Your guide</p><p class="masty-text" id="mastyText"></p><button type="button" class="masty-close masty-btn" data-action="masty-close" aria-label="Dismiss Masty message">×</button></div><div class="masty-figure" id="mastyFigure" aria-hidden="true"></div></aside><div id="mastyLive" class="sr-only" aria-live="polite" aria-atomic="true"></div><template id="art-source"><svg aria-hidden="true" class="hero-svg" viewbox="0 0 760 630" xmlns="http://www.w3.org/2000/svg"><defs>
 <lineargradient id="f-dark" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#645886"></stop><stop offset=".52" stop-color="#35294F"></stop><stop offset="1" stop-color="#181526"></stop></lineargradient>
 <lineargradient id="f-mid" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#B4A3F9"></stop><stop offset=".42" stop-color="#6F5CAB"></stop><stop offset="1" stop-color="#30254A"></stop></lineargradient>
@@ -1034,7 +1052,38 @@ function renderQuestion(k){const q=questions[k];if(!q)return '';const answer=sta
  const skipActive=!!q.skip&&(q.multi?selected.includes(q.skipValue):answer===q.skipValue);
  const zero=q.skip?`<button type="button" class="zero-line" data-action="skip" aria-pressed="${skipActive}">${E(q.skip)}</button>`:'';
  const content=`<div class="answers rows ${q.multi?'multi':'single'}${q.grid==='two'?' two-col':''}" role="group" aria-label="${E(q.category)}">${opts}</div>${zero}<div class="more-actions">${more}</div>${q.multi?'<p class="fine-print">Choose all that apply; then continue.</p>':'<p class="fine-print">Select an answer to continue automatically.</p>'}`;
- return questionFrame({chapter:phase(k),label:q.category,title:q.title,intro:q.intro,content,foot:'YOUR ANSWERS STAY IN THIS BROWSER PREVIEW'});}
+ return questionFrame({chapter:phase(k),label:q.category,title:q.title,intro:q.intro,content:content+(k==='taxId'?itinNote():''),foot:'YOUR ANSWERS STAY IN THIS BROWSER PREVIEW'});}
+/* Q07: informational ITIN note beside the headline (desktop). Nothing is added to the order and nothing moves. */
+function itinNote(){return `<aside class="itin-note" role="note" aria-label="What is an ITIN?"><svg class="itin-note-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.1" r="1.05" fill="currentColor"/></svg><p>An ITIN is a U.S. tax ID for people who aren't eligible for an SSN. If needed, we can help you apply for one. A $250 fee could be added later.</p></aside><svg class="itin-arrow" aria-hidden="true"><path class="itin-curve" pathLength="1"/><path class="itin-head"/></svg>`;}
+let itinTok=0;
+function placeItinNote(){const note=[...document.querySelectorAll('#app .itin-note')].at(-1);if(!note)return;const arrow=note.nextElementSibling,tok=++itinTok;
+ const hide=()=>{note.classList.remove('is-placed');arrow.classList.remove('is-placed');note.dataset.placed='0';};
+ if(getComputedStyle(note).display==='none'){hide();return;}
+ const view=note.closest('.intake-view'),busy=document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.target&&view&&view.contains(a.effect.target)&&!a.effect.target.closest('.itin-note,.itin-arrow'));
+ Promise.all(busy.map(a=>a.finished.catch(()=>{}))).then(()=>requestAnimationFrame(()=>{if(tok!==itinTok||!note.isConnected)return;
+  const pane=note.closest('.question-pane'),h=pane&&pane.querySelector('.question-title'),main=h&&h.querySelector('.t-main'),em=h&&h.querySelector('.t-em');if(!main||!em){hide();return;}
+  const R=e=>e.getBoundingClientRect(),head=R(pane.querySelector('.question-head')),mr=R(main),er=R(em),ans=pane.querySelector('.answers'),desc=pane.querySelector('.question-desc');
+  /* the word ITIN itself, measured from the text so the headline markup stays as it is */
+  let it=er;const tw=document.createTreeWalker(em,NodeFilter.SHOW_TEXT);for(let n;(n=tw.nextNode());){const j=n.data.indexOf('ITIN');if(j>=0){const r=document.createRange();r.setStart(n,j);r.setEnd(n,j+4);it=r.getBoundingClientRect();break;}}
+  const glyphs=[],gw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);for(let n;(n=gw.nextNode());){const rg=document.createRange();rg.selectNodeContents(n);glyphs.push(...[...rg.getClientRects()].filter(r=>r.width&&r.height));}const ink=glyphs.reduce((m,r)=>Math.max(m,r.right),0);
+  const left=ink+40,limit=head.right,width=Math.min(318,limit-left);
+  if(width<236){hide();return;}
+  note.style.width=width+'px';const nh=note.offsetHeight,cb=R(note.offsetParent||pane);
+  const ty=it.top+it.height*.55,top=Math.max(head.bottom+10,Math.min(mr.top-6,ty-nh-42));
+  const box={left,top,right:left+width,bottom:top+nh};
+  const hit=(e,txt)=>{if(!e)return false;let r=R(e);if(txt){const rg=document.createRange();rg.selectNodeContents(e);r=rg.getBoundingClientRect();}return r.width&&!(box.right+10<=r.left||box.left-10>=r.right||box.bottom+10<=r.top||box.top-10>=r.bottom);};
+  if(hit(ans)||hit(desc,true)||glyphs.some(r=>!(box.right<=r.left||box.left>=r.right||box.bottom<=r.top||box.top>=r.bottom))){hide();return;}
+  note.style.left=(left-cb.left)+'px';note.style.top=(top-cb.top)+'px';
+  /* subtle curve from the bubble's tail down to the word ITIN */
+  const sx=left+32,sy=box.bottom+9,ex=Math.max(er.right,it.right)+12,ey=ty,ax=Math.min(sx,ex)-14,ay=Math.min(sy,ey)-14;
+  arrow.style.left=(ax-cb.left)+'px';arrow.style.top=(ay-cb.top)+'px';arrow.setAttribute('width',Math.abs(sx-ex)+28);arrow.setAttribute('height',Math.abs(sy-ey)+28);
+  const x1=sx-ax,y1=sy-ay,x2=ex-ax,y2=ey-ay,c1x=x1-4,c1y=y2-2,curve=`M${x1} ${y1} Q${c1x} ${c1y} ${x2} ${y2}`;
+  arrow.querySelector('.itin-curve').setAttribute('d',curve);
+  const dx=x2-c1x,dy=y2-c1y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,s=7,a=.5;
+  const hx1=x2-s*(ux*Math.cos(a)-uy*Math.sin(a)),hy1=y2-s*(uy*Math.cos(a)+ux*Math.sin(a)),hx2=x2-s*(ux*Math.cos(a)+uy*Math.sin(a)),hy2=y2-s*(uy*Math.cos(a)-ux*Math.sin(a));
+  arrow.querySelector('.itin-head').setAttribute('d',`M${hx1.toFixed(1)} ${hy1.toFixed(1)} L${x2} ${y2} L${hx2.toFixed(1)} ${hy2.toFixed(1)}`);
+  note.dataset.placed='1';if(!note.classList.contains('is-placed')){note.classList.add('is-placed');arrow.classList.add('is-placed');}
+ }));}
 
 /* Personalized tax picture: only what the customer told us, no findings, no guarantees. */
 function pictureRows(){const rows=[];const add=(key,label,value,icon)=>rows.push({key,label,value,icon});
@@ -1210,7 +1259,7 @@ function setMastyHidden(h){masty.hidden=h;try{sessionStorage.setItem('tmMastyHid
 
 /* ---------- navigation ---------- */
 let pendingMoment=null;
-function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=null;}hideMasty('nav');page=next;if(next==='question'&&detail)question=detail;updateTop();root.innerHTML=next==='welcome'?renderWelcome():next==='question'?(question==='contact'?renderContact():question==='picture'?renderPicture():renderQuestion(question)):next==='pricing'||next==='checkout'?renderPricing():renderDone();if(next==='checkout')updateReceipt();fitScreen();if(next==='pricing')pcInit(true);if(!opts.keepScroll)window.scrollTo({top:0,behavior:'instant'});
+function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=null;}hideMasty('nav');page=next;if(next==='question'&&detail)question=detail;updateTop();root.innerHTML=next==='welcome'?renderWelcome():next==='question'?(question==='contact'?renderContact():question==='picture'?renderPicture():renderQuestion(question)):next==='pricing'||next==='checkout'?renderPricing():renderDone();if(next==='checkout')updateReceipt();fitScreen();placeItinNote();if(next==='pricing')pcInit(true);if(!opts.keepScroll)window.scrollTo({top:0,behavior:'instant'});
  if(next==='question'){requestAnimationFrame(()=>{const h=root.querySelector('.question-title');if(h)h.focus({preventScroll:true});if(window.matchMedia('(min-width:761px)').matches){const f=root.querySelector('#firstName, #email');if(f)f.focus({preventScroll:true});}});}
  if(next==='done'){requestAnimationFrame(()=>root.querySelector('.done-title')?.focus({preventScroll:true}));}
  const m=pendingMoment;pendingMoment=null;
@@ -1222,7 +1271,7 @@ function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=
 const FIT_MAX=6;
 function fitScreen(){const b=document.body,shell=document.querySelector('.shell');for(let i=1;i<=FIT_MAX;i++)b.classList.remove('fit'+i);b.dataset.fit='0';
  const over=()=>shell.offsetHeight-innerHeight>1;for(let i=1;i<=FIT_MAX&&over();i++){b.classList.add('fit'+i);b.dataset.fit=String(i);}}
-let fitRaf=0;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(()=>{fitScreen();if(page==='pricing')pcInit(false);});};window.addEventListener('resize',refit);
+let fitRaf=0;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(()=>{fitScreen();placeItinNote();if(page==='pricing')pcInit(false);});};window.addEventListener('resize',refit);
 /* Re-fit when content changes height after render (Masty slot images, fonts, add-ons). */
 if(window.ResizeObserver)new ResizeObserver(refit).observe(document.getElementById('app'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitScreen());
