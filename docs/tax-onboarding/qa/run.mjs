@@ -50,6 +50,9 @@ async function mastySafe(j, label) {
   if (r.visible) check(j, `Masty covers no control or answer text, and clicks pass through him: ${label}`, r.hits.length === 0, r.hits.join(','));
   return r.visible;
 }
+/* Owner, 2026-12-06: Masty only at Q1 (intro), Q7 (tax ID, before an answer), the tax picture and completion. */
+const MASTY_KEYS = ['intro', 'taxId', 'picture', 'done'];
+async function onlyFourMoments(j, label) { const keys = (await mlog()).map(m => m.key); check(j, `Masty only in his four moments: ${label}`, keys.every(k => MASTY_KEYS.includes(k)), keys.join(',')); }
 async function titleCheck(j, label) {
   await page.waitForFunction(() => !document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#app')), null, { timeout: 2000 }).catch(() => {});
   const r = await page.evaluate(() => { const h = [...document.querySelectorAll('#app .question-title')].at(-1); /* the outgoing view can still be sliding out */ if (!h) return null; const m = h.querySelector('.t-main'), e = h.querySelector('.t-em'); const fs = parseFloat(getComputedStyle(h).fontSize); const eb = e && e.getBoundingClientRect(), hb = h.getBoundingClientRect(); return { two: !!(m && e), fs, clip: h.scrollWidth > h.clientWidth + 1 || (eb && (eb.right > innerWidth || eb.left < 0)), emBelow: !!(m && e && e.getBoundingClientRect().top >= m.getBoundingClientRect().bottom - 2), glow: e ? getComputedStyle(e).filter : '' }; });
@@ -130,7 +133,7 @@ for (vp of VIEWPORTS) {
   check(J, 'email + phone messages', (await page.textContent('#err-email')) === 'Enter a valid email' && (await page.textContent('#err-phone')) === 'Enter a valid phone number');
   await contact(); w = await where(); check(J, 'contact -> packages', w.page === 'pricing', JSON.stringify(w));
   await page.waitForTimeout(500); await shot('P3-packages'); await noOverflow(J, 'packages'); await mastySafe(J, 'packages');
-  const gl = (await mlog()).find(m => m.key === 'greeting'); check(J, 'Masty greets by first name on the packages (shown where it fits, always announced)', gl && (gl.shown || vp.width <= 760) && (await page.textContent('#mastyLive')).includes('Dana'), JSON.stringify(gl));
+  check(J, 'no Masty and no Masty slot on the packages', !(await mlog()).some(m => m.key === 'greeting' || m.key === 'pricing') && (await page.$$('.price-masty, .masty-slot:not(.done-masty)')).length === 0 && await page.evaluate(() => document.getElementById('masty').hidden));
   const prices = await page.$$eval('.plan-price', n => n.map(x => x.textContent.replace(/\s*\/\s*year$/, '').trim()));
   check(J, 'new package prices', JSON.stringify(prices) === JSON.stringify(['$895', '$1,395', '$2,195', 'Custom pricing']), prices);
   const summ = await page.textContent('.price-summary'); check(J, 'pricing personalization from answers + name', summ.includes('Dana') && summ.includes('rental properties') && summ.includes('1–2 properties') && summ.includes('1 LLC ·') && !summ.includes('1 LLCs'), summ);
@@ -161,7 +164,7 @@ for (vp of VIEWPORTS) {
     await noOverflow(J, 'checkout after wallet taps'); }
   await page.click('[data-action=finish-payment]'); await page.waitForTimeout(400);
   check(J, 'demo confirmation total', (await page.textContent('#doneTotal')) === '$1,395'); check(J, 'confirmation personalized', (await page.textContent('.done-content .step-label')).includes('DANA'));
-  await shot('P6-done'); await noOverflow(J, 'done');
+  await shot('P6-done'); await noOverflow(J, 'done'); await onlyFourMoments(J, 'full payment path');
   const st1 = await st(); check(J, 'saved answers keep stable ids', st1.activity === 'rentals' && st1.properties === '1-2' && st1.llcs === '1' && st1.deals === null && st1.partners === 'solo' && st1.year.join() === 'income,expenses' && st1.taxId === 'yes', JSON.stringify(st1));
   check(J, 'no console errors or network requests', errors.length === 0, errors.join(' | '));
 
@@ -198,7 +201,7 @@ for (vp of VIEWPORTS) {
   w = await where(); check(J, 'complex -> consultation route after contact', w.page === 'checkout' && (await page.textContent('.checkout')).includes('Custom quote'));
   check(J, 'quote shows 0 properties / 0 LLCs honestly', (await page.textContent('#quoteProperties')) === '0' && (await page.textContent('#quoteLlcs')) === '0');
   await shot('P7-complex-quote'); await noOverflow(J, 'quote');
-  await page.click('[data-action=finish-quote]'); await page.waitForTimeout(300); check(J, 'quote confirmation', (await page.textContent('#doneTotal')) === 'Custom quote');
+  await page.click('[data-action=finish-quote]'); await page.waitForTimeout(300); await onlyFourMoments(J, 'quote path'); check(J, 'quote confirmation', (await page.textContent('#doneTotal')) === 'Custom quote');
   check(J, 'no errors', errors.length === 0, errors.join('|'));
 
   // ---------- J3 a bit of everything -> existing activity selection ----------
@@ -278,11 +281,20 @@ for (vp of VIEWPORTS) {
   await fresh(); J = 'J7 Masty';
   await start(); await page.waitForTimeout(550);
   let lg = await mlog(); check(J, 'intro once after Start (open-arms)', lg.length === 1 && lg[0].key === 'intro' && lg[0].pose === 'open-arms', JSON.stringify(lg));
-  await pick('rentals'); await page.waitForTimeout(500); lg = await mlog(); check(J, 'approach reaction (thinking)', lg.some(m => m.key === 'activity' && m.pose === 'thinking'));
-  await pick('10+'); await pick('6+'); await pick('team'); await page.waitForTimeout(500);
-  lg = await mlog(); check(J, 'partners reaction (checklist)', lg.some(m => m.key === 'partners' && m.pose === 'checklist'), JSON.stringify(lg.map(m => m.key)));
+  await pick('mix'); await page.waitForTimeout(500); check(J, 'no Masty on the activity mix', (await mlog()).length === 1 && await page.evaluate(() => document.getElementById('masty').hidden));
+  await multi(['rentals', 'flips']); await pick('10+'); await pick('6+'); await pick('8-15'); await pick('team'); await page.waitForTimeout(900);
+  lg = await mlog(); check(J, 'no post-answer reactions on Q1-Q5', lg.length === 1, JSON.stringify(lg.map(m => m.key)));
+  check(J, 'no Masty on Q6', await page.evaluate(() => document.getElementById('masty').hidden && !document.querySelector('.masty-inline.is-on')));
+  await multi(['income']); await page.waitForTimeout(1500);
+  lg = await mlog(); const tq = lg.find(m => m.key === 'taxId'); check(J, 'Q7 Masty on load, before an answer (reassuring)', tq && tq.pose === 'reassuring' && (await where()).q === 'taxId' && (await st()).taxId === null, JSON.stringify(lg));
+  check(J, 'Q7 Masty message', (await page.textContent('#mastyLive')) === 'Masty: Don’t have a U.S. tax ID yet? No worries, we can help you with that!', await page.textContent('#mastyLive'));
   check(J, 'never more than one Masty on screen', await page.evaluate(() => document.querySelectorAll('#masty:not([hidden]) picture, .masty-slot picture, .masty-inline.is-on picture').length <= 1));
-  await mastySafe(J, 'Q6 with Masty');
+  await mastySafe(J, 'Q7 with Masty');
+  if (vp.width >= 1100) { const ov = await page.evaluate(() => { const n = [...document.querySelectorAll('#app .itin-note')].at(-1), el = document.getElementById('masty'); if (!n || n.dataset.placed !== '1' || el.hidden) return 'not-both'; const a = n.getBoundingClientRect(), b = el.querySelector('.masty-bubble').getBoundingClientRect(), f = window.__masty.shape().fig; return [b, ...f].some(r => !(r.right <= a.left || r.left >= a.right || r.bottom <= a.top || r.top >= a.bottom)) ? 'overlap' : 'clear'; }); check(J, 'Q7 Masty and the ITIN note never overlap', ov === 'clear', ov); }
+  await shot('M-q7-masty');
+  await pick('no'); await page.waitForTimeout(900); lg = await mlog(); check(J, 'no reaction after the Q7 answer; tax picture moment follows', lg.every(m => ['intro', 'taxId', 'picture'].includes(m.key)), JSON.stringify(lg.map(m => m.key)));
+  await fresh(); await start(); await page.click('#app [data-action=toggle-masty]:visible'); await page.evaluate(() => { Object.assign(window.__tm.state, { activity: 'rentals', properties: '1-2', llcs: '1', partners: 'solo', year: ['income'] }); window.__tm.go('question', 'taxId'); }); await page.waitForTimeout(1500);
+  check(J, 'Hide Masty is respected on Q7', await page.evaluate(() => document.getElementById('masty').hidden) && !(await mlog()).some(m => m.key === 'taxId' && m.shown), JSON.stringify(await mlog()));
   await fresh({ query: '?partner=1' }); J = 'J7 co-brand';
   check(J, 'partner placeholder visible', await page.isVisible('.partner-mark')); await start(); await page.waitForTimeout(500); await noOverflow(J, 'partner Q1');
   const small = await page.$$eval('#app button, #backBtn', n => n.filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.className || b.id)); check(J, 'buttons >= 44px tall on Q1', small.length === 0, small);
@@ -294,7 +306,7 @@ for (vp of VIEWPORTS) {
     for (const v of ['flips', '1-2', '1', '4-7', 'one']) { await pick(v); await page.waitForTimeout(800); await mastySafe(J, v); }
     if (sz[0] === 1470) await shot('M-corner-q6-1470x723');
     await page.click('.answer[data-answer="income"]'); await page.click('[data-action=continue-multi]'); await page.waitForTimeout(100); await pick('unsure'); await page.waitForTimeout(900); await mastySafe(J, 'tax picture');
-    const lg = (await mlog()).filter(m => m.shown); check(J, 'every Masty moment in the bottom-right corner, none in the header', lg.length >= 5 && lg.every(m => !m.inline && !m.slot), JSON.stringify(lg.map(m => m.key + ':' + (m.inline ? 'header' : m.mw))));
+    const lg = (await mlog()).filter(m => m.shown); check(J, 'every Masty moment in the bottom-right corner, none in the header', lg.length >= 3 && lg.every(m => !m.inline && !m.slot), JSON.stringify(lg.map(m => m.key + ':' + (m.inline ? 'header' : m.mw))));
     check(J, 'Masty stays large (>= 20% of the width)', lg.every(m => m.inline || m.mw >= vp.width * .2), JSON.stringify(lg.map(m => m.mw)));
     
     vp = save; }
