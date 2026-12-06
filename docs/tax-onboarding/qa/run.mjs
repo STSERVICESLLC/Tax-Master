@@ -135,7 +135,9 @@ for (vp of VIEWPORTS) {
   await shot('P5-checkout'); await noOverflow(J, 'checkout');
   check(J, 'checkout shows only the chosen card', (await page.$$eval('.price-grid .plan', n => n.filter(x => getComputedStyle(x).display !== 'none').map(x => x.dataset.plan))).join() === 'basic');
   check(J, 'base total $783', (await totalText()) === '$783');
-  await add('property', 1); check(J, 'property add-on total $861', (await totalText()) === '$861', await totalText());
+  { const co = await page.evaluate(() => { const t = document.querySelector('.checkout').innerText; const c = document.querySelector('.plan.selected').getBoundingClientRect(), r = document.querySelector('.receipt').getBoundingClientRect(); return { addons: document.querySelectorAll('.addon,[data-addon]').length, services: /Additional services/i.test(t), make: /Make it yours/i.test(document.getElementById('app').innerText), side: innerWidth > 760 ? (c.right <= r.left && Math.abs(c.top - r.top) < 2) : c.bottom <= r.top + 1, h2: document.querySelector('.checkout-heading h2')?.textContent }; });
+    check(J, 'checkout: no "Make it yours", no Additional services (owner 2026-12-06)', co.addons === 0 && !co.services && !co.make, JSON.stringify(co));
+    check(J, 'checkout: package card and order summary side by side (stacked on phones); hidden heading for screen readers', co.side && /Basic/.test(co.h2 || ''), JSON.stringify(co)); }
   { /* Express checkout (owner 2026-12-06): Apple Pay + Google Pay above the card fields, demo only */
     const ex = await page.evaluate(() => { const e = document.querySelector('.checkout .express'), f = document.querySelector('.checkout .fake-fields'), d = document.querySelector('.checkout .pay-divider'); const bs = [...document.querySelectorAll('.checkout .wallet-btn')]; const vis = n => n && n.checkVisibility({ visibilityProperty: true });
       return { has: !!e, label: vis(document.querySelector('.express-label')) && document.querySelector('.express-label').textContent, names: bs.map(b => b.getAttribute('aria-label')), srcs: bs.map(b => { const i = b.querySelector('img'); return i ? [i.getAttribute('src'), i.naturalWidth > 0, i.alt] : null; }), allVis: bs.every(vis), sameH: bs.length === 2 && Math.abs(bs[0].offsetHeight - bs[1].offsetHeight) < 1, h: bs.map(b => b.offsetHeight), sideBySide: bs.length === 2 && Math.abs(bs[0].getBoundingClientRect().top - bs[1].getBoundingClientRect().top) < 1, above: e && f && e.getBoundingClientRect().bottom <= f.getBoundingClientRect().top, divider: vis(d) && d.textContent.trim().toLowerCase(), cardFields: f && f.children.length, note: vis(document.getElementById('walletNote')) && document.getElementById('walletNote').textContent, imgs: e ? e.querySelectorAll('img,svg').length : -1 }; });
@@ -151,7 +153,7 @@ for (vp of VIEWPORTS) {
     check(J, 'Google Pay tap: stays on checkout, says not connected', w.page === 'checkout' && /Google Pay is not connected/.test(await page.textContent('#walletNote')));
     await noOverflow(J, 'checkout after wallet taps'); }
   await page.click('[data-action=finish-payment]'); await page.waitForTimeout(400);
-  check(J, 'demo confirmation total', (await page.textContent('#doneTotal')) === '$861'); check(J, 'confirmation personalized', (await page.textContent('.done-content .step-label')).includes('DANA'));
+  check(J, 'demo confirmation total', (await page.textContent('#doneTotal')) === '$783'); check(J, 'confirmation personalized', (await page.textContent('.done-content .step-label')).includes('DANA'));
   await shot('P6-done'); await noOverflow(J, 'done');
   const st1 = await st(); check(J, 'saved answers keep stable ids', st1.activity === 'rentals' && st1.properties === '1-2' && st1.llcs === '1' && st1.deals === null && st1.partners === 'solo' && st1.year.join() === 'income,expenses' && st1.taxId === 'yes', JSON.stringify(st1));
   check(J, 'no console errors or network requests', errors.length === 0, errors.join(' | '));
@@ -242,13 +244,10 @@ for (vp of VIEWPORTS) {
   // ---------- J5 package change after contact keeps the same-page morph; add-on maths ----------
   await fresh({ query: '?stage=pricing' }); J = 'J5 packages & add-ons';
   await plan('medium'); w = await where(); check(J, 'deep link: package pick without contact asks for it', w.q === 'contact'); await contact(); await plan('medium');
-  await add('property', 2); await add('personal', 1); await add('entity', 1); await add('itin', 1);
-  check(J, 'itemized total 1783+156+228+588+250=3005', (await totalText()) === '$3,005', await totalText());
-  check(J, 'five receipt lines', (await page.$$('.receipt-line')).length === 5);
-  await page.click('button[data-addon="itin"][data-delta="-1"]'); check(J, 'decrement recomputes $2,755', (await totalText()) === '$2,755');
+  check(J, 'Medium total $1,783, one receipt line', (await totalText()) === '$1,783' && (await page.$$('.receipt-line')).length === 1, await totalText());
   await page.click('#app [data-action=back-to-plans]:visible'); await page.waitForTimeout(500);
   await plan('basic'); w = await where(); check(J, 'second package choice goes straight to checkout (contact known)', w.page === 'checkout');
-  check(J, 'add-ons kept across package change: 783+156+228+588 = $1,755', (await totalText()) === '$1,755', await totalText());
+  check(J, 'package change updates the total to $783', (await totalText()) === '$783', await totalText());
   await goBackHeader(); await page.waitForTimeout(500); w = await where(); check(J, 'Back from checkout -> packages', w.page === 'pricing');
   await goBackHeader(); w = await where(); check(J, 'Back from packages -> contact, values kept', w.q === 'contact' && (await page.inputValue('#firstName')) === 'Dana');
   await goBackHeader(); w = await where(); check(J, 'Back from contact -> tax picture', w.q === 'picture');

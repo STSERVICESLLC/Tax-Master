@@ -1,5 +1,11 @@
 # QA report
 
+## 2026-12-06 Checkout simplified (owner mockup)
+
+- Removed the "Make it yours." heading (kept as a visually hidden heading for screen readers and focus) and the Additional services list. Add-on prices stay in the code but are no longer offered on checkout.
+- 761 px and wider: large package card (name, price, inclusions, Change package) on the left, order summary + express checkout on the right, equal height, centred. Phones: full package card above the order summary; on short phones the card tightens step by step (fit5) and only collapses to a single row at fit6.
+- QA 1701/1701 (add-on maths replaced by: no heading, no add-ons, side-by-side/stacked layout, totals follow the package).
+
 ## 2026-12-06 Complex de-emphasis (owner refinement)
 
 - Desktop: Complex is a narrow, quiet consultation side panel: 14% of the package row at 1280 px and wider (15.6% at 1024, min 150 px track), smaller title, softer lavender text, outline "Talk to our team" CTA (44 px, one line), faint lavender blueprint grid behind the text (pseudo-element, z-index -1, no pointer capture). Quiet styling is skipped if logic ever marks Complex as the recommendation.
