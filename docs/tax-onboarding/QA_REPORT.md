@@ -1,5 +1,12 @@
 # QA report
 
+## 2026-12-06 New pricing (owner pricing sheet)
+
+- Packages renamed and repriced: Essential $895 / year, Plus $1,395 / year (Common choice, carousel starts on it), Portfolio $2,195 / year, Complex "Custom pricing". Six inclusions each for the three packages; Complex bullets: Multiple entities, Larger portfolios, Higher transaction volume, Custom scope. Desktop Complex eyebrow "ADVANCED NEEDS?". Package descriptions dropped (not in the sheet).
+- Add-on prices behind the scenes: additional personal return $250, ITIN application $250. Property, transaction and entity add-ons removed. Checkout still shows no add-ons.
+- "(1040-NR)" never breaks across lines; Complex title drops to 16 px when the fit engine tightens (fit2) so it stays smaller than the other titles.
+- No vertical scroll at 1920x1080, 1440x900, 1288x690, 1280x720, 1024x768, 768x1024, 430x932, 390x844, 390x667, 375x667. QA 1697/1697.
+
 ## 2026-12-06 Checkout simplified (owner mockup)
 
 - Removed the "Make it yours." heading (kept as a visually hidden heading for screen readers and focus) and the Additional services list. Add-on prices stay in the code but are no longer offered on checkout.
