@@ -800,19 +800,34 @@ body.fit3 #app .pay-divider{margin:6px 0 6px}
 #app #contactForm .form-actions p{text-align:center;max-width:none}
 /* ===== Package selection redesign (owner brief 2026-12-06). Scoped to the package step only (not checkout). ===== */
 #app .plan-kicker,#app .plan-name-ext,#app .pc-nav,#app .pc-hint{display:none}
+/* Subtle blueprint texture behind Complex: faint lavender grid, faded at the edges, under the text. */
+#app .price-view:not(.is-expanded) .plan[data-plan="complex"]{isolation:isolate;overflow:hidden}
+#app .price-view:not(.is-expanded) .plan[data-plan="complex"]::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background-image:linear-gradient(rgba(196,180,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(196,180,255,.05) 1px,transparent 1px),linear-gradient(rgba(196,180,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(196,180,255,.025) 1px,transparent 1px);background-size:48px 48px,48px 48px,12px 12px,12px 12px;background-position:-1px -1px;-webkit-mask-image:radial-gradient(120% 90% at 70% 20%,#000 30%,transparent 85%);mask-image:radial-gradient(120% 90% at 70% 20%,#000 30%,transparent 85%)}
 /* Desktop: Starter / Basic / Medium as the three main packages, Complex as a separate consultation area. */
 @media(min-width:901px){
- #app .price-view:not(.is-expanded) .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(190px,.78fr);gap:20px;align-items:stretch;border:0;padding-top:16px}
+ #app .price-view:not(.is-expanded) .price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(150px,calc(14% + 8px));gap:20px;align-items:stretch;border:0;padding-top:16px}
  #app .price-view:not(.is-expanded) .plan{min-height:0}
  #app .price-view:not(.is-expanded) .plan.recommended{transform:translateY(-14px)}
- #app .price-view:not(.is-expanded) .plan[data-plan="complex"]{background:transparent;border:0;border-left:1px solid rgba(196,180,255,.24);border-radius:0;box-shadow:none;padding:10px 0 10px 26px;margin-left:4px}
- #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:hover{background:transparent}
- #app .price-view:not(.is-expanded) .plan[data-plan="complex"] .plan-index,#app .price-view:not(.is-expanded) .plan[data-plan="complex"] .plan-price{display:none}
- #app .price-view:not(.is-expanded) .plan-kicker{display:block;font:600 10.5px/1.4 var(--mono);letter-spacing:.08em;color:#C9BCFF;margin:2px 0 12px}
  #app .price-view:not(.is-expanded) .plan-name-ext{display:inline}
- #app .price-view:not(.is-expanded) .plan[data-plan="complex"] .plan-name{font-size:clamp(24px,2vw,30px);line-height:1.05}
- #app .price-view:not(.is-expanded) .plan[data-plan="complex"] .plan-copy{min-height:0}
- #app .price-view:not(.is-expanded) .plan[data-plan="complex"] .plan-features{border-top:0;padding-top:4px}
+ /* Complex = quiet consultation side panel. Not applied if logic ever marks Complex as the recommendation. */
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended){margin-left:8px;background:rgba(24,18,42,.42);border:1px solid rgba(196,180,255,.13);border-radius:10px;box-shadow:none;padding:16px 14px 14px}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended):hover{background:rgba(30,23,52,.55);border-color:rgba(196,180,255,.22)}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-index,#app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-price{display:none}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-kicker{display:block;font:500 9.5px/1.45 var(--mono);letter-spacing:.08em;color:#A99DBD;margin:0 0 9px}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-name{font-size:clamp(18px,1.45vw,22px);line-height:1.1;letter-spacing:-.03em;color:#CEC7E4}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-copy{min-height:0;font-size:12px;line-height:1.45;color:#A6A1C1;margin-top:8px}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-features{border-top:1px solid rgba(196,180,255,.12);margin-top:12px;padding-top:11px;gap:7px}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-feature{font-size:11.5px;line-height:1.4;color:#A6A1C1;gap:7px}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-feature:before{color:#8C7FC0;font-weight:500}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-button{background:transparent;color:#DDD6F3;border:1px solid rgba(196,180,255,.30);min-height:44px;padding:0 11px;font-size:12.5px;font-weight:550;margin-top:16px}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-button:hover{background:rgba(107,77,255,.16);border-color:rgba(196,180,255,.5);color:#fff}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-button svg{width:15px;height:15px;flex-shrink:0}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-button{white-space:nowrap;gap:6px}
+}
+@media(min-width:901px) and (max-width:1180px){
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended){padding:14px 12px 12px}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-button{justify-content:center;padding:0 8px;font-size:12px}
+ #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-button svg{display:none}
 }
 /* Phones and tablets: one package in focus, neighbours peeking, swipe / tap / dots / arrows / keys. */
 @media(max-width:900px){
@@ -826,7 +841,7 @@ body.fit3 #app .pay-divider{margin:6px 0 6px}
  #app .price-view:not(.is-expanded) .price-grid .plan-copy{display:block!important;min-height:0;margin-top:6px;font-size:13px}
  #app .price-view:not(.is-expanded) .price-grid .plan-name{font-size:30px!important}
  #app .price-view:not(.is-expanded) .price-grid .plan-price{font-size:38px!important;margin-top:12px;min-height:0}
- #app .price-view:not(.is-expanded) .price-grid .plan-price.complex{font-size:28px!important}
+ #app .price-view:not(.is-expanded) .price-grid .plan-price.complex{font-size:22px!important;letter-spacing:-.03em;color:#CEC7E4}
  #app .price-view:not(.is-expanded) .price-grid .plan-features{display:flex!important;gap:6px;margin-top:12px;padding-top:12px}
  #app .price-view:not(.is-expanded) .price-grid .plan-feature{display:flex!important;font-size:12.5px}
  #app .price-view:not(.is-expanded) .price-grid .plan-button{min-height:46px;margin-top:16px}

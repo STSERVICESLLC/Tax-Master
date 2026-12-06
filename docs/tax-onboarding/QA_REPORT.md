@@ -1,5 +1,11 @@
 # QA report
 
+## 2026-12-06 Complex de-emphasis (owner refinement)
+
+- Desktop: Complex is a narrow, quiet consultation side panel: 14% of the package row at 1280 px and wider (15.6% at 1024, min 150 px track), smaller title, softer lavender text, outline "Talk to our team" CTA (44 px, one line), faint lavender blueprint grid behind the text (pseudo-element, z-index -1, no pointer capture). Quiet styling is skipped if logic ever marks Complex as the recommendation.
+- Phones/tablets: Complex stays the 4th carousel card with the same layout; adds the same soft blueprint texture; "Contact us" 22 px muted instead of 28 px.
+- QA 1705/1705 (new checks: share 12-16%, quieter title/CTA, texture present and non-interactive). No-scroll holds at all sizes.
+
 ## 6 December 2026 (afternoon, 2): package selection redesign (carousel + desktop 3 + Complex consultation)
 
 **Result: 1,700 of 1,700 checks passed.** New journey JP runs at 375×667, 390×667, 390×844, 430×932, 768×1024, 1024×768, 1440×900 and 1920×1080.
