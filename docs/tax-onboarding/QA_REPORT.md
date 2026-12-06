@@ -1,5 +1,12 @@
 # QA report
 
+## 2026-12-06 Checkout layout refinement (owner brief)
+
+- Removed the "Change package" button on the selected card (desktop and phone); the footer and header Back buttons return to the packages.
+- Checkout shows only the selected package card and the order summary/payment panel: the packages headline above them is hidden at every size. The composition is centred vertically between the header and the footer, and both desktop panels are exactly the same height.
+- Short phones (fit6, e.g. 375x667) keep every inclusion in a compact two-column list under "Plus  $1,395 / year" instead of collapsing the card.
+- QA 1710/1710 (new checks: no Change package, headline hidden, 6 inclusions visible, desktop panels equal height and vertically centred, footer Back returns to packages).
+
 ## 2026-12-06 New pricing (owner pricing sheet)
 
 - Packages renamed and repriced: Essential $895 / year, Plus $1,395 / year (Common choice, carousel starts on it), Portfolio $2,195 / year, Complex "Custom pricing". Six inclusions each for the three packages; Complex bullets: Multiple entities, Larger portfolios, Higher transaction volume, Custom scope. Desktop Complex eyebrow "ADVANCED NEEDS?". Package descriptions dropped (not in the sheet).
