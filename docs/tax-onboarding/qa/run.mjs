@@ -42,12 +42,22 @@ async function mastySafe(j, label) {
   if (r.visible) check(j, `Masty covers no control or answer text, and clicks pass through him: ${label}`, r.hits.length === 0, r.hits.join(','));
   return r.visible;
 }
+async function titleCheck(j, label) {
+  await page.waitForFunction(() => !document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#app')), null, { timeout: 2000 }).catch(() => {});
+  const r = await page.evaluate(() => { const h = [...document.querySelectorAll('#app .question-title')].at(-1); /* the outgoing view can still be sliding out */ if (!h) return null; const m = h.querySelector('.t-main'), e = h.querySelector('.t-em'); const fs = parseFloat(getComputedStyle(h).fontSize); const eb = e && e.getBoundingClientRect(), hb = h.getBoundingClientRect(); return { two: !!(m && e), fs, clip: h.scrollWidth > h.clientWidth + 1 || (eb && (eb.right > innerWidth || eb.left < 0)), emBelow: !!(m && e && e.getBoundingClientRect().top >= m.getBoundingClientRect().bottom - 2), glow: e ? getComputedStyle(e).filter : '' }; });
+  if (!r) return;
+  const [lo, hi] = vp.width >= 1200 ? [56, 78] : vp.width >= 700 ? [42, 60] : [33, 46];
+  check(j, `editorial two-level headline: ${label}`, r.two && r.emBelow, JSON.stringify(r));
+  check(j, `headline size ${lo}-${hi}px: ${label}`, r.fs >= lo && r.fs <= hi, r.fs);
+  check(j, `headline not clipped: ${label}`, !r.clip, JSON.stringify(r));
+  check(j, `emphasis glow is a static soft drop-shadow: ${label}`, /drop-shadow/.test(r.glow), r.glow);
+}
 async function start() { await page.click('[data-action=start]'); await page.waitForTimeout(60); }
 async function name(f = 'Dana', l = 'Rivera') { await page.fill('#firstName', f); await page.fill('#lastName', l); await page.click('#nameForm button[type=submit]'); await page.waitForTimeout(60); }
 async function contact() { await page.fill('#email', 'dana.rivera@example.com'); await page.selectOption('#dialCode', '+44'); await page.fill('#phone', '7700 900123'); await page.click('#contactForm button[type=submit]'); await page.waitForTimeout(60); }
 async function pick(v) { const q = (await where()).q; transcript.push({ vp: vp.name, q, a: v }); await page.click(`.answer[data-answer="${v}"]`); await page.waitForFunction(q0 => window.__tm.question !== q0 || window.__tm.page !== 'question', q, { timeout: 2000 }); }
 async function skip() { const q = (await where()).q; transcript.push({ vp: vp.name, q, a: 'skip' }); await page.click('[data-action=skip]'); await page.waitForTimeout(40); }
-async function multi(vals) { const q = (await where()).q; transcript.push({ vp: vp.name, q, a: vals.join('+') }); for (const v of vals) await page.click(`.answer[data-answer="${v}"]`); await page.click('[data-action=continue-multi]'); await page.waitForTimeout(40); }
+async function multi(vals) { const q = (await where()).q; transcript.push({ vp: vp.name, q, a: vals.join('+') }); for (const v of vals) await page.click(`.answer[data-answer="${v}"]`); await page.waitForTimeout(250); await mastySafe('multi-select', `${q}: Continue stays clear once it appears`); await titleCheck('editorial', q); await page.click('[data-action=continue-multi]'); await page.waitForTimeout(40); }
 async function plan(id) { await page.click(`[data-plan-pick="${id}"]`); await page.waitForTimeout(600); }
 async function add(id, n) { for (let i = 0; i < n; i++) await page.click(`button[data-addon="${id}"][data-delta="1"]`); }
 const totalText = () => page.textContent('#receiptTotal');
@@ -61,8 +71,8 @@ for (vp of VIEWPORTS) {
   await noOverflow(J, 'welcome'); await shot('01-welcome');
   await start(); await page.waitForTimeout(800); await shot('02-name-intro'); await mastySafe(J, 'intro');
   await name(); await page.waitForTimeout(800); await shot('03-contact-greeting'); await mastySafe(J, 'greeting');
-  await contact(); await page.waitForTimeout(450); await shot('04-history');
-  await pick('yes'); await page.waitForTimeout(700); await shot('05-activity-reaction'); await mastySafe(J, 'activity peek'); await noOverflow(J, 'activity');
+  await contact(); await page.waitForTimeout(450); await shot('04-history'); await titleCheck(J, 'history (short)');
+  await pick('yes'); await page.waitForTimeout(700); await shot('05-activity-reaction'); await titleCheck(J, 'investing (long)'); await mastySafe(J, 'activity peek'); await noOverflow(J, 'activity');
   await pick('rentals'); await page.waitForTimeout(650); await mastySafe(J, 'properties peek');
   await pick('1–2'); await pick('1–2'); await pick('solo'); await multi(['income']); await pick('ready'); await pick('ssn');
   let w = await where(); check(J, 'rental path skips mix and deals', !w.path.includes('mix') && !w.path.includes('deals'), w.path);
@@ -195,7 +205,7 @@ for (vp of VIEWPORTS) {
   lg = await mlog(); const keys = lg.map(m => m.key);
   check(J, 'some answers have no reaction (mix, deals, year, returns)', !keys.includes('mix') && !keys.includes('deals') && !keys.includes('year') && !keys.includes('returns'), keys);
   const pm = lg.find(m => m.key === 'pricing');
-  check(J, 'before packages: left + lightbulb (corner, slot, or held off the cards)', pm && pm.side === 'left' && pm.pose === 'lightbulb', JSON.stringify(pm));
+  check(J, 'before packages: lightbulb (right corner per right-only rule, or slot)', pm && ['left', 'right'].includes(pm.side) && pm.pose === 'lightbulb', JSON.stringify(pm));
   await mastySafe(J, 'pricing nothing over cards');
   check(J, 'never more than one Masty on screen', await page.evaluate(() => document.querySelectorAll('#masty:not([hidden]) picture, .masty-slot picture, .masty-inline.is-on picture').length <= 1));
   await page.click('.price-footer [data-action=toggle-masty]'); await page.waitForTimeout(250);

@@ -67,3 +67,10 @@ The check count changed from 388 to 384 because some Masty checks only run for t
 - The package morph animation was checked by eye; the tests verify the end state, not the motion frames.
 - Mobile on-screen keyboard behaviour (Masty hides when a field is focused on phones; not tested on a device).
 - Final approval of Masty's chest embroidery (see `ASSET_INVENTORY.md`).
+
+## 2026-12-06 Violet Spotlight + Editorial Pop + subtle glow (review branch, not on main)
+
+- Option 02 spotlight background, Option B two-level headlines (main phrase + emphasized phrase taken from the existing accent span, wording unchanged), Option C static glow (two soft drop-shadows, reduced on mobile).
+- Fixes: Masty bubble no longer covers the multi-select Continue once it appears; tablet question pane can no longer be scrolled sideways by focus (overflow clip); long header caption hidden on phones so it does not collide with the logo; "U.S. TAX & ACCOUNTING" tag hidden under 900px.
+- QA: 714/714 Playwright checks at 1440x900, 768x1024, 390x844, 390x667 (+ reduced motion and keyboard journeys). Answer transcript identical to main (300 answers, same branching, prices $250/$783/$1,783/Contact us, add-ons $78/$228/$588/$250).
+- Not tested: Safari, Firefox, real iOS/Android keyboards, screen readers. The theme-lab, 3-way typography comparison and Option B/C screenshots were not available; values follow the written brief.

@@ -1,6 +1,6 @@
 {
- "pass": 571,
- "total": 571,
+ "pass": 714,
+ "total": 714,
  "results": [
   {
    "vp": "1440",
@@ -26,6 +26,62 @@
   {
    "vp": "1440",
    "journey": "J1 rental basic",
+   "name": "editorial two-level headline: history (short)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "headline size 56-78px: history (short)",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "headline not clipped: history (short)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "emphasis glow is a static soft drop-shadow: history (short)",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "editorial two-level headline: investing (long)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "headline size 56-78px: investing (long)",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "headline not clipped: investing (long)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
+   "name": "emphasis glow is a static soft drop-shadow: investing (long)",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rental basic",
    "name": "Masty covers no control or answer text, and clicks pass through him: activity peek",
    "ok": true,
    "detail": ""
@@ -43,6 +99,34 @@
    "name": "Masty covers no control or answer text, and clicks pass through him: properties peek",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: year",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
   },
   {
    "vp": "1440",
@@ -165,6 +249,41 @@
   },
   {
    "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: year",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
    "journey": "J2 medium multi add-on",
    "name": "itemized total 1783+156+228+588+250=3005",
    "ok": true,
@@ -260,6 +379,41 @@
    "name": "continue disabled with nothing selected",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: mix: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: mix",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: mix",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
   },
   {
    "vp": "1440",
@@ -487,6 +641,41 @@
   },
   {
    "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: year",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
    "journey": "J8 change upstream",
    "name": "basic + 2 property = $939",
    "ok": true,
@@ -525,7 +714,7 @@
    "journey": "J9 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":0.5}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":0.42}]"
   },
   {
    "vp": "1440",
@@ -557,6 +746,69 @@
   },
   {
    "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: mix",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: mix",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: year",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
    "journey": "J9 Masty",
    "name": "some answers have no reaction (mix, deals, year, returns)",
    "ok": true,
@@ -565,7 +817,7 @@
   {
    "vp": "1440",
    "journey": "J9 Masty",
-   "name": "before packages: left + lightbulb (corner, slot, or held off the cards)",
+   "name": "before packages: lightbulb (right corner per right-only rule, or slot)",
    "ok": true,
    "detail": "{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":true,\"slot\":true}"
   },
@@ -670,7 +922,7 @@
   {
    "vp": "1440",
    "journey": "J13 sound",
-   "name": "soundtrack starts after the first click",
+   "name": "audio unlocked after the first click, no background music",
    "ok": true,
    "detail": ""
   },
@@ -756,21 +1008,21 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.904296875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":661.904296875,\"br\":982,\"fw\":354.24,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":719.904296875,\"br\":1040,\"fw\":306.67999999999984,\"vw\":1440,\"fh\":341.859375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":661.904296875,\"br\":982,\"fw\":354.24,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "306.67999999999984"
+   "detail": "354.24"
   },
   {
    "vp": "1440",
@@ -784,14 +1036,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965087890625,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.66162109375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965087890625,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.66162109375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -826,21 +1078,21 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.796630859375,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.66162109375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":660.796630859375,\"br\":982,\"fw\":419.0400000000001,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.66162109375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "419.0400000000001"
+   "detail": "307.49"
   },
   {
    "vp": "1440",
@@ -868,14 +1120,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7965698242188,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.9373779296875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7965698242188,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.9373779296875,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -903,14 +1155,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no double Masty during a switch",
    "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
+   "detail": "11111111111111100000000000000000000000000000000000"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no flicker (at most one out and one in)",
    "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
+   "detail": "11111111111111100000000000000000000000000000000000"
   },
   {
    "vp": "1440",
@@ -1076,6 +1328,62 @@
   {
    "vp": "768",
    "journey": "J1 rental basic",
+   "name": "editorial two-level headline: history (short)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "headline size 42-60px: history (short)",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "headline not clipped: history (short)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "emphasis glow is a static soft drop-shadow: history (short)",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "editorial two-level headline: investing (long)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "headline size 42-60px: investing (long)",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "headline not clipped: investing (long)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
+   "name": "emphasis glow is a static soft drop-shadow: investing (long)",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rental basic",
    "name": "no horizontal overflow: activity",
    "ok": true,
    "detail": "0"
@@ -1086,6 +1394,41 @@
    "name": "Masty covers no control or answer text, and clicks pass through him: properties peek",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: year",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
   },
   {
    "vp": "768",
@@ -1208,6 +1551,41 @@
   },
   {
    "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: year",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
    "journey": "J2 medium multi add-on",
    "name": "itemized total 1783+156+228+588+250=3005",
    "ok": true,
@@ -1303,6 +1681,41 @@
    "name": "continue disabled with nothing selected",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: mix: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: mix",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: mix",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
   },
   {
    "vp": "768",
@@ -1530,6 +1943,41 @@
   },
   {
    "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: year",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
    "journey": "J8 change upstream",
    "name": "basic + 2 property = $939",
    "ok": true,
@@ -1596,7 +2044,77 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "false 181ms"
+   "detail": "false 180ms"
+  },
+  {
+   "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: mix: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: mix",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: mix",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: year",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
   },
   {
    "vp": "768",
@@ -1608,9 +2126,9 @@
   {
    "vp": "768",
    "journey": "J9 Masty",
-   "name": "before packages: left + lightbulb (corner, slot, or held off the cards)",
+   "name": "before packages: lightbulb (right corner per right-only rule, or slot)",
    "ok": true,
-   "detail": "{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":true,\"slot\":true}"
+   "detail": "{\"key\":\"pricing\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":true,\"slot\":true}"
   },
   {
    "vp": "768",
@@ -1713,7 +2231,7 @@
   {
    "vp": "768",
    "journey": "J13 sound",
-   "name": "soundtrack starts after the first click",
+   "name": "audio unlocked after the first click, no background music",
    "ok": true,
    "detail": ""
   },
@@ -1792,14 +2310,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.90399169921875,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.9044189453125,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.90399169921875,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.9044189453125,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1834,14 +2352,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.79638671875,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.66168212890625,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.79638671875,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.66168212890625,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1876,14 +2394,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":267.81622314453125,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.66162109375,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":267.81622314453125,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.66162109375,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":101.3125,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -1911,14 +2429,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no double Masty during a switch",
    "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
+   "detail": "1111111111111111110000000000000000000000000000000000000"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no flicker (at most one out and one in)",
    "ok": true,
-   "detail": "1111111111111111100000000000000000000000000000000000000"
+   "detail": "1111111111111111110000000000000000000000000000000000000"
   },
   {
    "vp": "768",
@@ -2084,6 +2602,62 @@
   {
    "vp": "390",
    "journey": "J1 rental basic",
+   "name": "editorial two-level headline: history (short)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "headline size 33-46px: history (short)",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "headline not clipped: history (short)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "emphasis glow is a static soft drop-shadow: history (short)",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "editorial two-level headline: investing (long)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "headline size 33-46px: investing (long)",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "headline not clipped: investing (long)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
+   "name": "emphasis glow is a static soft drop-shadow: investing (long)",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rental basic",
    "name": "Masty covers no control or answer text, and clicks pass through him: activity peek",
    "ok": true,
    "detail": ""
@@ -2097,10 +2671,38 @@
   },
   {
    "vp": "390",
-   "journey": "J1 rental basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: properties peek",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
   },
   {
    "vp": "390",
@@ -2223,6 +2825,41 @@
   },
   {
    "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
    "journey": "J2 medium multi add-on",
    "name": "itemized total 1783+156+228+588+250=3005",
    "ok": true,
@@ -2318,6 +2955,41 @@
    "name": "continue disabled with nothing selected",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: mix: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: mix",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: mix",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
   },
   {
    "vp": "390",
@@ -2545,6 +3217,41 @@
   },
   {
    "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
    "journey": "J8 change upstream",
    "name": "basic + 2 property = $939",
    "ok": true,
@@ -2611,7 +3318,77 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 181ms"
+   "detail": "true 196ms"
+  },
+  {
+   "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: mix: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: mix",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: mix",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
   },
   {
    "vp": "390",
@@ -2623,7 +3400,7 @@
   {
    "vp": "390",
    "journey": "J9 Masty",
-   "name": "before packages: left + lightbulb (corner, slot, or held off the cards)",
+   "name": "before packages: lightbulb (right corner per right-only rule, or slot)",
    "ok": true,
    "detail": "{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":false,\"reason\":\"collision:.plan-features\"}"
   },
@@ -2728,7 +3505,7 @@
   {
    "vp": "390",
    "journey": "J13 sound",
-   "name": "soundtrack starts after the first click",
+   "name": "audio unlocked after the first click, no background music",
    "ok": true,
    "detail": ""
   },
@@ -2800,7 +3577,7 @@
    "journey": "J12 bottom Back",
    "name": "Masty uses the right corner only",
    "ok": true,
-   "detail": "right,right,right,right,right"
+   "detail": "right,right,right,right"
   },
   {
    "vp": "390",
@@ -2814,14 +3591,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943374633789062,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943359375,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943374633789062,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943359375,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
@@ -2842,14 +3619,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289199829101562,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289154052734375,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289199829101562,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289154052734375,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
@@ -2926,21 +3703,21 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":206,\"fr\":384,\"bl\":11.285552978515625,\"br\":202,\"fw\":172.66000000000003,\"vw\":390,\"fh\":142.296875,\"vh\":844,\"tail\":\"183px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":189,\"fr\":384,\"bl\":11.349395751953125,\"br\":185,\"fw\":189.15,\"vw\":390,\"fh\":127.890625,\"vh\":844,\"tail\":\"166px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":206,\"fr\":384,\"bl\":11.285552978515625,\"br\":202,\"fw\":172.66000000000003,\"vw\":390,\"fh\":142.296875,\"vh\":844,\"tail\":\"183px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":189,\"fr\":384,\"bl\":11.349395751953125,\"br\":185,\"fw\":189.15,\"vw\":390,\"fh\":127.890625,\"vh\":844,\"tail\":\"166px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty about a third of the screen (desktop) / half on phones",
    "ok": true,
-   "detail": "172.66000000000003"
+   "detail": "189.15"
   },
   {
    "vp": "390",
@@ -3108,7 +3885,7 @@
    "journey": "J10 responsive + co-brand",
    "name": "logo lockup >= 110px wide",
    "ok": true,
-   "detail": "148.1875"
+   "detail": "134"
   },
   {
    "vp": "390-short",
@@ -3120,9 +3897,93 @@
   {
    "vp": "390-short",
    "journey": "J1 rental basic",
+   "name": "editorial two-level headline: history (short)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "headline size 33-46px: history (short)",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "headline not clipped: history (short)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "emphasis glow is a static soft drop-shadow: history (short)",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "editorial two-level headline: investing (long)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "headline size 33-46px: investing (long)",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "headline not clipped: investing (long)",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
+   "name": "emphasis glow is a static soft drop-shadow: investing (long)",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rental basic",
    "name": "no horizontal overflow: activity",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
   },
   {
    "vp": "390-short",
@@ -3238,6 +4099,34 @@
   },
   {
    "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
    "journey": "J2 medium multi add-on",
    "name": "itemized total 1783+156+228+588+250=3005",
    "ok": true,
@@ -3333,6 +4222,34 @@
    "name": "continue disabled with nothing selected",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: mix",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: mix",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
   },
   {
    "vp": "390-short",
@@ -3560,6 +4477,34 @@
   },
   {
    "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
    "journey": "J8 change upstream",
    "name": "basic + 2 property = $939",
    "ok": true,
@@ -3626,7 +4571,63 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "false 179ms"
+   "detail": "false 178ms"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: mix",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: mix",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: mix",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
   },
   {
    "vp": "390-short",
@@ -3638,7 +4639,7 @@
   {
    "vp": "390-short",
    "journey": "J9 Masty",
-   "name": "before packages: left + lightbulb (corner, slot, or held off the cards)",
+   "name": "before packages: lightbulb (right corner per right-only rule, or slot)",
    "ok": true,
    "detail": "{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":false,\"reason\":\"collision:.plan-button\"}"
   },
@@ -3736,7 +4737,7 @@
   {
    "vp": "390-short",
    "journey": "J13 sound",
-   "name": "soundtrack starts after the first click",
+   "name": "audio unlocked after the first click, no background music",
    "ok": true,
    "detail": ""
   },
@@ -3997,7 +4998,7 @@
    "journey": "J10 responsive + co-brand",
    "name": "logo lockup >= 110px wide",
    "ok": true,
-   "detail": "148.1875"
+   "detail": "134"
   }
  ]
 }

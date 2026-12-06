@@ -416,6 +416,83 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 @media (max-width:760px){.music-toggle{margin-left:-4px}.sound-toggle{min-width:44px}}
 @media (max-width:430px){.topbar .top-right{gap:10px}.brand{width:134px}body:not([data-page=question]) .top-right .step-caption{display:none}.top-right .step-caption{max-width:96px;line-height:1.25}}
 @media (max-width:370px){.top-right .step-caption{display:none}}
+
+/* ===== Final refinement: Option 02 Violet Spotlight + Option B Editorial Pop + Option C subtle glow ===== */
+:root{--spot-hi:#8B6CFF;--em-grad:linear-gradient(96deg,#EFEAFF 0%,#D9CEFF 30%,#BCA9FF 68%,#A68DFF 100%);--em-glow:drop-shadow(0 0 22px rgba(160,126,255,.20)) drop-shadow(0 0 45px rgba(107,77,255,.12))}
+/* Spotlight: deep purple base, brighter royal-violet centre behind the question, darker edges */
+.question-pane{background:
+  radial-gradient(ellipse 46% 40% at 50% 30%,rgba(139,108,255,.30) 0%,rgba(107,77,255,.13) 45%,rgba(107,77,255,0) 100%),
+  radial-gradient(ellipse 85% 75% at 50% 32%,#3A2A66 0%,#2A1F4A 38%,#1D1631 70%,#140F1E 100%)}
+.price-view{background:
+  radial-gradient(ellipse 48% 42% at 32% 16%,rgba(139,108,255,.26) 0%,rgba(107,77,255,.10) 48%,rgba(107,77,255,0) 100%),
+  radial-gradient(ellipse 95% 80% at 40% 20%,#35275E 0%,#271D45 38%,#1C1530 70%,#140F1E 100%)}
+.done-view{background:
+  radial-gradient(ellipse 46% 42% at 50% 34%,rgba(139,108,255,.28) 0%,rgba(107,77,255,.11) 45%,rgba(107,77,255,0) 100%),
+  radial-gradient(ellipse 85% 78% at 50% 36%,#382962 0%,#291E48 38%,#1C1530 70%,#140F1E 100%)}
+.welcome-view{background:
+  radial-gradient(ellipse 40% 46% at 72% 46%,rgba(139,108,255,.24) 0%,rgba(107,77,255,0) 100%),
+  radial-gradient(ellipse 95% 85% at 66% 44%,#382962 0%,#271D45 40%,#1C1530 72%,#140F1E 100%)}
+
+/* Eyebrow / question labels */
+.question-head .step-label,.price-top .step-label,.checkout-heading .step-label,.done-content .step-label{font:600 11.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#CDBFFF}
+.count-label{font:500 11px/1.2 var(--mono);letter-spacing:.12em;color:#A99CC8}
+
+/* Editorial Pop headline: two-level composition */
+.question-title{font-family:var(--title);font-weight:700;color:#FFFFFF;font-size:clamp(44px,4.9vw,74px);line-height:1.0;letter-spacing:-.048em;max-width:1040px;margin-inline:auto;text-wrap:balance}
+.question-title .t-main{display:block;color:#FFFFFF}
+.t-em,.price-top h2 em,.checkout-heading h2 em,.done-title em,.welcome-view h1 span{display:block;width:fit-content;max-width:100%;margin-inline:inherit;font-style:normal;color:#D9CEFF;background:var(--em-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:var(--em-glow);padding:0 .04em .08em;margin-bottom:-.08em;font-weight:750}
+.question-title .t-em{margin-inline:auto;font-size:1.04em;letter-spacing:-.05em}
+.question-title .accent{color:inherit}
+.price-top h2,.checkout-heading h2,.done-title{color:#FFFFFF;letter-spacing:-.048em;line-height:1.0;text-wrap:balance}
+.done-title em{margin-inline:auto}
+.welcome-view h1 span{margin-inline:0}
+
+/* Supporting copy: understated */
+.question-desc{color:#D2C9EA;font-size:clamp(15px,1.15vw,17px);line-height:1.55;max-width:620px;margin:20px auto 32px}
+
+/* Headline entrance: short, does not block answering */
+@keyframes tmRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.intake-view.in .question-title .t-main{animation:tmRise .32s var(--ease,cubic-bezier(.2,.7,.2,1)) both}
+.intake-view.in .question-title .t-em{animation:tmRise .36s var(--ease,cubic-bezier(.2,.7,.2,1)) .06s both}
+
+/* Answer cards tuned for the brighter backdrop */
+.answer,.answers .answer:last-child,.answers .answer:nth-last-child(2):nth-child(odd){background:rgba(30,22,52,.78);border:1px solid rgba(196,180,255,.20);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 26px rgba(10,6,22,.22)}
+.answer:hover{background:rgba(48,36,82,.86);border-color:#9C86FF}
+.answer:focus-visible{outline:2px solid #C9BAFF;outline-offset:3px}
+.answer[data-active="true"]{background:rgba(107,77,255,.26);border-color:#A28CFF;box-shadow:inset 0 0 0 1px #A28CFF,0 0 0 4px rgba(107,77,255,.16);transition:background .18s,border-color .18s,box-shadow .18s}
+.answer-number{color:#BFAEFF}
+.field input,.field select{background:rgba(30,22,52,.82);border-color:rgba(196,180,255,.28)}
+.field input:focus,.field select:focus{background:rgba(42,32,72,.9);border-color:#B4A1FF;box-shadow:0 0 0 3px rgba(107,77,255,.30)}
+
+/* Pricing + checkout on the spotlight */
+.plan{background:rgba(30,22,52,.80);border-color:rgba(196,180,255,.20)}
+.plan:hover{background:rgba(44,33,76,.88)}
+.plan.recommended{background:rgba(52,38,92,.86)}
+.receipt{background:#241C3A;border-color:#6A5884}
+
+/* Masty: keep him distinct on the brighter violet (natural shadow, no frame) */
+.masty-figure img,.done-masty img,.price-masty img{filter:drop-shadow(0 14px 22px rgba(9,5,22,.55)) drop-shadow(0 0 1px rgba(9,5,22,.6))}
+
+/* Tablet */
+@media(max-width:1000px){.question-title{font-size:clamp(42px,6.4vw,58px)}}
+/* Mobile: tighter glow, natural wrapping */
+@media(max-width:760px){
+  :root{--em-glow:drop-shadow(0 0 14px rgba(160,126,255,.18)) drop-shadow(0 0 28px rgba(107,77,255,.10))}
+  .question-title{font-size:clamp(36px,8.6vw,50px);line-height:1.02}
+  .question-pane{background:
+    radial-gradient(ellipse 80% 34% at 50% 24%,rgba(139,108,255,.28) 0%,rgba(107,77,255,.10) 50%,rgba(107,77,255,0) 100%),
+    radial-gradient(ellipse 140% 80% at 50% 26%,#382962 0%,#291E48 40%,#1C1530 72%,#140F1E 100%)}
+  .question-desc{margin:14px auto 24px}
+}
+@media(max-width:560px){.question-title{font-size:clamp(34px,10.2vw,44px);letter-spacing:-.045em}.question-title .t-em{font-size:1em}.question-desc{font-size:14px}}
+@media(max-width:390px){.question-title{font-size:clamp(33px,9.6vw,38px)}}
+@media(prefers-reduced-motion:reduce){.intake-view.in .question-title .t-main,.intake-view.in .question-title .t-em{animation:none!important;opacity:1;transform:none}}
+/* Topbar: keep the header from crowding on tablet/mobile (long captions only) */
+.step-caption{white-space:nowrap}
+@media(max-width:900px){.top-right .tag,.top-right .line{display:none}}
+@media(max-width:560px){.step-caption[data-long="true"]{display:none}}
+/* Pane clips its decoration instead of becoming a hidden scroller (focus/scrollIntoView could slide the whole question sideways at tablet widths) */
+.question-pane{overflow:clip}
 </style></head><body><div class="shell"><header class="topbar"><div class="brand-group"><a class="brand" href="/" aria-label="Tax Master home" id="brandHome"><img src="assets/brand/tax-master-lockup-white.svg" width="449" height="99" alt="Tax Master"></a><span class="co-divider" aria-hidden="true"></span><span class="partner-mark" role="img" aria-label="Partner firm logo placeholder"><strong>YOUR FIRM</strong><span>Partner logo · Demo</span></span></div><div class="top-right"><span class="tag" id="partnerLabel">U.S. TAX & ACCOUNTING</span><span class="line"></span><span class="step-caption" id="topStep">BEGIN YOUR TAX JOURNEY</span><button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true" title="Turn sound on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span class="snd-label">Sound on</span></button><button class="sound-toggle music-toggle" id="musicBtn" type="button" aria-pressed="false" title="Turn background music on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg><span class="snd-label">Music off</span></button><button class="top-back" id="backBtn" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button></div></header><div class="progress-track" role="progressbar" aria-label="Tax onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><main id="app" class="main-area"></main></div><aside id="masty" class="masty" hidden aria-label="Masty, your Tax Master guide"><div class="masty-bubble"><p class="masty-name">Masty · Your guide</p><p class="masty-text" id="mastyText"></p><button type="button" class="masty-close masty-btn" data-action="masty-close" aria-label="Dismiss Masty message">×</button></div><div class="masty-figure" id="mastyFigure" aria-hidden="true"></div></aside><div id="mastyLive" class="sr-only" aria-live="polite" aria-atomic="true"></div><template id="art-source"><svg aria-hidden="true" class="hero-svg" viewbox="0 0 760 630" xmlns="http://www.w3.org/2000/svg"><defs>
 <lineargradient id="f-dark" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#645886"></stop><stop offset=".52" stop-color="#35294F"></stop><stop offset="1" stop-color="#181526"></stop></lineargradient>
 <lineargradient id="f-mid" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#B4A3F9"></stop><stop offset=".42" stop-color="#6F5CAB"></stop><stop offset="1" stop-color="#30254A"></stop></lineargradient>
@@ -487,7 +564,7 @@ function updateTop(){document.body.dataset.page=page;
  const all=path();const n=page==='welcome'?0:page==='question'?Math.max(1,all.indexOf(question)+1):all.length+1;const max=all.length+1;
  const pct=page==='done'?100:page==='welcome'?0:Math.round(n/max*100);bar.style.width=pct+'%';
  const track=document.querySelector('.progress-track');track.setAttribute('aria-valuenow',String(pct));track.setAttribute('aria-valuetext',page==='welcome'?'Not started':page==='done'?'Complete':page==='question'?`Step ${n} of ${max} on your current path`:'Packages, final step');
- stepStatus.textContent=page==='welcome'?'BEGIN YOUR TAX JOURNEY':page==='done'?'PREVIEW COMPLETED':page==='pricing'||page==='checkout'?'PACKAGES / FINAL STEP':`${String(n).padStart(2,'0')} / ${String(max).padStart(2,'0')}`;
+ stepStatus.textContent=page==='welcome'?'BEGIN YOUR TAX JOURNEY':page==='done'?'PREVIEW COMPLETED':page==='pricing'||page==='checkout'?'PACKAGES / FINAL STEP':`${String(n).padStart(2,'0')} / ${String(max).padStart(2,'0')}`;stepStatus.dataset.long=String(stepStatus.textContent.length>8);
  back.hidden=page==='welcome'||page==='done';
  document.getElementById('partnerLabel').textContent=partnerMode()?'PARTNER EXPERIENCE':'U.S. TAX & ACCOUNTING';
 }
@@ -497,7 +574,8 @@ function contextMarkup(chapter){const d=chapterData[chapter];return `<aside clas
 function mastyToggle(where='foot'){const on=!masty.hidden;return `<button type="button" class="masty-toggle masty-toggle--${where}" data-action="toggle-masty" aria-pressed="${on}"><span class="masty-toggle-dot" aria-hidden="true"></span><span class="mt-label">${on?'Hide Masty':'Show Masty'}</span></button>`;}
 /* Back within thumb reach, bottom left; same action as the header Back. */
 function footBack(){return `<button type="button" class="foot-back" data-action="foot-back">${iconBack}<span>Back</span></button>`;}
-function questionFrame({chapter,label,title,intro,content,foot=''}){let n=path().indexOf(question)+1, max=path().length+1;return `<div class="intake-view in">${contextMarkup(chapter)}<section class="question-pane"><div class="question-head"><span class="step-label">${label}</span><div class="masty-inline" id="mastyInline" aria-hidden="true"></div>${mastyToggle('head')}<span class="count-label">QUESTION ${String(n).padStart(2,'0')} / ${String(max).padStart(2,'0')}</span></div><div class="question-core"><h1 class="question-title" tabindex="-1">${title}</h1><p class="question-desc">${intro}</p>${content}</div><footer class="muted-foot"><span class="foot-start">${footBack()}<span class="foot-note">${foot||'Tax Master · Private design preview'}</span></span>${mastyToggle()}<span class="foot-end">${String(chapter).padStart(2,'0')} / 04</span></footer></section></div>`;}
+function editorialTitle(t){const k='<span class="accent">',i=t.indexOf(k);if(i<1)return t;const rest=t.slice(i+k.length).replace('</span>','');return `<span class="t-main">${t.slice(0,i).trim()}</span> <span class="t-em accent">${rest}</span>`;}
+function questionFrame({chapter,label,title,intro,content,foot=''}){let n=path().indexOf(question)+1, max=path().length+1;return `<div class="intake-view in">${contextMarkup(chapter)}<section class="question-pane"><div class="question-head"><span class="step-label">${label}</span><div class="masty-inline" id="mastyInline" aria-hidden="true"></div>${mastyToggle('head')}<span class="count-label">QUESTION ${String(n).padStart(2,'0')} / ${String(max).padStart(2,'0')}</span></div><div class="question-core"><h1 class="question-title" tabindex="-1">${editorialTitle(title)}</h1><p class="question-desc">${intro}</p>${content}</div><footer class="muted-foot"><span class="foot-start">${footBack()}<span class="foot-note">${foot||'Tax Master · Private design preview'}</span></span>${mastyToggle()}<span class="foot-end">${String(chapter).padStart(2,'0')} / 04</span></footer></section></div>`;}
 function renderWelcome(){return `<section class="welcome-view in"><div class="hero-copy"><h1>Tax clarity.<span>Starts here.</span></h1><p class="hero-description">Tell us a little about yourself, your real estate activity and your business structure. One thoughtful question at a time.</p><button class="hero-cta" data-action="start">Start your tax journey ${iconArrow}</button><div class="hero-meta"><span>PERSONALIZED INTAKE</span><i></i><span>DESIGN PREVIEW</span></div><div class="review-mode" role="group" aria-label="Review mode"><span>REVIEW MODE</span><button type="button" data-action="mode-standard" aria-pressed="${!partnerMode()}">Standard</button><button type="button" data-action="mode-partner" aria-pressed="${partnerMode()}">Partner co-brand</button></div></div><div class="welcome-scene">${document.getElementById('art-source').innerHTML}<div class="welcome-caption">THE INVESTOR'S PERSPECTIVE / STUDY 01</div></div></section>`;}
 function field(id,label,placeholder,type='text',val='',full=false){return `<div class="field${full?' field-wide':''}"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" autocomplete="${id==='firstName'?'given-name':id==='lastName'?'family-name':id==='email'?'email':'off'}" value="${E(val)}" placeholder="${placeholder}" aria-invalid="false" aria-describedby="err-${id}"/><span class="field-error" id="err-${id}" role="alert"></span></div>`;}
 function renderName(){const content=`<form id="nameForm" novalidate><div class="fields">${field('firstName','First name','Your first name','text',state.firstName)}${field('lastName','Last name','Your last name','text',state.lastName)}</div><div class="form-actions"><p>Just your name for now. Everything else comes one step at a time.</p><button class="button-primary" type="submit">Continue ${iconArrow}</button></div></form>`;return questionFrame({chapter:1,label:'01 / LET’S GET ACQUAINTED',title:'First, what should <span class="accent">we call you?</span>',intro:'A simple introduction before we get into the details.',content});}
@@ -574,7 +652,7 @@ const SAFE_FIG='button:not(.masty-btn):not(.answer),input,select,a,label,.questi
 const clipV=r=>({left:r.left,right:r.right,top:Math.max(0,r.top),bottom:Math.min(innerHeight,r.bottom)});
 /* Page rects Masty must avoid; measured once per fit (the page doesn't move while we try positions). */
 let safeCache=null;
-function safeRects(sel){if(safeCache&&safeCache[sel])return safeCache[sel];const out=[];for(const n of document.querySelectorAll(sel)){if(masty.el.contains(n))continue;if(n.closest('[aria-hidden="true"]'))continue;if(n.checkVisibility&&!n.checkVisibility({visibilityProperty:true}))continue;const b=n.getBoundingClientRect();if(!b.width||!b.height||b.bottom<=0||b.top>=innerHeight)continue;out.push({n,b});}if(safeCache)safeCache[sel]=out;return out;}
+function safeRects(sel){if(safeCache&&safeCache[sel])return safeCache[sel];const out=[];for(const n of document.querySelectorAll(sel)){if(masty.el.contains(n))continue;if(n.closest('[aria-hidden="true"]'))continue;if(n.checkVisibility&&!n.checkVisibility({visibilityProperty:true})&&!n.matches('.continue-multi'))continue;const b=n.getBoundingClientRect();if(!b.width||!b.height||b.bottom<=0||b.top>=innerHeight)continue;out.push({n,b});}if(safeCache)safeCache[sel]=out;return out;}
 function hits(rect,pad=4,sel=SAFE){if(rect.bottom<=rect.top)return null;const f=safeRects(sel).find(({b})=>!(b.right<=rect.left-pad||b.left>=rect.right+pad||b.bottom<=rect.top-pad||b.top>=rect.bottom+pad));return f?f.n:null;}
 /* Masty's real outline as four horizontal bands (measured from the art's transparency), so his empty corners don't count. */
 function mastyShape(){const f=masty.fig.getBoundingClientRect(),P=POSES[masty.el.dataset.pose],W=f.width,H=f.height;const rs=(P&&P.bands&&!masty.fig.querySelector('picture.is-missing'))?P.bands.map(([l,r],i)=>clipV({left:f.left+W*l,right:f.left+W*r,top:f.top+H*i/4,bottom:f.top+H*(i+1)/4})):[];return {fig:rs,bubble:masty.el.querySelector('.masty-bubble').getBoundingClientRect()};}
