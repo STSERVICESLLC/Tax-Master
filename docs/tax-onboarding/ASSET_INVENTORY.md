@@ -37,3 +37,6 @@ No logo was drawn, pasted or edited on Masty. The chest mark is exactly what the
 ## Sounds
 - UI effects: twelve MP3s from the UI SFX "Minimal" pack, v0.4.0 (github.com/romainsimon/uisfx, CC0 1.0 audio): hover, press, select, forward, back, toggle-on, toggle-off, progress-step, error, complete, purchase, reaction. Unchanged, embedded in `index.html` as base64 (about 44 KB). Licence note: `assets/sounds/LICENSE-sounds.txt`.
 - Music: no file. "Soft house" is generated live in the browser (Web Audio) and is off until the visitor turns Music on.
+
+## Vortex moment (2026-12-06)
+- `assets/vortex/vortex-desktop.{mp4,webm}`, `vortex-mobile.{mp4,webm}`, `*-poster.webp`: owner-supplied 2.5s clips (Tax_Master_Vortex_desktop/mobile_2.5s_audio.mp4) re-encoded for the web (H.264/AAC MP4 with faststart, VP9/Opus WebM fallback). Played once per visit just before the packages page; desktop clip for landscape screens, mobile clip for portrait.

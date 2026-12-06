@@ -20,7 +20,7 @@ async function fresh(opts = {}) {
   page = await ctx.newPage(); errors = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !opts.blockMasty) errors.push(m.text()); });
   const origin = URL.startsWith('http') ? new globalThis.URL(URL).origin : 'file:'; page.on('request', r => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) errors.push('NETWORK ' + r.url()); });
-  await page.goto(URL + (opts.query || '')); await page.waitForTimeout(150);
+  const q0 = opts.query || ''; await page.goto(URL + q0 + (opts.vortex ? '' : (q0 ? '&' : '?') + 'vortex=0')); await page.waitForTimeout(150);
 }
 const st = () => page.evaluate(() => JSON.parse(JSON.stringify(window.__tm.state)));
 const where = () => page.evaluate(() => ({ page: window.__tm.page, q: window.__tm.question, path: window.__tm.path() }));
@@ -305,6 +305,32 @@ for (vp of VIEWPORTS) {
   await fresh({ query: '?stage=pricing' }); await page.waitForTimeout(500);
   const small2 = await page.$$eval('#app button', n => n.filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).map(b => b.className)); check(J, 'pricing buttons >= 44px', small2.length === 0, small2);
   const logo = await page.$eval('.brand img', i => i.getBoundingClientRect().width); check(J, 'logo lockup >= 110px wide', logo >= 110, logo);
+  // JV Vortex moment between the last question and the packages
+  for (const mode of ['play', 'skip', 'reduced']) {
+    await fresh({ vortex: true, reduced: mode === 'reduced' }); J = 'JV vortex ' + mode;
+    await start(); await name(); await contact(); await pick('yes'); await pick('rentals'); await pick('1–2'); await pick('1–2'); await pick('solo'); await multi(['income']); await pick('ready'); await pick('ssn');
+    const t0 = Date.now(); await page.click('.answer[data-answer="1"]'); await page.waitForFunction(() => window.__tm.page !== 'question', null, { timeout: 3000 }).catch(() => {}); await page.waitForTimeout(60);
+    const v = await page.evaluate(() => { const o = document.querySelector('.vortex'), vid = o && o.querySelector('video'); return { on: !!o, kind: vid && vid.dataset.kind, page: window.__tm.page, focus: document.activeElement && document.activeElement.className, cover: o ? getComputedStyle(o).position + ' ' + Math.round(o.getBoundingClientRect().width) + 'x' + Math.round(o.getBoundingClientRect().height) : '' }; });
+    check(J, 'packages page is ready underneath at once', v.page === 'pricing', v.page);
+    if (mode === 'reduced') { check(J, 'reduced motion: no clip at all', !v.on, JSON.stringify(v)); continue; }
+    check(J, 'clip overlay shown full screen', v.on && v.cover === `fixed ${vp.width}x${vp.height}`, JSON.stringify(v));
+    check(J, 'right clip for the screen shape', v.kind === (vp.height > vp.width * 1.05 ? 'mobile' : 'desktop'), v.kind);
+    check(J, 'Skip button has keyboard focus', v.focus === 'vortex-skip', v.focus);
+    const sk = await page.$eval('.vortex-skip', b => { const r = b.getBoundingClientRect(); return { h: r.height, inView: r.top >= 0 && r.right <= innerWidth }; }); check(J, 'Skip is a 44px target in view', sk.h >= 44 && sk.inView, JSON.stringify(sk));
+    let tEsc = 0; if (mode === 'skip') { tEsc = Date.now(); await page.keyboard.press('Escape'); }
+    else { const t = await page.evaluate(() => new Promise(r => setTimeout(() => r(document.querySelector('.vortex video').currentTime), 700))); check(J, 'clip is actually playing', t > 0.2, t); }
+    await page.waitForFunction(() => !document.querySelector('.vortex'), null, { timeout: 8000 }).catch(() => {});
+    const dt = Date.now() - (mode === 'skip' ? tEsc : t0);
+    check(J, mode === 'skip' ? 'Esc skips at once (<900ms)' : 'clip ends by itself within 4.5s of the answer', mode === 'skip' ? dt < 900 : dt < 4500, dt + 'ms');
+    await page.waitForTimeout(700);
+    const lg = await mlog(); const pm = lg.filter(m => m.key === 'pricing');
+    check(J, 'Masty pricing moment comes after the clip, once', pm.length === 1, JSON.stringify(pm));
+    await noOverflow(J, 'packages after clip'); await mastySafe(J, 'packages after clip');
+    const st0 = await where(); check(J, 'still on packages after the clip', st0.page === 'pricing', JSON.stringify(st0));
+    await plan('basic'); check(J, 'packages usable after clip', (await totalText()) === '$783', await totalText());
+    if (mode === 'play') { await page.click('[data-action=back-to-plans]'); await page.waitForTimeout(400); await page.click('[data-action=foot-back]').catch(() => {}); await page.waitForTimeout(400); await pick('1'); await page.waitForTimeout(150); check(J, 'plays only once per visit', !(await page.$('.vortex'))); }
+    check(J, 'no console errors', errors.length === 0, errors.join(' | '));
+  }
 }
 await browser.close();
 const pass = results.filter(r => r.ok).length;

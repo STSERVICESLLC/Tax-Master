@@ -1,6 +1,6 @@
 {
- "pass": 715,
- "total": 715,
+ "pass": 874,
+ "total": 874,
  "results": [
   {
    "vp": "1440",
@@ -742,7 +742,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 181ms"
+   "detail": "true 179ms"
   },
   {
    "vp": "1440",
@@ -1015,14 +1015,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":661.5806884765625,\"br\":982,\"fw\":354.24,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":661.580810546875,\"br\":982,\"fw\":354.24,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":661.5806884765625,\"br\":982,\"fw\":354.24,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":992,\"fr\":1424,\"bl\":661.580810546875,\"br\":982,\"fw\":354.24,\"vw\":1440,\"fh\":323.875,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -1043,14 +1043,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.66162109375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965087890625,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.66162109375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965087890625,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -1085,14 +1085,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7962646484375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965698242188,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7962646484375,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1107,\"fr\":1424,\"bl\":775.7965698242188,\"br\":1097,\"fw\":307.49,\"vw\":1440,\"fh\":289.75,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -1127,14 +1127,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.66162109375,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7965087890625,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.66162109375,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":1050,\"fr\":1424,\"bl\":718.7965087890625,\"br\":1040,\"fw\":362.78,\"vw\":1440,\"fh\":299.484375,\"vh\":900,\"tail\":\"313px\"}"
   },
   {
    "vp": "1440",
@@ -1162,14 +1162,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no double Masty during a switch",
    "ok": true,
-   "detail": "111111111111111111000000000000000000000000000000000000"
+   "detail": "1111111111111111110000000000000000000000000000000000000"
   },
   {
    "vp": "1440",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "no flicker (at most one out and one in)",
    "ok": true,
-   "detail": "111111111111111111000000000000000000000000000000000000"
+   "detail": "1111111111111111110000000000000000000000000000000000000"
   },
   {
    "vp": "1440",
@@ -1310,6 +1310,286 @@
    "name": "logo lockup >= 110px wide",
    "ok": true,
    "detail": "166"
+  },
+  {
+   "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: year",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "clip overlay shown full screen",
+   "ok": true,
+   "detail": "{\"on\":true,\"kind\":\"desktop\",\"page\":\"pricing\",\"focus\":\"vortex-skip\",\"cover\":\"fixed 1440x900\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "right clip for the screen shape",
+   "ok": true,
+   "detail": "desktop"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "Skip button has keyboard focus",
+   "ok": true,
+   "detail": "vortex-skip"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "Skip is a 44px target in view",
+   "ok": true,
+   "detail": "{\"h\":44,\"inView\":true}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "clip is actually playing",
+   "ok": true,
+   "detail": "0.729186"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "clip ends by itself within 4.5s of the answer",
+   "ok": true,
+   "detail": "3166ms"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "Masty pricing moment comes after the clip, once",
+   "ok": true,
+   "detail": "[{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":true,\"slot\":true}]"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "no horizontal overflow: packages after clip",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "still on packages after the clip",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"returns\",\"path\":[\"name\",\"contact\",\"history\",\"activity\",\"properties\",\"llcs\",\"ownership\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "packages usable after clip",
+   "ok": true,
+   "detail": "$783"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "plays only once per visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: year",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "clip overlay shown full screen",
+   "ok": true,
+   "detail": "{\"on\":true,\"kind\":\"desktop\",\"page\":\"pricing\",\"focus\":\"vortex-skip\",\"cover\":\"fixed 1440x900\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "right clip for the screen shape",
+   "ok": true,
+   "detail": "desktop"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "Skip button has keyboard focus",
+   "ok": true,
+   "detail": "vortex-skip"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "Skip is a 44px target in view",
+   "ok": true,
+   "detail": "{\"h\":44,\"inView\":true}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "Esc skips at once (<900ms)",
+   "ok": true,
+   "detail": "432ms"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "Masty pricing moment comes after the clip, once",
+   "ok": true,
+   "detail": "[{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":true,\"slot\":true}]"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "no horizontal overflow: packages after clip",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "still on packages after the clip",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"returns\",\"path\":[\"name\",\"contact\",\"history\",\"activity\",\"properties\",\"llcs\",\"ownership\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "packages usable after clip",
+   "ok": true,
+   "detail": "$783"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline size 56-78px: year",
+   "ok": true,
+   "detail": "70.56"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex reduced",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex reduced",
+   "name": "reduced motion: no clip at all",
+   "ok": true,
+   "detail": "{\"on\":false,\"kind\":null,\"page\":\"pricing\",\"focus\":\"\",\"cover\":\"\"}"
   },
   {
    "vp": "768",
@@ -2317,14 +2597,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.9044189453125,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.9041748046875,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.9044189453125,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":568,\"fr\":752,\"bl\":237.9041748046875,\"br\":558,\"fw\":150.88,\"vw\":768,\"fh\":168.1875,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -2359,14 +2639,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.79656982421875,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.79638671875,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.79656982421875,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":598,\"fr\":752,\"bl\":266.79638671875,\"br\":588,\"fw\":149.38,\"vw\":768,\"fh\":115.765625,\"vh\":1024,\"tail\":\"313px\"}"
   },
   {
    "vp": "768",
@@ -2584,6 +2864,286 @@
    "name": "logo lockup >= 110px wide",
    "ok": true,
    "detail": "166"
+  },
+  {
+   "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: year",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "clip overlay shown full screen",
+   "ok": true,
+   "detail": "{\"on\":true,\"kind\":\"mobile\",\"page\":\"pricing\",\"focus\":\"vortex-skip\",\"cover\":\"fixed 768x1024\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "right clip for the screen shape",
+   "ok": true,
+   "detail": "mobile"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "Skip button has keyboard focus",
+   "ok": true,
+   "detail": "vortex-skip"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "Skip is a 44px target in view",
+   "ok": true,
+   "detail": "{\"h\":44,\"inView\":true}"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "clip is actually playing",
+   "ok": true,
+   "detail": "0.724077"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "clip ends by itself within 4.5s of the answer",
+   "ok": true,
+   "detail": "4000ms"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "Masty pricing moment comes after the clip, once",
+   "ok": true,
+   "detail": "[{\"key\":\"pricing\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":true,\"slot\":true}]"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "no horizontal overflow: packages after clip",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "still on packages after the clip",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"returns\",\"path\":[\"name\",\"contact\",\"history\",\"activity\",\"properties\",\"llcs\",\"ownership\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "packages usable after clip",
+   "ok": true,
+   "detail": "$783"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "plays only once per visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: year",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "clip overlay shown full screen",
+   "ok": true,
+   "detail": "{\"on\":true,\"kind\":\"mobile\",\"page\":\"pricing\",\"focus\":\"vortex-skip\",\"cover\":\"fixed 768x1024\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "right clip for the screen shape",
+   "ok": true,
+   "detail": "mobile"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "Skip button has keyboard focus",
+   "ok": true,
+   "detail": "vortex-skip"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "Skip is a 44px target in view",
+   "ok": true,
+   "detail": "{\"h\":44,\"inView\":true}"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "Esc skips at once (<900ms)",
+   "ok": true,
+   "detail": "392ms"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "Masty pricing moment comes after the clip, once",
+   "ok": true,
+   "detail": "[{\"key\":\"pricing\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":true,\"slot\":true}]"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "no horizontal overflow: packages after clip",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "still on packages after the clip",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"returns\",\"path\":[\"name\",\"contact\",\"history\",\"activity\",\"properties\",\"llcs\",\"ownership\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "packages usable after clip",
+   "ok": true,
+   "detail": "$783"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline size 42-60px: year",
+   "ok": true,
+   "detail": "49.152"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":49.152,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex reduced",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex reduced",
+   "name": "reduced motion: no clip at all",
+   "ok": true,
+   "detail": "{\"on\":false,\"kind\":null,\"page\":\"pricing\",\"focus\":\"\",\"cover\":\"\"}"
   },
   {
    "vp": "390",
@@ -3325,7 +3885,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "true 181ms"
+   "detail": "true 180ms"
   },
   {
    "vp": "390",
@@ -3598,14 +4158,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943511962890625,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943450927734375,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "greeting: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943511962890625,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.943450927734375,\"br\":201,\"fw\":146.78000000000003,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
@@ -3626,14 +4186,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289199829101562,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.288955688476562,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "history: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.289199829101562,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":205,\"fr\":384,\"bl\":11.288955688476562,\"br\":201,\"fw\":173.63000000000002,\"vw\":390,\"fh\":163.609375,\"vh\":844,\"tail\":\"182px\"}"
   },
   {
    "vp": "390",
@@ -3668,14 +4228,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.2027587890625,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.20257568359375,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "properties: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.2027587890625,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":228,\"fr\":384,\"bl\":11.20257568359375,\"br\":224,\"fw\":151.32,\"vw\":390,\"fh\":142.59375,\"vh\":844,\"tail\":\"205px\"}"
   },
   {
    "vp": "390",
@@ -3710,14 +4270,14 @@
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: Masty on its corner (right)",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":189,\"fr\":384,\"bl\":11.34942626953125,\"br\":185,\"fw\":189.15,\"vw\":390,\"fh\":127.890625,\"vh\":844,\"tail\":\"166px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":189,\"fr\":384,\"bl\":11.349319458007812,\"br\":185,\"fw\":189.15,\"vw\":390,\"fh\":127.890625,\"vh\":844,\"tail\":\"166px\"}"
   },
   {
    "vp": "390",
    "journey": "J11 Option 03 sides (left and right kept behind ?sides=both)",
    "name": "ownership: bubble toward the centre, tail at Masty",
    "ok": true,
-   "detail": "{\"side\":\"right\",\"fl\":189,\"fr\":384,\"bl\":11.34942626953125,\"br\":185,\"fw\":189.15,\"vw\":390,\"fh\":127.890625,\"vh\":844,\"tail\":\"166px\"}"
+   "detail": "{\"side\":\"right\",\"fl\":189,\"fr\":384,\"bl\":11.349319458007812,\"br\":185,\"fw\":189.15,\"vw\":390,\"fh\":127.890625,\"vh\":844,\"tail\":\"166px\"}"
   },
   {
    "vp": "390",
@@ -3893,6 +4453,293 @@
    "name": "logo lockup >= 110px wide",
    "ok": true,
    "detail": "134"
+  },
+  {
+   "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "clip overlay shown full screen",
+   "ok": true,
+   "detail": "{\"on\":true,\"kind\":\"mobile\",\"page\":\"pricing\",\"focus\":\"vortex-skip\",\"cover\":\"fixed 390x844\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "right clip for the screen shape",
+   "ok": true,
+   "detail": "mobile"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "Skip button has keyboard focus",
+   "ok": true,
+   "detail": "vortex-skip"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "Skip is a 44px target in view",
+   "ok": true,
+   "detail": "{\"h\":44,\"inView\":true}"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "clip is actually playing",
+   "ok": true,
+   "detail": "0.728562"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "clip ends by itself within 4.5s of the answer",
+   "ok": true,
+   "detail": "3483ms"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "Masty pricing moment comes after the clip, once",
+   "ok": true,
+   "detail": "[{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":false,\"reason\":\"collision:.plan-features\"}]"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "no horizontal overflow: packages after clip",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "still on packages after the clip",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"returns\",\"path\":[\"name\",\"contact\",\"history\",\"activity\",\"properties\",\"llcs\",\"ownership\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "packages usable after clip",
+   "ok": true,
+   "detail": "$783"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "plays only once per visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "clip overlay shown full screen",
+   "ok": true,
+   "detail": "{\"on\":true,\"kind\":\"mobile\",\"page\":\"pricing\",\"focus\":\"vortex-skip\",\"cover\":\"fixed 390x844\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "right clip for the screen shape",
+   "ok": true,
+   "detail": "mobile"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "Skip button has keyboard focus",
+   "ok": true,
+   "detail": "vortex-skip"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "Skip is a 44px target in view",
+   "ok": true,
+   "detail": "{\"h\":44,\"inView\":true}"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "Esc skips at once (<900ms)",
+   "ok": true,
+   "detail": "376ms"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "Masty pricing moment comes after the clip, once",
+   "ok": true,
+   "detail": "[{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":false,\"reason\":\"collision:.plan-features\"}]"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "no horizontal overflow: packages after clip",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "still on packages after the clip",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"returns\",\"path\":[\"name\",\"contact\",\"history\",\"activity\",\"properties\",\"llcs\",\"ownership\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "packages usable after clip",
+   "ok": true,
+   "detail": "$783"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear once it appears",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex reduced",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex reduced",
+   "name": "reduced motion: no clip at all",
+   "ok": true,
+   "detail": "{\"on\":false,\"kind\":null,\"page\":\"pricing\",\"focus\":\"\",\"cover\":\"\"}"
   },
   {
    "vp": "390-short",
@@ -4578,7 +5425,7 @@
    "journey": "J9 Masty",
    "name": "answer works while Masty is showing (non-blocking)",
    "ok": true,
-   "detail": "false 180ms"
+   "detail": "false 181ms"
   },
   {
    "vp": "390-short",
@@ -5006,6 +5853,272 @@
    "name": "logo lockup >= 110px wide",
    "ok": true,
    "detail": "134"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "clip overlay shown full screen",
+   "ok": true,
+   "detail": "{\"on\":true,\"kind\":\"mobile\",\"page\":\"pricing\",\"focus\":\"vortex-skip\",\"cover\":\"fixed 390x667\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "right clip for the screen shape",
+   "ok": true,
+   "detail": "mobile"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "Skip button has keyboard focus",
+   "ok": true,
+   "detail": "vortex-skip"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "Skip is a 44px target in view",
+   "ok": true,
+   "detail": "{\"h\":44,\"inView\":true}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "clip is actually playing",
+   "ok": true,
+   "detail": "0.729247"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "clip ends by itself within 4.5s of the answer",
+   "ok": true,
+   "detail": "3483ms"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "Masty pricing moment comes after the clip, once",
+   "ok": true,
+   "detail": "[{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":false,\"reason\":\"collision:.plan-button\"}]"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "no horizontal overflow: packages after clip",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "still on packages after the clip",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"returns\",\"path\":[\"name\",\"contact\",\"history\",\"activity\",\"properties\",\"llcs\",\"ownership\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "packages usable after clip",
+   "ok": true,
+   "detail": "$783"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "plays only once per visit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex play",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "clip overlay shown full screen",
+   "ok": true,
+   "detail": "{\"on\":true,\"kind\":\"mobile\",\"page\":\"pricing\",\"focus\":\"vortex-skip\",\"cover\":\"fixed 390x667\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "right clip for the screen shape",
+   "ok": true,
+   "detail": "mobile"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "Skip button has keyboard focus",
+   "ok": true,
+   "detail": "vortex-skip"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "Skip is a 44px target in view",
+   "ok": true,
+   "detail": "{\"h\":44,\"inView\":true}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "Esc skips at once (<900ms)",
+   "ok": true,
+   "detail": "382ms"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "Masty pricing moment comes after the clip, once",
+   "ok": true,
+   "detail": "[{\"key\":\"pricing\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"reaction\",\"shown\":false,\"reason\":\"collision:.plan-button\"}]"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "no horizontal overflow: packages after clip",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "still on packages after the clip",
+   "ok": true,
+   "detail": "{\"page\":\"pricing\",\"q\":\"returns\",\"path\":[\"name\",\"contact\",\"history\",\"activity\",\"properties\",\"llcs\",\"ownership\",\"year\",\"books\",\"taxId\",\"returns\"]}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "packages usable after clip",
+   "ok": true,
+   "detail": "$783"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "editorial two-level headline: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline size 33-46px: year",
+   "ok": true,
+   "detail": "37.44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "headline not clipped: year",
+   "ok": true,
+   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "editorial",
+   "name": "emphasis glow is a static soft drop-shadow: year",
+   "ok": true,
+   "detail": "drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex reduced",
+   "name": "packages page is ready underneath at once",
+   "ok": true,
+   "detail": "pricing"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex reduced",
+   "name": "reduced motion: no clip at all",
+   "ok": true,
+   "detail": "{\"on\":false,\"kind\":null,\"page\":\"pricing\",\"focus\":\"\",\"cover\":\"\"}"
   }
  ]
 }
