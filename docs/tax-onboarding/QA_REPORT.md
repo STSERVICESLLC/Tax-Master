@@ -1,5 +1,13 @@
 # QA report
 
+## 6 December 2026 (afternoon, 2): package selection redesign (carousel + desktop 3 + Complex consultation)
+
+**Result: 1,700 of 1,700 checks passed.** New journey JP runs at 375×667, 390×667, 390×844, 430×932, 768×1024, 1024×768, 1440×900 and 1920×1080.
+- Phones and tablets (≤900 px): packages in a horizontal scroll-snap carousel, one card in focus (~82% of the width: 320 px at 390, 308 px at 375), 12 px gaps, neighbours peeking ~6% each side at 45% opacity, no 3D/rotation. Dots (4), Previous/Next arrows (44 px, disabled at the ends, no looping), "Swipe to explore", ArrowLeft/Right/Home/End, tap a neighbour to bring it into focus. Viewing never selects: only the package button commits, then the existing same-page checkout. Every card shows number, label, name, description, price, all inclusions and the button (the old phone rule that showed only 2 inclusions no longer applies to the carousel). Starts on the existing "Common choice" (Basic) or on the package picked before when coming back from checkout.
+- Desktop (>900 px): Starter, Basic, Medium in equal columns; Common-choice card lifted 14 px; Complex as a separate consultation area (~19% of the row) behind a 1 px divider: "SOMETHING MORE ADVANCED?", "Complex structures.", description, inclusions, Talk to our team (same action), no price shown.
+- No recommendation rules exist in the app, so nothing is labelled personally recommended; the existing Common-choice treatment stays. The app is English-only (no Spanish/Hebrew/RTL to test).
+- Summary grammar: "1 LLC" (was "1 LLCs"). Prices, inclusions, add-ons, checkout, payment preview and confirmation unchanged; every screen still fits without scrolling at all tested sizes.
+
 ## 6 December 2026 (afternoon): feedback round 1 (Q6, Q7, contact CTA)
 
 **Result: 1,556 of 1,556 checks passed** (1440×900, 768×1024, 390×844, 390×667, reduced motion; 1280×720, 1440×900 and 1470×723 for Masty), plus a no-scroll measurement on every screen at 375×667, 1366×768 and 1280×720. Source of truth: owner's ZIP `Tax_Master_Onboarding_SVGs_Approved_Flow_No_Followup` (manifest copied to `qa/answer-icons-manifest.json`, 28 icons).

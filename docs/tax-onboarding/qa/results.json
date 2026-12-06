@@ -1,6 +1,6 @@
 {
- "pass": 1556,
- "total": 1556,
+ "pass": 1700,
+ "total": 1700,
  "results": [
   {
    "vp": "1440",
@@ -392,7 +392,7 @@
    "journey": "J1 rentals basic",
    "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":216,\"sink\":0,\"bo\":0.36}"
+   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":216,\"sink\":0.18,\"bo\":0.3}"
   },
   {
    "vp": "1440",
@@ -406,7 +406,7 @@
    "journey": "J1 rentals basic",
    "name": "pricing personalization from answers + name",
    "ok": true,
-   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLC · investing solo. Exact filing requirements and pricing still need review."
   },
   {
    "vp": "1440",
@@ -741,6 +741,13 @@
    "vp": "1440",
    "journey": "J2 flips zeros complex",
    "name": "Back from Q1 -> welcome",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -1232,7 +1239,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1799,7 +1806,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "1440",
@@ -1813,7 +1820,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -1841,7 +1848,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.99993896484375"
   },
   {
    "vp": "1440",
@@ -1855,7 +1862,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "1440",
@@ -2072,7 +2079,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -2114,7 +2121,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -2156,7 +2163,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.5 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "1440",
@@ -2198,7 +2205,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.6 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "1440",
@@ -2275,7 +2282,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -2289,7 +2296,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2782,6 +2789,216 @@
    "detail": "[384,333,282,384,282,333]"
   },
   {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "prices and inclusion counts unchanged",
+   "ok": true,
+   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":false}"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "no horizontal page overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "no horizontal overflow: packages",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "desktop: Starter, Basic, Medium in one row with equal widths, Complex to the right",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19353616813294233,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "Complex consultation area is 15-24% of the row",
+   "ok": true,
+   "detail": "0.19353616813294233"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "Common-choice card lifted 12-16px; Starter and Medium CTAs on one baseline",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19353616813294233,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "Complex: \"Something more advanced?\", \"Complex structures.\", no price, Talk to our team, divider",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19353616813294233,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "no carousel controls on desktop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "prices and inclusion counts unchanged",
+   "ok": true,
+   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":false}"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "no horizontal page overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "no horizontal overflow: packages",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "desktop: Starter, Basic, Medium in one row with equal widths, Complex to the right",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19698405320366133,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "Complex consultation area is 15-24% of the row",
+   "ok": true,
+   "detail": "0.19698405320366133"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "Common-choice card lifted 12-16px; Starter and Medium CTAs on one baseline",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19698405320366133,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "Complex: \"Something more advanced?\", \"Complex structures.\", no price, Talk to our team, divider",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19698405320366133,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "no carousel controls on desktop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "prices and inclusion counts unchanged",
+   "ok": true,
+   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":false}"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "no horizontal page overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "no horizontal overflow: packages",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "desktop: Starter, Basic, Medium in one row with equal widths, Complex to the right",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.20455014090315485,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "Complex consultation area is 15-24% of the row",
+   "ok": true,
+   "detail": "0.20455014090315485"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "Common-choice card lifted 12-16px; Starter and Medium CTAs on one baseline",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.20455014090315485,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "Complex: \"Something more advanced?\", \"Complex structures.\", no price, Talk to our team, divider",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.20455014090315485,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "no carousel controls on desktop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "vp": "1440",
    "journey": "multi-select",
    "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
@@ -3262,7 +3479,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: packages",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"3\"}"
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -3276,7 +3493,7 @@
    "journey": "J1 rentals basic",
    "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":253,\"sink\":0.32,\"bo\":0.5}"
+   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":154,\"sink\":0,\"bo\":0.5}"
   },
   {
    "vp": "768",
@@ -3290,7 +3507,7 @@
    "journey": "J1 rentals basic",
    "name": "pricing personalization from answers + name",
    "ok": true,
-   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLC · investing solo. Exact filing requirements and pricing still need review."
   },
   {
    "vp": "768",
@@ -3630,6 +3847,13 @@
   },
   {
    "vp": "768",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -3836,7 +4060,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.99993896484375"
   },
   {
    "vp": "768",
@@ -3850,7 +4074,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "768",
@@ -4074,7 +4298,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -4298,7 +4522,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4480,7 +4704,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4683,7 +4907,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.999969482421875"
   },
   {
    "vp": "768",
@@ -4697,7 +4921,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "768",
@@ -4858,7 +5082,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -4872,7 +5096,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4900,7 +5124,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -4914,7 +5138,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -5159,7 +5383,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "768",
@@ -5173,7 +5397,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -5215,7 +5439,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "768",
@@ -5494,6 +5718,153 @@
    "vp": "768",
    "journey": "J7 co-brand",
    "name": "buttons >= 44px tall on Q1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "prices and inclusion counts unchanged",
+   "ok": true,
+   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "no horizontal page overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "no horizontal overflow: packages",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "carousel on phones and tablets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "starts on the existing Common choice (Basic), not selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "neighbours dimmed 40-55%, focus card solid",
+   "ok": true,
+   "detail": "[0.45,1,0.45,0.45]"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "\"Swipe to explore\" + 4 dots, current one marked",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":0,\"peekR\":152,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "first package: Previous disabled, no invented neighbour on the left",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":0,\"peekR\":152,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "last package: Next disabled, no invented neighbour on the right",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "Previous arrow moves one package",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "swipe (scroll) snaps to the next package to the left and marks it",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "tapping a neighbour brings it into focus without selecting it",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "ArrowRight key moves to the next package",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "Home key jumps to the first package",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "carousel/slide roles, labelled 44px controls",
+   "ok": true,
+   "detail": "{\"g\":\"carousel\",\"s\":\"slide\",\"l\":true}"
+  },
+  {
+   "vp": "768x1024",
+   "journey": "JP packages 768x1024",
+   "name": "no script errors",
    "ok": true,
    "detail": ""
   },
@@ -5971,21 +6342,14 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: packages",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"3\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: packages",
-   "ok": true,
-   "detail": ""
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":133,\"sink\":0,\"bo\":0.3}"
+   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":false,\"reason\":\"collision:.masty-toggle\"}"
   },
   {
    "vp": "390",
@@ -5999,7 +6363,7 @@
    "journey": "J1 rentals basic",
    "name": "pricing personalization from answers + name",
    "ok": true,
-   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLC · investing solo. Exact filing requirements and pricing still need review."
   },
   {
    "vp": "390",
@@ -6545,7 +6909,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46.000030517578125"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -6559,7 +6923,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7049,7 +7413,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390",
@@ -7231,7 +7595,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7259,7 +7623,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46.00006103515625"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -7273,7 +7637,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00006103515625}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7434,7 +7798,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x46.000030517578125"
   },
   {
    "vp": "390",
@@ -7448,7 +7812,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390",
@@ -7490,7 +7854,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.99993896484375}"
   },
   {
    "vp": "390",
@@ -7567,7 +7931,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x41.999969482421875"
+   "detail": "42x42"
   },
   {
    "vp": "390",
@@ -7581,7 +7945,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":55.999969482421875}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390",
@@ -7693,7 +8057,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x41.999969482421875"
+   "detail": "42x42"
   },
   {
    "vp": "390",
@@ -7707,7 +8071,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":55.999969482421875}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390",
@@ -7735,7 +8099,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.5 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42.00006103515625"
+   "detail": "42x42"
   },
   {
    "vp": "390",
@@ -7749,7 +8113,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.5 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56.00006103515625}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390",
@@ -7910,7 +8274,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46.000030517578125"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -7924,7 +8288,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7952,7 +8316,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x45.99993896484375"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -7966,7 +8330,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.99993896484375}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -8203,6 +8567,328 @@
    "vp": "390",
    "journey": "J7 co-brand",
    "name": "buttons >= 44px tall on Q1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "prices and inclusion counts unchanged",
+   "ok": true,
+   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "no horizontal page overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "no horizontal overflow: packages",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "carousel on phones and tablets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "starts on the existing Common choice (Basic), not selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "card ~82% of the width (305-360px), centered",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "neighbours peek on both sides (3-10% of the width)",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "neighbours dimmed 40-55%, focus card solid",
+   "ok": true,
+   "detail": "[0.45,1,0.45,0.45]"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "\"Swipe to explore\" + 4 dots, current one marked",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "first package: Previous disabled, no invented neighbour on the left",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "last package: Next disabled, no invented neighbour on the right",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "Previous arrow moves one package",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "swipe (scroll) snaps to the next package to the left and marks it",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "tapping a neighbour brings it into focus without selecting it",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "ArrowRight key moves to the next package",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "Home key jumps to the first package",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "carousel/slide roles, labelled 44px controls",
+   "ok": true,
+   "detail": "{\"g\":\"carousel\",\"s\":\"slide\",\"l\":true}"
+  },
+  {
+   "vp": "390x844",
+   "journey": "JP packages 390x844",
+   "name": "no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "prices and inclusion counts unchanged",
+   "ok": true,
+   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "no horizontal page overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "no horizontal overflow: packages",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "carousel on phones and tablets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "starts on the existing Common choice (Basic), not selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":352.59375,\"centered\":0.421875,\"peekL\":26.28125,\"peekR\":27.125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "card ~82% of the width (305-360px), centered",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":352.59375,\"centered\":0.421875,\"peekL\":26.28125,\"peekR\":27.125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "neighbours peek on both sides (3-10% of the width)",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":352.59375,\"centered\":0.421875,\"peekL\":26.28125,\"peekR\":27.125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "neighbours dimmed 40-55%, focus card solid",
+   "ok": true,
+   "detail": "[0.45,1,0.45,0.45]"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "\"Swipe to explore\" + 4 dots, current one marked",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":352.59375,\"centered\":0.421875,\"peekL\":26.28125,\"peekR\":27.125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":352.59375,\"centered\":0.015625,\"peekL\":0,\"peekR\":26.71875,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "first package: Previous disabled, no invented neighbour on the left",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":352.59375,\"centered\":0.015625,\"peekL\":0,\"peekR\":26.71875,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":352.59375,\"centered\":0.421875,\"peekL\":26.28125,\"peekR\":27.125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":352.59375,\"centered\":0.171875,\"peekL\":26.875,\"peekR\":26.53125,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":352.59375,\"centered\":0.234375,\"peekL\":26.46875,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "last package: Next disabled, no invented neighbour on the right",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":352.59375,\"centered\":0.234375,\"peekL\":26.46875,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "Previous arrow moves one package",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "swipe (scroll) snaps to the next package to the left and marks it",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":352.59375,\"centered\":0.421875,\"peekL\":26.28125,\"peekR\":27.125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "tapping a neighbour brings it into focus without selecting it",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":352.59375,\"centered\":0.171875,\"peekL\":26.875,\"peekR\":26.53125,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "ArrowRight key moves to the next package",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "Home key jumps to the first package",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "carousel/slide roles, labelled 44px controls",
+   "ok": true,
+   "detail": "{\"g\":\"carousel\",\"s\":\"slide\",\"l\":true}"
+  },
+  {
+   "vp": "430x932",
+   "journey": "JP packages 430x932",
+   "name": "no script errors",
    "ok": true,
    "detail": ""
   },
@@ -8673,7 +9359,7 @@
    "journey": "J1 rentals basic",
    "name": "pricing personalization from answers + name",
    "ok": true,
-   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLCs · investing solo. Exact filing requirements and pricing still need review."
+   "detail": "Dana, here’s what we understand so far: rental properties · 1–2 properties · 1 LLC · investing solo. Exact filing requirements and pricing still need review."
   },
   {
    "vp": "390-short",
@@ -9163,7 +9849,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42"
+   "detail": "42x42.000030517578125"
   },
   {
    "vp": "390-short",
@@ -9177,7 +9863,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":56.000030517578125}"
   },
   {
    "vp": "390-short",
@@ -9289,7 +9975,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42"
+   "detail": "42x42.000030517578125"
   },
   {
    "vp": "390-short",
@@ -9303,7 +9989,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":56.000030517578125}"
   },
   {
    "vp": "390-short",
@@ -9352,7 +10038,7 @@
    "journey": "J4 content & icons",
    "name": "Q2 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44"
+   "detail": "44.000030517578125"
   },
   {
    "vp": "390-short",
@@ -9401,7 +10087,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56.00001525878906}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -9625,7 +10311,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":56.00001525878906}"
   },
   {
    "vp": "390-short",
@@ -9800,7 +10486,7 @@
    "journey": "J4 content & icons",
    "name": "Q4 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44"
+   "detail": "44.00006103515625"
   },
   {
    "vp": "390-short",
@@ -9835,7 +10521,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42"
+   "detail": "42x41.999969482421875"
   },
   {
    "vp": "390-short",
@@ -9849,7 +10535,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":55.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -10136,7 +10822,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x45.999969482421875"
+   "detail": "46x46.000030517578125"
   },
   {
    "vp": "390-short",
@@ -10150,7 +10836,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390-short",
@@ -10451,7 +11137,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.6 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":45}"
+   "detail": "{\"o\":true,\"h\":45.000030517578125}"
   },
   {
    "vp": "390-short",
@@ -10612,7 +11298,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x46.000030517578125"
   },
   {
    "vp": "390-short",
@@ -10626,7 +11312,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390-short",
@@ -10856,6 +11542,328 @@
    "vp": "390-short",
    "journey": "J7 co-brand",
    "name": "buttons >= 44px tall on Q1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "prices and inclusion counts unchanged",
+   "ok": true,
+   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "no horizontal page overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "no horizontal overflow: packages",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"5\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "carousel on phones and tablets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "starts on the existing Common choice (Basic), not selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "card ~82% of the width (305-360px), centered",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "neighbours peek on both sides (3-10% of the width)",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "neighbours dimmed 40-55%, focus card solid",
+   "ok": true,
+   "detail": "[0.45,1,0.45,0.45]"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "\"Swipe to explore\" + 4 dots, current one marked",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "first package: Previous disabled, no invented neighbour on the left",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "last package: Next disabled, no invented neighbour on the right",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "Previous arrow moves one package",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "swipe (scroll) snaps to the next package to the left and marks it",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "tapping a neighbour brings it into focus without selecting it",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "ArrowRight key moves to the next package",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "Home key jumps to the first package",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "carousel/slide roles, labelled 44px controls",
+   "ok": true,
+   "detail": "{\"g\":\"carousel\",\"s\":\"slide\",\"l\":true}"
+  },
+  {
+   "vp": "390x667",
+   "journey": "JP packages 390x667",
+   "name": "no script errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "prices and inclusion counts unchanged",
+   "ok": true,
+   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "no horizontal page overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "no horizontal overflow: packages",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"5\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "carousel on phones and tablets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "starts on the existing Common choice (Basic), not selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "card ~82% of the width (305-360px), centered",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "neighbours peek on both sides (3-10% of the width)",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "neighbours dimmed 40-55%, focus card solid",
+   "ok": true,
+   "detail": "[0.45,1,0.45,0.45]"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "\"Swipe to explore\" + 4 dots, current one marked",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":0,\"peekR\":21.75,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "first package: Previous disabled, no invented neighbour on the left",
+   "ok": true,
+   "detail": "{\"a\":0,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":0,\"peekR\":21.75,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":21.75,\"peekR\":21.75,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "last package: Next disabled, no invented neighbour on the right",
+   "ok": true,
+   "detail": "{\"a\":3,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "Previous arrow moves one package",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "swipe (scroll) snaps to the next package to the left and marks it",
+   "ok": true,
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "tapping a neighbour brings it into focus without selecting it",
+   "ok": true,
+   "detail": "{\"a\":2,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":21.75,\"peekR\":21.75,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "ArrowRight key moves to the next package",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "Home key jumps to the first package",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "carousel/slide roles, labelled 44px controls",
+   "ok": true,
+   "detail": "{\"g\":\"carousel\",\"s\":\"slide\",\"l\":true}"
+  },
+  {
+   "vp": "375x667",
+   "journey": "JP packages 375x667",
+   "name": "no script errors",
    "ok": true,
    "detail": ""
   },

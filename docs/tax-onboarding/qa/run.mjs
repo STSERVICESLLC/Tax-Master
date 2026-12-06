@@ -77,7 +77,7 @@ async function pick(v) { const q = (await where()).q; transcript.push({ vp: vp.n
 async function skip() { const q = (await where()).q; transcript.push({ vp: vp.name, q, a: 'zero' }); await page.click('[data-action=skip]'); await moved(q); }
 async function multi(vals) { const q = (await where()).q; transcript.push({ vp: vp.name, q, a: vals.join('+') }); for (const v of vals) await page.click(`.answer[data-answer="${v}"]`); await page.waitForTimeout(250); await mastySafe('multi-select', `${q}: Continue stays clear`); await page.click('[data-action=continue-multi]'); await page.waitForTimeout(60); }
 async function toPackages() { await page.click('[data-action=to-pricing]'); await page.waitForTimeout(500); }
-async function plan(id) { await page.click(`[data-plan-pick="${id}"]`); await page.waitForTimeout(600); }
+async function plan(id) { /* phones/tablets: bring the package into view first; viewing never selects it */ const i = ['starter', 'basic', 'medium', 'complex'].indexOf(id); if (i >= 0 && await page.isVisible('.pc-nav')) { await page.click(`.pc-dot[data-index="${i}"]`); await page.waitForTimeout(650); } await page.click(`[data-plan-pick="${id}"]`); await page.waitForTimeout(600); }
 async function add(id, n) { for (let i = 0; i < n; i++) await page.click(`button[data-addon="${id}"][data-delta="1"]`); }
 const totalText = () => page.textContent('#receiptTotal');
 async function goBackHeader() { await page.click('#backBtn'); await page.waitForTimeout(120); }
@@ -130,7 +130,7 @@ for (vp of VIEWPORTS) {
   const gl = (await mlog()).find(m => m.key === 'greeting'); check(J, 'Masty greets by first name on the packages (shown where it fits, always announced)', gl && (gl.shown || vp.width <= 760) && (await page.textContent('#mastyLive')).includes('Dana'), JSON.stringify(gl));
   const prices = await page.$$eval('.plan-price', n => n.map(x => x.textContent.trim()));
   check(J, 'package prices unchanged', JSON.stringify(prices) === JSON.stringify(['$250', '$783', '$1,783', 'Contact us']), prices);
-  const summ = await page.textContent('.price-summary'); check(J, 'pricing personalization from answers + name', summ.includes('Dana') && summ.includes('rental properties') && summ.includes('1–2 properties') && summ.includes('1 LLCs'), summ);
+  const summ = await page.textContent('.price-summary'); check(J, 'pricing personalization from answers + name', summ.includes('Dana') && summ.includes('rental properties') && summ.includes('1–2 properties') && summ.includes('1 LLC ·') && !summ.includes('1 LLCs'), summ);
   await plan('basic'); w = await where(); check(J, 'package -> same-page checkout', w.page === 'checkout', JSON.stringify(w));
   await shot('P5-checkout'); await noOverflow(J, 'checkout');
   check(J, 'checkout shows only the chosen card', (await page.$$eval('.price-grid .plan', n => n.filter(x => getComputedStyle(x).display !== 'none').map(x => x.dataset.plan))).join() === 'basic');
@@ -292,6 +292,53 @@ for (vp of VIEWPORTS) {
     check(J, 'Masty stays large (>= 20% of the width)', lg.every(m => m.inline || m.mw >= vp.width * .2), JSON.stringify(lg.map(m => m.mw)));
     
     vp = save; }
+
+  // ---------- JP package selection: phone/tablet carousel, desktop 3 + Complex consultation (owner brief 2026-12-06) ----------
+  { const sizes = vp.name === '1440' ? [[1440, 900], [1920, 1080], [1024, 768]] : vp.name === '768' ? [[768, 1024]] : vp.name === '390' ? [[390, 844], [430, 932]] : [[390, 667], [375, 667]];
+    for (const sz of sizes) {
+      const save = vp; vp = { name: `${sz[0]}x${sz[1]}`, width: sz[0], height: sz[1] }; await fresh({ query: '?stage=pricing' }); J = 'JP packages ' + vp.name; await page.waitForTimeout(500);
+      const base = await page.evaluate(() => ({ prices: [...document.querySelectorAll('.plan-price')].map(x => x.textContent.trim()), feats: [...document.querySelectorAll('.plan')].map(c => c.querySelectorAll('.plan-feature').length), hx: document.documentElement.scrollWidth - innerWidth, carousel: !!document.querySelector('.pc-nav') && getComputedStyle(document.querySelector('.pc-nav')).display !== 'none' }));
+      check(J, 'prices and inclusion counts unchanged', JSON.stringify(base.prices) === JSON.stringify(['$250', '$783', '$1,783', 'Contact us']) && base.feats.join() === '3,4,3,3', JSON.stringify(base));
+      check(J, 'no horizontal page overflow', base.hx <= 0, base.hx);
+      await noOverflow(J, 'packages');
+      if (sz[0] <= 900) {
+        check(J, 'carousel on phones and tablets', base.carousel);
+        const m = () => page.evaluate(() => { const cards = [...document.querySelectorAll('.price-grid .plan')]; const a = cards.findIndex(c => c.classList.contains('is-active')); const r = cards.map(c => c.getBoundingClientRect()); const vis = c => [...c.querySelectorAll('.plan-feature')].every(f => f.checkVisibility() && f.getBoundingClientRect().height > 8);
+          return { a, plan: window.__tm.state.plan, w: r[a]?.width, centered: r[a] ? Math.abs((r[a].left + r[a].right) / 2 - innerWidth / 2) : 999, peekL: a > 0 ? Math.max(0, r[a - 1].right) : 0, peekR: a < 3 ? Math.max(0, innerWidth - r[a + 1].left) : 0, op: cards.map(c => +getComputedStyle(c).opacity), allFeat: vis(cards[a]), copy: cards[a].querySelector('.plan-copy').checkVisibility(), idx: cards[a].querySelector('.plan-index').checkVisibility(), btnH: cards[a].querySelector('.plan-button').getBoundingClientRect().height, dots: [...document.querySelectorAll('.pc-dot')].map(d => d.getAttribute('aria-current')).join(), prev: document.querySelector('.pc-prev').disabled, next: document.querySelector('.pc-next').disabled, hint: document.querySelector('.pc-hint').textContent }; });
+        let c = await m();
+        check(J, 'starts on the existing Common choice (Basic), not selected', c.a === 1 && c.plan === null, JSON.stringify(c));
+        if (sz[0] < 500) check(J, 'card ~82% of the width (305-360px), centered', c.w >= 300 && c.w <= 360 && c.centered <= 2, JSON.stringify(c));
+        if (sz[0] < 500) check(J, 'neighbours peek on both sides (3-10% of the width)', c.peekL >= sz[0] * .03 && c.peekL <= sz[0] * .1 && c.peekR >= sz[0] * .03 && c.peekR <= sz[0] * .1, JSON.stringify(c));
+        check(J, 'neighbours dimmed 40-55%, focus card solid', c.op[1] === 1 && c.op[0] >= .4 && c.op[0] <= .55 && c.op[2] >= .4 && c.op[2] <= .55, JSON.stringify(c.op));
+        check(J, '"Swipe to explore" + 4 dots, current one marked', c.hint === 'Swipe to explore' && c.dots === 'false,true,false,false', JSON.stringify(c));
+        for (let i = 0; i < 4; i++) { await page.click(`.pc-dot[data-index="${i}"]`); await page.waitForTimeout(650); c = await m();
+          check(J, `dot ${i + 1}: that package centered with every inclusion, number, description, 44px+ button; still nothing selected`, c.a === i && c.centered <= 2 && c.allFeat && c.copy && c.idx && c.btnH >= 44 && c.plan === null, JSON.stringify(c));
+          if (i === 0) check(J, 'first package: Previous disabled, no invented neighbour on the left', c.prev && c.peekL === 0, JSON.stringify(c));
+          if (i === 3) check(J, 'last package: Next disabled, no invented neighbour on the right', c.next && c.peekR === 0, JSON.stringify(c));
+          if (vp.name === '390x844') await shot(`PC-carousel-${i + 1}`); }
+        await page.click('.pc-prev'); await page.waitForTimeout(650); c = await m(); check(J, 'Previous arrow moves one package', c.a === 2, c.a);
+        await page.evaluate(() => document.querySelector('.price-grid').scrollBy({ left: -innerWidth * .8, behavior: 'instant' })); await page.waitForTimeout(500); c = await m(); check(J, 'swipe (scroll) snaps to the next package to the left and marks it', c.a === 1 && c.dots === 'false,true,false,false', JSON.stringify(c));
+        const nb = await page.evaluate(() => { const r = document.querySelector('.plan[data-plan="medium"]').getBoundingClientRect(); return { x: Math.min(innerWidth - 4, r.left + 6), y: r.top + 40 }; });
+        await page.mouse.click(nb.x, nb.y); await page.waitForTimeout(650); c = await m(); check(J, 'tapping a neighbour brings it into focus without selecting it', c.a === 2 && c.plan === null, JSON.stringify(c));
+        await page.focus('.plan[data-plan="medium"] .plan-button'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(650); c = await m(); check(J, 'ArrowRight key moves to the next package', c.a === 3, c.a);
+        await page.keyboard.press('Home'); await page.waitForTimeout(650); c = await m(); check(J, 'Home key jumps to the first package', c.a === 0, c.a);
+        const aria = await page.evaluate(() => ({ g: document.querySelector('.price-grid').getAttribute('aria-roledescription'), s: document.querySelector('.plan').getAttribute('aria-roledescription'), l: [...document.querySelectorAll('.pc-dot,.pc-arrow')].every(b => b.getAttribute('aria-label') && b.getBoundingClientRect().height >= 44) }));
+        check(J, 'carousel/slide roles, labelled 44px controls', aria.g === 'carousel' && aria.s === 'slide' && aria.l, JSON.stringify(aria));
+        await mastySafe(J, 'packages carousel');
+        if (vp.name === '390x844' || vp.name === '375x667') await shot(`PC-${vp.name}`);
+      } else {
+        const d = await page.evaluate(() => { const g = id => document.querySelector(`.plan[data-plan="${id}"]`).getBoundingClientRect(); const s = g('starter'), b = g('basic'), m = g('medium'), x = g('complex'), grid = document.querySelector('.price-grid').getBoundingClientRect(); const bt = id => document.querySelector(`.plan[data-plan="${id}"] .plan-button`).getBoundingClientRect().bottom; const cx = document.querySelector('.plan[data-plan="complex"]');
+          return { row: Math.abs(s.top - m.top) < 1 && s.left < b.left && b.left < m.left && m.left < x.left, eq: Math.abs(s.width - b.width) < 1 && Math.abs(b.width - m.width) < 1, share: x.width / grid.width, lift: s.top - b.top, ctas: Math.abs(bt('starter') - bt('medium')), kicker: cx.querySelector('.plan-kicker')?.textContent, name: cx.querySelector('.plan-name').textContent, priceShown: cx.querySelector('.plan-price').checkVisibility(), cta: cx.querySelector('.plan-button').textContent.trim(), divider: getComputedStyle(cx).borderLeftWidth, nav: document.querySelector('.pc-nav').checkVisibility() }; });
+        check(J, 'desktop: Starter, Basic, Medium in one row with equal widths, Complex to the right', d.row && d.eq, JSON.stringify(d));
+        check(J, 'Complex consultation area is 15-24% of the row', d.share >= .15 && d.share <= .24, d.share);
+        check(J, 'Common-choice card lifted 12-16px; Starter and Medium CTAs on one baseline', d.lift >= 12 && d.lift <= 16 && d.ctas < 1, JSON.stringify(d));
+        check(J, 'Complex: "Something more advanced?", "Complex structures.", no price, Talk to our team, divider', d.kicker === 'SOMETHING MORE ADVANCED?' && d.name === 'Complex structures.' && !d.priceShown && d.cta === 'Talk to our team' && d.divider === '1px', JSON.stringify(d));
+        check(J, 'no carousel controls on desktop', !d.nav);
+        if (vp.name === '1440x900') await shot('PD-desktop-1440x900');
+      }
+      check(J, 'no script errors', errors.length === 0, errors.join(' | '));
+      vp = save; }
+  }
 
   // ---------- JV Vortex clip between the last question and the tax picture ----------
   for (const mode of ['play', 'skip', 'reduced']) {
