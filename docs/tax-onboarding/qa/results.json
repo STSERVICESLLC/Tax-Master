@@ -1,6 +1,6 @@
 {
- "pass": 1414,
- "total": 1414,
+ "pass": 1483,
+ "total": 1483,
  "results": [
   {
    "vp": "1440",
@@ -8,6 +8,13 @@
    "name": "no horizontal overflow: welcome",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: welcome",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "1440",
@@ -68,6 +75,13 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q1",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "rental path: 6 questions",
    "ok": true,
    "detail": "QUESTION 01 / 06"
@@ -89,6 +103,13 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q2",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "Masty covers no control or answer text, and clicks pass through him: Q3",
    "ok": true,
    "detail": ""
@@ -99,6 +120,13 @@
    "name": "no horizontal overflow: Q3",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q3",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
   },
   {
    "vp": "1440",
@@ -120,6 +148,13 @@
    "name": "no horizontal overflow: Q5",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q5",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "1440",
@@ -152,6 +187,13 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q6",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "Continue enabled after selections",
    "ok": true,
    "detail": ""
@@ -162,6 +204,13 @@
    "name": "no horizontal overflow: Q7",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q7",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "1440",
@@ -208,6 +257,13 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: tax picture",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "See your packages opens the contact screen first",
    "ok": true,
    "detail": "{\"page\":\"question\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
@@ -222,6 +278,13 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: contact",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "editorial two-level headline: contact",
    "ok": true,
    "detail": "{\"two\":true,\"fs\":70.56,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.2) 0px 0px 22px) drop-shadow(rgba(107, 77, 255, 0.12) 0px 0px 45px)\"}"
@@ -229,7 +292,7 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "headline size 56-78px: contact",
+   "name": "headline size 50-78px: contact",
    "ok": true,
    "detail": "70.56"
   },
@@ -299,9 +362,23 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: packages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"slot\":true}"
+   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":216,\"sink\":0,\"bo\":0.36}"
   },
   {
    "vp": "1440",
@@ -330,6 +407,13 @@
    "name": "no horizontal overflow: checkout",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: checkout",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
   },
   {
    "vp": "1440",
@@ -372,6 +456,13 @@
    "name": "no horizontal overflow: done",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: done",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "1440",
@@ -435,6 +526,13 @@
    "name": "no horizontal overflow: Q4",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 flips zeros complex",
+   "name": "fits the screen, no vertical scrolling: Q4",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
   },
   {
    "vp": "1440",
@@ -557,13 +655,6 @@
   },
   {
    "vp": "1440",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -582,6 +673,13 @@
    "name": "no horizontal overflow: quote",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 flips zeros complex",
+   "name": "fits the screen, no vertical scrolling: quote",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
   },
   {
    "vp": "1440",
@@ -719,7 +817,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q1.1 icon square, 40-56px, inside row",
+   "name": "Q1.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -761,7 +859,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q1.2 icon square, 40-56px, inside row",
+   "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -803,7 +901,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q1.3 icon square, 40-56px, inside row",
+   "name": "Q1.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -845,7 +943,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q1.4 icon square, 40-56px, inside row",
+   "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -943,7 +1041,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q2.1 icon square, 40-56px, inside row",
+   "name": "Q2.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -985,7 +1083,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q2.2 icon square, 40-56px, inside row",
+   "name": "Q2.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1027,7 +1125,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q2.3 icon square, 40-56px, inside row",
+   "name": "Q2.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1043,7 +1141,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00006103515625}"
   },
   {
    "vp": "1440",
@@ -1069,7 +1167,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q2.4 icon square, 40-56px, inside row",
+   "name": "Q2.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1167,7 +1265,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q3.1 icon square, 40-56px, inside row",
+   "name": "Q3.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1209,9 +1307,9 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q3.2 icon square, 40-56px, inside row",
+   "name": "Q3.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -1225,7 +1323,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1251,7 +1349,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q3.3 icon square, 40-56px, inside row",
+   "name": "Q3.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1293,7 +1391,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q3.4 icon square, 40-56px, inside row",
+   "name": "Q3.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1391,9 +1489,9 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q4.1 icon square, 40-56px, inside row",
+   "name": "Q4.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -1407,7 +1505,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1433,9 +1531,9 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q4.2 icon square, 40-56px, inside row",
+   "name": "Q4.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.00006103515625"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -1449,7 +1547,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "1440",
@@ -1475,7 +1573,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q4.3 icon square, 40-56px, inside row",
+   "name": "Q4.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1517,7 +1615,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q4.4 icon square, 40-56px, inside row",
+   "name": "Q4.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1608,9 +1706,9 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q5.1 icon square, 40-56px, inside row",
+   "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.000030517578125"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -1624,7 +1722,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1650,9 +1748,9 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q5.2 icon square, 40-56px, inside row",
+   "name": "Q5.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.99993896484375"
+   "detail": "52x52"
   },
   {
    "vp": "1440",
@@ -1666,7 +1764,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1692,7 +1790,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q5.3 icon square, 40-56px, inside row",
+   "name": "Q5.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1790,7 +1888,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q6.1 icon square, 40-56px, inside row",
+   "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1832,7 +1930,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q6.2 icon square, 40-56px, inside row",
+   "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1874,7 +1972,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q6.3 icon square, 40-56px, inside row",
+   "name": "Q6.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -1916,7 +2014,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q6.4 icon square, 40-56px, inside row",
+   "name": "Q6.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -2007,7 +2105,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q7.1 icon square, 40-56px, inside row",
+   "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -2049,9 +2147,9 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q7.2 icon square, 40-56px, inside row",
+   "name": "Q7.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.999969482421875"
   },
   {
    "vp": "1440",
@@ -2065,7 +2163,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "1440",
@@ -2091,7 +2189,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q7.3 icon square, 40-56px, inside row",
+   "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -2107,7 +2205,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00006103515625}"
   },
   {
    "vp": "1440",
@@ -2133,7 +2231,7 @@
   {
    "vp": "1440",
    "journey": "J4 content & icons",
-   "name": "Q7.4 icon square, 40-56px, inside row",
+   "name": "Q7.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -2378,6 +2476,13 @@
   {
    "vp": "1440",
    "journey": "J7 co-brand",
+   "name": "fits the screen, no vertical scrolling: partner Q1",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 co-brand",
    "name": "buttons >= 44px tall on Q1",
    "ok": true,
    "detail": ""
@@ -2429,14 +2534,14 @@
    "journey": "J8 Masty corner 1470x723",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:382\",\"activity:323\",\"properties:323\",\"llcs:441\",\"partners:382\",\"taxId:323\"]"
+   "detail": "[\"intro:382\",\"activity:382\",\"properties:382\",\"llcs:441\",\"partners:382\",\"taxId:382\"]"
   },
   {
    "vp": "1470x723",
    "journey": "J8 Masty corner 1470x723",
    "name": "Masty stays large (>= 20% of the width)",
    "ok": true,
-   "detail": "[382,323,323,441,382,323]"
+   "detail": "[382,382,382,441,382,382]"
   },
   {
    "vp": "1440x900",
@@ -2541,14 +2646,14 @@
    "journey": "J8 Masty corner 1280x720",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:282\",\"activity:282\",\"properties:282\",\"llcs:333\",\"partners:282\",\"taxId:384\"]"
+   "detail": "[\"intro:384\",\"activity:333\",\"properties:282\",\"llcs:384\",\"partners:333\",\"taxId:333\"]"
   },
   {
    "vp": "1280x720",
    "journey": "J8 Masty corner 1280x720",
    "name": "Masty stays large (>= 20% of the width)",
    "ok": true,
-   "detail": "[282,282,282,333,282,384]"
+   "detail": "[384,333,282,384,333,333]"
   },
   {
    "vp": "1440",
@@ -2589,6 +2694,13 @@
    "vp": "1440",
    "journey": "JV vortex play",
    "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -2658,6 +2770,13 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: welcome",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "Start goes straight to Question 1 (no contact first)",
    "ok": true,
    "detail": "activity"
@@ -2714,6 +2833,13 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q1",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "rental path: 6 questions",
    "ok": true,
    "detail": "QUESTION 01 / 06"
@@ -2735,6 +2861,13 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q2",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "Masty covers no control or answer text, and clicks pass through him: Q3",
    "ok": true,
    "detail": ""
@@ -2745,6 +2878,13 @@
    "name": "no horizontal overflow: Q3",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q3",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -2766,6 +2906,13 @@
    "name": "no horizontal overflow: Q5",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q5",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -2798,6 +2945,13 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q6",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "Continue enabled after selections",
    "ok": true,
    "detail": ""
@@ -2808,6 +2962,13 @@
    "name": "no horizontal overflow: Q7",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q7",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -2854,6 +3015,13 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: tax picture",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "See your packages opens the contact screen first",
    "ok": true,
    "detail": "{\"page\":\"question\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
@@ -2864,6 +3032,13 @@
    "name": "no horizontal overflow: contact",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: contact",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -2945,9 +3120,23 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"3\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: packages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"slot\":true}"
+   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":253,\"sink\":0.32,\"bo\":0.5}"
   },
   {
    "vp": "768",
@@ -2976,6 +3165,13 @@
    "name": "no horizontal overflow: checkout",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: checkout",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"3\"}"
   },
   {
    "vp": "768",
@@ -3018,6 +3214,13 @@
    "name": "no horizontal overflow: done",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: done",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -3081,6 +3284,13 @@
    "name": "no horizontal overflow: Q4",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "J2 flips zeros complex",
+   "name": "fits the screen, no vertical scrolling: Q4",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -3232,6 +3442,13 @@
   {
    "vp": "768",
    "journey": "J2 flips zeros complex",
+   "name": "fits the screen, no vertical scrolling: quote",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J2 flips zeros complex",
    "name": "quote confirmation",
    "ok": true,
    "detail": ""
@@ -3365,9 +3582,9 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q1.1 icon square, 40-56px, inside row",
+   "name": "Q1.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.000030517578125"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -3381,7 +3598,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -3407,7 +3624,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q1.2 icon square, 40-56px, inside row",
+   "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3449,7 +3666,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q1.3 icon square, 40-56px, inside row",
+   "name": "Q1.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3491,7 +3708,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q1.4 icon square, 40-56px, inside row",
+   "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3589,7 +3806,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q2.1 icon square, 40-56px, inside row",
+   "name": "Q2.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3631,7 +3848,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q2.2 icon square, 40-56px, inside row",
+   "name": "Q2.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3647,7 +3864,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -3673,7 +3890,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q2.3 icon square, 40-56px, inside row",
+   "name": "Q2.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3715,7 +3932,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q2.4 icon square, 40-56px, inside row",
+   "name": "Q2.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3813,7 +4030,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q3.1 icon square, 40-56px, inside row",
+   "name": "Q3.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3855,7 +4072,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q3.2 icon square, 40-56px, inside row",
+   "name": "Q3.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3871,7 +4088,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "768",
@@ -3897,7 +4114,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q3.3 icon square, 40-56px, inside row",
+   "name": "Q3.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -3939,7 +4156,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q3.4 icon square, 40-56px, inside row",
+   "name": "Q3.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4037,7 +4254,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q4.1 icon square, 40-56px, inside row",
+   "name": "Q4.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4079,9 +4296,9 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q4.2 icon square, 40-56px, inside row",
+   "name": "Q4.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.00006103515625"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -4095,7 +4312,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4121,7 +4338,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q4.3 icon square, 40-56px, inside row",
+   "name": "Q4.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4163,7 +4380,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q4.4 icon square, 40-56px, inside row",
+   "name": "Q4.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4254,7 +4471,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q5.1 icon square, 40-56px, inside row",
+   "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4296,7 +4513,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q5.2 icon square, 40-56px, inside row",
+   "name": "Q5.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4338,7 +4555,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q5.3 icon square, 40-56px, inside row",
+   "name": "Q5.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4436,7 +4653,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q6.1 icon square, 40-56px, inside row",
+   "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4478,9 +4695,9 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q6.2 icon square, 40-56px, inside row",
+   "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "768",
@@ -4494,7 +4711,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -4520,9 +4737,9 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q6.3 icon square, 40-56px, inside row",
+   "name": "Q6.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.00006103515625"
+   "detail": "52x51.99993896484375"
   },
   {
    "vp": "768",
@@ -4536,7 +4753,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "768",
@@ -4562,7 +4779,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q6.4 icon square, 40-56px, inside row",
+   "name": "Q6.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4653,9 +4870,9 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q7.1 icon square, 40-56px, inside row",
+   "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "768",
@@ -4669,7 +4886,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -4695,9 +4912,9 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q7.2 icon square, 40-56px, inside row",
+   "name": "Q7.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.99993896484375"
   },
   {
    "vp": "768",
@@ -4711,7 +4928,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "768",
@@ -4737,7 +4954,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q7.3 icon square, 40-56px, inside row",
+   "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -4779,7 +4996,7 @@
   {
    "vp": "768",
    "journey": "J4 content & icons",
-   "name": "Q7.4 icon square, 40-56px, inside row",
+   "name": "Q7.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "52x52"
   },
@@ -5024,6 +5241,13 @@
   {
    "vp": "768",
    "journey": "J7 co-brand",
+   "name": "fits the screen, no vertical scrolling: partner Q1",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J7 co-brand",
    "name": "buttons >= 44px tall on Q1",
    "ok": true,
    "detail": ""
@@ -5136,6 +5360,13 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: welcome",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "Start goes straight to Question 1 (no contact first)",
    "ok": true,
    "detail": "activity"
@@ -5192,6 +5423,13 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q1",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "rental path: 6 questions",
    "ok": true,
    "detail": "QUESTION 01 / 06"
@@ -5213,6 +5451,13 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q2",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "Masty covers no control or answer text, and clicks pass through him: Q3",
    "ok": true,
    "detail": ""
@@ -5223,6 +5468,13 @@
    "name": "no horizontal overflow: Q3",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q3",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "390",
@@ -5248,6 +5500,13 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q5",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "multi-select does not auto-advance",
    "ok": true,
    "detail": ""
@@ -5269,6 +5528,13 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q6",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "Continue enabled after selections",
    "ok": true,
    "detail": ""
@@ -5279,6 +5545,13 @@
    "name": "no horizontal overflow: Q7",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q7",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "390",
@@ -5311,9 +5584,23 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: tax picture",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: tax picture",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
   },
   {
    "vp": "390",
@@ -5332,23 +5619,30 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "editorial two-level headline: contact",
+   "name": "fits the screen, no vertical scrolling: contact",
    "ok": true,
-   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "headline size 33-46px: contact",
+   "name": "editorial two-level headline: contact",
    "ok": true,
-   "detail": "37.44"
+   "detail": "{\"two\":true,\"fs\":34,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "headline size 20-78px: contact",
+   "ok": true,
+   "detail": "34"
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "headline not clipped: contact",
    "ok": true,
-   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+   "detail": "{\"two\":true,\"fs\":34,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
   },
   {
    "vp": "390",
@@ -5409,9 +5703,23 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"3\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: packages",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
    "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":false,\"reason\":\"collision:.plan-features\"}"
+   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":133,\"sink\":0,\"bo\":0.3}"
   },
   {
    "vp": "390",
@@ -5440,6 +5748,13 @@
    "name": "no horizontal overflow: checkout",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: checkout",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"5\"}"
   },
   {
    "vp": "390",
@@ -5482,6 +5797,13 @@
    "name": "no horizontal overflow: done",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: done",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "390",
@@ -5538,6 +5860,13 @@
    "name": "no horizontal overflow: Q4",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "J2 flips zeros complex",
+   "name": "fits the screen, no vertical scrolling: Q4",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "390",
@@ -5682,6 +6011,13 @@
   {
    "vp": "390",
    "journey": "J2 flips zeros complex",
+   "name": "fits the screen, no vertical scrolling: quote",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J2 flips zeros complex",
    "name": "quote confirmation",
    "ok": true,
    "detail": ""
@@ -5815,7 +6151,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q1.1 icon square, 40-56px, inside row",
+   "name": "Q1.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -5857,7 +6193,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q1.2 icon square, 40-56px, inside row",
+   "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -5899,7 +6235,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q1.3 icon square, 40-56px, inside row",
+   "name": "Q1.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -5941,7 +6277,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q1.4 icon square, 40-56px, inside row",
+   "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6039,7 +6375,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q2.1 icon square, 40-56px, inside row",
+   "name": "Q2.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6081,7 +6417,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q2.2 icon square, 40-56px, inside row",
+   "name": "Q2.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6123,7 +6459,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q2.3 icon square, 40-56px, inside row",
+   "name": "Q2.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6139,7 +6475,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390",
@@ -6165,7 +6501,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q2.4 icon square, 40-56px, inside row",
+   "name": "Q2.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6263,7 +6599,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q3.1 icon square, 40-56px, inside row",
+   "name": "Q3.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6305,7 +6641,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q3.2 icon square, 40-56px, inside row",
+   "name": "Q3.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6347,7 +6683,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q3.3 icon square, 40-56px, inside row",
+   "name": "Q3.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6389,7 +6725,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q3.4 icon square, 40-56px, inside row",
+   "name": "Q3.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6487,7 +6823,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q4.1 icon square, 40-56px, inside row",
+   "name": "Q4.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6529,7 +6865,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q4.2 icon square, 40-56px, inside row",
+   "name": "Q4.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6545,7 +6881,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390",
@@ -6571,7 +6907,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q4.3 icon square, 40-56px, inside row",
+   "name": "Q4.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6613,7 +6949,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q4.4 icon square, 40-56px, inside row",
+   "name": "Q4.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6704,7 +7040,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q5.1 icon square, 40-56px, inside row",
+   "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6746,7 +7082,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q5.2 icon square, 40-56px, inside row",
+   "name": "Q5.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6788,7 +7124,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q5.3 icon square, 40-56px, inside row",
+   "name": "Q5.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6886,7 +7222,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q6.1 icon square, 40-56px, inside row",
+   "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6928,7 +7264,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q6.2 icon square, 40-56px, inside row",
+   "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6970,7 +7306,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q6.3 icon square, 40-56px, inside row",
+   "name": "Q6.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -6986,7 +7322,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.99993896484375}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7012,7 +7348,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q6.4 icon square, 40-56px, inside row",
+   "name": "Q6.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -7103,7 +7439,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q7.1 icon square, 40-56px, inside row",
+   "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -7145,7 +7481,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q7.2 icon square, 40-56px, inside row",
+   "name": "Q7.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -7161,7 +7497,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390",
@@ -7187,7 +7523,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q7.3 icon square, 40-56px, inside row",
+   "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -7229,7 +7565,7 @@
   {
    "vp": "390",
    "journey": "J4 content & icons",
-   "name": "Q7.4 icon square, 40-56px, inside row",
+   "name": "Q7.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -7467,6 +7803,13 @@
   {
    "vp": "390",
    "journey": "J7 co-brand",
+   "name": "fits the screen, no vertical scrolling: partner Q1",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J7 co-brand",
    "name": "buttons >= 44px tall on Q1",
    "ok": true,
    "detail": ""
@@ -7565,6 +7908,13 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: welcome",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
    "name": "Start goes straight to Question 1 (no contact first)",
    "ok": true,
    "detail": "activity"
@@ -7579,23 +7929,30 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "editorial two-level headline: Q1",
+   "name": "Masty covers no control or answer text, and clicks pass through him: intro on Q1",
    "ok": true,
-   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+   "detail": ""
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "headline size 33-46px: Q1",
+   "name": "editorial two-level headline: Q1",
    "ok": true,
-   "detail": "37.44"
+   "detail": "{\"two\":true,\"fs\":30.682,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "headline size 20-78px: Q1",
+   "ok": true,
+   "detail": "30.682"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "headline not clipped: Q1",
    "ok": true,
-   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+   "detail": "{\"two\":true,\"fs\":30.682,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
   },
   {
    "vp": "390-short",
@@ -7614,6 +7971,13 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q1",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
    "name": "rental path: 6 questions",
    "ok": true,
    "detail": "QUESTION 01 / 06"
@@ -7628,9 +7992,23 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q2",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q3",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q3",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
   },
   {
    "vp": "390-short",
@@ -7649,6 +8027,13 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q5",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
    "name": "multi-select does not auto-advance",
    "ok": true,
    "detail": ""
@@ -7663,9 +8048,23 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q6",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q6",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"3\"}"
   },
   {
    "vp": "390-short",
@@ -7680,6 +8079,13 @@
    "name": "no horizontal overflow: Q7",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: Q7",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
   },
   {
    "vp": "390-short",
@@ -7719,6 +8125,13 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: tax picture",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"5\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
    "name": "See your packages opens the contact screen first",
    "ok": true,
    "detail": "{\"page\":\"question\",\"q\":\"contact\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
@@ -7733,23 +8146,30 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "editorial two-level headline: contact",
+   "name": "fits the screen, no vertical scrolling: contact",
    "ok": true,
-   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+   "detail": "{\"over\":0,\"fit\":\"3\"}"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "headline size 33-46px: contact",
+   "name": "editorial two-level headline: contact",
    "ok": true,
-   "detail": "37.44"
+   "detail": "{\"two\":true,\"fs\":26.68,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "headline size 20-78px: contact",
+   "ok": true,
+   "detail": "26.68"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "headline not clipped: contact",
    "ok": true,
-   "detail": "{\"two\":true,\"fs\":37.44,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
+   "detail": "{\"two\":true,\"fs\":26.68,\"clip\":false,\"emBelow\":true,\"glow\":\"drop-shadow(rgba(160, 126, 255, 0.18) 0px 0px 14px) drop-shadow(rgba(107, 77, 255, 0.1) 0px 0px 28px)\"}"
   },
   {
    "vp": "390-short",
@@ -7810,9 +8230,16 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: packages",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"5\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
    "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":false,\"reason\":\"collision:.plan-features\"}"
+   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":false,\"reason\":\"collision:.masty-toggle\"}"
   },
   {
    "vp": "390-short",
@@ -7841,6 +8268,13 @@
    "name": "no horizontal overflow: checkout",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: checkout",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"6\"}"
   },
   {
    "vp": "390-short",
@@ -7883,6 +8317,13 @@
    "name": "no horizontal overflow: done",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "fits the screen, no vertical scrolling: done",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
   },
   {
    "vp": "390-short",
@@ -7939,6 +8380,13 @@
    "name": "no horizontal overflow: Q4",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 flips zeros complex",
+   "name": "fits the screen, no vertical scrolling: Q4",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
   },
   {
    "vp": "390-short",
@@ -8061,6 +8509,13 @@
   },
   {
    "vp": "390-short",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -8079,6 +8534,13 @@
    "name": "no horizontal overflow: quote",
    "ok": true,
    "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 flips zeros complex",
+   "name": "fits the screen, no vertical scrolling: quote",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"5\"}"
   },
   {
    "vp": "390-short",
@@ -8209,9 +8671,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q1.1 icon square, 40-56px, inside row",
+   "name": "Q1.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42.000030517578125"
   },
   {
    "vp": "390-short",
@@ -8225,7 +8687,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56.000030517578125}"
   },
   {
    "vp": "390-short",
@@ -8251,9 +8713,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q1.2 icon square, 40-56px, inside row",
+   "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8267,7 +8729,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8293,9 +8755,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q1.3 icon square, 40-56px, inside row",
+   "name": "Q1.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8309,7 +8771,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00006103515625}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8335,9 +8797,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q1.4 icon square, 40-56px, inside row",
+   "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42.000030517578125"
   },
   {
    "vp": "390-short",
@@ -8351,7 +8813,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56.000030517578125}"
   },
   {
    "vp": "390-short",
@@ -8400,7 +8862,7 @@
    "journey": "J4 content & icons",
    "name": "Q2 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44"
+   "detail": "44.000030517578125"
   },
   {
    "vp": "390-short",
@@ -8433,9 +8895,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q2.1 icon square, 40-56px, inside row",
+   "name": "Q2.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8449,7 +8911,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8475,9 +8937,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q2.2 icon square, 40-56px, inside row",
+   "name": "Q2.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8491,7 +8953,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8517,9 +8979,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q2.3 icon square, 40-56px, inside row",
+   "name": "Q2.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8533,7 +8995,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8559,9 +9021,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q2.4 icon square, 40-56px, inside row",
+   "name": "Q2.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8575,7 +9037,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8657,9 +9119,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q3.1 icon square, 40-56px, inside row",
+   "name": "Q3.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8673,7 +9135,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8699,9 +9161,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q3.2 icon square, 40-56px, inside row",
+   "name": "Q3.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8715,7 +9177,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8741,9 +9203,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q3.3 icon square, 40-56px, inside row",
+   "name": "Q3.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x45.999969482421875"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8757,7 +9219,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8783,9 +9245,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q3.4 icon square, 40-56px, inside row",
+   "name": "Q3.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46.00006103515625"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8799,7 +9261,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00006103515625}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8848,7 +9310,7 @@
    "journey": "J4 content & icons",
    "name": "Q4 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44"
+   "detail": "44.00006103515625"
   },
   {
    "vp": "390-short",
@@ -8881,9 +9343,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q4.1 icon square, 40-56px, inside row",
+   "name": "Q4.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8897,7 +9359,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8923,9 +9385,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q4.2 icon square, 40-56px, inside row",
+   "name": "Q4.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8939,7 +9401,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -8965,9 +9427,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q4.3 icon square, 40-56px, inside row",
+   "name": "Q4.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -8981,7 +9443,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -9007,9 +9469,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q4.4 icon square, 40-56px, inside row",
+   "name": "Q4.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x41.999969482421875"
   },
   {
    "vp": "390-short",
@@ -9023,7 +9485,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":55.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -9098,7 +9560,7 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q5.1 icon square, 40-56px, inside row",
+   "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -9140,7 +9602,7 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q5.2 icon square, 40-56px, inside row",
+   "name": "Q5.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -9182,9 +9644,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q5.3 icon square, 40-56px, inside row",
+   "name": "Q5.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x45.999969482421875"
+   "detail": "46x46.000030517578125"
   },
   {
    "vp": "390-short",
@@ -9198,7 +9660,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390-short",
@@ -9280,9 +9742,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q6.1 icon square, 40-56px, inside row",
+   "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "38x38"
   },
   {
    "vp": "390-short",
@@ -9296,7 +9758,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":48}"
   },
   {
    "vp": "390-short",
@@ -9322,9 +9784,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q6.2 icon square, 40-56px, inside row",
+   "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "38x38"
   },
   {
    "vp": "390-short",
@@ -9338,7 +9800,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":48}"
   },
   {
    "vp": "390-short",
@@ -9364,9 +9826,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q6.3 icon square, 40-56px, inside row",
+   "name": "Q6.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "38x38"
   },
   {
    "vp": "390-short",
@@ -9380,7 +9842,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":48}"
   },
   {
    "vp": "390-short",
@@ -9406,9 +9868,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q6.4 icon square, 40-56px, inside row",
+   "name": "Q6.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "38x38"
   },
   {
    "vp": "390-short",
@@ -9422,7 +9884,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":48}"
   },
   {
    "vp": "390-short",
@@ -9497,9 +9959,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q7.1 icon square, 40-56px, inside row",
+   "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x45.999969482421875"
   },
   {
    "vp": "390-short",
@@ -9513,7 +9975,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -9539,7 +10001,7 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q7.2 icon square, 40-56px, inside row",
+   "name": "Q7.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -9581,9 +10043,9 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q7.3 icon square, 40-56px, inside row",
+   "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x45.999969482421875"
+   "detail": "46x46"
   },
   {
    "vp": "390-short",
@@ -9597,7 +10059,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390-short",
@@ -9623,7 +10085,7 @@
   {
    "vp": "390-short",
    "journey": "J4 content & icons",
-   "name": "Q7.4 icon square, 40-56px, inside row",
+   "name": "Q7.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
    "detail": "46x46"
   },
@@ -9639,7 +10101,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390-short",
@@ -9821,7 +10283,7 @@
    "journey": "J7 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":110,\"sink\":0.58,\"bo\":\"stack\"}]"
   },
   {
    "vp": "390-short",
@@ -9846,6 +10308,13 @@
   },
   {
    "vp": "390-short",
+   "journey": "J7 Masty",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q6 with Masty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
    "journey": "J7 co-brand",
    "name": "partner placeholder visible",
    "ok": true,
@@ -9861,7 +10330,21 @@
   {
    "vp": "390-short",
    "journey": "J7 co-brand",
+   "name": "fits the screen, no vertical scrolling: partner Q1",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 co-brand",
    "name": "buttons >= 44px tall on Q1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "multi-select",
+   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },

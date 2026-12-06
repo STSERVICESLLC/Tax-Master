@@ -555,6 +555,212 @@ body.co-brand .partner-mark{display:flex;flex-direction:column;justify-content:c
 .masty[data-stack="1"]{flex-direction:column;align-items:flex-end;gap:0}
 .masty[data-stack="1"] .masty-bubble{margin-bottom:calc(8px - var(--sink,0px));border-radius:18px 18px 4px 18px;transform-origin:80% 100%}
 .masty[data-stack="1"] .masty-bubble:after{right:calc(var(--mw,240px) * .32);left:auto;bottom:-7px;transform:rotate(45deg);border:0;border-right:1px solid #6B4DFF88;border-bottom:1px solid #6B4DFF88}
+
+/* ===== Fit to screen (owner: no scrolling on phone or desktop). Levels are cumulative: fit1 spacing, fit2 type, fit3+ compact rows. ===== */
+body.fit1 #app .question-pane{padding-top:14px;padding-bottom:10px}
+body.fit1 #app .question-head{margin-bottom:10px}
+body.fit1 #app .question-core{margin-top:0}
+body.fit1 #app .question-desc{margin:8px auto 14px}
+body.fit1 #app .fine-print:not(.keep){display:none}
+body.fit1 #app .fine-print.keep{margin-top:8px;font-size:10.5px;line-height:1.35}
+body.fit1 #app .muted-foot{margin-top:10px;padding-top:8px}
+body.fit1 #app .zero-line{margin-top:6px}
+body.fit1 #app .more-actions{margin-top:8px}
+body.fit1 #app .more-actions:empty{display:none}
+body.fit1 #app .answers.rows{gap:8px}
+body.fit1 #app .answers.rows .answer.row{min-height:62px}
+body.fit1 #app .form-actions{margin-top:14px}
+body.fit1 #app .form-actions p{display:none}
+body.fit1 #app .fields{gap:10px 14px}
+body.fit1 #app .picture-list{gap:6px}
+body.fit1 #app .picture-row{min-height:56px}
+body.fit1 #app .picture-actions{margin-top:12px}
+body.fit2 #app .question-title{font-size:clamp(30px,6.2vh,54px)}
+body.fit2 #app .answers.rows .answer.row{min-height:54px;padding-top:6px;padding-bottom:6px}
+body.fit2 #app .answer-icon{width:42px;height:42px}
+body.fit2 #app .answers.rows .answer-title{font-size:16px}
+body.fit2 #app .field input,body.fit2 #app .field select{height:46px}
+body.fit2 #app .field{gap:5px}
+body.fit2 #app .picture-row{min-height:50px;padding-top:5px;padding-bottom:5px}
+body.fit2 #app .picture-row .answer-icon{width:38px;height:38px}
+body.fit3 #app .question-title{font-size:clamp(26px,5.2vh,42px)}
+body.fit3 #app .question-desc{font-size:13.5px;margin:4px auto 10px}
+body.fit3 #app .question-head{margin-bottom:6px}
+body.fit3 #app .answers.rows{gap:6px}
+body.fit3 #app .answers.rows .answer.row{min-height:48px;padding-top:4px;padding-bottom:4px}
+body.fit3 #app .answer-icon{width:38px;height:38px}
+body.fit3 #app .answers.rows .answer-title{font-size:15px}
+body.fit3 #app .zero-line{min-height:44px;padding-top:6px;padding-bottom:6px;margin-top:4px}
+body.fit3 #app .field input,body.fit3 #app .field select{height:44px}
+body.fit3 #app .picture-row{min-height:46px}
+body.fit3 #app .picture-row .answer-icon{width:34px;height:34px}
+body.fit3 #app .picture-text strong{font-size:14px}
+body.fit3 #app .picture-text small{font-size:9px}
+body.fit4 #app .question-title{font-size:clamp(23px,4.4vh,34px)}
+body.fit4 #app .answers.rows .answer.row{min-height:45px;padding-top:2px;padding-bottom:2px}
+body.fit4 #app .answer-icon{width:34px;height:34px}
+body.fit4 #app .question-pane{padding-top:8px}
+body.fit4 #app .muted-foot{margin-top:6px;padding-top:6px}
+body.fit4 #app .picture-row{min-height:44px;padding-top:3px;padding-bottom:3px}
+body.fit4 #app .picture-row .answer-icon{width:30px;height:30px}
+body.fit5 #app .question-desc{display:none}
+@media(max-width:560px){#app .question-head .count-label,#app .question-head .step-label{flex:0 1 auto;min-width:0}#app .question-head .count-label{white-space:normal;text-align:right;line-height:1.35}}
+body.fit5 #app .question-head{margin-bottom:2px}
+@media(min-width:761px){
+ body.fit2 #app .picture-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:740px}
+}
+@media(max-width:760px){
+ body.fit2 #app .question-title{font-size:clamp(24px,4.6vh,34px)}
+ body.fit2 #app .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.fit2 #app .fields .field-wide{grid-column:1/-1}
+ body.fit3 #app .question-title{font-size:clamp(22px,4vh,28px)}
+ body.fit4 #app .question-title{font-size:21px}
+ body.fit3 #app .field label{font-size:11px}
+}
+/* Fit to screen: welcome, packages, checkout, done */
+body.fit1 #app .welcome-view{padding-top:24px;padding-bottom:24px}
+body.fit1 #app .welcome-scene svg{max-height:calc(100dvh - 150px)}
+body.fit1 #app .welcome-view h1{margin:16px 0}
+body.fit1 #app .hero-description{margin-bottom:20px}
+body.fit1 #app .hero-meta{margin-top:14px}
+body.fit1 #app .review-mode{margin-top:12px}
+body.fit2 #app .welcome-view h1{font-size:clamp(40px,9.5vh,86px)}
+body.fit2 #app .welcome-scene svg{max-height:calc(100dvh - 190px)}
+body.fit3 #app .welcome-view h1{font-size:clamp(36px,8vh,72px);margin:10px 0}
+body.fit3 #app .hero-description{font-size:15px;line-height:1.5;margin-bottom:14px}
+body.fit3 #app .welcome-caption{display:none}
+body.fit1 #app .done-view{padding-top:20px;padding-bottom:20px}
+body.fit1 #app .done-check{margin-bottom:14px}
+body.fit1 #app .done-masty{width:min(180px,40vw);margin-bottom:8px}
+body.fit1 #app .done-title{margin:8px auto}
+body.fit1 #app .done-content>p{margin:10px auto}
+body.fit1 #app .done-summary{margin:14px auto}
+body.fit2 #app .done-title{font-size:clamp(34px,7vh,72px)}
+body.fit2 #app .done-masty{width:min(140px,30vw)}
+body.fit3 #app .done-masty{width:min(110px,22vh)}
+body.fit3 #app .done-summary>div{padding:10px 14px}
+body.fit1 #app .price-view{padding-top:18px;padding-bottom:14px}
+body.fit1 #app .price-top{padding-bottom:12px}
+body.fit1 #app .price-top h2{font-size:clamp(32px,6.4vh,56px);margin-top:8px}
+body.fit1 #app .price-top p{margin-top:6px}
+body.fit1 #app .price-grid{margin-top:14px}
+body.fit1 #app .plan{min-height:0}
+body.fit1 #app .plan-index{margin-bottom:14px}
+body.fit1 #app .plan-copy{min-height:0;margin-top:6px}
+body.fit1 #app .plan-price{min-height:0;margin-top:12px}
+body.fit1 #app .plan-features{margin-top:12px;padding-top:10px;gap:6px}
+body.fit1 #app .plan-button{margin-top:14px}
+body.fit1 #app .price-footer{margin-top:10px}
+body.fit1 #app .price-masty{width:110px}
+body.fit1 #app .checkout-heading{margin-bottom:12px}
+body.fit1 #app .checkout-heading h2{font-size:clamp(26px,4.6vh,40px)}
+body.fit1 #app .addons-heading{padding:10px 0 4px}
+body.fit1 #app .addon{min-height:58px}
+body.fit1 #app .checkout .fine-print{display:none}
+body.fit1 #app .checkout .more-actions{margin-top:8px}
+body.fit1 #app .receipt{padding:16px 18px 14px}
+body.fit1 #app .receipt-head{padding-bottom:10px}
+body.fit1 #app .receipt-lines{padding:10px 0;gap:6px}
+body.fit1 #app .receipt-total{padding:10px 0}
+body.fit1 #app .receipt-total strong{font-size:28px}
+body.fit1 #app .payment-preview{padding-top:10px}
+body.fit1 #app .fake-card{margin:8px 0;padding:8px 10px}
+body.fit1 #app .demo-submit{margin-top:10px;min-height:46px}
+body.fit1 #app .demo-disclaimer{margin-top:6px}
+body.fit1 #app .quote{padding-top:14px}
+body.fit1 #app .quote>p{margin:10px 0 12px}
+body.fit1 #app .quote-row{padding:9px 0}
+body.fit2 #app .price-top h2{font-size:clamp(28px,5.2vh,44px)}
+body.fit2 #app .price-top p:not(.price-summary){display:none}
+body.fit2 #app .price-view.is-expanded .price-top{display:none}
+body.fit2 #app .price-view.is-expanded .price-grid{margin-top:0}
+body.fit2 #app .checkout-columns .more-actions{display:none}
+body.fit2 #app .addon{min-height:50px}
+body.fit2 #app .plan-name{font-size:clamp(22px,2vw,30px)}
+body.fit2 #app .plan-price{font-size:clamp(26px,2.4vw,40px)}
+body.fit2 #app .plan-price.complex{font-size:clamp(22px,1.9vw,30px)}
+body.fit3 #app .plan-copy{display:none}
+body.fit3 #app .plan-index{margin-bottom:8px}
+body.fit3 #app .plan-button{min-height:40px;margin-top:10px}
+body.fit3 #app .plan-features{gap:3px;margin-top:8px;padding-top:8px}
+body.fit3 #app .price-summary{font-size:12.5px;line-height:1.45}
+body.fit3 #app .checkout-heading p{font-size:12px;margin-top:4px}
+body.fit3 #app .checkout-heading h2 em{display:inline}
+body.fit3 #app .fake-card{display:none}
+body.fit3 #app .receipt-head small{display:none}
+body.fit3 #app .addon-label small{margin-top:1px}
+body.fit3 #app .price-view.is-expanded .plan.selected .plan-copy{display:none}
+body.fit4 #app .price-top h2 em{display:inline}
+body.fit4 #app .plan-feature{font-size:11px;line-height:1.3}
+body.fit4 #app .addon-label small{display:none}
+body.fit4 #app .addon{min-height:44px}
+body.fit4 #app .receipt-total strong{font-size:24px}
+body.fit4 #app .demo-disclaimer{display:none}
+body.fit5 #app .price-top .step-label{display:none}
+body.fit5 #app .price-footer .foot-note{display:none}
+body.fit5 #app .checkout-heading p{display:none}
+@media(max-width:760px){
+ body.fit1 #app .welcome-view{padding-top:18px;padding-bottom:16px;gap:4px}
+ body.fit1 #app .welcome-scene svg{max-height:26vh}
+ body.fit2 #app .welcome-view h1{font-size:clamp(34px,7vh,52px)}
+ body.fit2 #app .welcome-scene svg{max-height:22vh}
+ body.fit3 #app .welcome-view h1{font-size:clamp(30px,6vh,44px)}
+ body.fit3 #app .welcome-scene svg{max-height:18vh}
+ body.fit4 #app .hero-meta{display:none}
+ body.fit5 #app .welcome-scene svg{max-height:13vh}
+ body.fit1 #app .price-view{padding-top:14px;padding-bottom:10px}
+ body.fit1 #app .price-top h2{font-size:clamp(26px,4.8vh,40px)}
+ body.fit2 #app .price-top h2{font-size:clamp(24px,4.2vh,32px)}
+ body.fit1 #app .plan{padding:12px 11px}
+ body.fit2 #app .plan-name{font-size:22px}
+ body.fit2 #app .plan-price{font-size:28px;margin-top:6px}
+ body.fit2 #app .plan-price.complex{font-size:22px}
+ body.fit3 #app .plan-index{display:none}
+ body.fit3 #app .price-grid{gap:8px}
+ body.fit4 #app .price-top h2{font-size:22px}
+ body.fit4 #app .price-summary{font-size:11.5px;margin-top:4px}
+ body.fit4 #app .plan-feature{font-size:10.5px}
+ body.fit4 #app .plan-button{min-height:36px;font-size:12px;padding:0 10px}
+ /* checkout on phones: compact package bar, add-ons in a 2x2 grid, total + payment */
+ body.fit2 #app .price-view.is-expanded .plan.selected{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:10px 12px;margin-bottom:12px}
+ body.fit2 #app .price-view.is-expanded .plan.selected .plan-index,body.fit2 #app .price-view.is-expanded .plan.selected .plan-copy,body.fit2 #app .price-view.is-expanded .plan.selected .plan-features{display:none}
+ body.fit2 #app .price-view.is-expanded .plan.selected .plan-name{font-size:20px;grid-column:1}
+ body.fit2 #app .price-view.is-expanded .plan.selected .plan-price{font-size:22px;margin:0;grid-column:1}
+ body.fit2 #app .price-view.is-expanded .plan.selected .plan-button{grid-column:2;grid-row:1/3;margin:0;width:auto;min-height:40px;gap:10px;font-size:12px}
+ body.fit2 #app .checkout-columns{gap:12px}
+ body.fit3 #app .checkout-heading{margin-bottom:6px}
+ body.fit3 #app .checkout-heading .step-label{display:none}
+ body.fit3 #app .checkout-columns>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ body.fit3 #app .checkout-columns>div:first-child>:not(.addon){grid-column:1/-1}
+ body.fit3 #app .addon{flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:8px 0;min-height:0}
+ body.fit3 #app .addon-right{justify-content:space-between}
+ body.fit3 #app .addons-heading h3{font-size:19px}
+ body.fit3 #app .receipt{padding:12px 13px}
+ body.fit3 #app .receipt-head h3,body.fit3 #app .payment-preview h4{font-size:16px}
+ body.fit4 #app .receipt-lines{display:none}
+ body.fit4 #app .receipt-total{border-top:0;padding:6px 0}
+ body.fit4 #app .receipt-head{padding-bottom:6px}
+ body.fit4 #app .fake-field{padding:6px 9px}
+ body.fit4 #app .addons-heading{padding:6px 0 2px}
+ body.fit5 #app .payment-preview-head{display:none}
+ body.fit5 #app .receipt-total .fine-print{display:none}
+ body.fit1 #app .done-masty{width:min(150px,36vw)}
+ body.fit3 #app .done-content>p{font-size:14px}
+ body.fit5 #app .price-footer>span:last-child{display:none}
+ body.fit5 #app .price-footer{margin-top:6px}
+ body.fit6 #app .addons-heading{display:none}
+ body.fit6 #app .checkout-heading h2{font-size:24px}
+ body.fit6 #app .stepper{height:32px}
+ body.fit6 #app .stepper button{height:30px;min-width:28px}
+ body.fit6 #app .price-view.is-expanded .plan.selected{padding:7px 12px;margin-bottom:8px}
+ body.fit6 #app .price-view.is-expanded .plan.selected .plan-button{min-height:34px}
+ body.fit6 #app .demo-submit{min-height:42px;margin-top:8px}
+ body.fit6 #app .picture-row{min-height:40px;padding-top:2px;padding-bottom:2px}
+ body.fit6 #app .picture-list{gap:4px}
+ body.fit6 #app .picture-row .answer-icon{width:28px;height:28px}
+ body.fit6 #app .plan-features{display:none}
+ body.fit6 #app .price-view.is-expanded .plan-features{display:none}
+}
 </style></head><body><div class="shell"><header class="topbar"><div class="brand-group"><a class="brand" href="/" aria-label="Tax Master home" id="brandHome"><img src="assets/brand/tax-master-lockup-white.svg" width="449" height="99" alt="Tax Master"></a><span class="co-divider" aria-hidden="true"></span><span class="partner-mark" role="img" aria-label="Partner firm logo placeholder"><strong>YOUR FIRM</strong><span>Partner logo · Demo</span></span></div><div class="top-right"><span class="tag" id="partnerLabel">U.S. TAX & ACCOUNTING</span><span class="line"></span><span class="step-caption" id="topStep">BEGIN YOUR TAX JOURNEY</span><button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true" title="Turn sound on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span class="snd-label">Sound on</span></button><button class="sound-toggle music-toggle" id="musicBtn" type="button" aria-pressed="false" title="Turn background music on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg><span class="snd-label">Music off</span></button><button class="top-back" id="backBtn" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button></div></header><div class="progress-track" role="progressbar" aria-label="Tax onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><main id="app" class="main-area"></main></div><aside id="masty" class="masty" hidden aria-label="Masty, your Tax Master guide"><div class="masty-bubble"><p class="masty-name">Masty · Your guide</p><p class="masty-text" id="mastyText"></p><button type="button" class="masty-close masty-btn" data-action="masty-close" aria-label="Dismiss Masty message">×</button></div><div class="masty-figure" id="mastyFigure" aria-hidden="true"></div></aside><div id="mastyLive" class="sr-only" aria-live="polite" aria-atomic="true"></div><template id="art-source"><svg aria-hidden="true" class="hero-svg" viewbox="0 0 760 630" xmlns="http://www.w3.org/2000/svg"><defs>
 <lineargradient id="f-dark" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#645886"></stop><stop offset=".52" stop-color="#35294F"></stop><stop offset="1" stop-color="#181526"></stop></lineargradient>
 <lineargradient id="f-mid" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#B4A3F9"></stop><stop offset=".42" stop-color="#6F5CAB"></stop><stop offset="1" stop-color="#30254A"></stop></lineargradient>
@@ -670,7 +876,7 @@ function pictureRows(){const rows=[];const add=(key,label,value,icon)=>rows.push
  if(state.taxId)add('taxId','SSN / ITIN',answerLabel('taxId',state.taxId),optionOf('taxId',state.taxId)[2]);
  return rows;}
 function renderPicture(){const rows=pictureRows().map(r=>`<li class="picture-row" data-key="${r.key}">${r.icon?`<img class="answer-icon" src="${IC}${r.icon}" width="52" height="52" alt="" aria-hidden="true" decoding="async">`:'<span class="answer-icon picture-blank" aria-hidden="true"></span>'}<span class="picture-text"><small>${r.label}</small><strong>${E(r.value)}</strong></span></li>`).join('');
- const content=`<ul class="picture-list" aria-label="Your answers">${rows}</ul><div class="more-actions picture-actions"><button class="button-primary" data-action="to-pricing">See your packages ${iconArrow}</button></div><p class="fine-print">This summary reflects only what you told us. It is not tax advice; exact filing needs and pricing are confirmed in review.</p>`;
+ const content=`<ul class="picture-list" aria-label="Your answers">${rows}</ul><div class="more-actions picture-actions"><button class="button-primary" data-action="to-pricing">See your packages ${iconArrow}</button></div><p class="fine-print keep">This summary reflects only what you told us. It is not tax advice; exact filing needs and pricing are confirmed in review.</p>`;
  return questionFrame({chapter:2,label:'YOUR TAX PICTURE',count:'BASED ON YOUR ANSWERS',title:'Here’s your <span class="accent">tax picture.</span>',intro:'A quick look at what you shared, before you explore packages.',content,foot:'YOUR ANSWERS STAY IN THIS BROWSER PREVIEW'});}
 
 /* V11 pricing personalization, without the guide prefix. */
@@ -684,7 +890,7 @@ function renderPricing(){const extended=page==='checkout';const cards=Object.ent
 function renderCheckout(){if(!state.plan)return '';if(state.plan==='complex')return `<section class="checkout" aria-label="Complex service consultation"><div class="checkout-heading"><div class="step-label">CUSTOM / STRUCTURE</div><h2>Built around <em>your structure.</em></h2><p>Custom service scope is determined after reviewing the ownership and filing context.</p></div><div class="quote"><h3>Let’s understand what you need.</h3><p>Complex structures are quoted individually. This preview illustrates the consultation path, but does not send a request.</p><div class="quote-list"><div class="quote-row"><span>Package</span><strong>Complex</strong></div><div class="quote-row"><span>Properties</span><strong id="quoteProperties">${E(state.properties!=null?rangeText('properties'):'Not specified')}</strong></div><div class="quote-row"><span>LLCs</span><strong id="quoteLlcs">${E(state.llcs!=null?rangeText('llcs'):'Not specified')}</strong></div><div class="quote-row"><span>Price</span><strong>Custom quote</strong></div></div><div class="more-actions"><button class="button-primary" data-action="finish-quote">Continue to consultation preview ${iconArrow}</button><button class="button-secondary" data-action="back-to-plans">Compare packages</button></div></div></section>`;
  const p=plans[state.plan];const addonRows=addons.map(a=>{let q=state.addons[a.id];return `<div class="addon" data-added="${q>0}"><div class="addon-label"><strong>${a.name}</strong><small>${a.desc}</small></div><div class="addon-right"><strong class="addon-price">${money(a.price)}</strong><div class="stepper"><button data-addon="${a.id}" data-delta="-1" aria-label="Remove one ${a.name}" ${q===0?'disabled':''}>−</button><output id="qty-${a.id}" aria-live="polite" aria-label="${a.name} quantity">${q}</output><button data-addon="${a.id}" data-delta="1" aria-label="Add one ${a.name}" ${q===99?'disabled':''}>+</button></div></div></div>`;}).join('');return `<section class="checkout" aria-label="Selected package checkout"><div class="checkout-heading"><div class="step-label">YOUR SELECTION / ${p.name.toUpperCase()}</div><h2>Make it <em>yours.</em></h2><p>${E(p.sub)}. Adjust optional services and see the total update.</p></div><div class="checkout-columns"><div><div class="addons-heading"><h3>Additional services</h3><span>OPTIONAL</span></div>${addonRows}<p class="fine-print">Final service scope will be confirmed by the team. Demo quantities only.</p><div class="more-actions"><button class="button-secondary" data-action="back-to-plans">← Compare packages</button></div></div><aside class="receipt" aria-label="Order summary"><div class="receipt-head"><h3>Order summary</h3><small>USD / PREVIEW</small></div><div id="receiptLines" class="receipt-lines"></div><div class="receipt-total"><div><div class="receipt-total-label">Estimated total</div><span class="fine-print">Before any scope adjustments</span></div><strong id="receiptTotal" aria-live="polite"></strong></div><div class="payment-preview"><div class="payment-preview-head"><h4>Payment details</h4><span class="demo-pill">DEMO ONLY</span></div><div class="fake-card"><div><strong>Credit or debit card</strong><br>Illustrative payment interface</div><span>VISA / MC</span></div><div class="fake-fields" aria-hidden="true"><div class="fake-field wide">•••• •••• •••• 4242</div><div class="fake-field">MM / YY</div><div class="fake-field">•••</div></div><button class="button-primary demo-submit" data-action="finish-payment">Finish preview ${iconArrow}</button><p class="demo-disclaimer">No real payment fields, transactions, or submissions.</p></div></aside></div></section>`;}
 function total(){let n=plans[state.plan]?.price??0;for(const a of addons)n+=state.addons[a.id]*a.price;return n;}
-function updateReceipt(){const el=document.getElementById('receiptLines');if(!el)return;const p=plans[state.plan];const lines=[{name:p.name+' tax package',price:p.price}];for(const a of addons)if(state.addons[a.id])lines.push({name:`${a.name} × ${state.addons[a.id]}`,price:a.price*state.addons[a.id]});el.innerHTML=lines.map(l=>`<div class="receipt-line"><span>${E(l.name)}</span><strong>${money(l.price)}</strong></div>`).join('');document.getElementById('receiptTotal').textContent=money(total());for(const a of addons){const q=state.addons[a.id];const out=document.getElementById('qty-'+a.id);if(out){out.textContent=q;out.closest('.addon').dataset.added=String(q>0);}document.querySelectorAll(`button[data-addon="${a.id}"]`).forEach(b=>b.disabled=Number(b.dataset.delta)<0?q===0:q===99);}}
+function updateReceipt(){const el=document.getElementById('receiptLines');if(!el)return;const p=plans[state.plan];const lines=[{name:p.name+' tax package',price:p.price}];for(const a of addons)if(state.addons[a.id])lines.push({name:`${a.name} × ${state.addons[a.id]}`,price:a.price*state.addons[a.id]});el.innerHTML=lines.map(l=>`<div class="receipt-line"><span>${E(l.name)}</span><strong>${money(l.price)}</strong></div>`).join('');document.getElementById('receiptTotal').textContent=money(total());for(const a of addons){const q=state.addons[a.id];const out=document.getElementById('qty-'+a.id);if(out){out.textContent=q;out.closest('.addon').dataset.added=String(q>0);}document.querySelectorAll(`button[data-addon="${a.id}"]`).forEach(b=>b.disabled=Number(b.dataset.delta)<0?q===0:q===99);}fitScreen();}
 function renderDone(){const quote=state.plan==='complex',p=plans[state.plan]||plans.basic;const showM=!masty.hidden;return `<section class="done-view in"><div class="done-content">${showM?'<div class="done-masty masty-slot" aria-hidden="true"></div>':'<div class="done-check">✓</div>'}<div class="step-label">${first()?`THANK YOU, ${E(first().toUpperCase())} · `:''}TAX MASTER / DESIGN PREVIEW</div><h1 class="done-title" tabindex="-1">Your preview <em>is complete.</em></h1><p>${quote?'This demonstrates the consultation path for a custom structure.':'Your selected package and additional services are reflected in the summary below.'} Nothing has been charged, saved externally, submitted or filed.</p><div class="done-summary"><div><span>SELECTED PACKAGE</span><strong>${p.name}</strong></div><div><span>${quote?'PRICING':'DEMO TOTAL'}</span><strong id="doneTotal">${quote?'Custom quote':money(total())}</strong></div></div><button class="button-primary" data-action="restart">Start again ${iconArrow}</button></div></section>`;}
 
 /* ---------- Masty: one reusable reaction component (Option 03, left/right) ---------- */
@@ -819,7 +1025,7 @@ function setMastyHidden(h){masty.hidden=h;try{sessionStorage.setItem('tmMastyHid
 
 /* ---------- navigation ---------- */
 let pendingMoment=null;
-function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=null;}hideMasty('nav');page=next;if(next==='question'&&detail)question=detail;updateTop();root.innerHTML=next==='welcome'?renderWelcome():next==='question'?(question==='contact'?renderContact():question==='picture'?renderPicture():renderQuestion(question)):next==='pricing'||next==='checkout'?renderPricing():renderDone();if(next==='checkout')updateReceipt();if(!opts.keepScroll)window.scrollTo({top:0,behavior:'instant'});
+function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=null;}hideMasty('nav');page=next;if(next==='question'&&detail)question=detail;updateTop();root.innerHTML=next==='welcome'?renderWelcome():next==='question'?(question==='contact'?renderContact():question==='picture'?renderPicture():renderQuestion(question)):next==='pricing'||next==='checkout'?renderPricing():renderDone();if(next==='checkout')updateReceipt();fitScreen();if(!opts.keepScroll)window.scrollTo({top:0,behavior:'instant'});
  if(next==='question'){requestAnimationFrame(()=>{const h=root.querySelector('.question-title');if(h)h.focus({preventScroll:true});if(window.matchMedia('(min-width:761px)').matches){const f=root.querySelector('#firstName, #email');if(f)f.focus({preventScroll:true});}});}
  if(next==='done'){requestAnimationFrame(()=>root.querySelector('.done-title')?.focus({preventScroll:true}));}
  const m=pendingMoment;pendingMoment=null;
@@ -827,6 +1033,14 @@ function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=
  if(m){warmMasty(m.pose,{high:true});setTimeout(()=>{if(page===next)mastyReact(m);},reduce()?0:380);}
  prefetchMasty();
 }
+/* Fit to screen: no page scrolling. Tighten spacing, then type and row sizes, step by step, only as much as this window needs. */
+const FIT_MAX=6;
+function fitScreen(){const b=document.body,shell=document.querySelector('.shell');for(let i=1;i<=FIT_MAX;i++)b.classList.remove('fit'+i);b.dataset.fit='0';
+ const over=()=>shell.offsetHeight-innerHeight>1;for(let i=1;i<=FIT_MAX&&over();i++){b.classList.add('fit'+i);b.dataset.fit=String(i);}}
+let fitRaf=0;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(fitScreen);};window.addEventListener('resize',refit);
+/* Re-fit when content changes height after render (Masty slot images, fonts, add-ons). */
+if(window.ResizeObserver)new ResizeObserver(refit).observe(document.getElementById('app'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitScreen());
 /* Remove answers that the current path no longer asks for. */
 function prune(){const p=path();if(!p.includes('mix'))state.mix=[];if(!p.includes('deals'))state.deals=null;}
 /* Vortex moment: a 2.5s clip (Masty thinks, answers swirl into an idea) between the last question and the packages.
@@ -852,7 +1066,7 @@ function playVortex(done){vortexDone=true;const k=vortexKind();const v=(vortexEl
 function advance(k){prune();const r=reactionFor(k);if(r)pendingMoment={key:k,variant:'reaction',...r};const p=path(),i=p.indexOf(k);if(i<0)return;if(i===p.length-1){__sfx('progress-step');if(!pendingMoment)pendingMoment={key:'picture',side:'right',pose:'wave',variant:'reaction',message:'Here’s what you shared. Packages are next.'};if(vortexWanted()){const m=pendingMoment;pendingMoment=null;go('question','picture');playVortex(()=>{if(page==='question'&&question==='picture'){pendingMoment=m;go('question','picture',{keepScroll:true});}});}else go('question','picture');}else{go('question',p[i+1]);if(p.length-1-i<=3)warmVortex();}}
 function goBack(){if(page==='checkout'){morphToPlans();return;}if(page==='pricing'){go('question','contact');return;}if(page==='done'){go('checkout');return;}if(page==='question'){if(question==='picture'){go('question',path().at(-1));return;}if(question==='contact'){go('question','picture');return;}const p=path(),i=p.indexOf(question);if(i<=0)go('welcome');else go('question',p[i-1]);}}
 function validate(id){const v=String(state[id]||'').trim();if(!v)return 'Required';if(['firstName','lastName'].includes(id)&&v.length<2)return 'Enter at least 2 characters';if(id==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return 'Enter a valid email';if(id==='phone'&&v.replace(/\D/g,'').length<7)return 'Enter a valid phone number';return '';}
-function submitForm(){const ids=['firstName','lastName','email','phone'];let firstInvalid=null;for(const id of ids){state[id]=state[id].trim().replace(/\s+/g,' ');const input=document.getElementById(id),err=document.getElementById('err-'+id),message=validate(id);input.value=state[id];input.setAttribute('aria-invalid',message?'true':'false');err.textContent=message;if(message&&!firstInvalid)firstInvalid=input;}if(firstInvalid){firstInvalid.focus();return;}
+function submitForm(){const ids=['firstName','lastName','email','phone'];let firstInvalid=null;for(const id of ids){state[id]=state[id].trim().replace(/\s+/g,' ');const input=document.getElementById(id),err=document.getElementById('err-'+id),message=validate(id);input.value=state[id];input.setAttribute('aria-invalid',message?'true':'false');err.textContent=message;if(message&&!firstInvalid)firstInvalid=input;}if(firstInvalid){fitScreen();firstInvalid.focus();return;}
  state.contactDone=true;pendingMoment={key:'greeting',side:'left',pose:'lightbulb',variant:'greeting',message:`Nice meeting you, ${first()}! Here are your options. Final scope is confirmed in review.`,ms:6000};go('pricing');}
 function chooseAnswer(v){const q=questions[question];if(!q)return;if(q.multi){let a=state[question].filter(x=>x!==q.skipValue);if(a.includes(v))a=a.filter(x=>x!==v);else a=[...a,v];state[question]=a;updateAnswerButtons();return;}state[question]=v;root.querySelectorAll('.answer').forEach(b=>{const active=b.dataset.answer===v;b.dataset.active=String(active);b.setAttribute('aria-pressed',String(active));});root.querySelectorAll('[data-action="skip"]').forEach(b=>b.setAttribute('aria-pressed','false'));const k=question;pending=setTimeout(()=>{pending=null;advance(k);},reduce()?80:140);}
 function updateAnswerButtons(){root.querySelectorAll('.answer').forEach(b=>{const act=state[question].includes(b.dataset.answer);b.dataset.active=String(act);b.setAttribute('aria-pressed',String(act));});const c=root.querySelector('[data-action="continue-multi"]');if(c){const r=state[question].filter(v=>v!==questions[question].skipValue).length>0;c.disabled=!r;c.dataset.ready=String(r);}root.querySelectorAll('[data-action="skip"]').forEach(b=>b.setAttribute('aria-pressed',String(state[question].includes(questions[question].skipValue))));}

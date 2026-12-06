@@ -1,5 +1,9 @@
 # QA report
 
+## 6 December 2026 (evening): every screen fits without scrolling
+
+**Result: 1,483 of 1,483 checks passed.** Owner asked for no scrolling on phone or desktop. A small fit engine measures each screen after it renders (and on resize, font load, Masty images and add-on changes) and, only when the page is taller than the window, steps through cumulative tightening levels (`body.fit1`…`fit6`): spacing first, then headline and row sizes, then optional lines (generic intro sentences, the duplicate "Compare packages" link, card art caption). On packages the price-top is hidden during checkout (the "Make it yours" heading stays); on phones checkout shows the package as a one-line bar, the four add-ons as a 2×2 grid and the total + payment demo below. Wording, prices, package inclusions, add-ons and Masty art are unchanged. New check on every screen in every journey: page height ≤ window height. Measured 0 px of scroll on every screen at 1470×723, 1440×900, 1366×768, 1280×720, 768×1024, 390×844, 390×667 and 375×667. Also fixed: "Based on your answers" was cut off on phones.
+
 ## 6 December 2026 (later): "Just one last thing" contact screen + Masty corner fix
 
 **Result: 1,414 of 1,414 checks passed.** Flow is now: questions → Vortex → tax picture → "Just one last thing" (first name, last name, email, phone on one screen) → packages (Masty greets by first name) → same-page checkout → confirmation. Masty now keeps the bottom-right corner at large size on every question at 1470×723, 1440×900 and 1280×720 (new J8): when there is no room for the speech bubble beside him, it moves above his head instead of Masty dropping into the header. Also fixed: his collision check now sees the new answer icons and tick boxes, and the screen-reader announcement is set when he falls back on packages.

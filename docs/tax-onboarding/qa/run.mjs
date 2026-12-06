@@ -26,7 +26,12 @@ const st = () => page.evaluate(() => JSON.parse(JSON.stringify(window.__tm.state
 const where = () => page.evaluate(() => ({ page: window.__tm.page, q: window.__tm.question, path: window.__tm.path() }));
 const mlog = () => page.evaluate(() => window.__masty.log.slice());
 async function shot(name) { await page.screenshot({ path: `${OUT}/screens/${vp.name}-${name}.png` }); }
-async function noOverflow(j, label) { const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); check(j, `no horizontal overflow: ${label}`, o <= 0, o); }
+async function noOverflow(j, label) { const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); check(j, `no horizontal overflow: ${label}`, o <= 0, o);
+  /* Owner, 2026-12-06: no scrolling on phone or desktop. Wait for the slide-in to end, then the page must fit the window. */
+  await page.waitForFunction(() => !document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#app')), null, { timeout: 2500 }).catch(() => {});
+  await page.waitForTimeout(120);
+  const v = await page.evaluate(() => ({ over: document.documentElement.scrollHeight - innerHeight, fit: document.body.dataset.fit }));
+  check(j, `fits the screen, no vertical scrolling: ${label}`, v.over <= 1, JSON.stringify(v)); }
 async function mastySafe(j, label) {
   const r = await page.evaluate(() => {
     const el = document.getElementById('masty'); if (el.hidden || !el.classList.contains('is-on')) return { visible: false };
@@ -46,7 +51,8 @@ async function titleCheck(j, label) {
   await page.waitForFunction(() => !document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#app')), null, { timeout: 2000 }).catch(() => {});
   const r = await page.evaluate(() => { const h = [...document.querySelectorAll('#app .question-title')].at(-1); /* the outgoing view can still be sliding out */ if (!h) return null; const m = h.querySelector('.t-main'), e = h.querySelector('.t-em'); const fs = parseFloat(getComputedStyle(h).fontSize); const eb = e && e.getBoundingClientRect(), hb = h.getBoundingClientRect(); return { two: !!(m && e), fs, clip: h.scrollWidth > h.clientWidth + 1 || (eb && (eb.right > innerWidth || eb.left < 0)), emBelow: !!(m && e && e.getBoundingClientRect().top >= m.getBoundingClientRect().bottom - 2), glow: e ? getComputedStyle(e).filter : '' }; });
   if (!r) return;
-  const [lo, hi] = vp.width >= 1200 ? [56, 78] : vp.width >= 700 ? [42, 60] : [33, 46];
+  const fitLvl = +(await page.evaluate(() => document.body.dataset.fit || 0)); /* fit levels shrink the headline so the screen needs no scrolling */
+  const [lo, hi] = fitLvl > 1 ? [20, 78] : vp.width >= 1200 ? [fitLvl ? 50 : 56, 78] : vp.width >= 700 ? [42, 60] : [33, 46];
   check(j, `editorial two-level headline: ${label}`, r.two && r.emBelow, JSON.stringify(r));
   check(j, `headline size ${lo}-${hi}px: ${label}`, r.fs >= lo && r.fs <= hi, r.fs);
   check(j, `headline not clipped: ${label}`, !r.clip, JSON.stringify(r));
@@ -199,7 +205,7 @@ for (vp of VIEWPORTS) {
       check(J, `Q${qn}.${m.option_number} label exact`, r.label === m.label, r.label);
       check(J, `Q${qn}.${m.option_number} icon from manifest`, r.src === 'assets/answers/' + m.assets.svg.split('/').pop(), r.src);
       check(J, `Q${qn}.${m.option_number} icon loads`, r.nat > 0, r.nat); if (r.nat > 0) naturalOk.push(r.src);
-      check(J, `Q${qn}.${m.option_number} icon square, 40-56px, inside row`, Math.abs(r.w - r.h) < .5 && r.w >= 40 && r.w <= 56 && r.inRow, `${r.w}x${r.h}`);
+      check(J, `Q${qn}.${m.option_number} icon square, 28-56px (smaller only when fitting a short screen), inside row`, Math.abs(r.w - r.h) < .5 && r.w >= 28 && r.w <= 56 && r.inRow, `${r.w}x${r.h}`);
       check(J, `Q${qn}.${m.option_number} icon decorative, text is the accessible name`, r.alt === '' && r.hidden === 'true' && r.name === m.label);
       check(J, `Q${qn}.${m.option_number} icon | text | indicator, full row button >= 44px`, r.order && r.bh >= 44 && r.tag === 'BUTTON', JSON.stringify({ o: r.order, h: r.bh }));
     });
@@ -221,7 +227,7 @@ for (vp of VIEWPORTS) {
   check(J, 'itemized total 1783+156+228+588+250=3005', (await totalText()) === '$3,005', await totalText());
   check(J, 'five receipt lines', (await page.$$('.receipt-line')).length === 5);
   await page.click('button[data-addon="itin"][data-delta="-1"]'); check(J, 'decrement recomputes $2,755', (await totalText()) === '$2,755');
-  await page.click('.checkout [data-action=back-to-plans]'); await page.waitForTimeout(500);
+  await page.click('#app [data-action=back-to-plans]:visible'); await page.waitForTimeout(500);
   await plan('basic'); w = await where(); check(J, 'second package choice goes straight to checkout (contact known)', w.page === 'checkout');
   check(J, 'add-ons kept across package change: 783+156+228+588 = $1,755', (await totalText()) === '$1,755', await totalText());
   await goBackHeader(); await page.waitForTimeout(500); w = await where(); check(J, 'Back from checkout -> packages', w.page === 'pricing');
