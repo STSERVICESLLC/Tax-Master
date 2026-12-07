@@ -2,6 +2,8 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const [,, URL, OUT] = process.argv;
+/* Theme under test: QA_THEME=light runs every journey in Light Mode (default: Dark, the live theme). */
+const THEME = process.env.QA_THEME === 'light' ? 'light' : 'dark';
 fs.mkdirSync(OUT + '/screens', { recursive: true });
 const VIEWPORTS = [
   { name: '1440', width: 1440, height: 900 },
@@ -16,6 +18,7 @@ function check(journey, name, ok, detail = '') { results.push({ vp: vp.name, jou
 async function fresh(opts = {}) {
   if (page) await page.context().close();
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', deviceScaleFactor: vp.width < 800 ? 2 : 1 });
+  if (THEME === 'light') await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('tm-theme')) sessionStorage.setItem('tm-theme', 'light'); } catch (e) {} });
   if (opts.blockMasty) await ctx.route(/assets\/masty\//, r => r.abort());
   page = await ctx.newPage(); errors = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !opts.blockMasty) errors.push(m.text()); });
@@ -362,6 +365,29 @@ for (vp of VIEWPORTS) {
     await toPackages(); check(J, 'contact screen reachable after clip', (await where()).q === 'contact');
     check(J, 'no console errors', errors.length === 0, errors.join(' | '));
   }
+  // ---------- JT review theme toggle (Dark default / Light): theme only, flow and answers untouched ----------
+  await fresh(); J = 'JT theme toggle';
+  { const th = () => page.evaluate(() => document.documentElement.dataset.tmTheme);
+    const logo = () => page.evaluate(() => [...document.querySelectorAll('#brandHome img')].filter(i => i.checkVisibility()).map(i => i.getAttribute('src')).join());
+    check(J, `starts in the theme under test (${THEME})`, (await th()) === THEME, await th());
+    check(J, 'header logo matches the theme', (await logo()) === (THEME === 'light' ? 'assets/brand/tax-master-lockup-primary.svg' : 'assets/brand/tax-master-lockup-white.svg'), await logo());
+    const other = THEME === 'light' ? 'dark' : 'light';
+    check(J, 'Welcome review row offers Dark and Light, current one pressed', (await page.getAttribute(`[data-theme-set="${THEME}"]`, 'aria-pressed')) === 'true' && (await page.getAttribute(`[data-theme-set="${other}"]`, 'aria-pressed')) === 'false');
+    await noOverflow(J, 'welcome with theme chips');
+    await start(); await pick('rentals'); await page.waitForTimeout(500);
+    const before = { w: await where(), s: await st() };
+    if (vp.width > 760) { check(J, 'header theme toggle visible on desktop/tablet', await page.isVisible('#themeBtn')); await page.click('#themeBtn'); }
+    else { check(J, 'no header theme toggle on phones (header has no room)', !(await page.isVisible('#themeBtn'))); await page.evaluate(t => window.__tmTheme.set(t), other); }
+    await page.waitForTimeout(150);
+    check(J, 'toggle switches the theme', (await th()) === other, await th());
+    const after = { w: await where(), s: await st() };
+    check(J, 'switching theme keeps the question, path and answers', JSON.stringify(before) === JSON.stringify(after), JSON.stringify(after));
+    await noOverflow(J, `Q2 after switching to ${other}`); await mastySafe(J, `Q2 after switching to ${other}`);
+    await page.reload(); await page.waitForTimeout(300);
+    check(J, 'theme choice kept for the session (reload)', (await th()) === other, await th());
+    await page.goto(URL + '?vortex=0&theme=' + THEME); await page.waitForTimeout(200);
+    check(J, '?theme= link sets the theme', (await th()) === THEME, await th());
+    check(J, 'no console errors', errors.length === 0, errors.join(' | ')); }
 }
 await browser.close();
 const pass = results.filter(r => r.ok).length;

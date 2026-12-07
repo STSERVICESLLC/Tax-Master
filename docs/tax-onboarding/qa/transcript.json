@@ -310,6 +310,11 @@
   "a": "income"
  },
  {
+  "vp": "1440",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
   "vp": "768",
   "q": "activity",
   "a": "rentals"
@@ -530,6 +535,11 @@
   "a": "income"
  },
  {
+  "vp": "768",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
   "vp": "390",
   "q": "activity",
   "a": "rentals"
@@ -750,6 +760,11 @@
   "a": "income"
  },
  {
+  "vp": "390",
+  "q": "activity",
+  "a": "rentals"
+ },
+ {
   "vp": "390-short",
   "q": "activity",
   "a": "rentals"
@@ -918,5 +933,10 @@
   "vp": "390-short",
   "q": "year",
   "a": "income"
+ },
+ {
+  "vp": "390-short",
+  "q": "activity",
+  "a": "rentals"
  }
 ]

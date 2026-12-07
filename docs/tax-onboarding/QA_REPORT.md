@@ -1,5 +1,13 @@
 # QA report
 
+## 2026-12-07 Light Mode (theme only) + review toggle
+
+- Dark Mode stays the default and is unchanged: below the header, Dark screenshots match main pixel for pixel (only differences are Masty bubble fade timing). The only visible Dark additions are the review controls: a "Light mode" pill in the header (icon only 761-1199 px, hidden on phones and on co-brand tablets where the header has no room) and "Dark / Light" chips in the Welcome "Review mode" row.
+- Light Mode is a colour layer scoped to `html[data-tm-theme="light"]`: no markup, spacing, sizes, type, icons, Masty art, copy, flow or logic changes. It is generated from the Dark stylesheet by `qa/tools/gen-light.py` (every colour-painting rule copied with its colours translated to the brand light palette: Soft Cream #F7F5FF, White, Royal Violet #6B4DFF, Lavender #E3DCFF, Ink #191725, Muted #59536F, Border #DCD7EB, Hover #5736E8) plus a short hand-tuned block (LIGHT THEME REFINEMENTS). Re-run the generator after any Dark colour change.
+- Theme choice: `?theme=light|dark` link, the toggles, kept in sessionStorage for the browser session. Switching mid-flow keeps the question, path and answers.
+- Light-only adjustments for readability (colour only): white answer/package/summary cards and fields; header logo uses the brand kit's primary lockup (ink + violet); welcome illustration captions re-inked and far silhouettes softened to lavender (shapes unchanged); question subtitle #4D4864 and small violet labels #5736E8 for 4.5:1 on the lavender spotlight; white text kept on the violet "Common choice" button; Apple Pay keeps white-with-outline and Google Pay keeps its black button so the official artwork reads.
+- QA: `QA_THEME=light node qa/run.mjs ...` runs every journey in Light. Both themes pass, including the no-vertical-scroll check on every screen; new JT checks cover the toggle, session persistence, the ?theme link, logo swap and that switching keeps answers.
+
 ## 2026-12-06 Checkout layout refinement (owner brief)
 
 - Removed the "Change package" button on the selected card (desktop and phone); the footer and header Back buttons return to the packages.

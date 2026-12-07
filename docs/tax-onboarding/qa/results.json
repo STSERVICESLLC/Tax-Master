@@ -1,6 +1,6 @@
 {
- "pass": 1700,
- "total": 1700,
+ "pass": 1763,
+ "total": 1763,
  "results": [
   {
    "vp": "1440",
@@ -397,9 +397,9 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "package prices unchanged",
+   "name": "new package prices",
    "ok": true,
-   "detail": "$250,$783,$1,783,Contact us"
+   "detail": "$895,$1,395,$2,195,Custom pricing"
   },
   {
    "vp": "1440",
@@ -427,7 +427,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: checkout",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"2\"}"
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "1440",
@@ -439,16 +439,37 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "base total $783",
+   "name": "base total $1,395",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "property add-on total $861",
+   "name": "checkout: no \"Make it yours\", no Additional services (owner 2026-12-06)",
    "ok": true,
-   "detail": "$861"
+   "detail": "{\"addons\":0,\"services\":false,\"make\":false,\"side\":true,\"h2\":\"Your selection: Plus package. Order summary and payment.\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "checkout: package card and order summary side by side (stacked on phones); hidden heading for screen readers",
+   "ok": true,
+   "detail": "{\"addons\":0,\"services\":false,\"make\":false,\"side\":true,\"h2\":\"Your selection: Plus package. Order summary and payment.\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "checkout: no Change package button (Back covers it); packages headline hidden; every inclusion visible",
+   "ok": true,
+   "detail": "{\"change\":false,\"above\":68,\"below\":49,\"sameH\":true,\"feats\":6,\"headline\":false}"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "checkout desktop: panels same height and centred vertically between header and footer",
+   "ok": true,
+   "detail": "{\"change\":false,\"above\":68,\"below\":49,\"sameH\":true,\"feats\":6,\"headline\":false}"
   },
   {
    "vp": "1440",
@@ -511,7 +532,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: checkout after wallet taps",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"2\"}"
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "1440",
@@ -546,7 +567,7 @@
    "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
-   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"basic\",\"addons\":{\"property"
+   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"plus\",\"addons\":{\"personal\""
   },
   {
    "vp": "1440",
@@ -746,13 +767,6 @@
   },
   {
    "vp": "1440",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -854,7 +868,7 @@
    "journey": "J3 mix branching",
    "name": "rentals only: deals removed and cleared, other answers kept",
    "ok": true,
-   "detail": "{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"mix\",\"mix\":[\"rentals\"],\"properties\":\"3-5\",\"llcs\":\"2-3\",\"deals\":null,\"partners\":null,\"year\":[],\"taxId\":null,\"plan\":null,\"addons\":{\"property\":0,\"personal\":0,\"entity\":0,\"itin\":0}}"
+   "detail": "{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"mix\",\"mix\":[\"rentals\"],\"properties\":\"3-5\",\"llcs\":\"2-3\",\"deals\":null,\"partners\":null,\"year\":[],\"taxId\":null,\"plan\":null,\"addons\":{\"personal\":0,\"itin\":0}}"
   },
   {
    "vp": "1440",
@@ -959,7 +973,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "1440",
@@ -973,7 +987,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -1645,7 +1659,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -2079,7 +2093,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2121,7 +2135,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2163,7 +2177,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.5 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2205,7 +2219,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.6 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2282,7 +2296,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.999969482421875"
   },
   {
    "vp": "1440",
@@ -2296,7 +2310,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "1440",
@@ -2448,21 +2462,14 @@
   {
    "vp": "1440",
    "journey": "J5 packages & add-ons",
-   "name": "itemized total 1783+156+228+588+250=3005",
+   "name": "Portfolio total $2,195, one receipt line",
    "ok": true,
-   "detail": "$3,005"
+   "detail": "$2,195"
   },
   {
    "vp": "1440",
    "journey": "J5 packages & add-ons",
-   "name": "five receipt lines",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J5 packages & add-ons",
-   "name": "decrement recomputes $2,755",
+   "name": "footer Back from checkout -> packages (Change package removed)",
    "ok": true,
    "detail": ""
   },
@@ -2476,9 +2483,9 @@
   {
    "vp": "1440",
    "journey": "J5 packages & add-ons",
-   "name": "add-ons kept across package change: 783+156+228+588 = $1,755",
+   "name": "package change updates the total to $1,395",
    "ok": true,
-   "detail": "$1,755"
+   "detail": "$1,395"
   },
   {
    "vp": "1440",
@@ -2667,7 +2674,7 @@
    "journey": "J8 Masty corner 1470x723",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:382\",\"activity:382\",\"properties:382\",\"llcs:441\",\"partners:382\",\"taxId:382\"]"
+   "detail": "[\"intro:382\",\"activity:382\",\"properties:382\",\"llcs:441\",\"partners:382\",\"picture:382\"]"
   },
   {
    "vp": "1470x723",
@@ -2723,7 +2730,7 @@
    "journey": "J8 Masty corner 1440x900",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:432\",\"activity:432\",\"properties:374\",\"llcs:432\",\"partners:374\",\"taxId:432\"]"
+   "detail": "[\"intro:432\",\"activity:432\",\"properties:374\",\"llcs:432\",\"partners:374\",\"picture:432\"]"
   },
   {
    "vp": "1440x900",
@@ -2779,7 +2786,7 @@
    "journey": "J8 Masty corner 1280x720",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:384\",\"activity:333\",\"properties:282\",\"llcs:384\",\"partners:282\",\"taxId:333\"]"
+   "detail": "[\"intro:384\",\"activity:333\",\"properties:282\",\"llcs:384\",\"partners:282\",\"picture:333\"]"
   },
   {
    "vp": "1280x720",
@@ -2791,9 +2798,9 @@
   {
    "vp": "1440x900",
    "journey": "JP packages 1440x900",
-   "name": "prices and inclusion counts unchanged",
+   "name": "new prices and inclusion counts",
    "ok": true,
-   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":false}"
+   "detail": "{\"prices\":[\"$895\",\"$1,395\",\"$2,195\",\"Custom pricing\"],\"feats\":[6,6,6,4],\"hx\":0,\"carousel\":false}"
   },
   {
    "vp": "1440x900",
@@ -2819,30 +2826,44 @@
   {
    "vp": "1440x900",
    "journey": "JP packages 1440x900",
-   "name": "desktop: Starter, Basic, Medium in one row with equal widths, Complex to the right",
+   "name": "desktop: Essential, Plus, Portfolio in one row with equal widths, Complex to the right",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19353616813294233,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.13999266862170087,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
   },
   {
    "vp": "1440x900",
    "journey": "JP packages 1440x900",
-   "name": "Complex consultation area is 15-24% of the row",
+   "name": "Complex side panel is 12-16% of the row (17% max on narrow desktops)",
    "ok": true,
-   "detail": "0.19353616813294233"
+   "detail": "0.13999266862170087"
   },
   {
    "vp": "1440x900",
    "journey": "JP packages 1440x900",
-   "name": "Common-choice card lifted 12-16px; Starter and Medium CTAs on one baseline",
+   "name": "Complex is quieter: smaller title than Plus, outline CTA (not filled), 44px+ tall, one line, CTA text >= 12px (11.5px on small laptops)",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19353616813294233,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"nameC\":20.88,\"nameB\":33.84,\"ctaBg\":\"rgba(0, 0, 0, 0)\",\"ctaH\":44,\"ctaFont\":12.5,\"ctaLines\":2,\"ctaWrap\":\"nowrap\",\"tex\":true,\"texZ\":\"-1\",\"texPE\":\"none\",\"basicBg\":\"rgb(107, 77, 255)\",\"featFont\":12}"
   },
   {
    "vp": "1440x900",
    "journey": "JP packages 1440x900",
-   "name": "Complex: \"Something more advanced?\", \"Complex structures.\", no price, Talk to our team, divider",
+   "name": "Complex has the soft blueprint texture behind the text (no pointer capture)",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19353616813294233,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"nameC\":20.88,\"nameB\":33.84,\"ctaBg\":\"rgba(0, 0, 0, 0)\",\"ctaH\":44,\"ctaFont\":12.5,\"ctaLines\":2,\"ctaWrap\":\"nowrap\",\"tex\":true,\"texZ\":\"-1\",\"texPE\":\"none\",\"basicBg\":\"rgb(107, 77, 255)\",\"featFont\":12}"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "Common-choice card lifted 12-16px; Essential and Portfolio CTAs on one baseline",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.13999266862170087,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1440x900",
+   "journey": "JP packages 1440x900",
+   "name": "Complex: \"Advanced needs?\", \"Complex structures.\", Custom pricing, Talk to our team, divider",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.13999266862170087,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
   },
   {
    "vp": "1440x900",
@@ -2861,9 +2882,9 @@
   {
    "vp": "1920x1080",
    "journey": "JP packages 1920x1080",
-   "name": "prices and inclusion counts unchanged",
+   "name": "new prices and inclusion counts",
    "ok": true,
-   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":false}"
+   "detail": "{\"prices\":[\"$895\",\"$1,395\",\"$2,195\",\"Custom pricing\"],\"feats\":[6,6,6,4],\"hx\":0,\"carousel\":false}"
   },
   {
    "vp": "1920x1080",
@@ -2889,30 +2910,44 @@
   {
    "vp": "1920x1080",
    "journey": "JP packages 1920x1080",
-   "name": "desktop: Starter, Basic, Medium in one row with equal widths, Complex to the right",
+   "name": "desktop: Essential, Plus, Portfolio in one row with equal widths, Complex to the right",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19698405320366133,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.13999928489702518,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
   },
   {
    "vp": "1920x1080",
    "journey": "JP packages 1920x1080",
-   "name": "Complex consultation area is 15-24% of the row",
+   "name": "Complex side panel is 12-16% of the row (17% max on narrow desktops)",
    "ok": true,
-   "detail": "0.19698405320366133"
+   "detail": "0.13999928489702518"
   },
   {
    "vp": "1920x1080",
    "journey": "JP packages 1920x1080",
-   "name": "Common-choice card lifted 12-16px; Starter and Medium CTAs on one baseline",
+   "name": "Complex is quieter: smaller title than Plus, outline CTA (not filled), 44px+ tall, one line, CTA text >= 12px (11.5px on small laptops)",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19698405320366133,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"nameC\":22,\"nameB\":37,\"ctaBg\":\"rgba(0, 0, 0, 0)\",\"ctaH\":44,\"ctaFont\":12.5,\"ctaLines\":2,\"ctaWrap\":\"nowrap\",\"tex\":true,\"texZ\":\"-1\",\"texPE\":\"none\",\"basicBg\":\"rgb(107, 77, 255)\",\"featFont\":12}"
   },
   {
    "vp": "1920x1080",
    "journey": "JP packages 1920x1080",
-   "name": "Complex: \"Something more advanced?\", \"Complex structures.\", no price, Talk to our team, divider",
+   "name": "Complex has the soft blueprint texture behind the text (no pointer capture)",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.19698405320366133,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"nameC\":22,\"nameB\":37,\"ctaBg\":\"rgba(0, 0, 0, 0)\",\"ctaH\":44,\"ctaFont\":12.5,\"ctaLines\":2,\"ctaWrap\":\"nowrap\",\"tex\":true,\"texZ\":\"-1\",\"texPE\":\"none\",\"basicBg\":\"rgb(107, 77, 255)\",\"featFont\":12}"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "Common-choice card lifted 12-16px; Essential and Portfolio CTAs on one baseline",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.13999928489702518,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1920x1080",
+   "journey": "JP packages 1920x1080",
+   "name": "Complex: \"Advanced needs?\", \"Complex structures.\", Custom pricing, Talk to our team, divider",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.13999928489702518,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
   },
   {
    "vp": "1920x1080",
@@ -2931,9 +2966,9 @@
   {
    "vp": "1024x768",
    "journey": "JP packages 1024x768",
-   "name": "prices and inclusion counts unchanged",
+   "name": "new prices and inclusion counts",
    "ok": true,
-   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":false}"
+   "detail": "{\"prices\":[\"$895\",\"$1,395\",\"$2,195\",\"Custom pricing\"],\"feats\":[6,6,6,4],\"hx\":0,\"carousel\":false}"
   },
   {
    "vp": "1024x768",
@@ -2959,30 +2994,44 @@
   {
    "vp": "1024x768",
    "journey": "JP packages 1024x768",
-   "name": "desktop: Starter, Basic, Medium in one row with equal widths, Complex to the right",
+   "name": "desktop: Essential, Plus, Portfolio in one row with equal widths, Complex to the right",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.20455014090315485,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.156161935528215,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
   },
   {
    "vp": "1024x768",
    "journey": "JP packages 1024x768",
-   "name": "Complex consultation area is 15-24% of the row",
+   "name": "Complex side panel is 12-16% of the row (17% max on narrow desktops)",
    "ok": true,
-   "detail": "0.20455014090315485"
+   "detail": "0.156161935528215"
   },
   {
    "vp": "1024x768",
    "journey": "JP packages 1024x768",
-   "name": "Common-choice card lifted 12-16px; Starter and Medium CTAs on one baseline",
+   "name": "Complex is quieter: smaller title than Plus, outline CTA (not filled), 44px+ tall, one line, CTA text >= 12px (11.5px on small laptops)",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.20455014090315485,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"nameC\":16,\"nameB\":22,\"ctaBg\":\"rgba(0, 0, 0, 0)\",\"ctaH\":44,\"ctaFont\":11.5,\"ctaLines\":3,\"ctaWrap\":\"nowrap\",\"tex\":true,\"texZ\":\"-1\",\"texPE\":\"none\",\"basicBg\":\"rgb(107, 77, 255)\",\"featFont\":12}"
   },
   {
    "vp": "1024x768",
    "journey": "JP packages 1024x768",
-   "name": "Complex: \"Something more advanced?\", \"Complex structures.\", no price, Talk to our team, divider",
+   "name": "Complex has the soft blueprint texture behind the text (no pointer capture)",
    "ok": true,
-   "detail": "{\"row\":true,\"eq\":true,\"share\":0.20455014090315485,\"lift\":14,\"ctas\":0,\"kicker\":\"SOMETHING MORE ADVANCED?\",\"name\":\"Complex structures.\",\"priceShown\":false,\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+   "detail": "{\"nameC\":16,\"nameB\":22,\"ctaBg\":\"rgba(0, 0, 0, 0)\",\"ctaH\":44,\"ctaFont\":11.5,\"ctaLines\":3,\"ctaWrap\":\"nowrap\",\"tex\":true,\"texZ\":\"-1\",\"texPE\":\"none\",\"basicBg\":\"rgb(107, 77, 255)\",\"featFont\":12}"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "Common-choice card lifted 12-16px; Essential and Portfolio CTAs on one baseline",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.156161935528215,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
+  },
+  {
+   "vp": "1024x768",
+   "journey": "JP packages 1024x768",
+   "name": "Complex: \"Advanced needs?\", \"Complex structures.\", Custom pricing, Talk to our team, divider",
+   "ok": true,
+   "detail": "{\"row\":true,\"eq\":true,\"share\":0.156161935528215,\"lift\":14,\"ctas\":0,\"kicker\":\"ADVANCED NEEDS?\",\"name\":\"Complex structures.\",\"priceShown\":true,\"priceText\":\"Custom pricing\",\"cta\":\"Talk to our team\",\"divider\":\"1px\",\"nav\":false}"
   },
   {
    "vp": "1024x768",
@@ -3100,6 +3149,104 @@
    "vp": "1440",
    "journey": "JV vortex reduced",
    "name": "reduced motion: no clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "starts in the theme under test (dark)",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "header logo matches the theme",
+   "ok": true,
+   "detail": "assets/brand/tax-master-lockup-white.svg"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "Welcome review row offers Dark and Light, current one pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "no horizontal overflow: welcome with theme chips",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "fits the screen, no vertical scrolling: welcome with theme chips",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "header theme toggle visible on desktop/tablet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "toggle switches the theme",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "switching theme keeps the question, path and answers",
+   "ok": true,
+   "detail": "{\"w\":{\"page\":\"question\",\"q\":\"properties\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]},\"s\":{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"rentals\",\"mix\":[],\"properties\":null,\"llcs\":null,\"deals\":null,\"partners\":null,\"year\":[],\""
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "no horizontal overflow: Q2 after switching to light",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "fits the screen, no vertical scrolling: Q2 after switching to light",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q2 after switching to light",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "theme choice kept for the session (reload)",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "?theme= link sets the theme",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "vp": "1440",
+   "journey": "JT theme toggle",
+   "name": "no console errors",
    "ok": true,
    "detail": ""
   },
@@ -3344,13 +3491,6 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: tax picture",
    "ok": true,
    "detail": "0"
@@ -3498,9 +3638,9 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "package prices unchanged",
+   "name": "new package prices",
    "ok": true,
-   "detail": "$250,$783,$1,783,Contact us"
+   "detail": "$895,$1,395,$2,195,Custom pricing"
   },
   {
    "vp": "768",
@@ -3528,7 +3668,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: checkout",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"3\"}"
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -3540,30 +3680,51 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "base total $783",
+   "name": "base total $1,395",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "property add-on total $861",
+   "name": "checkout: no \"Make it yours\", no Additional services (owner 2026-12-06)",
    "ok": true,
-   "detail": "$861"
+   "detail": "{\"addons\":0,\"services\":false,\"make\":false,\"side\":true,\"h2\":\"Your selection: Plus package. Order summary and payment.\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "checkout: package card and order summary side by side (stacked on phones); hidden heading for screen readers",
+   "ok": true,
+   "detail": "{\"addons\":0,\"services\":false,\"make\":false,\"side\":true,\"h2\":\"Your selection: Plus package. Order summary and payment.\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "checkout: no Change package button (Back covers it); packages headline hidden; every inclusion visible",
+   "ok": true,
+   "detail": "{\"change\":false,\"above\":113,\"below\":94,\"sameH\":true,\"feats\":6,\"headline\":false}"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "checkout desktop: panels same height and centred vertically between header and footer",
+   "ok": true,
+   "detail": "{\"change\":false,\"above\":113,\"below\":94,\"sameH\":true,\"feats\":6,\"headline\":false}"
   },
   {
    "vp": "768",
    "journey": "J1 rentals basic",
    "name": "express checkout heading above the card fields",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "768",
    "journey": "J1 rentals basic",
    "name": "Apple Pay and Google Pay buttons, same height (>= 38px), side by side",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "768",
@@ -3577,7 +3738,7 @@
    "journey": "J1 rentals basic",
    "name": "\"or pay with card\" divider and the 3 card fields kept",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "768",
@@ -3612,7 +3773,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: checkout after wallet taps",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"4\"}"
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
   },
   {
    "vp": "768",
@@ -3647,7 +3808,7 @@
    "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
-   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"basic\",\"addons\":{\"property"
+   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"plus\",\"addons\":{\"personal\""
   },
   {
    "vp": "768",
@@ -3847,13 +4008,6 @@
   },
   {
    "vp": "768",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -3955,7 +4109,7 @@
    "journey": "J3 mix branching",
    "name": "rentals only: deals removed and cleared, other answers kept",
    "ok": true,
-   "detail": "{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"mix\",\"mix\":[\"rentals\"],\"properties\":\"3-5\",\"llcs\":\"2-3\",\"deals\":null,\"partners\":null,\"year\":[],\"taxId\":null,\"plan\":null,\"addons\":{\"property\":0,\"personal\":0,\"entity\":0,\"itin\":0}}"
+   "detail": "{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"mix\",\"mix\":[\"rentals\"],\"properties\":\"3-5\",\"llcs\":\"2-3\",\"deals\":null,\"partners\":null,\"year\":[],\"taxId\":null,\"plan\":null,\"addons\":{\"personal\":0,\"itin\":0}}"
   },
   {
    "vp": "768",
@@ -4018,7 +4172,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.000030517578125"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -4032,7 +4186,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4060,7 +4214,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.99993896484375"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -4074,7 +4228,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4298,7 +4452,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4704,7 +4858,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "768",
@@ -4907,7 +5061,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -4921,7 +5075,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -5383,7 +5537,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52.000030517578125"
+   "detail": "52x52"
   },
   {
    "vp": "768",
@@ -5397,7 +5551,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -5439,7 +5593,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":73.99996948242188}"
   },
   {
    "vp": "768",
@@ -5549,21 +5703,14 @@
   {
    "vp": "768",
    "journey": "J5 packages & add-ons",
-   "name": "itemized total 1783+156+228+588+250=3005",
+   "name": "Portfolio total $2,195, one receipt line",
    "ok": true,
-   "detail": "$3,005"
+   "detail": "$2,195"
   },
   {
    "vp": "768",
    "journey": "J5 packages & add-ons",
-   "name": "five receipt lines",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J5 packages & add-ons",
-   "name": "decrement recomputes $2,755",
+   "name": "footer Back from checkout -> packages (Change package removed)",
    "ok": true,
    "detail": ""
   },
@@ -5577,9 +5724,9 @@
   {
    "vp": "768",
    "journey": "J5 packages & add-ons",
-   "name": "add-ons kept across package change: 783+156+228+588 = $1,755",
+   "name": "package change updates the total to $1,395",
    "ok": true,
-   "detail": "$1,755"
+   "detail": "$1,395"
   },
   {
    "vp": "768",
@@ -5724,9 +5871,9 @@
   {
    "vp": "768x1024",
    "journey": "JP packages 768x1024",
-   "name": "prices and inclusion counts unchanged",
+   "name": "new prices and inclusion counts",
    "ok": true,
-   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+   "detail": "{\"prices\":[\"$895\",\"$1,395\",\"$2,195\",\"Custom pricing\"],\"feats\":[6,6,6,4],\"hx\":0,\"carousel\":true}"
   },
   {
    "vp": "768x1024",
@@ -5759,7 +5906,7 @@
   {
    "vp": "768x1024",
    "journey": "JP packages 768x1024",
-   "name": "starts on the existing Common choice (Basic), not selected",
+   "name": "starts on the existing Common choice (Plus), not selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -5780,7 +5927,7 @@
   {
    "vp": "768x1024",
    "journey": "JP packages 768x1024",
-   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 1: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":0,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":0,\"peekR\":152,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -5794,21 +5941,21 @@
   {
    "vp": "768x1024",
    "journey": "JP packages 768x1024",
-   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 2: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "768x1024",
    "journey": "JP packages 768x1024",
-   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 3: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":2,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":152,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "768x1024",
    "journey": "JP packages 768x1024",
-   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 4: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":3,\"plan\":null,\"w\":440,\"centered\":0,\"peekL\":152,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
@@ -5963,6 +6110,104 @@
    "vp": "768",
    "journey": "JV vortex reduced",
    "name": "reduced motion: no clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "starts in the theme under test (dark)",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "header logo matches the theme",
+   "ok": true,
+   "detail": "assets/brand/tax-master-lockup-white.svg"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "Welcome review row offers Dark and Light, current one pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "no horizontal overflow: welcome with theme chips",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "fits the screen, no vertical scrolling: welcome with theme chips",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "header theme toggle visible on desktop/tablet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "toggle switches the theme",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "switching theme keeps the question, path and answers",
+   "ok": true,
+   "detail": "{\"w\":{\"page\":\"question\",\"q\":\"properties\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]},\"s\":{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"rentals\",\"mix\":[],\"properties\":null,\"llcs\":null,\"deals\":null,\"partners\":null,\"year\":[],\""
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "no horizontal overflow: Q2 after switching to light",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "fits the screen, no vertical scrolling: Q2 after switching to light",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q2 after switching to light",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "theme choice kept for the session (reload)",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "?theme= link sets the theme",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "vp": "768",
+   "journey": "JT theme toggle",
+   "name": "no console errors",
    "ok": true,
    "detail": ""
   },
@@ -6207,13 +6452,6 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: tax picture",
    "ok": true,
    "detail": "0"
@@ -6354,9 +6592,9 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "package prices unchanged",
+   "name": "new package prices",
    "ok": true,
-   "detail": "$250,$783,$1,783,Contact us"
+   "detail": "$895,$1,395,$2,195,Custom pricing"
   },
   {
    "vp": "390",
@@ -6396,16 +6634,30 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "base total $783",
+   "name": "base total $1,395",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "property add-on total $861",
+   "name": "checkout: no \"Make it yours\", no Additional services (owner 2026-12-06)",
    "ok": true,
-   "detail": "$861"
+   "detail": "{\"addons\":0,\"services\":false,\"make\":false,\"side\":true,\"h2\":\"Your selection: Plus package. Order summary and payment.\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "checkout: package card and order summary side by side (stacked on phones); hidden heading for screen readers",
+   "ok": true,
+   "detail": "{\"addons\":0,\"services\":false,\"make\":false,\"side\":true,\"h2\":\"Your selection: Plus package. Order summary and payment.\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "checkout: no Change package button (Back covers it); packages headline hidden; every inclusion visible",
+   "ok": true,
+   "detail": "{\"change\":false,\"above\":76,\"below\":68,\"sameH\":false,\"feats\":6,\"headline\":false}"
   },
   {
    "vp": "390",
@@ -6503,7 +6755,7 @@
    "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
-   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"basic\",\"addons\":{\"property"
+   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"plus\",\"addons\":{\"personal\""
   },
   {
    "vp": "390",
@@ -6727,7 +6979,7 @@
    "journey": "J2 flips zeros complex",
    "name": "fits the screen, no vertical scrolling: quote",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"2\"}"
+   "detail": "{\"over\":0,\"fit\":\"5\"}"
   },
   {
    "vp": "390",
@@ -6804,7 +7056,7 @@
    "journey": "J3 mix branching",
    "name": "rentals only: deals removed and cleared, other answers kept",
    "ok": true,
-   "detail": "{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"mix\",\"mix\":[\"rentals\"],\"properties\":\"3-5\",\"llcs\":\"2-3\",\"deals\":null,\"partners\":null,\"year\":[],\"taxId\":null,\"plan\":null,\"addons\":{\"property\":0,\"personal\":0,\"entity\":0,\"itin\":0}}"
+   "detail": "{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"mix\",\"mix\":[\"rentals\"],\"properties\":\"3-5\",\"llcs\":\"2-3\",\"deals\":null,\"partners\":null,\"year\":[],\"taxId\":null,\"plan\":null,\"addons\":{\"personal\":0,\"itin\":0}}"
   },
   {
    "vp": "390",
@@ -7189,7 +7441,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390",
@@ -7413,7 +7665,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7854,7 +8106,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.99993896484375}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -8398,21 +8650,14 @@
   {
    "vp": "390",
    "journey": "J5 packages & add-ons",
-   "name": "itemized total 1783+156+228+588+250=3005",
+   "name": "Portfolio total $2,195, one receipt line",
    "ok": true,
-   "detail": "$3,005"
+   "detail": "$2,195"
   },
   {
    "vp": "390",
    "journey": "J5 packages & add-ons",
-   "name": "five receipt lines",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J5 packages & add-ons",
-   "name": "decrement recomputes $2,755",
+   "name": "footer Back from checkout -> packages (Change package removed)",
    "ok": true,
    "detail": ""
   },
@@ -8426,9 +8671,9 @@
   {
    "vp": "390",
    "journey": "J5 packages & add-ons",
-   "name": "add-ons kept across package change: 783+156+228+588 = $1,755",
+   "name": "package change updates the total to $1,395",
    "ok": true,
-   "detail": "$1,755"
+   "detail": "$1,395"
   },
   {
    "vp": "390",
@@ -8573,9 +8818,9 @@
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
-   "name": "prices and inclusion counts unchanged",
+   "name": "new prices and inclusion counts",
    "ok": true,
-   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+   "detail": "{\"prices\":[\"$895\",\"$1,395\",\"$2,195\",\"Custom pricing\"],\"feats\":[6,6,6,4],\"hx\":0,\"carousel\":true}"
   },
   {
    "vp": "390x844",
@@ -8608,7 +8853,7 @@
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
-   "name": "starts on the existing Common choice (Basic), not selected",
+   "name": "starts on the existing Common choice (Plus), not selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -8643,7 +8888,7 @@
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
-   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 1: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -8657,21 +8902,21 @@
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
-   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 2: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
-   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 3: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
-   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 4: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
@@ -8734,9 +8979,9 @@
   {
    "vp": "430x932",
    "journey": "JP packages 430x932",
-   "name": "prices and inclusion counts unchanged",
+   "name": "new prices and inclusion counts",
    "ok": true,
-   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+   "detail": "{\"prices\":[\"$895\",\"$1,395\",\"$2,195\",\"Custom pricing\"],\"feats\":[6,6,6,4],\"hx\":0,\"carousel\":true}"
   },
   {
    "vp": "430x932",
@@ -8769,7 +9014,7 @@
   {
    "vp": "430x932",
    "journey": "JP packages 430x932",
-   "name": "starts on the existing Common choice (Basic), not selected",
+   "name": "starts on the existing Common choice (Plus), not selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":352.59375,\"centered\":0.421875,\"peekL\":26.28125,\"peekR\":27.125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -8804,7 +9049,7 @@
   {
    "vp": "430x932",
    "journey": "JP packages 430x932",
-   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 1: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":0,\"plan\":null,\"w\":352.59375,\"centered\":0.015625,\"peekL\":0,\"peekR\":26.71875,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -8818,21 +9063,21 @@
   {
    "vp": "430x932",
    "journey": "JP packages 430x932",
-   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 2: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":352.59375,\"centered\":0.421875,\"peekL\":26.28125,\"peekR\":27.125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "430x932",
    "journey": "JP packages 430x932",
-   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 3: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":2,\"plan\":null,\"w\":352.59375,\"centered\":0.171875,\"peekL\":26.875,\"peekR\":26.53125,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "430x932",
    "journey": "JP packages 430x932",
-   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 4: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":3,\"plan\":null,\"w\":352.59375,\"centered\":0.234375,\"peekL\":26.46875,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
@@ -8994,6 +9239,104 @@
    "vp": "390",
    "journey": "JV vortex reduced",
    "name": "reduced motion: no clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "starts in the theme under test (dark)",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "header logo matches the theme",
+   "ok": true,
+   "detail": "assets/brand/tax-master-lockup-white.svg"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "Welcome review row offers Dark and Light, current one pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "no horizontal overflow: welcome with theme chips",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "fits the screen, no vertical scrolling: welcome with theme chips",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "no header theme toggle on phones (header has no room)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "toggle switches the theme",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "switching theme keeps the question, path and answers",
+   "ok": true,
+   "detail": "{\"w\":{\"page\":\"question\",\"q\":\"properties\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]},\"s\":{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"rentals\",\"mix\":[],\"properties\":null,\"llcs\":null,\"deals\":null,\"partners\":null,\"year\":[],\""
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "no horizontal overflow: Q2 after switching to light",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "fits the screen, no vertical scrolling: Q2 after switching to light",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q2 after switching to light",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "theme choice kept for the session (reload)",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "?theme= link sets the theme",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "vp": "390",
+   "journey": "JT theme toggle",
+   "name": "no console errors",
    "ok": true,
    "detail": ""
   },
@@ -9177,7 +9520,7 @@
    "journey": "J1 rentals basic",
    "name": "fits the screen, no vertical scrolling: Q7",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"0\"}"
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
   },
   {
    "vp": "390-short",
@@ -9350,9 +9693,9 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "package prices unchanged",
+   "name": "new package prices",
    "ok": true,
-   "detail": "$250,$783,$1,783,Contact us"
+   "detail": "$895,$1,395,$2,195,Custom pricing"
   },
   {
    "vp": "390-short",
@@ -9392,16 +9735,30 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "base total $783",
+   "name": "base total $1,395",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "property add-on total $861",
+   "name": "checkout: no \"Make it yours\", no Additional services (owner 2026-12-06)",
    "ok": true,
-   "detail": "$861"
+   "detail": "{\"addons\":0,\"services\":false,\"make\":false,\"side\":true,\"h2\":\"Your selection: Plus package. Order summary and payment.\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "checkout: package card and order summary side by side (stacked on phones); hidden heading for screen readers",
+   "ok": true,
+   "detail": "{\"addons\":0,\"services\":false,\"make\":false,\"side\":true,\"h2\":\"Your selection: Plus package. Order summary and payment.\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "checkout: no Change package button (Back covers it); packages headline hidden; every inclusion visible",
+   "ok": true,
+   "detail": "{\"change\":false,\"above\":48,\"below\":40,\"sameH\":false,\"feats\":6,\"headline\":false}"
   },
   {
    "vp": "390-short",
@@ -9499,7 +9856,7 @@
    "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
-   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"basic\",\"addons\":{\"property"
+   "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"plus\",\"addons\":{\"personal\""
   },
   {
    "vp": "390-short",
@@ -9716,7 +10073,7 @@
    "journey": "J2 flips zeros complex",
    "name": "fits the screen, no vertical scrolling: quote",
    "ok": true,
-   "detail": "{\"over\":0,\"fit\":\"5\"}"
+   "detail": "{\"over\":0,\"fit\":\"6\"}"
   },
   {
    "vp": "390-short",
@@ -9786,7 +10143,7 @@
    "journey": "J3 mix branching",
    "name": "rentals only: deals removed and cleared, other answers kept",
    "ok": true,
-   "detail": "{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"mix\",\"mix\":[\"rentals\"],\"properties\":\"3-5\",\"llcs\":\"2-3\",\"deals\":null,\"partners\":null,\"year\":[],\"taxId\":null,\"plan\":null,\"addons\":{\"property\":0,\"personal\":0,\"entity\":0,\"itin\":0}}"
+   "detail": "{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"mix\",\"mix\":[\"rentals\"],\"properties\":\"3-5\",\"llcs\":\"2-3\",\"deals\":null,\"partners\":null,\"year\":[],\"taxId\":null,\"plan\":null,\"addons\":{\"personal\":0,\"itin\":0}}"
   },
   {
    "vp": "390-short",
@@ -9849,7 +10206,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42.000030517578125"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -9863,7 +10220,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56.000030517578125}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -9975,7 +10332,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42.000030517578125"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -9989,7 +10346,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56.000030517578125}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -10311,7 +10668,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56.00001525878906}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -10486,7 +10843,7 @@
    "journey": "J4 content & icons",
    "name": "Q4 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44.00006103515625"
+   "detail": "44"
   },
   {
    "vp": "390-short",
@@ -10647,7 +11004,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x41.999969482421875"
+   "detail": "42x42.000030517578125"
   },
   {
    "vp": "390-short",
@@ -10661,7 +11018,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":55.999969482421875}"
+   "detail": "{\"o\":true,\"h\":56.000030517578125}"
   },
   {
    "vp": "390-short",
@@ -10822,7 +11179,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46.000030517578125"
+   "detail": "46x45.999969482421875"
   },
   {
    "vp": "390-short",
@@ -10836,7 +11193,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -10927,7 +11284,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":45}"
+   "detail": "{\"o\":true,\"h\":45.00001525878906}"
   },
   {
    "vp": "390-short",
@@ -11011,7 +11368,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":45}"
+   "detail": "{\"o\":true,\"h\":44.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -11214,7 +11571,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -11228,7 +11585,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -11256,7 +11613,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -11270,7 +11627,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -11298,7 +11655,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46.000030517578125"
+   "detail": "42x42"
   },
   {
    "vp": "390-short",
@@ -11312,7 +11669,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00003051757812}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -11380,21 +11737,14 @@
   {
    "vp": "390-short",
    "journey": "J5 packages & add-ons",
-   "name": "itemized total 1783+156+228+588+250=3005",
+   "name": "Portfolio total $2,195, one receipt line",
    "ok": true,
-   "detail": "$3,005"
+   "detail": "$2,195"
   },
   {
    "vp": "390-short",
    "journey": "J5 packages & add-ons",
-   "name": "five receipt lines",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J5 packages & add-ons",
-   "name": "decrement recomputes $2,755",
+   "name": "footer Back from checkout -> packages (Change package removed)",
    "ok": true,
    "detail": ""
   },
@@ -11408,9 +11758,9 @@
   {
    "vp": "390-short",
    "journey": "J5 packages & add-ons",
-   "name": "add-ons kept across package change: 783+156+228+588 = $1,755",
+   "name": "package change updates the total to $1,395",
    "ok": true,
-   "detail": "$1,755"
+   "detail": "$1,395"
   },
   {
    "vp": "390-short",
@@ -11548,9 +11898,9 @@
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
-   "name": "prices and inclusion counts unchanged",
+   "name": "new prices and inclusion counts",
    "ok": true,
-   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+   "detail": "{\"prices\":[\"$895\",\"$1,395\",\"$2,195\",\"Custom pricing\"],\"feats\":[6,6,6,4],\"hx\":0,\"carousel\":true}"
   },
   {
    "vp": "390x667",
@@ -11583,7 +11933,7 @@
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
-   "name": "starts on the existing Common choice (Basic), not selected",
+   "name": "starts on the existing Common choice (Plus), not selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -11618,7 +11968,7 @@
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
-   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 1: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -11632,21 +11982,21 @@
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
-   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 2: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
-   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 3: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
-   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 4: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
@@ -11709,9 +12059,9 @@
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
-   "name": "prices and inclusion counts unchanged",
+   "name": "new prices and inclusion counts",
    "ok": true,
-   "detail": "{\"prices\":[\"$250\",\"$783\",\"$1,783\",\"Contact us\"],\"feats\":[3,4,3,3],\"hx\":0,\"carousel\":true}"
+   "detail": "{\"prices\":[\"$895\",\"$1,395\",\"$2,195\",\"Custom pricing\"],\"feats\":[6,6,6,4],\"hx\":0,\"carousel\":true}"
   },
   {
    "vp": "375x667",
@@ -11744,7 +12094,7 @@
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
-   "name": "starts on the existing Common choice (Basic), not selected",
+   "name": "starts on the existing Common choice (Plus), not selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -11779,7 +12129,7 @@
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
-   "name": "dot 1: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 1: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":0,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":0,\"peekR\":21.75,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
@@ -11793,21 +12143,21 @@
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
-   "name": "dot 2: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 2: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
-   "name": "dot 3: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 3: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":2,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":21.75,\"peekR\":21.75,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
-   "name": "dot 4: that package centered with every inclusion, number, description, 44px+ button; still nothing selected",
+   "name": "dot 4: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
    "detail": "{\"a\":3,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
@@ -11898,6 +12248,97 @@
   {
    "vp": "390-short",
    "journey": "JV vortex skip",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "starts in the theme under test (dark)",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "header logo matches the theme",
+   "ok": true,
+   "detail": "assets/brand/tax-master-lockup-white.svg"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "Welcome review row offers Dark and Light, current one pressed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "no horizontal overflow: welcome with theme chips",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "fits the screen, no vertical scrolling: welcome with theme chips",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "no header theme toggle on phones (header has no room)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "toggle switches the theme",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "switching theme keeps the question, path and answers",
+   "ok": true,
+   "detail": "{\"w\":{\"page\":\"question\",\"q\":\"properties\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]},\"s\":{\"firstName\":\"\",\"lastName\":\"\",\"email\":\"\",\"dialCode\":\"+1\",\"phone\":\"\",\"contactDone\":false,\"activity\":\"rentals\",\"mix\":[],\"properties\":null,\"llcs\":null,\"deals\":null,\"partners\":null,\"year\":[],\""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "no horizontal overflow: Q2 after switching to light",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "fits the screen, no vertical scrolling: Q2 after switching to light",
+   "ok": true,
+   "detail": "{\"over\":0,\"fit\":\"2\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "theme choice kept for the session (reload)",
+   "ok": true,
+   "detail": "light"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
+   "name": "?theme= link sets the theme",
+   "ok": true,
+   "detail": "dark"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JT theme toggle",
    "name": "no console errors",
    "ok": true,
    "detail": ""

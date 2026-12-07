@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15121F"><meta name="description" content="Tax Master dark tax onboarding design-review preview with Masty. Demo only: no data submission or real payments."><title>Tax Master | Dark onboarding preview</title><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><style>@font-face{font-family:'Funnel Display';src:url('assets/fonts/funnel-display-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15121F"><meta name="description" content="Tax Master dark tax onboarding design-review preview with Masty. Demo only: no data submission or real payments."><title>Tax Master | Dark onboarding preview</title><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><script>/* Review theme (Dark default, Light for review): ?theme=light|dark, kept for the browser session. */(()=>{let t="dark";try{const q=new URLSearchParams(location.search).get("theme");t=q==="light"||q==="dark"?q:sessionStorage.getItem("tm-theme")==="light"?"light":"dark";if(q)sessionStorage.setItem("tm-theme",t);}catch(e){}document.documentElement.dataset.tmTheme=t;if(t==="light")document.querySelector('meta[name="theme-color"]').content="#F7F5FF";})();</script><style>@font-face{font-family:'Funnel Display';src:url('assets/fonts/funnel-display-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Geist';src:url('assets/fonts/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Geist Mono';src:url('assets/fonts/geist-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 :root{--violet:#6B4DFF;--violet-dark:#5736E8;--tint:#E3DCFF;--cream:#F7F5FF;--ink:#191725;--muted:#59536F;--line:#DCD7EB;--white:#FFF;--quiet:#A6A1C1;--title:'Funnel Display','Inter Display','Inter',Arial,sans-serif;--body:'Geist','Inter',Arial,sans-serif;--mono:'Geist Mono','SFMono-Regular',Consolas,monospace;--ease:cubic-bezier(.22,1,.36,1)}
@@ -966,7 +966,437 @@ body.fit2 #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.rec
 @keyframes itinArrowIn{from{opacity:0}to{opacity:.9}}
 @keyframes itinDraw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#app .itin-note.is-placed{animation:none!important;opacity:1}#app .itin-arrow.is-placed{animation:none!important;opacity:.9}#app .itin-arrow.is-placed .itin-curve{animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}}
-</style></head><body><div class="shell"><header class="topbar"><div class="brand-group"><a class="brand" href="/" aria-label="Tax Master home" id="brandHome"><img src="assets/brand/tax-master-lockup-white.svg" width="449" height="99" alt="Tax Master"></a><span class="co-divider" aria-hidden="true"></span><span class="partner-mark" role="img" aria-label="Partner firm logo placeholder"><strong>YOUR FIRM</strong><span>Partner logo · Demo</span></span></div><div class="top-right"><span class="tag" id="partnerLabel">U.S. TAX & ACCOUNTING</span><span class="line"></span><span class="step-caption" id="topStep">BEGIN YOUR TAX JOURNEY</span><button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true" title="Turn sound on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span class="snd-label">Sound on</span></button><button class="sound-toggle music-toggle" id="musicBtn" type="button" aria-pressed="false" title="Turn background music on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg><span class="snd-label">Music off</span></button><button class="top-back" id="backBtn" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button></div></header><div class="progress-track" role="progressbar" aria-label="Tax onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><main id="app" class="main-area"></main></div><aside id="masty" class="masty" hidden aria-label="Masty, your Tax Master guide"><div class="masty-bubble"><p class="masty-name">Masty · Your guide</p><p class="masty-text" id="mastyText"></p><button type="button" class="masty-close masty-btn" data-action="masty-close" aria-label="Dismiss Masty message">×</button></div><div class="masty-figure" id="mastyFigure" aria-hidden="true"></div></aside><div id="mastyLive" class="sr-only" aria-live="polite" aria-atomic="true"></div><template id="art-source"><svg aria-hidden="true" class="hero-svg" viewbox="0 0 760 630" xmlns="http://www.w3.org/2000/svg"><defs>
+/* ===== LIGHT THEME (generated by docs/tax-onboarding/qa/tools/gen-light.py; do not edit by hand) ===== */
+html[data-tm-theme="light"]{background:#F7F5FF}
+html[data-tm-theme="light"] body{background:#F7F5FF;color:#191725}
+html[data-tm-theme="light"] button:focus-visible,html[data-tm-theme="light"] input:focus-visible,html[data-tm-theme="light"] select:focus-visible,html[data-tm-theme="light"] a:focus-visible{outline:3px solid #6B4DFF;outline-offset:4px}
+html[data-tm-theme="light"] a{color:inherit;text-decoration:none}
+html[data-tm-theme="light"] ::selection{background:#261845;color:#191725}
+html[data-tm-theme="light"] .topbar{background:#F1F0FE;color:#191725;border-bottom:1px solid rgba(27,27,27,0.133)}
+html[data-tm-theme="light"] .top-right .tag{color:#59536F}
+html[data-tm-theme="light"] .top-right .line{background:rgba(27,27,27,0.2)}
+html[data-tm-theme="light"] .top-right .step-caption{color:#191725}
+html[data-tm-theme="light"] .top-back{background:transparent;color:#191725;border:0}
+html[data-tm-theme="light"] .top-back:hover{color:#191725}
+html[data-tm-theme="light"] .progress-track{background:#E5DEFA}
+html[data-tm-theme="light"] .progress-track span{background:#6B4DFF}
+html[data-tm-theme="light"] .welcome-view{background:radial-gradient(ellipse at 83% 50%,#E2DCFE 0%,#EDEAFE 36%,#F1F0FE 73%);color:#191725}
+html[data-tm-theme="light"] .welcome-view:before{background:linear-gradient(135deg,transparent 58%,rgba(107,77,255,0.067) 58%,rgba(107,77,255,0.067) 79%,transparent 79%)}
+html[data-tm-theme="light"] .kicker,html[data-tm-theme="light"] .eyebrow{color:#191725}
+html[data-tm-theme="light"] .kicker:before,html[data-tm-theme="light"] .eyebrow:before{background:#8875CF}
+html[data-tm-theme="light"] .welcome-view h1 span{color:#674CB5}
+html[data-tm-theme="light"] .hero-description{color:#191725}
+html[data-tm-theme="light"] .hero-cta{border:1px solid #6B4DFF;background:#6B4DFF;color:#FFFFFF}
+html[data-tm-theme="light"] .hero-cta:hover{background:#5736E8}
+html[data-tm-theme="light"] .hero-meta{color:#59536F}
+html[data-tm-theme="light"] .hero-meta i{background:#1C152E}
+html[data-tm-theme="light"] .welcome-scene svg{filter:drop-shadow(0 20px 38px rgba(42,34,68,0.064))}
+html[data-tm-theme="light"] .welcome-caption{color:#59536F}
+html[data-tm-theme="light"] .intake-view{background:#F7F5FF}
+html[data-tm-theme="light"] .context{background:#F1F0FE;color:#191725}
+html[data-tm-theme="light"] .context:before{border-left:70px solid rgba(107,77,255,0.071);border-right:40px solid rgba(107,77,255,0.043)}
+html[data-tm-theme="light"] .context:after{background:repeating-linear-gradient(0deg,rgba(28,21,46,0.043),rgba(28,21,46,0.043) 1px,transparent 1px,transparent 28px),repeating-linear-gradient(90deg,rgba(28,21,46,0.043),rgba(28,21,46,0.043) 1px,transparent 1px,transparent 28px)}
+html[data-tm-theme="light"] .context-number{color:#63528B}
+html[data-tm-theme="light"] .context small{color:#6C4AB3}
+html[data-tm-theme="light"] .context h3{color:#191725}
+html[data-tm-theme="light"] .context h3 span{color:#674CB5}
+html[data-tm-theme="light"] .context p{color:#59536F}
+html[data-tm-theme="light"] .context-bottom{color:#59536F}
+html[data-tm-theme="light"] .context-bottom .small-rule{background:#6B4DFF}
+html[data-tm-theme="light"] .question-head{color:#59536F}
+html[data-tm-theme="light"] .step-label{color:#5B34E8}
+html[data-tm-theme="light"] .count-label{color:#59536F}
+html[data-tm-theme="light"] .question-title .accent{color:#5B34E8}
+html[data-tm-theme="light"] .question-desc{color:#59536F}
+html[data-tm-theme="light"] .fine-print{color:#59536F}
+html[data-tm-theme="light"] .content-rule{background:#DDD3F0}
+html[data-tm-theme="light"] .answer{background:transparent;border:0;border-top:1px solid #DDD3F0;color:#191725}
+html[data-tm-theme="light"] .answer:after{color:#59536F}
+html[data-tm-theme="light"] .answer:hover{background:#EFEAFF}
+html[data-tm-theme="light"] .answer:hover:after{color:#5B34E8}
+html[data-tm-theme="light"] .answer[data-active="true"]{background:#EDE6FF;border-top-color:#6B4DFF}
+html[data-tm-theme="light"] .answer[data-active="true"]:after{color:#5B34E8}
+html[data-tm-theme="light"] .answer-number{color:#5B34E8}
+html[data-tm-theme="light"] .answer-description{color:#59536F}
+html[data-tm-theme="light"] .answers .answer:last-child,html[data-tm-theme="light"] .answers .answer:nth-last-child(2):nth-child(odd){border-bottom:1px solid #DDD3F0}
+html[data-tm-theme="light"] .button-primary{background:#6B4DFF;border:1px solid #6B4DFF;color:#FFFFFF}
+html[data-tm-theme="light"] .button-primary:hover{background:#5736E8}
+html[data-tm-theme="light"] .button-secondary{border:0;background:transparent;color:#59536F}
+html[data-tm-theme="light"] .button-secondary:hover{color:#5B34E8}
+html[data-tm-theme="light"] .muted-foot{border-top:1px solid #DDD3F0;color:#59536F}
+html[data-tm-theme="light"] .muted-foot .foot-end{color:#5B34E8}
+html[data-tm-theme="light"] .field input,html[data-tm-theme="light"] .field select{background:#FFFFFF;color:#191725;border:1px solid #201A2C;outline:none}
+html[data-tm-theme="light"] .field input::placeholder{color:#59536F}
+html[data-tm-theme="light"] .field input:focus,html[data-tm-theme="light"] .field select:focus{border-color:#6B4DFF;box-shadow:0 0 0 3px rgba(47,41,67,0.6)}
+html[data-tm-theme="light"] .field input[aria-invalid="true"]{border-color:#B74B58}
+html[data-tm-theme="light"] .field-error{color:#AA3446}
+html[data-tm-theme="light"] .form-actions p{color:#59536F}
+html[data-tm-theme="light"] .price-view{background:#F7F5FF}
+html[data-tm-theme="light"] .price-top{border-bottom:1px solid #DDD3F0}
+html[data-tm-theme="light"] .price-top h2 em,html[data-tm-theme="light"] .checkout-heading h2 em,html[data-tm-theme="light"] .done-title em{color:#5B34E8}
+html[data-tm-theme="light"] .price-top p{color:#59536F}
+html[data-tm-theme="light"] .price-top-note{color:#5B34E8}
+html[data-tm-theme="light"] .price-grid{border-top:2px solid #F1F0FE;border-bottom:1px solid #DDD3F0}
+html[data-tm-theme="light"] .plan{background:transparent;border:0;border-right:1px solid #DDD3F0}
+html[data-tm-theme="light"] .plan:last-child{border-right:0}
+html[data-tm-theme="light"] .plan:hover{background:#F0ECFF}
+html[data-tm-theme="light"] .plan.recommended{background:#1C172A}
+html[data-tm-theme="light"] .plan.recommended:before{background:#6B4DFF}
+html[data-tm-theme="light"] .plan-index{color:#59536F}
+html[data-tm-theme="light"] .plan.recommended .plan-index span:last-child{color:#5B34E8}
+html[data-tm-theme="light"] .plan-copy{color:#59536F}
+html[data-tm-theme="light"] .plan-features{border-top:1px solid #211930}
+html[data-tm-theme="light"] .plan-feature{color:#59536F}
+html[data-tm-theme="light"] .plan-feature:before{color:#5B34E8}
+html[data-tm-theme="light"] .plan-button{background:#F1F0FE;color:#191725;border:1px solid #F1F0FE}
+html[data-tm-theme="light"] .plan-button:hover{background:#6B4DFF;border-color:#6B4DFF}
+html[data-tm-theme="light"] .recommended .plan-button{background:#6B4DFF;border-color:#6B4DFF}
+html[data-tm-theme="light"] .price-footer{color:#59536F}
+html[data-tm-theme="light"] .price-view.is-expanded .price-grid{border:0}
+html[data-tm-theme="light"] .price-view.is-expanded .price-grid .plan.selected{background:#1C172A;border:1px solid #322553;border-top:3px solid #6B4DFF}
+html[data-tm-theme="light"] .price-view.is-expanded .plan.selected .plan-button{background:#FFFFFF;color:#191725;border-color:#DDD3F0}
+html[data-tm-theme="light"] .checkout-heading p{color:#59536F}
+html[data-tm-theme="light"] .addons-heading{border-top:2px solid #F1F0FE}
+html[data-tm-theme="light"] .addons-heading span{color:#59536F}
+html[data-tm-theme="light"] .addon{border-bottom:1px solid #DDD3F0}
+html[data-tm-theme="light"] .addon-label small{color:#59536F}
+html[data-tm-theme="light"] .stepper{border:1px solid #DDD3F0;background:#FFFFFF}
+html[data-tm-theme="light"] .stepper button{border:0;background:transparent;color:#191725}
+html[data-tm-theme="light"] .stepper button:hover:not(:disabled){background:#EDE6FF;color:#5B34E8}
+html[data-tm-theme="light"] .receipt{background:#FFFFFF;border:1px solid #DDD3F0;box-shadow:0 10px 32px rgba(41,35,68,0.017)}
+html[data-tm-theme="light"] .receipt-head{border-bottom:1px solid #DDD3F0}
+html[data-tm-theme="light"] .receipt-head small{color:#59536F}
+html[data-tm-theme="light"] .receipt-line{color:#59536F}
+html[data-tm-theme="light"] .receipt-line strong{color:#191725}
+html[data-tm-theme="light"] .receipt-total{border-top:1px solid #DDD3F0}
+html[data-tm-theme="light"] .receipt-total-label{color:#59536F}
+html[data-tm-theme="light"] .receipt-total strong{color:#5B34E8}
+html[data-tm-theme="light"] .payment-preview{border-top:1px solid #DDD3F0}
+html[data-tm-theme="light"] .demo-pill{color:#5B34E8;background:#EEE9FF}
+html[data-tm-theme="light"] .fake-card{background:#F7F5FF;border:1px solid #DDD3F0;color:#59536F}
+html[data-tm-theme="light"] .fake-card strong{color:#191725}
+html[data-tm-theme="light"] .fake-field{border:1px solid #DDD3F0;background:#FAF9FF;color:#59536F}
+html[data-tm-theme="light"] .demo-disclaimer{color:#59536F}
+html[data-tm-theme="light"] .quote{border-top:2px solid #F1F0FE}
+html[data-tm-theme="light"] .quote>p{color:#59536F}
+html[data-tm-theme="light"] .quote-list{border-top:1px solid #DDD3F0}
+html[data-tm-theme="light"] .quote-row{border-bottom:1px solid #DDD3F0}
+html[data-tm-theme="light"] .quote-row span{color:#59536F}
+html[data-tm-theme="light"] .done-view{background:#F7F5FF}
+html[data-tm-theme="light"] .done-check{border:1px solid #6B4DFF;background:#1C172A;color:#6B4DFF}
+html[data-tm-theme="light"] .done-content>p{color:#59536F}
+html[data-tm-theme="light"] .done-summary{border-top:2px solid #F1F0FE;border-bottom:1px solid #DDD3F0}
+html[data-tm-theme="light"] .done-summary>div+div{border-left:1px solid #DDD3F0}
+html[data-tm-theme="light"] .done-summary span{color:#59536F}
+@media(max-width:1000px){html[data-tm-theme="light"] .plan:nth-child(2){border-right:0}}
+@media(max-width:1000px){html[data-tm-theme="light"] .plan:nth-child(-n+2){border-bottom:1px solid #DDD3F0}}
+@media(max-width:560px){html[data-tm-theme="light"] .plan{border-right:0!important;border-bottom:1px solid #DDD3F0}}
+html[data-tm-theme="light"],html[data-tm-theme="light"] body{background:#F5F3FF;color:#191725}
+html[data-tm-theme="light"] body{color:#191725}
+html[data-tm-theme="light"] button:focus-visible,html[data-tm-theme="light"] input:focus-visible,html[data-tm-theme="light"] select:focus-visible,html[data-tm-theme="light"] a:focus-visible{outline-color:#8778C8}
+html[data-tm-theme="light"] .topbar{background:#F5F3FF;border-bottom-color:rgba(27,27,27,0.125)}
+html[data-tm-theme="light"] .top-right .step-caption{color:#59536F}
+html[data-tm-theme="light"] .top-back{color:#191725}
+html[data-tm-theme="light"] .progress-track{background:#E9E0FC}
+html[data-tm-theme="light"] .progress-track span{background:#856DED}
+html[data-tm-theme="light"] .welcome-view{background:radial-gradient(ellipse at 85% 44%,#E6DFFF 0%,#EEEBFE 36%,#F5F3FF 76%)}
+html[data-tm-theme="light"] .welcome-view h1 span{color:#684CB5}
+html[data-tm-theme="light"] .hero-description{color:#191725}
+html[data-tm-theme="light"] .intake-view{background:#F5F3FF}
+html[data-tm-theme="light"] .context{background:#F5F3FF;border-right:1px solid rgba(27,27,27,0.086)}
+html[data-tm-theme="light"] .context:before{border-left-color:rgba(107,77,255,0.098);border-right-color:rgba(107,77,255,0.063)}
+html[data-tm-theme="light"] .context-number{color:#57467F}
+html[data-tm-theme="light"] .context p{color:#59536F}
+html[data-tm-theme="light"] .context small{color:#694BB5}
+html[data-tm-theme="light"] .context-bottom{color:#59536F}
+html[data-tm-theme="light"] .question-pane{background:linear-gradient(155deg,#EEE9FE 0%,#F0EBFE 45%,#F2EFFF 100%)}
+html[data-tm-theme="light"] .question-pane:before{border-left:64px solid rgba(127,100,243,0.051)}
+html[data-tm-theme="light"] .question-head{color:#59536F}
+html[data-tm-theme="light"] .step-label{color:#684CB5}
+html[data-tm-theme="light"] .count-label{color:#59536F}
+html[data-tm-theme="light"] .question-title{color:#191725}
+html[data-tm-theme="light"] .question-title .accent{color:#6A4BB4}
+html[data-tm-theme="light"] .question-desc{color:#59536F}
+html[data-tm-theme="light"] .answer,html[data-tm-theme="light"] .answers .answer:last-child,html[data-tm-theme="light"] .answers .answer:nth-last-child(2):nth-child(odd){background:#EBE6FD;border:1px solid #DBD2F3;color:#191725}
+html[data-tm-theme="light"] .answer:hover{background:#E6DFFE;border-color:#866FE6}
+html[data-tm-theme="light"] .answer[data-active="true"]{background:#E0D9FE;border-color:#8A75CF;box-shadow:inset 0 2px 0 rgba(134,110,231,0.75)}
+html[data-tm-theme="light"] .answer:after{color:#59536F}
+html[data-tm-theme="light"] .answer:hover:after{color:#191725}
+html[data-tm-theme="light"] .answer[data-active="true"]:after{color:#191725}
+html[data-tm-theme="light"] .answer-number{color:#694BB5}
+html[data-tm-theme="light"] .answer-title{color:#191725}
+html[data-tm-theme="light"] .answer-description{color:#59536F}
+html[data-tm-theme="light"] .answers.numeric .answer-title{color:#694BB5}
+html[data-tm-theme="light"] .answers.numeric .answer-subtitle{color:#191725}
+html[data-tm-theme="light"] .answers.numeric .answer-description{color:#59536F}
+html[data-tm-theme="light"] .content-rule{background:#DDD3F0}
+html[data-tm-theme="light"] .fine-print{color:#59536F}
+html[data-tm-theme="light"] .button-primary{background:#6B4DFF;border-color:#6B4DFF}
+html[data-tm-theme="light"] .button-primary:hover{background:#5736E8}
+html[data-tm-theme="light"] .button-secondary{color:#59536F}
+html[data-tm-theme="light"] .button-secondary:hover{color:#191725}
+html[data-tm-theme="light"] .muted-foot{color:#59536F;border-color:#E1D7F2}
+html[data-tm-theme="light"] .muted-foot .foot-end{color:#694BB4}
+html[data-tm-theme="light"] .field label{color:#191725}
+html[data-tm-theme="light"] .field input,html[data-tm-theme="light"] .field select{background:#E9E4FE;color:#191725;border:1px solid #D8CCEC}
+html[data-tm-theme="light"] .field input::placeholder{color:#59536F}
+html[data-tm-theme="light"] .field input:hover,html[data-tm-theme="light"] .field select:hover{border-color:#5F5183}
+html[data-tm-theme="light"] .field input:focus,html[data-tm-theme="light"] .field select:focus{border-color:#8975CF;box-shadow:0 0 0 3px rgba(107,77,255,0.15);background:#E6DFFE}
+html[data-tm-theme="light"] .field-error{color:#59536F}
+html[data-tm-theme="light"] .form-actions p{color:#59536F}
+html[data-tm-theme="light"] .price-view{background:radial-gradient(ellipse at 90% 0%,#EBE6FF 0%,#F3F0FF 36%,#F5F3FF 80%);color:#191725}
+html[data-tm-theme="light"] .price-top{border-color:#DCD3EF}
+html[data-tm-theme="light"] .price-top h2{color:#191725}
+html[data-tm-theme="light"] .price-top h2 em,html[data-tm-theme="light"] .checkout-heading h2 em,html[data-tm-theme="light"] .done-title em{color:#694BB5}
+html[data-tm-theme="light"] .price-top p,html[data-tm-theme="light"] .checkout-heading p{color:#59536F}
+html[data-tm-theme="light"] .price-top-note{color:#694BB5}
+html[data-tm-theme="light"] .price-grid{border:0}
+html[data-tm-theme="light"] .plan{background:#EEE9FE;border:1px solid #DDD3EF}
+html[data-tm-theme="light"] .plan:last-child{border-right:1px solid #DDD3EF}
+html[data-tm-theme="light"] .plan:hover{background:#EAE2FF;border-color:#8A73D3}
+html[data-tm-theme="light"] .plan.recommended{background:#E9E2FE;border-color:#8770E1;box-shadow:inset 0 3px 0 rgba(135,108,235,0.75)}
+html[data-tm-theme="light"] .plan-index{color:#59536F}
+html[data-tm-theme="light"] .plan.recommended .plan-index span:last-child{color:#6E49B2}
+html[data-tm-theme="light"] .plan-name{color:#191725}
+html[data-tm-theme="light"] .plan-copy{color:#59536F}
+html[data-tm-theme="light"] .plan-price{color:#191725}
+html[data-tm-theme="light"] .plan.recommended .plan-price{color:#6B4AB4}
+html[data-tm-theme="light"] .plan-price.complex{color:#191725}
+html[data-tm-theme="light"] .plan-features{border-color:#DBD0EE}
+html[data-tm-theme="light"] .plan-feature{color:#59536F}
+html[data-tm-theme="light"] .plan-feature:before{color:#6D49B2}
+html[data-tm-theme="light"] .plan-button{background:#E6DEFF;border:1px solid #D3C5ED;color:#191725}
+html[data-tm-theme="light"] .plan-button:hover{background:#DDD3FF;border-color:#8975D1}
+html[data-tm-theme="light"] .recommended .plan-button{background:#6B4DFF;border-color:#6B4DFF}
+html[data-tm-theme="light"] .price-footer{color:#59536F}
+html[data-tm-theme="light"] .price-view.is-expanded .price-grid .plan.selected{background:#E9E2FE;border:1px solid #8770E1;border-top:3px solid #876EE7}
+html[data-tm-theme="light"] .price-view.is-expanded .plan.selected .plan-button{background:#E2D7FB;color:#191725;border-color:#77678E}
+html[data-tm-theme="light"] .checkout-heading h2{color:#191725}
+html[data-tm-theme="light"] .checkout-heading p{color:#59536F}
+html[data-tm-theme="light"] .addons-heading{border-color:#594C7D}
+html[data-tm-theme="light"] .addons-heading h3{color:#191725}
+html[data-tm-theme="light"] .addons-heading span{color:#59536F}
+html[data-tm-theme="light"] .addon{border-color:#DDD4ED}
+html[data-tm-theme="light"] .addon-label strong{color:#191725}
+html[data-tm-theme="light"] .addon-label small{color:#59536F}
+html[data-tm-theme="light"] .addon-price{color:#191725}
+html[data-tm-theme="light"] .stepper{background:#EBE5FF;border-color:#D6C9E6}
+html[data-tm-theme="light"] .stepper button{color:#191725}
+html[data-tm-theme="light"] .stepper button:hover:not(:disabled){background:#DDD5FD;color:#191725}
+html[data-tm-theme="light"] .stepper output{color:#191725}
+html[data-tm-theme="light"] .checkout-note{color:#59536F}
+html[data-tm-theme="light"] .receipt{background:#EBE5FD;border:1px solid #D2C3E9;box-shadow:0 10px 30px rgba(50,32,63,0.041);color:#191725}
+html[data-tm-theme="light"] .receipt-head{border-color:#D8CBEC}
+html[data-tm-theme="light"] .receipt-head h3{color:#191725}
+html[data-tm-theme="light"] .receipt-head small{color:#59536F}
+html[data-tm-theme="light"] .receipt-lines{border-color:#D8CBEC}
+html[data-tm-theme="light"] .receipt-line{color:#59536F}
+html[data-tm-theme="light"] .receipt-line strong{color:#191725}
+html[data-tm-theme="light"] .receipt-total{border-color:#D4C6E2}
+html[data-tm-theme="light"] .receipt-total-label{color:#59536F}
+html[data-tm-theme="light"] .receipt-total strong{color:#6B4AB4}
+html[data-tm-theme="light"] .payment-preview{border-color:#D8CBEC}
+html[data-tm-theme="light"] .payment-preview h4{color:#191725}
+html[data-tm-theme="light"] .demo-pill{background:#DFD6FE;color:#191725}
+html[data-tm-theme="light"] .fake-card{background:#E6DFFC;border-color:#D6CAEB;color:#59536F}
+html[data-tm-theme="light"] .fake-card strong{color:#191725}
+html[data-tm-theme="light"] .fake-field{background:#E6DFFC;color:#59536F;border-color:#D4C8E8}
+html[data-tm-theme="light"] .demo-disclaimer{color:#59536F}
+html[data-tm-theme="light"] .quote{border-color:#8873D6}
+html[data-tm-theme="light"] .quote h3{color:#191725}
+html[data-tm-theme="light"] .quote>p{color:#59536F}
+html[data-tm-theme="light"] .quote-list,html[data-tm-theme="light"] .quote-row{border-color:#DBCFEA}
+html[data-tm-theme="light"] .quote-row span{color:#59536F}
+html[data-tm-theme="light"] .done-view{background:radial-gradient(ellipse at 50% 25%,#EAE4FE,#F5F3FF 70%);color:#191725}
+html[data-tm-theme="light"] .done-check{background:#EAE2FD;border-color:#8975D1;color:#191725}
+html[data-tm-theme="light"] .done-title{color:#191725}
+html[data-tm-theme="light"] .done-content>p{color:#59536F}
+html[data-tm-theme="light"] .done-summary{border-top-color:#8B75CC;border-bottom-color:#D8CDEB}
+html[data-tm-theme="light"] .done-summary>div+div{border-color:#D8CDEB}
+html[data-tm-theme="light"] .done-summary span{color:#59536F}
+html[data-tm-theme="light"] .done-summary strong{color:#191725}
+@media(max-width:1000px){html[data-tm-theme="light"] .plan:nth-child(2){border-right:1px solid #DDD3EF}}
+@media(max-width:1000px){html[data-tm-theme="light"] .plan:nth-child(-n+2){border-bottom:1px solid #DDD3EF}}
+@media(max-width:760px){html[data-tm-theme="light"] .plan{border:1px solid #DDD3EF}}
+@media(max-width:760px){html[data-tm-theme="light"] .plan:last-child{border-right:1px solid #DDD3EF}}
+@media(max-width:560px){html[data-tm-theme="light"] .field input,html[data-tm-theme="light"] .field select{color:#191725}}
+html[data-tm-theme="light"] .question-pane{background:radial-gradient(ellipse at 77% 37%,#EAE3FD 0%,#EFE9FF 35%,#F4F0FF 76%)}
+html[data-tm-theme="light"] .sr-only{border:0}
+html[data-tm-theme="light"]{background:#F5F3FF}
+html[data-tm-theme="light"] body.co-brand .co-divider{background:rgba(27,27,27,0.2)}
+html[data-tm-theme="light"] body.co-brand .partner-mark{border:1px dashed #8875D0;color:#191725}
+html[data-tm-theme="light"] .partner-mark span{color:#59536F}
+html[data-tm-theme="light"] .review-mode{color:#59536F}
+html[data-tm-theme="light"] .review-mode button{border:1px solid #DAD1EC;background:transparent;color:#191725}
+html[data-tm-theme="light"] .review-mode button[aria-pressed="true"]{background:#E8E1FF;border-color:#8A75CF;color:#191725}
+html[data-tm-theme="light"] .masty-toggle{border:1px solid #DAD1EC;background:#F2EFFF;color:#191725}
+html[data-tm-theme="light"] .masty-toggle:hover{border-color:#8A75CF;color:#191725}
+html[data-tm-theme="light"] .masty-toggle-dot{background:#6B4DFF;box-shadow:0 0 0 3px rgba(107,77,255,0.15)}
+html[data-tm-theme="light"] .masty-toggle[aria-pressed="false"] .masty-toggle-dot{background:transparent;border:1px solid #423658;box-shadow:none}
+html[data-tm-theme="light"] .price-summary{color:#191725!important}
+html[data-tm-theme="light"] .price-summary strong{color:#191725}
+html[data-tm-theme="light"] .button-secondary[aria-pressed="true"]{border-color:#8A75CF;color:#191725}
+html[data-tm-theme="light"] .masty-figure:before{background:radial-gradient(closest-side,rgba(107,77,255,0.333),rgba(107,77,255,0))}
+html[data-tm-theme="light"] .masty-bubble{background:#F0ECFE;border:1px solid rgba(107,77,255,0.533);box-shadow:0 18px 40px rgba(25,40,70,0.168);color:#191725}
+html[data-tm-theme="light"] .masty-bubble:after{background:#F0ECFE;border-right:1px solid rgba(107,77,255,0.533);border-bottom:1px solid rgba(107,77,255,0.533)}
+html[data-tm-theme="light"] .masty-name{color:#6A4BB4}
+html[data-tm-theme="light"] .masty-text{color:#191725}
+html[data-tm-theme="light"] .masty-close{border:0;background:transparent;color:#59536F}
+html[data-tm-theme="light"] .masty-close:hover{color:#191725;background:rgba(27,27,27,0.063)}
+html[data-tm-theme="light"] .done-masty:before{background:radial-gradient(closest-side,rgba(107,77,255,0.302),rgba(107,77,255,0))}
+html[data-tm-theme="light"] .done-title:focus{outline:none}
+html[data-tm-theme="light"] .checkout-heading h2:focus{outline:none}
+html[data-tm-theme="light"] .price-masty:before{background:radial-gradient(closest-side,rgba(107,77,255,0.267),rgba(107,77,255,0))}
+html[data-tm-theme="light"] .mi-text{background:#F0ECFE;border:1px solid rgba(107,77,255,0.533);color:#191725}
+html[data-tm-theme="light"] .mi-text b{color:#6A4BB4}
+html[data-tm-theme="light"] .masty[data-side="right"] .masty-bubble:after{border:0;border-right:1px solid rgba(107,77,255,0.533);border-bottom:1px solid rgba(107,77,255,0.533)}
+html[data-tm-theme="light"] .masty[data-side="left"] .masty-bubble:after{border:0;border-left:1px solid rgba(107,77,255,0.533);border-bottom:1px solid rgba(107,77,255,0.533)}
+html[data-tm-theme="light"] .foot-back{border:1px solid #81709D;background:#F2EFFF;color:#191725}
+html[data-tm-theme="light"] .foot-back:hover{border-color:#8A75CF;color:#191725;background:#EEE9FF}
+html[data-tm-theme="light"] .foot-back:focus-visible{outline:2px solid #8A75CF;outline-offset:3px}
+html[data-tm-theme="light"] .sound-toggle{border:1px solid #E4DAF6;background:transparent;color:#191725}
+html[data-tm-theme="light"] .sound-toggle:hover{border-color:#8A75CF;color:#191725}
+html[data-tm-theme="light"] .sound-toggle.is-off{color:#59536F}
+html[data-tm-theme="light"] .question-pane{background:radial-gradient(ellipse 46% 40% at 50% 30%,rgba(134,103,249,0.3) 0%,rgba(107,77,255,0.13) 45%,rgba(107,77,255,0) 100%),
+  radial-gradient(ellipse 85% 75% at 50% 32%,#E1DCFE 0%,#E9E6FE 38%,#F1EEFE 70%,#F7F4FF 100%)}
+html[data-tm-theme="light"] .price-view{background:radial-gradient(ellipse 48% 42% at 32% 16%,rgba(134,103,249,0.26) 0%,rgba(107,77,255,0.1) 48%,rgba(107,77,255,0) 100%),
+  radial-gradient(ellipse 95% 80% at 40% 20%,#E3DFFE 0%,#EBE8FE 38%,#F1EFFF 70%,#F7F4FF 100%)}
+html[data-tm-theme="light"] .done-view{background:radial-gradient(ellipse 46% 42% at 50% 34%,rgba(134,103,249,0.28) 0%,rgba(107,77,255,0.11) 45%,rgba(107,77,255,0) 100%),
+  radial-gradient(ellipse 85% 78% at 50% 36%,#E2DDFD 0%,#EAE6FE 38%,#F1EFFF 70%,#F7F4FF 100%)}
+html[data-tm-theme="light"] .welcome-view{background:radial-gradient(ellipse 40% 46% at 72% 46%,rgba(134,103,249,0.24) 0%,rgba(107,77,255,0) 100%),
+  radial-gradient(ellipse 95% 85% at 66% 44%,#E2DDFD 0%,#EBE8FE 40%,#F1EFFF 72%,#F7F4FF 100%)}
+html[data-tm-theme="light"] .question-head .step-label,html[data-tm-theme="light"] .price-top .step-label,html[data-tm-theme="light"] .checkout-heading .step-label,html[data-tm-theme="light"] .done-content .step-label{color:#6B4AB3}
+html[data-tm-theme="light"] .count-label{color:#59536F}
+html[data-tm-theme="light"] .question-title{color:#191725}
+html[data-tm-theme="light"] .question-title .t-main{color:#191725}
+html[data-tm-theme="light"] .t-em,html[data-tm-theme="light"] .price-top h2 em,html[data-tm-theme="light"] .checkout-heading h2 em,html[data-tm-theme="light"] .done-title em,html[data-tm-theme="light"] .welcome-view h1 span{color:#191725;background:var(--em-grad);background-clip:text;-webkit-text-fill-color:transparent;filter:var(--em-glow)}
+html[data-tm-theme="light"] .question-title .accent{color:inherit}
+html[data-tm-theme="light"] .price-top h2,html[data-tm-theme="light"] .checkout-heading h2,html[data-tm-theme="light"] .done-title{color:#191725}
+html[data-tm-theme="light"] .question-desc{color:#59536F}
+html[data-tm-theme="light"] .answer,html[data-tm-theme="light"] .answers .answer:last-child,html[data-tm-theme="light"] .answers .answer:nth-last-child(2):nth-child(odd){background:rgba(240,238,254,0.78);border:1px solid rgba(41,28,73,0.2);box-shadow:0 1px 0 rgba(46,46,46,0.024) inset,0 10px 26px rgba(43,34,67,0.088)}
+html[data-tm-theme="light"] .answer:hover{background:rgba(230,226,255,0.86);border-color:#866FE6}
+html[data-tm-theme="light"] .answer:focus-visible{outline:2px solid #261845;outline-offset:3px}
+html[data-tm-theme="light"] .answer[data-active="true"]{background:rgba(107,77,255,0.26);border-color:#8870E0;box-shadow:inset 0 0 0 1px rgba(136,112,224,0.75),0 0 0 4px rgba(107,77,255,0.12)}
+html[data-tm-theme="light"] .answer-number{color:#6A4BB4}
+html[data-tm-theme="light"] .field input,html[data-tm-theme="light"] .field select{background:rgba(240,238,254,0.82);border-color:rgba(41,28,73,0.28)}
+html[data-tm-theme="light"] .field input:focus,html[data-tm-theme="light"] .field select:focus{background:rgba(233,230,254,0.9);border-color:#8975CF;box-shadow:0 0 0 3px rgba(107,77,255,0.225)}
+html[data-tm-theme="light"] .plan{background:rgba(240,238,254,0.8);border-color:rgba(41,28,73,0.2)}
+html[data-tm-theme="light"] .plan:hover{background:rgba(232,228,254,0.88)}
+html[data-tm-theme="light"] .plan.recommended{background:rgba(228,223,255,0.86)}
+html[data-tm-theme="light"] .receipt{background:#EDEAFE;border-color:#D2C3E9}
+html[data-tm-theme="light"] .masty-figure img,html[data-tm-theme="light"] .done-masty img,html[data-tm-theme="light"] .price-masty img{filter:drop-shadow(0 14px 22px rgba(42,34,67,0.22)) drop-shadow(0 0 1px rgba(42,34,67,0.24))}
+@media(max-width:760px){html[data-tm-theme="light"] .question-pane{background:radial-gradient(ellipse 80% 34% at 50% 24%,rgba(134,103,249,0.28) 0%,rgba(107,77,255,0.1) 50%,rgba(107,77,255,0) 100%),
+    radial-gradient(ellipse 140% 80% at 50% 26%,#E2DDFD 0%,#EAE6FE 40%,#F1EFFF 72%,#F7F4FF 100%)}}
+html[data-tm-theme="light"] .vortex{background:#F9F8FF}
+html[data-tm-theme="light"] .vortex-skip{border:1px solid rgba(28,21,46,0.35);background:rgba(249,248,255,0.55);color:#191725}
+html[data-tm-theme="light"] .vortex-skip:hover{border-color:#8A75CF;background:rgba(228,221,255,0.6)}
+html[data-tm-theme="light"] .vortex-skip:focus-visible{outline:2px solid #261845;outline-offset:3px}
+html[data-tm-theme="light"] #app .answers.rows .answer.row{background:#EBE6FD;border:1px solid #DBD2F3;color:#191725;box-shadow:none}
+html[data-tm-theme="light"] #app .answers.rows .answer.row:hover{background:#E6DFFE;border-color:#866FE6}
+html[data-tm-theme="light"] #app .answers.rows .answer.row[data-active="true"]{background:#E0D9FE;border-color:#8A75CF;box-shadow:inset 0 0 0 1px rgba(138,117,207,0.75),0 0 22px rgba(107,77,255,0.21)}
+html[data-tm-theme="light"] #app .answers.rows .answer.row:focus-visible,html[data-tm-theme="light"] #app .zero-line:focus-visible{outline:2px solid #21133F;outline-offset:3px}
+html[data-tm-theme="light"] #app .answers.rows .answer-title{color:#191725}
+html[data-tm-theme="light"] #app .answer-check{border:2px solid #584A7B}
+html[data-tm-theme="light"] #app .answer.row[data-active="true"] .answer-check{background:#6B4DFF;border-color:#6B4DFF}
+html[data-tm-theme="light"] #app .answers.single .answer.row[data-active="true"] .answer-check:after{background:#FFFFFF}
+html[data-tm-theme="light"] #app .answers.multi .answer.row[data-active="true"] .answer-check:after{border:solid #FFFFFF}
+html[data-tm-theme="light"] #app .zero-line{background:transparent;border:1px solid transparent;color:#191725;text-decoration:underline;text-decoration-color:rgba(25,23,37,0.45)}
+html[data-tm-theme="light"] #app .zero-line:hover{color:#191725;text-decoration-color:#191725}
+html[data-tm-theme="light"] #app .zero-line[aria-pressed="true"]{background:rgba(107,77,255,0.22);border-color:#8A75CF;color:#191725;text-decoration:none}
+html[data-tm-theme="light"] #app .picture-row{background:#EBE6FD;border:1px solid #DBD2F3}
+html[data-tm-theme="light"] #app .picture-blank{background:#E3DCFD}
+html[data-tm-theme="light"] #app .picture-text small{color:#694BB5}
+html[data-tm-theme="light"] #app .picture-text strong{color:#191725}
+html[data-tm-theme="light"] .masty[data-stack="1"] .masty-bubble:after{border:0;border-right:1px solid rgba(107,77,255,0.533);border-bottom:1px solid rgba(107,77,255,0.533)}
+@media(max-width:760px){html[data-tm-theme="light"] body.fit4 #app .receipt-total{border-top:0}}
+html[data-tm-theme="light"] #app .express-label{color:#59536F}
+html[data-tm-theme="light"] #app .wallet-apple{background:#FFFFFF;color:#000000;border:1px solid #FFFFFF}
+html[data-tm-theme="light"] #app .wallet-google{background:#FFFFFF;color:#191725;border:1px solid #656866}
+html[data-tm-theme="light"] #app .wallet-btn:hover{box-shadow:0 6px 16px rgba(42,34,68,0.133)}
+html[data-tm-theme="light"] #app .wallet-btn:focus-visible{outline:2px solid #8875CF;outline-offset:2px}
+html[data-tm-theme="light"] #app .wallet-note{color:#59536F}
+html[data-tm-theme="light"] #app .pay-divider{color:#59536F}
+html[data-tm-theme="light"] #app .pay-divider:before,html[data-tm-theme="light"] #app .pay-divider:after{background:#D8CBEC}
+html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]::after{background-image:linear-gradient(rgba(41,28,73,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(41,28,73,0.05) 1px,transparent 1px),linear-gradient(rgba(41,28,73,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(41,28,73,0.025) 1px,transparent 1px);background-size:48px 48px,48px 48px,12px 12px,12px 12px;background-position:-1px -1px}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .price-grid{border:0}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended){background:rgba(244,241,255,0.42);border:1px solid rgba(41,28,73,0.13);box-shadow:none}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended):hover{background:rgba(240,237,254,0.55);border-color:rgba(41,28,73,0.22)}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-price{color:#59536F}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-kicker{color:#59536F}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-name{color:#59536F}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-copy{color:#59536F}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-features{border-top:1px solid rgba(41,28,73,0.12)}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-feature{color:#59536F}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-feature:before{color:#694BB5}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-button{background:transparent;color:#191725;border:1px solid rgba(41,28,73,0.3)}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.recommended) .plan-button:hover{background:rgba(107,77,255,0.16);border-color:rgba(41,28,73,0.5);color:#191725}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .price-grid{border:0;outline:none}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .price-grid .plan{border-right:1px solid #DDD3EF}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .price-grid .plan.recommended{border-color:#8770E1}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .price-grid .plan-price.complex{color:#59536F}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .pc-arrow{border:1px solid rgba(41,28,73,0.28);background:transparent;color:#191725}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .pc-arrow:hover:not(:disabled){background:rgba(107,77,255,0.22)}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .pc-arrow:focus-visible,html[data-tm-theme="light"] #app .pc-dot:focus-visible{outline:2px solid #21133F;outline-offset:2px}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .pc-dot{border:0;background:transparent}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .pc-dot:before{background:rgba(28,21,46,0.32)}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .pc-dot[aria-current="true"]:before{background:#8A75CF}}
+@media(max-width:900px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .pc-hint{color:#59536F}}
+html[data-tm-theme="light"] #app .price-view.is-expanded .plan.selected .plan-feature{color:#191725}
+html[data-tm-theme="light"] #app .plan-per{color:#59536F}
+html[data-tm-theme="light"] #app .plan.recommended .plan-per{color:#6A4BB4}
+@media(min-width:1100px){html[data-tm-theme="light"] #app .itin-note{background:#EFEAFF;border:1px solid rgba(107,77,255,0.42);color:#2A2145;box-shadow:0 14px 34px -18px rgba(41,35,68,0.28)}}
+@media(min-width:1100px){html[data-tm-theme="light"] #app .itin-note::after{background:#EFEAFF;border-right:1px solid rgba(107,77,255,0.42);border-bottom:1px solid rgba(107,77,255,0.42)}}
+@media(min-width:1100px){html[data-tm-theme="light"] #app .itin-note-icon{color:#5B34E8}}
+@media(min-width:1100px){html[data-tm-theme="light"] #app .itin-arrow{color:#6A4BB4}}
+@media(min-width:1100px){html[data-tm-theme="light"] #app .itin-arrow path{fill:none;stroke:currentColor}}
+/* ===== END LIGHT THEME (generated) ===== */
+/* ===== LIGHT THEME REFINEMENTS (hand-tuned; colour only, no layout) ===== */
+/* Review toggle + logo (both themes) */
+.brand .logo-on-light{display:none}
+html[data-tm-theme="light"] .brand .logo-on-dark{display:none}
+html[data-tm-theme="light"] .brand .logo-on-light{display:block}
+.theme-toggle .th-moon,html[data-tm-theme="light"] .theme-toggle .th-sun{display:none}
+html[data-tm-theme="light"] .theme-toggle .th-moon{display:block}
+@media(max-width:760px){.theme-toggle{display:none}}
+.review-sep{width:1px;height:18px;background:#514664;margin:0 4px}
+html[data-tm-theme="light"] .review-sep{background:#DCD7EB}
+/* Tokens: Tax Master light palette */
+html[data-tm-theme="light"]{color-scheme:light;--ink:#191725;--muted:#59536F;--line:#DCD7EB;--cream:#F7F5FF;--white:#FFFFFF;--tint:#E3DCFF;--violet:#6B4DFF;--violet-dark:#5736E8;--quiet:#8A84A0;--night:#F7F5FF;--surface:#FFFFFF;--surface-soft:#F4F1FF;--surface-raised:#FFFFFF;--dark-border:#DCD7EB;--spot-hi:#6B4DFF;
+  --em-grad:linear-gradient(96deg,#5736E8 0%,#6B4DFF 45%,#7F62FF 100%);--em-glow:drop-shadow(0 0 18px rgba(107,77,255,.16)) drop-shadow(0 0 36px rgba(107,77,255,.08))}
+@media(max-width:760px){html[data-tm-theme="light"]{--em-glow:drop-shadow(0 0 12px rgba(107,77,255,.14)) drop-shadow(0 0 24px rgba(107,77,255,.07))}}
+html[data-tm-theme="light"] .t-em,html[data-tm-theme="light"] .price-top h2 em,html[data-tm-theme="light"] .checkout-heading h2 em,html[data-tm-theme="light"] .done-title em,html[data-tm-theme="light"] .welcome-view h1 span{color:#6B4DFF}
+/* Welcome illustration: artwork unchanged; only its small mono captions are re-inked so they stay readable on cream */
+html[data-tm-theme="light"] .welcome-scene svg g[fill="#D7CBFC"]{fill:#59536F}
+/* Cards and fields: white surfaces with the brand border (brand spec: white for cards) */
+html[data-tm-theme="light"] #app .answers.rows .answer.row,html[data-tm-theme="light"] #app .picture-row{background:#FFFFFF;border:1px solid #DCD7EB;box-shadow:0 6px 18px rgba(52,36,120,.06)}
+html[data-tm-theme="light"] #app .answers.rows .answer.row:hover{background:#F7F5FF;border-color:#B9AAF0}
+html[data-tm-theme="light"] #app .answers.rows .answer.row[data-active="true"]{background:#F1EDFF;border-color:#6B4DFF;box-shadow:inset 0 0 0 1px #6B4DFF,0 0 0 4px rgba(107,77,255,.12)}
+html[data-tm-theme="light"] .plan{background:#FFFFFF;border-color:#DCD7EB}
+html[data-tm-theme="light"] .plan:hover{background:#FBFAFF}
+html[data-tm-theme="light"] .plan.recommended{background:#F1EDFF;border-color:#6B4DFF}
+html[data-tm-theme="light"] .receipt{background:#FFFFFF;border-color:#DCD7EB;box-shadow:0 10px 30px rgba(52,36,120,.07)}
+html[data-tm-theme="light"] .field input,html[data-tm-theme="light"] .field select{background:#FFFFFF;border-color:#CFC8E0}
+html[data-tm-theme="light"] .field input:focus,html[data-tm-theme="light"] .field select:focus{background:#FFFFFF;border-color:#6B4DFF;box-shadow:0 0 0 3px rgba(107,77,255,.18)}
+html[data-tm-theme="light"] .fake-field{background:#FAF9FF;border-color:#DCD7EB}
+/* Wallet buttons keep the providers' own artwork colours: Apple white with outline, Google black */
+html[data-tm-theme="light"] #app .wallet-apple{background:#FFFFFF;color:#000000;border:1px solid #000000}
+html[data-tm-theme="light"] #app .wallet-google{background:#000000;color:#FFFFFF;border:1px solid #747775}
+/* Supporting line sits on the brightest part of the lavender spotlight: one step darker than Muted to keep 4.5:1 */
+html[data-tm-theme="light"] .question-desc{color:#4D4864}
+/* White text on the Royal Violet "Common choice" button (generated layer had re-inked it) */
+html[data-tm-theme="light"] .recommended .plan-button,html[data-tm-theme="light"] .recommended .plan-button:hover{color:#FFFFFF}
+/* Small violet labels on the lavender spotlight: Hover/active violet for 4.5:1 */
+html[data-tm-theme="light"] .question-head .step-label,html[data-tm-theme="light"] .price-top .step-label,html[data-tm-theme="light"] .checkout-heading .step-label,html[data-tm-theme="light"] .done-content .step-label{color:#5736E8}
+/* Review controls */
+@media(max-width:760px){.review-sep{display:none}}
+/* Tablet co-brand header has no spare room: switch theme from the Welcome review row there */
+@media(max-width:900px){body.co-brand .theme-toggle{display:none}}
+@media(min-width:761px) and (max-width:1199px){.theme-toggle{width:44px;padding:0;justify-content:center}.theme-toggle .snd-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+/* Welcome illustration: its captions are re-inked and the far silhouettes softened to lavender, so the artwork sits on cream; shapes unchanged */
+html[data-tm-theme="light"] .welcome-scene svg g[fill="#E3DCFF"]{fill:#59536F}
+html[data-tm-theme="light"] .welcome-scene svg g[fill="#31264C"]{fill:#B6A6EE}
+
+</style></head><body><div class="shell"><header class="topbar"><div class="brand-group"><a class="brand" href="/" aria-label="Tax Master home" id="brandHome"><img class="logo-on-dark" src="assets/brand/tax-master-lockup-white.svg" width="449" height="99" alt="Tax Master"><img class="logo-on-light" src="assets/brand/tax-master-lockup-primary.svg" width="449" height="99" alt="Tax Master"></a><span class="co-divider" aria-hidden="true"></span><span class="partner-mark" role="img" aria-label="Partner firm logo placeholder"><strong>YOUR FIRM</strong><span>Partner logo · Demo</span></span></div><div class="top-right"><span class="tag" id="partnerLabel">U.S. TAX & ACCOUNTING</span><span class="line"></span><span class="step-caption" id="topStep">BEGIN YOUR TAX JOURNEY</span><button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true" title="Turn sound on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m17 9 5 6m0-6-5 6"/></svg><span class="snd-label">Sound on</span></button><button class="sound-toggle music-toggle" id="musicBtn" type="button" aria-pressed="false" title="Turn background music on or off"><svg class="snd-on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="snd-off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg><span class="snd-label">Music off</span></button><button class="sound-toggle theme-toggle" id="themeBtn" type="button" aria-pressed="false" title="Review: switch between Dark and Light mode"><svg class="th-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="th-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="snd-label">Light mode</span></button><button class="top-back" id="backBtn" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button></div></header><div class="progress-track" role="progressbar" aria-label="Tax onboarding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div><main id="app" class="main-area"></main></div><aside id="masty" class="masty" hidden aria-label="Masty, your Tax Master guide"><div class="masty-bubble"><p class="masty-name">Masty · Your guide</p><p class="masty-text" id="mastyText"></p><button type="button" class="masty-close masty-btn" data-action="masty-close" aria-label="Dismiss Masty message">×</button></div><div class="masty-figure" id="mastyFigure" aria-hidden="true"></div></aside><div id="mastyLive" class="sr-only" aria-live="polite" aria-atomic="true"></div><template id="art-source"><svg aria-hidden="true" class="hero-svg" viewbox="0 0 760 630" xmlns="http://www.w3.org/2000/svg"><defs>
 <lineargradient id="f-dark" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#645886"></stop><stop offset=".52" stop-color="#35294F"></stop><stop offset="1" stop-color="#181526"></stop></lineargradient>
 <lineargradient id="f-mid" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#B4A3F9"></stop><stop offset=".42" stop-color="#6F5CAB"></stop><stop offset="1" stop-color="#30254A"></stop></lineargradient>
 <lineargradient id="f-light" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#D9D0FF"></stop><stop offset=".48" stop-color="#9E8BEF"></stop><stop offset="1" stop-color="#5E48A5"></stop></lineargradient>
@@ -1061,7 +1491,7 @@ function mastyToggle(where='foot'){const on=!masty.hidden;return `<button type="
 function footBack(){return `<button type="button" class="foot-back" data-action="foot-back">${iconBack}<span>Back</span></button>`;}
 function editorialTitle(t){const k='<span class="accent">',i=t.indexOf(k);if(i<1)return t;const rest=t.slice(i+k.length).replace('</span>','');return `<span class="t-main">${t.slice(0,i).trim()}</span> <span class="t-em accent">${rest}</span>`;}
 function questionFrame({chapter,label,title,intro,content,foot='',count=''}){const qs=path(),n=qs.indexOf(question)+1;const countText=count||(n>0?`QUESTION ${pad2(n)} / ${pad2(qs.length)}`:'');return `<div class="intake-view in">${contextMarkup(chapter)}<section class="question-pane"><div class="question-head"><span class="step-label">${label}</span><div class="masty-inline" id="mastyInline" aria-hidden="true"></div>${mastyToggle('head')}<span class="count-label">${countText}</span></div><div class="question-core"><h1 class="question-title" tabindex="-1">${editorialTitle(title)}</h1><p class="question-desc">${intro}</p>${content}</div><footer class="muted-foot"><span class="foot-start">${footBack()}<span class="foot-note">${foot||'Tax Master · Private design preview'}</span></span>${mastyToggle()}<span class="foot-end">${String(chapter).padStart(2,'0')} / 04</span></footer></section></div>`;}
-function renderWelcome(){return `<section class="welcome-view in"><div class="hero-copy"><h1>Tax clarity.<span>Starts here.</span></h1><p class="hero-description">Tell us about your real estate activity and your business structure. One quick tap at a time.</p><button class="hero-cta" data-action="start">Start your tax journey ${iconArrow}</button><div class="hero-meta"><span>PERSONALIZED INTAKE</span><i></i><span>DESIGN PREVIEW</span></div><div class="review-mode" role="group" aria-label="Review mode"><span>REVIEW MODE</span><button type="button" data-action="mode-standard" aria-pressed="${!partnerMode()}">Standard</button><button type="button" data-action="mode-partner" aria-pressed="${partnerMode()}">Partner co-brand</button></div></div><div class="welcome-scene">${document.getElementById('art-source').innerHTML}<div class="welcome-caption">THE INVESTOR'S PERSPECTIVE / STUDY 01</div></div></section>`;}
+function renderWelcome(){return `<section class="welcome-view in"><div class="hero-copy"><h1>Tax clarity.<span>Starts here.</span></h1><p class="hero-description">Tell us about your real estate activity and your business structure. One quick tap at a time.</p><button class="hero-cta" data-action="start">Start your tax journey ${iconArrow}</button><div class="hero-meta"><span>PERSONALIZED INTAKE</span><i></i><span>DESIGN PREVIEW</span></div><div class="review-mode" role="group" aria-label="Review mode"><span>REVIEW MODE</span><button type="button" data-action="mode-standard" aria-pressed="${!partnerMode()}">Standard</button><button type="button" data-action="mode-partner" aria-pressed="${partnerMode()}">Partner co-brand</button><span class="review-sep" aria-hidden="true"></span><button type="button" data-theme-set="dark" aria-pressed="${document.documentElement.dataset.tmTheme!=='light'}">Dark</button><button type="button" data-theme-set="light" aria-pressed="${document.documentElement.dataset.tmTheme==='light'}">Light</button></div></div><div class="welcome-scene">${document.getElementById('art-source').innerHTML}<div class="welcome-caption">THE INVESTOR'S PERSPECTIVE / STUDY 01</div></div></section>`;}
 function field(id,label,placeholder,type='text',val='',full=false){return `<div class="field${full?' field-wide':''}"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" autocomplete="${id==='firstName'?'given-name':id==='lastName'?'family-name':id==='email'?'email':'off'}" value="${E(val)}" placeholder="${placeholder}" aria-invalid="false" aria-describedby="err-${id}"/><span class="field-error" id="err-${id}" role="alert"></span></div>`;}
 function renderContact(){const phone=`<div class="field field-wide"><label for="phone">Phone number</label><div class="phone-group"><select id="dialCode" name="dialCode" aria-label="Country calling code">${dialCodes.map(([value,text])=>`<option value="${value}" ${state.dialCode===value?'selected':''}>${text}</option>`).join('')}</select><input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" value="${E(state.phone)}" placeholder="Phone number" aria-invalid="false" aria-describedby="err-phone"/></div><span class="field-error" id="err-phone" role="alert"></span></div>`;
  return questionFrame({chapter:3,label:'YOUR DETAILS',count:'THEN YOUR PACKAGES',title:'Just one <span class="accent">last thing.</span>',intro:'Your name, email and phone number, so we can follow up about your packages.',content:`<form id="contactForm" novalidate><div class="fields">${field('firstName','First name','Your first name','text',state.firstName)}${field('lastName','Last name','Your last name','text',state.lastName)}${field('email','Email address','you@example.com','email',state.email,true)}${phone}</div><div class="form-actions"><p>Preview only. No information is submitted or saved externally.</p><button class="button-primary" type="submit">Explore my options ${iconArrow}</button></div></form>`});}
@@ -1440,4 +1870,7 @@ if(ctx.state==='suspended')ctx.resume();
  return {play,cue,setOn,setMusic,get on(){return on;},get musicOn(){return musicOn;},get playing(){return !!music;},get state(){return ctx?ctx.state:'none';},get loaded(){return Object.keys(buffers).length;},log};
 })();
 window.__sound=sound;
+
+/* Review theme toggle: Dark (default) / Light. Changes html[data-theme] only. */
+(()=>{const html=document.documentElement,meta=document.querySelector('meta[name="theme-color"]'),btn=document.getElementById("themeBtn");function paint(){const light=html.dataset.tmTheme==="light";if(btn){btn.setAttribute("aria-pressed",String(light));btn.querySelector(".snd-label").textContent=light?"Dark mode":"Light mode";btn.title=light?"Review: switch to Dark mode":"Review: switch to Light mode";}document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeSet===html.dataset.tmTheme)));if(meta)meta.content=light?"#F7F5FF":"#15121F";}function set(t){html.dataset.tmTheme=t==="light"?"light":"dark";try{sessionStorage.setItem("tm-theme",html.dataset.tmTheme);}catch(e){}paint();}window.__tmTheme={get:()=>html.dataset.tmTheme,set};btn?.addEventListener("click",()=>set(html.dataset.tmTheme==="light"?"dark":"light"));document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-set]");if(b)set(b.dataset.themeSet);});new MutationObserver(paint).observe(document.getElementById("app"),{childList:true});paint();})();
 </script></body></html>
