@@ -610,11 +610,11 @@ body.fit5 #app .question-head{margin-bottom:2px}
  body.fit2 #app .picture-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:740px}
 }
 @media(max-width:760px){
- body.fit2 #app .question-title{font-size:clamp(24px,4.6vh,34px)}
+ body.fit2 #app .question-title{font-size:clamp(28px,4.8vh,34px)}
  body.fit2 #app .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  body.fit2 #app .fields .field-wide{grid-column:1/-1}
- body.fit3 #app .question-title{font-size:clamp(22px,4vh,28px)}
- body.fit4 #app .question-title{font-size:21px}
+ body.fit3 #app .question-title{font-size:clamp(26px,4.2vh,30px)}
+ body.fit4 #app .question-title{font-size:26px}
  body.fit3 #app .field label{font-size:11px}
 }
 /* Fit to screen: welcome, packages, checkout, done */
@@ -717,7 +717,7 @@ body.fit5 #app .checkout-heading p{display:none}
  body.fit2 #app .plan-price.complex{font-size:22px}
  body.fit3 #app .plan-index{display:none}
  body.fit3 #app .price-grid{gap:8px}
- body.fit4 #app .price-top h2{font-size:22px}
+ body.fit4 #app .price-top h2{font-size:26px}
  body.fit4 #app .price-summary{font-size:11.5px;margin-top:4px}
  body.fit4 #app .plan-feature{font-size:10.5px}
  body.fit4 #app .plan-button{min-height:36px;font-size:12px;padding:0 10px}
@@ -982,9 +982,9 @@ body.fit2 #app .price-view:not(.is-expanded) .plan[data-plan="complex"]:not(.rec
 }
 /* ===== AUDIT CORRECTIONS 2026-12-07 (shared by both themes; Light colours re-tuned in LIGHT THEME REFINEMENTS) ===== */
 /* D01 Contact fields: a boundary that reads at >= 3:1 against the field surface (5.4:1) and the spotlight around it (3.3:1+) (was about 1.1-1.9:1). Shape, size and dark surface unchanged. */
-.field input,.field select{border-color:#9988D2}
+.field input,.field select{border-color:#A493DA}
 .field input:hover,.field select:hover{border-color:#B6A7EC}
-.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:#E0687A}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:#EC7A8C}
 .field input:focus,.field select:focus{border-color:#B4A1FF}
 .field input:-webkit-autofill,.field input:-webkit-autofill:hover,.field input:-webkit-autofill:focus{-webkit-text-fill-color:#F7F5FF;-webkit-box-shadow:0 0 0 1000px #251C3C inset;caret-color:#F7F5FF}
 /* Contact fields keep a 44px target at every fit level (short desktop went to 40px) */
@@ -1000,6 +1000,10 @@ body.fit6 #app .demo-submit{min-height:44px}
 body.fit4 #app .demo-disclaimer{display:block;margin-top:6px}
 /* Short desktops (e.g. 1380 x 620): the summary's single item line repeats the package card beside it; drop it before anything scrolls. Package, price, total and the no-payment line stay. */
 @media(min-width:761px){body.fit6 #app .price-view.is-expanded .receipt-lines{display:none}body.fit6 #app .demo-disclaimer{margin-top:4px}}
+/* Footer chapter counter while Masty stands over its corner (see footClear) */
+.muted-foot .foot-end{position:relative;left:0;transition:left .25s ease,opacity .2s ease}
+.muted-foot .foot-end.under-masty{opacity:0}
+@media(prefers-reduced-motion:reduce){.muted-foot .foot-end{transition:none}}
 /* Headings that receive focus only so screen readers announce the new screen (tabindex=-1) show no focus box; real controls keep theirs */
 .question-title[tabindex="-1"]:focus,.done-title[tabindex="-1"]:focus,#app h1[tabindex="-1"]:focus,#app h2[tabindex="-1"]:focus{outline:none}
 /* Logo home link and header Back: 44px targets, visible size unchanged */
@@ -1014,10 +1018,38 @@ body[class*="fit"] #app .price-view:not(.is-expanded) .plan-button{min-height:44
 .masty-inline .mi-close:focus-visible{outline:2px solid #CFC2FF;outline-offset:-2px}
 .masty-inline:not(.is-on) .mi-close{pointer-events:none}
 @media (max-width:760px){
- .masty-inline{bottom:auto;min-height:100%}
+ .masty-inline{top:auto;bottom:0;min-height:100%}
  .mi-text{font-size:13px;line-height:1.3;padding:7px 30px 7px 12px}
  .question-head.has-masty>.masty-toggle--head{opacity:0;visibility:hidden}
 }
+/* Phones: keep 8px under the question header at every fit level so Masty's 3-line header message never touches the headline */
+@media(max-width:760px){body.fit3 #app .question-head,body.fit5 #app .question-head{margin-bottom:8px}}
+/* Packages, desktop: Plus stays lifted, but only its surface reaches 14px higher (a tab above the card); the card itself sits in line,
+   so prices, inclusions and the three CTAs line up (was transform:translateY(-14px) on the whole card). */
+@media(min-width:901px){
+ #app .price-view:not(.is-expanded) .plan.recommended{transform:none;position:relative;overflow:visible;border-top-left-radius:0;border-top-right-radius:0;box-shadow:none}
+ #app .price-view:not(.is-expanded) .plan.recommended:before{content:"";display:block;position:absolute;left:-1px;right:-1px;top:-15px;height:16px;border:1px solid;border-color:inherit;border-bottom:0;border-radius:10px 10px 0 0;background:inherit;box-shadow:inset 0 3px 0 #987EFF;pointer-events:none}
+}
+/* Shortest desktops (1380x620) with a full answer summary were 0.75px too tall at fit6: footer gap 10px -> 8px */
+@media(min-width:901px){body.fit6 #app .price-view:not(.is-expanded) .price-footer{margin-top:8px}}
+/* Narrow phones (<=420px): the header step caption ("06 / 06") collided with the logo and squeezed the Back arrow to 5px wide.
+   The same progress is already shown in the question head ("QUESTION 06 / 06") and the progress bar, so the header copy is hidden there; the arrow keeps its size. */
+.top-back svg{flex-shrink:0}
+@media(max-width:420px){.top-right .step-caption{display:none}}
+/* Phones/tablets: contact inputs at 16px so iOS Safari does not zoom the page on focus (was 15px) */
+@media(max-width:900px){#app .field input,#app .field select,body[class*="fit"] #app #contactForm .field input,body[class*="fit"] #app #contactForm .field select{font-size:16px}}
+/* Tax Picture on short phones with a long answer summary (mix of activities, three "this year" items) overflowed by 18-28px and the list touched the heading.
+   Reclaim spacing first (row padding, gaps, CTA to 44px), keep the 26px heading, every row, the CTA, Back and the fine print. */
+@media(max-width:760px){body.fit6 #app .picture-text{gap:1px}body.fit6 #app .picture-text strong{line-height:1.2}body.fit6 #app .picture-row{min-height:36px;padding-top:1px;padding-bottom:1px}body.fit6 #app .picture-list{gap:3px;margin-top:8px}body.fit6 #app .picture-actions{margin-top:8px}body.fit6 #app .picture-actions .button-primary{min-height:44px;height:44px}body.fit6 #app .picture-note{margin-top:5px}}
+/* Complex consultation on short phones (375/390x667): its 4 inclusions were hidden at fit6. Name and "Custom pricing" share one row, inclusions in two columns, quote rows 6px padding; nothing else removed */
+@media(max-width:760px){body.fit6 #app .price-view.is-expanded .price-grid:not(:has(.receipt)) .plan.selected{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 12px}body.fit6 #app .price-view.is-expanded .price-grid:not(:has(.receipt)) .plan.selected .plan-name{font-size:24px;grid-column:1;grid-row:1}body.fit6 #app .price-view.is-expanded .price-grid:not(:has(.receipt)) .plan.selected .plan-price{font-size:19px;margin:0;text-align:right;white-space:nowrap;grid-column:2;grid-row:1}body.fit6 #app .price-view.is-expanded .price-grid:not(:has(.receipt)) .plan.selected .plan-features{display:grid!important;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:3px 10px;margin-top:8px;padding-top:8px}body.fit6 #app .quote-row{padding-top:6px;padding-bottom:6px}}
+/* Phone/tablet carousel: neighbour cards stay quieter than the centred one, but their text keeps >= 4.5:1 (was 45% opacity, about 2.6:1). Hierarchy now comes from a slight 95% scale plus 80% opacity. */
+@media(max-width:900px){#app .price-view:not(.is-expanded) .price-grid .plan{transition:opacity .2s ease,transform .25s ease}#app .price-view:not(.is-expanded) .price-grid .plan:not(.is-active){opacity:.8;transform:scale(.95)}}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){#app .price-view:not(.is-expanded) .price-grid .plan{transition:none}}
+/* Complex: a quiet ownership-structure blueprint (entity boxes, ownership lines, property outlines) replaces the plain graph paper.
+   Drawn at about 8% strength over a fainter grid; decorative only, under the text, no motion. */
+#app .price-view:not(.is-expanded) .plan[data-plan="complex"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20360'%20fill='none'%20stroke='%23C4B4FF'%20stroke-opacity='.55'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='70'%20y='22'%20width='60'%20height='34'%20rx='3'/%3E%3Cpath%20d='M80%2034h40M80%2043h26'/%3E%3Cpath%20d='M100%2056v26M40%2082h120M40%2082v24M160%2082v24'%20stroke-dasharray='3%203'/%3E%3Crect%20x='14'%20y='106'%20width='52'%20height='30'%20rx='3'/%3E%3Crect%20x='134'%20y='106'%20width='52'%20height='30'%20rx='3'/%3E%3Cpath%20d='M22%20117h30M142%20117h30M22%20125h18M142%20125h18'/%3E%3Cpath%20d='M40%20136v30M160%20136v30M40%20166H22v18M40%20166h18v18M160%20166h-18v18M160%20166h18v18'/%3E%3Cpath%20d='M10%20206l12-12%2012%2012v18H10z%20M46%20206l12-12%2012%2012v18H46z%20M130%20206l12-12%2012%2012v18h-24z%20M166%20206l12-12%2012%2012v18h-24z'/%3E%3Cpath%20d='M18%20224v-8h8v8M54%20224v-8h8v8M138%20224v-8h8v8M174%20224v-8h8v8'/%3E%3Cpath%20d='M100%2082v150'%20stroke-dasharray='2%204'/%3E%3Crect%20x='72'%20y='232'%20width='56'%20height='30'%20rx='3'/%3E%3Cpath%20d='M80%20243h40M80%20251h22'/%3E%3Cpath%20d='M100%20262v22M70%20284h60M70%20284v14M130%20284v14'%20stroke-dasharray='3%203'/%3E%3Cpath%20d='M58%20312l12-12%2012%2012v18H58z%20M118%20312l12-12%2012%2012v18h-24z'/%3E%3Ccircle%20cx='100'%20cy='82'%20r='2.2'/%3E%3Ccircle%20cx='40'%20cy='166'%20r='2'/%3E%3Ccircle%20cx='160'%20cy='166'%20r='2'/%3E%3C/svg%3E"),linear-gradient(rgba(196,180,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(196,180,255,.03) 1px,transparent 1px);background-size:min(100%,220px) auto,24px 24px,24px 24px;background-repeat:no-repeat,repeat,repeat;background-position:50% 100%,-1px -1px,-1px -1px;opacity:.09;-webkit-mask-image:linear-gradient(#0000 0%,#000 35%,#000 100%);mask-image:linear-gradient(#0000 0%,#000 35%,#000 100%)}
+html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20360'%20fill='none'%20stroke='%23291C49'%20stroke-opacity='.5'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='70'%20y='22'%20width='60'%20height='34'%20rx='3'/%3E%3Cpath%20d='M80%2034h40M80%2043h26'/%3E%3Cpath%20d='M100%2056v26M40%2082h120M40%2082v24M160%2082v24'%20stroke-dasharray='3%203'/%3E%3Crect%20x='14'%20y='106'%20width='52'%20height='30'%20rx='3'/%3E%3Crect%20x='134'%20y='106'%20width='52'%20height='30'%20rx='3'/%3E%3Cpath%20d='M22%20117h30M142%20117h30M22%20125h18M142%20125h18'/%3E%3Cpath%20d='M40%20136v30M160%20136v30M40%20166H22v18M40%20166h18v18M160%20166h-18v18M160%20166h18v18'/%3E%3Cpath%20d='M10%20206l12-12%2012%2012v18H10z%20M46%20206l12-12%2012%2012v18H46z%20M130%20206l12-12%2012%2012v18h-24z%20M166%20206l12-12%2012%2012v18h-24z'/%3E%3Cpath%20d='M18%20224v-8h8v8M54%20224v-8h8v8M138%20224v-8h8v8M174%20224v-8h8v8'/%3E%3Cpath%20d='M100%2082v150'%20stroke-dasharray='2%204'/%3E%3Crect%20x='72'%20y='232'%20width='56'%20height='30'%20rx='3'/%3E%3Cpath%20d='M80%20243h40M80%20251h22'/%3E%3Cpath%20d='M100%20262v22M70%20284h60M70%20284v14M130%20284v14'%20stroke-dasharray='3%203'/%3E%3Cpath%20d='M58%20312l12-12%2012%2012v18H58z%20M118%20312l12-12%2012%2012v18h-24z'/%3E%3Ccircle%20cx='100'%20cy='82'%20r='2.2'/%3E%3Ccircle%20cx='40'%20cy='166'%20r='2'/%3E%3Ccircle%20cx='160'%20cy='166'%20r='2'/%3E%3C/svg%3E"),linear-gradient(rgba(41,28,73,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(41,28,73,.035) 1px,transparent 1px);opacity:.24}
 /* Light/Dark review switch on phones and co-brand tablets: the same header button, parked bottom-centre (the header has no room) */
 @media(max-width:760px){body:not([data-page="welcome"]) .theme-toggle{display:inline-flex;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:44px;height:44px;min-height:44px;padding:0;justify-content:center}
  body:not([data-page="welcome"]) .theme-toggle .snd-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
@@ -1394,14 +1426,18 @@ html[data-tm-theme="light"] #app .plan.recommended .plan-per{color:#6A4BB4}
 @media(min-width:1100px){html[data-tm-theme="light"] #app .itin-note-icon{color:#5B34E8}}
 @media(min-width:1100px){html[data-tm-theme="light"] #app .itin-arrow{color:#6A4BB4}}
 @media(min-width:1100px){html[data-tm-theme="light"] #app .itin-arrow path{fill:none;stroke:currentColor}}
-html[data-tm-theme="light"] .field input,html[data-tm-theme="light"] .field select{border-color:#4D4171}
+html[data-tm-theme="light"] .field input,html[data-tm-theme="light"] .field select{border-color:#443767}
 html[data-tm-theme="light"] .field input:hover,html[data-tm-theme="light"] .field select:hover{border-color:#342855}
-html[data-tm-theme="light"] .field input[aria-invalid="true"],html[data-tm-theme="light"] .field select[aria-invalid="true"]{border-color:#D05A6C}
+html[data-tm-theme="light"] .field input[aria-invalid="true"],html[data-tm-theme="light"] .field select[aria-invalid="true"]{border-color:#CC5D70}
 html[data-tm-theme="light"] .field input:focus,html[data-tm-theme="light"] .field select:focus{border-color:#8975CF}
 html[data-tm-theme="light"] .field input:-webkit-autofill,html[data-tm-theme="light"] .field input:-webkit-autofill:hover,html[data-tm-theme="light"] .field input:-webkit-autofill:focus{-webkit-text-fill-color:#191725;caret-color:#191725}
 html[data-tm-theme="light"] #app .pc-dot:before{background:rgba(28,21,46,0.5)}
 html[data-tm-theme="light"] .masty-inline .mi-close{background:transparent;color:inherit}
 html[data-tm-theme="light"] .masty-inline .mi-close:focus-visible{outline-color:#21133F;outline-offset:-2px}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan.recommended{box-shadow:none}}
+@media(min-width:901px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan.recommended:before{border-color:inherit;background:inherit;box-shadow:inset 0 3px 0 rgba(135,108,235,0.75)}}
+html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20360'%20fill='none'%20stroke='%23C4B4FF'%20stroke-opacity='.55'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='70'%20y='22'%20width='60'%20height='34'%20rx='3'/%3E%3Cpath%20d='M80%2034h40M80%2043h26'/%3E%3Cpath%20d='M100%2056v26M40%2082h120M40%2082v24M160%2082v24'%20stroke-dasharray='3%203'/%3E%3Crect%20x='14'%20y='106'%20width='52'%20height='30'%20rx='3'/%3E%3Crect%20x='134'%20y='106'%20width='52'%20height='30'%20rx='3'/%3E%3Cpath%20d='M22%20117h30M142%20117h30M22%20125h18M142%20125h18'/%3E%3Cpath%20d='M40%20136v30M160%20136v30M40%20166H22v18M40%20166h18v18M160%20166h-18v18M160%20166h18v18'/%3E%3Cpath%20d='M10%20206l12-12%2012%2012v18H10z%20M46%20206l12-12%2012%2012v18H46z%20M130%20206l12-12%2012%2012v18h-24z%20M166%20206l12-12%2012%2012v18h-24z'/%3E%3Cpath%20d='M18%20224v-8h8v8M54%20224v-8h8v8M138%20224v-8h8v8M174%20224v-8h8v8'/%3E%3Cpath%20d='M100%2082v150'%20stroke-dasharray='2%204'/%3E%3Crect%20x='72'%20y='232'%20width='56'%20height='30'%20rx='3'/%3E%3Cpath%20d='M80%20243h40M80%20251h22'/%3E%3Cpath%20d='M100%20262v22M70%20284h60M70%20284v14M130%20284v14'%20stroke-dasharray='3%203'/%3E%3Cpath%20d='M58%20312l12-12%2012%2012v18H58z%20M118%20312l12-12%2012%2012v18h-24z'/%3E%3Ccircle%20cx='100'%20cy='82'%20r='2.2'/%3E%3Ccircle%20cx='40'%20cy='166'%20r='2'/%3E%3Ccircle%20cx='160'%20cy='166'%20r='2'/%3E%3C/svg%3E"),linear-gradient(rgba(41,28,73,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(41,28,73,0.03) 1px,transparent 1px);background-size:min(100%,220px) auto,24px 24px,24px 24px;background-repeat:no-repeat,repeat,repeat;background-position:50% 100%,-1px -1px,-1px -1px}
+html[data-tm-theme="light"][data-tm-theme="light"] #app .price-view:not(.is-expanded) .plan[data-plan="complex"]::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20360'%20fill='none'%20stroke='%23291C49'%20stroke-opacity='.5'%20stroke-width='1.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='70'%20y='22'%20width='60'%20height='34'%20rx='3'/%3E%3Cpath%20d='M80%2034h40M80%2043h26'/%3E%3Cpath%20d='M100%2056v26M40%2082h120M40%2082v24M160%2082v24'%20stroke-dasharray='3%203'/%3E%3Crect%20x='14'%20y='106'%20width='52'%20height='30'%20rx='3'/%3E%3Crect%20x='134'%20y='106'%20width='52'%20height='30'%20rx='3'/%3E%3Cpath%20d='M22%20117h30M142%20117h30M22%20125h18M142%20125h18'/%3E%3Cpath%20d='M40%20136v30M160%20136v30M40%20166H22v18M40%20166h18v18M160%20166h-18v18M160%20166h18v18'/%3E%3Cpath%20d='M10%20206l12-12%2012%2012v18H10z%20M46%20206l12-12%2012%2012v18H46z%20M130%20206l12-12%2012%2012v18h-24z%20M166%20206l12-12%2012%2012v18h-24z'/%3E%3Cpath%20d='M18%20224v-8h8v8M54%20224v-8h8v8M138%20224v-8h8v8M174%20224v-8h8v8'/%3E%3Cpath%20d='M100%2082v150'%20stroke-dasharray='2%204'/%3E%3Crect%20x='72'%20y='232'%20width='56'%20height='30'%20rx='3'/%3E%3Cpath%20d='M80%20243h40M80%20251h22'/%3E%3Cpath%20d='M100%20262v22M70%20284h60M70%20284v14M130%20284v14'%20stroke-dasharray='3%203'/%3E%3Cpath%20d='M58%20312l12-12%2012%2012v18H58z%20M118%20312l12-12%2012%2012v18h-24z'/%3E%3Ccircle%20cx='100'%20cy='82'%20r='2.2'/%3E%3Ccircle%20cx='40'%20cy='166'%20r='2'/%3E%3Ccircle%20cx='160'%20cy='166'%20r='2'/%3E%3C/svg%3E"),linear-gradient(rgba(235,231,254,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(235,231,254,0.035) 1px,transparent 1px)}
 /* ===== END LIGHT THEME (generated) ===== */
 /* ===== LIGHT THEME REFINEMENTS (hand-tuned; colour only, no layout) ===== */
 /* Review toggle + logo (both themes) */
@@ -1451,6 +1487,8 @@ html[data-tm-theme="light"] .field input[aria-invalid="true"],html[data-tm-theme
 html[data-tm-theme="light"] .field input:-webkit-autofill,html[data-tm-theme="light"] .field input:-webkit-autofill:hover,html[data-tm-theme="light"] .field input:-webkit-autofill:focus{-webkit-text-fill-color:#191725;-webkit-box-shadow:0 0 0 1000px #F4F1FF inset;caret-color:#191725}
 /* Error messages stay red in Light (the generated layer turned them grey, so errors read like hints) */
 html[data-tm-theme="light"] .field-error{color:#9E2236}
+/* L06 Carousel peek cards: on cream, any opacity drops the white-on-violet button below 4.5:1, so Light neighbours stay fully opaque; they read as secondary through the 95% scale and no shadow */
+@media(max-width:900px){html[data-tm-theme="light"] #app .price-view:not(.is-expanded) .price-grid .plan:not(.is-active){opacity:1;box-shadow:none}}
 /* L05 Carousel dots: inactive dot >= 3:1 on the cream/lavender backdrop (was 2.0:1) */
 html[data-tm-theme="light"] #app .pc-dot:before{background:#77718D}
 html[data-tm-theme="light"] #app .pc-dot[aria-current="true"]:before{background:#6B4DFF}
@@ -1742,7 +1780,12 @@ function mastyShow({key='',side='right',pose,message='',visible=true,variant='re
  }
  masty.log.push({key,side,pose,variant,shown:true,mw:ok.mw,sink:ok.sink,bo:ok.bo});
  armMastyTimer(ms);
+ clearTimeout(masty.footT);masty.footT=setTimeout(footClear,reduce()?0:700);
 }
+/* The footer chapter counter must never sit under Masty: slide it left of him when the footer has room, otherwise fade it while he is there (it returns when he leaves). Masty's own placement is unchanged. */
+/* Phones: the parked theme switch sits on the footer row's centre line (Back / counter / Masty), not a few px below it */
+function placeTheme(){const t=document.getElementById('themeBtn');if(!t)return;t.style.top='';t.style.bottom='';if(getComputedStyle(t).position!=='fixed')return;const f=[...document.querySelectorAll('#app .muted-foot,#app .price-footer')].find(n=>n.checkVisibility&&n.checkVisibility());if(!f)return;const btn=f.querySelector('.foot-back,.masty-toggle--foot')||f;const r=btn.getBoundingClientRect();if(!r.height)return;const top=Math.round(r.top+(r.height-44)/2);if(top+44<=innerHeight){t.style.top=top+'px';t.style.bottom='auto';}}
+function footClear(){const f=root.querySelector('.muted-foot .foot-end');if(!f)return;f.style.left='';f.classList.remove('under-masty');const el=masty.el;if(!el||el.hidden||!el.classList.contains('is-on'))return;const sh=mastyShape(),zs=[...sh.fig,sh.bubble].filter(z=>z.bottom>z.top),b=f.getBoundingClientRect(),pad=8;const hit=zs.filter(z=>!(b.right<=z.left-pad||b.left>=z.right+pad||b.bottom<=z.top-pad||b.top>=z.bottom+pad));if(!hit.length)return;const foot=f.closest('.muted-foot'),fr=foot.getBoundingClientRect();const others=[...foot.querySelectorAll('button,a,.foot-note,.foot-start>span')].concat([document.getElementById('themeBtn')]).filter(n=>n&&n!==f&&n.checkVisibility&&n.checkVisibility()).map(n=>n.getBoundingClientRect()).filter(o=>!(b.bottom<=o.top||b.top>=o.bottom));/* try: just left of Masty, then just left of each footer control (e.g. between Back and the phone theme switch) */const rights=[Math.min(...hit.map(z=>z.left))-16,...others.map(o=>o.left-8)].filter(r=>r<b.right).sort((x,y)=>y-x);const ok=r=>{const nl=r-b.width,nr=r;return nl>=fr.left&&!others.some(o=>!(nr<=o.left-6||nl>=o.right+6))&&!zs.some(z=>!(nr<=z.left-pad||nl>=z.right+pad||b.bottom<=z.top-pad||b.top>=z.bottom+pad));};const r=rights.find(ok);if(r===undefined)f.classList.add('under-masty');else f.style.left=`${-Math.round(b.right-r)}px`;}
 /* Last resort when even the smallest corner layout would touch a control: a small figure in a reserved slot. */
 function mastyFallback({key,side,pose,message,variant,ms}){
  const slot=root.querySelector('#mastyInline');
@@ -1764,7 +1807,7 @@ function initMasty(){
 function armMastyTimer(ms){clearTimeout(masty.timer);masty.timer=setTimeout(()=>hideMasty('timeout'),ms);}
 function hideInline(){const slot=root.querySelector('#mastyInline');if(slot&&slot.classList.contains('is-on')){slot.classList.remove('is-on');setTimeout(()=>{if(!slot.classList.contains('is-on')){slot.innerHTML='';slot.closest('.question-head')?.classList.remove('has-masty');}},reduce()?0:200);}}
 /* Exit: back toward the same corner; never blocks input (pointer-events off at once). */
-function hideMasty(reason='nav'){masty.req=(masty.req||0)+1;if(!masty.el)return;clearTimeout(masty.timer);hideInline();const el=masty.el;if(el.hidden||!el.classList.contains('is-on'))return;el.classList.remove('is-on');const seq=masty.seq;const done=()=>{if(masty.seq===seq&&!el.classList.contains('is-on')){el.hidden=true;}};
+function hideMasty(reason='nav'){masty.req=(masty.req||0)+1;if(!masty.el)return;clearTimeout(masty.timer);clearTimeout(masty.footT);{const f=root.querySelector('.muted-foot .foot-end');if(f){f.style.left='';f.classList.remove('under-masty');}}hideInline();const el=masty.el;if(el.hidden||!el.classList.contains('is-on'))return;el.classList.remove('is-on');const seq=masty.seq;const done=()=>{if(masty.seq===seq&&!el.classList.contains('is-on')){el.hidden=true;}};
  if(reduce()){done();return;}
  const dir=el.dataset.side==='right'?1:-1,pic=masty.fig.querySelector('.masty-pic'),bub=el.querySelector('.masty-bubble');
  bub.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});
@@ -1774,7 +1817,7 @@ function setMastyHidden(h){masty.hidden=h;try{sessionStorage.setItem('tmMastyHid
 
 /* ---------- navigation ---------- */
 let pendingMoment=null;
-function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=null;}hideMasty('nav');page=next;if(next==='question'&&detail)question=detail;updateTop();root.innerHTML=next==='welcome'?renderWelcome():next==='question'?(question==='contact'?renderContact():question==='picture'?renderPicture():renderQuestion(question)):next==='pricing'||next==='checkout'?renderPricing():renderDone();if(next==='checkout')updateReceipt();fitScreen();placeItinNote();if(next==='pricing')pcInit(true);if(!opts.keepScroll)window.scrollTo({top:0,behavior:'instant'});
+function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=null;}hideMasty('nav');page=next;if(next==='question'&&detail)question=detail;updateTop();root.innerHTML=next==='welcome'?renderWelcome():next==='question'?(question==='contact'?renderContact():question==='picture'?renderPicture():renderQuestion(question)):next==='pricing'||next==='checkout'?renderPricing():renderDone();if(next==='checkout')updateReceipt();fitScreen();placeItinNote();placeTheme();setTimeout(placeTheme,reduce()?50:700);if(next==='pricing')pcInit(true);if(!opts.keepScroll)window.scrollTo({top:0,behavior:'instant'});
  if(next==='question'){requestAnimationFrame(()=>{const h=root.querySelector('.question-title');if(h)h.focus({preventScroll:true});if(window.matchMedia('(min-width:761px)').matches){const f=root.querySelector('#firstName, #email');if(f)f.focus({preventScroll:true});}});}
  if(next==='done'){requestAnimationFrame(()=>root.querySelector('.done-title')?.focus({preventScroll:true}));}
  let m=pendingMoment;pendingMoment=null;
@@ -1787,8 +1830,8 @@ function go(next,detail=null,opts={}){if(pending){clearTimeout(pending);pending=
 /* Fit to screen: no page scrolling. Tighten spacing, then type and row sizes, step by step, only as much as this window needs. */
 const FIT_MAX=6;
 function fitScreen(){const b=document.body,shell=document.querySelector('.shell');for(let i=1;i<=FIT_MAX;i++)b.classList.remove('fit'+i);b.dataset.fit='0';
- const over=()=>shell.offsetHeight-innerHeight>1;for(let i=1;i<=FIT_MAX&&over();i++){b.classList.add('fit'+i);b.dataset.fit=String(i);}}
-let fitRaf=0;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(()=>{fitScreen();placeItinNote();if(page==='pricing')pcInit(false);});};window.addEventListener('resize',refit);
+ const over=()=>shell.getBoundingClientRect().height-innerHeight>0.5;for(let i=1;i<=FIT_MAX&&over();i++){b.classList.add('fit'+i);b.dataset.fit=String(i);}}
+let fitRaf=0;const refit=()=>{cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(()=>{fitScreen();placeItinNote();if(masty.el)footClear();if(page==='pricing')pcInit(false);placeTheme();});};window.addEventListener('resize',refit);
 /* Re-fit when content changes height after render (Masty slot images, fonts, add-ons). */
 if(window.ResizeObserver)new ResizeObserver(refit).observe(document.getElementById('app'));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitScreen());

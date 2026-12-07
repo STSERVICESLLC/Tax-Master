@@ -1,5 +1,11 @@
 # QA report
 
+## 2026-12-07 Audit correction pass, phases 3-6 (both themes)
+
+- Fixes: Dark field borders 3.35:1+ next to the spotlight; Q7 footer counter slides clear of Masty; carousel neighbours at 95% scale (Dark 80% opacity, Light opaque) so their text keeps 4.5:1; phone theme switch on the footer row; header Back arrow no longer squeezed at 375-420px; fit engine no longer accepts sub-pixel overflow; short-phone headings 26px minimum; Tax Picture with a long summary fits 375/390x667; 16px contact inputs on phones/tablets; desktop CTA bottoms aligned (Plus keeps a raised top cap); Complex blueprint drawing; Complex consultation keeps its inclusions on short phones.
+- Results: run.mjs 1818/1818 per theme, 454/454 per theme at 375x667; audit.mjs 231 screens per theme with 0 failures; masty-audit.mjs 132 per theme clean. Details: `qa/AUDIT_2026-12-07_PHASE3-6_REPORT.md`.
+- Not tested: WebKit/Safari, real devices, screen readers.
+
 ## 2026-12-07 Light Mode (theme only) + review toggle
 
 - Dark Mode stays the default and is unchanged: below the header, Dark screenshots match main pixel for pixel (only differences are Masty bubble fade timing). The only visible Dark additions are the review controls: a "Light mode" pill in the header (icon only 761-1199 px, hidden on phones and on co-brand tablets where the header has no room) and "Dark / Light" chips in the Welcome "Review mode" row.

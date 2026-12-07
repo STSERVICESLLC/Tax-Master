@@ -1,8 +1,10 @@
 # Source parity matrix
 
+> **Outdated in parts (7 December 2026).** This matrix records how the 4-6 December build matched the V11 / Option A sources. Since then the owner changed: the question flow (now 7-8 questions: approach, [mix], properties, LLCs, [deals], partners, this year, SSN/ITIN, then Tax Picture and contact at the end; name, history, ownership, books and returns questions were removed), packages and prices (Essential $895 / Plus $1,395 / Portfolio $2,195 / Complex custom), add-ons (none offered; $250 extra return and $250 ITIN are reference values only), checkout (no heading, no add-ons, no Change package), and Masty (four moments only: Q1 intro, Q7, Tax Picture, completion). The tables marked **Outdated** below are history; the current behaviour is described in `README.md` (Current state) and checked by `qa/run.mjs`.
+
 Sources compared: `FULL_FLOW_V11_BEHAVIOR_REFERENCE.html` and `APPROVED_OPTION_A_SOURCE_READ_ONLY.html` (behavior authority), and `Tax_Master_Tax_Flow_Dark_Frictionless_Review.html` (design start). "Kept" means the same text, values and logic as the source.
 
-## Questions and options
+## Questions and options (**Outdated**)
 
 | # | Step | Options (value) | Skip / none | Result |
 |---|---|---|---|---|
@@ -35,7 +37,7 @@ Path function is the dark reference's, which matches V11: name, contact, history
 | Personalization | V11 name greeting, guide lines, pricing summary | Name in contact intro, Masty greeting and reactions, V11 pricing summary line, name on confirmation | Kept, except V11's per-question guide sentence (below) |
 | Co-brand | Option A Standard/Partner toggle, "YOUR FIRM / Partner logo · Demo" | Same placeholder beside the Tax Master lockup; toggle on the welcome screen or `?partner=1` | Kept |
 
-## Packages, add-ons, checkout
+## Packages, add-ons, checkout (**Outdated**)
 
 | Item | Source | Preview | Status |
 |---|---|---|---|
@@ -48,7 +50,7 @@ Path function is the dark reference's, which matches V11: name, contact, history
 | Payment | Demo only | Illustrative card picture, "Finish preview", no inputs, no network | Kept |
 | Confirmation | Package + demo total, or custom quote | Same, with celebrate pose | Kept |
 
-## Masty triggers (Option 03: large corner Masty, left or right)
+## Masty triggers (Option 03: large corner Masty, left or right) (**Outdated**)
 
 **5 December update:** a Back button now sits at the bottom left of every question and of the packages screen (same action as the header Back, which stays). Because a bottom-left Masty would cover it, Masty now uses the **bottom-right corner for every moment**. The left/right map below is kept in the code; `?sides=both` turns the left side back on for review.
 
@@ -104,6 +106,6 @@ Source: UI SFX v0.4.0 by Yuki Capital (github.com/romainsimon/uisfx). Audio CC0 
 
 Music: "Soft house" (112 bpm), an original loop played live with Web Audio, no audio file. Off by default. A separate "Music on / Music off" switch sits beside "Sound on / Sound off" in the header (icons only on phones, both 44 px); each choice is remembered on this device. Music plays at the owner's chosen 22% level through a gentle compressor and fades in and out. `?sound=off` and `?music=off` force them off. Audio pauses when the tab is hidden. Nothing plays before the first click or key press (browser autoplay rules).
 
-Phone header: to fit both switches beside the logo, the step caption is shown only on question pages at 371 to 430 px wide, and hidden below 371 px (the progress bar still shows progress).
+Phone header: to fit both switches beside the logo, the step caption is hidden at 420 px and narrower (7 December: at 375-420 px it collided with the logo and squeezed the Back arrow; the question head already shows "QUESTION NN / NN") and shown on question pages at 421-430 px.
 
 Earlier (5 December): Kenney CC0 sounds from soundcn (hover-tick, select-001, back-002), replaced by the above at the owner's request. soundcn's 110 Blizzard / World of Warcraft sounds (all rights reserved) were never used.

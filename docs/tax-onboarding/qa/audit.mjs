@@ -24,16 +24,23 @@ const STAGES = [
   { id: '06-q5-partners', q: 'stage=partners' },
   { id: '07-q6-this-year', q: 'stage=year', clicks: ['.answer[data-answer="income"]', '.answer[data-answer="expenses"]'] },
   { id: '08-q7-ssn-itin', q: 'stage=taxId', wait: 2600 },
-  { id: '09-tax-picture', q: 'stage=picture' },
-  { id: '10-contact', q: 'stage=contact' },
+  { id: '09-tax-picture', q: 'stage=picture', state: true },
+  { id: '10-contact', q: 'stage=contact', state: true },
   { id: '11-contact-errors', q: 'stage=contact', clicks: ['#contactForm button[type=submit]'] },
-  { id: '12-packages', q: 'stage=pricing', wait: 900 },
-  { id: '13-checkout-essential', q: 'stage=checkout&plan=essential' },
-  { id: '14-checkout-plus', q: 'stage=checkout&plan=plus' },
-  { id: '15-checkout-portfolio', q: 'stage=checkout&plan=portfolio' },
-  { id: '16-complex-consultation', q: 'stage=checkout&plan=complex' },
-  { id: '17-done-plus', q: 'stage=done&plan=plus', wait: 2600 },
+  { id: '12-packages', q: 'stage=pricing', wait: 900, state: true },
+  { id: '12a-packages-essential', q: 'stage=pricing', wait: 900, state: true, pc: 0 },
+  { id: '12b-packages-portfolio', q: 'stage=pricing', wait: 900, state: true, pc: 2 },
+  { id: '12c-packages-complex', q: 'stage=pricing', wait: 900, state: true, pc: 3 },
+  { id: '13-checkout-essential', q: 'stage=checkout&plan=essential', state: true },
+  { id: '14-checkout-plus', q: 'stage=checkout&plan=plus', state: true },
+  { id: '15-checkout-portfolio', q: 'stage=checkout&plan=portfolio', state: true },
+  { id: '16-complex-consultation', q: 'stage=checkout&plan=complex', state: true },
+  { id: '17-done-plus', q: 'stage=done&plan=plus', wait: 2600, state: true },
 ];
+if (process.env.QA_STAGES) { const keep = process.env.QA_STAGES.split(','); for (let i = STAGES.length - 1; i >= 0; i--) if (!keep.some(k => STAGES[i].id.startsWith(k))) STAGES.splice(i, 1); }
+/* Expected inclusions come from the package definitions in the page source, not from the rendered page */
+const SRC = await (await fetch(URL)).text();
+const EXPECTED = Object.fromEntries([...SRC.matchAll(/(\w+):\{name:'[^']*'[^}]*?features:\[([^\]]*)\]/g)].map(m => [m[1], (m[2].match(/'(?:[^'\\]|\\.)*'/g) || []).length]));
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
 const out = [];
 for (const [vpName, width, height] of VPS) {
@@ -44,6 +51,11 @@ for (const [vpName, width, height] of VPS) {
     await page.goto(URL + '?vortex=0&theme=' + THEME + (s.q ? '&' + s.q : ''));
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(s.wait || 700);
+    if (s.state) { /* synthetic customer: same answers as the QA journey; re-render the stage with them */
+      await page.evaluate(() => { const S = window.__tm.state; Object.assign(S, { activity: 'mix', mix: ['rentals', 'flips'], properties: '3-5', llcs: '2-3', deals: '4-7', partners: 'one', year: ['income', 'expenses', 'sold'], taxId: 'yes', firstName: 'Dana', lastName: 'Rivera', email: 'dana.rivera@example.com', phone: '7700 900123', contactDone: true });
+        const pg = window.__tm.page, q = window.__tm.question; if (pg === 'question') window.__tm.go('question', q); else window.__tm.go(pg); });
+      await page.waitForTimeout(500); }
+    if (s.pc != null && await page.isVisible('.pc-nav')) { await page.click(`.pc-dot[data-index="${s.pc}"]`); await page.waitForTimeout(700); }
     for (const c of s.clicks || []) { await page.click(c).catch(() => {}); await page.waitForTimeout(150); }
     await page.waitForFunction(() => !document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#app')), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(250);
@@ -72,8 +84,10 @@ for (const [vpName, width, height] of VPS) {
         fonts: { title: fsz('#app .question-title, #app .price-top h2, #app .done-title, #app .welcome-view h1'), tMain: fsz('#app .t-main'), answer: fsz('#app .answer-title'), desc: fsz('#app .question-desc'), count: fsz('#app .count-label'), label: fsz('#app .field label'), input: fsz('#app .field input'), planName: fsz('#app .plan-name'), planFeature: fsz('#app .plan-features li') },
         small, invisible, checkmark,
         ctaBottoms: ctas,
-        planFeaturesVisible: [...document.querySelectorAll('.plan-features li')].filter(vis).length,
-        planFeaturesTotal: document.querySelectorAll('.plan-features li').length,
+        packages: [...document.querySelectorAll('#app .plan[data-plan]')].map(card => { const cb = card.getBoundingClientRect(); const inView = cb.left >= -1 && cb.right <= innerWidth + 1 && cb.width > 0;
+          const feats = [...card.querySelectorAll('.plan-feature')]; const shown = feats.filter(f => { if (!vis(f)) return false; const b = f.getBoundingClientRect(); if (b.bottom > cb.bottom + 1 || b.top < cb.top - 1) return false; for (let e = f.parentElement; e && e !== card.parentElement; e = e.parentElement) { const cs = getComputedStyle(e); if (/hidden|clip/.test(cs.overflow + cs.overflowY)) { const eb = e.getBoundingClientRect(); if (b.bottom > eb.bottom + 1 || b.top < eb.top - 1) return false; } } return true; });
+          const btn = card.querySelector('.plan-button'); const bb = btn && btn.getBoundingClientRect();
+          return { id: card.dataset.plan, inView, centered: inView && Math.abs((cb.left + cb.right) / 2 - innerWidth / 2) < 30, opacity: +getComputedStyle(card).opacity, featuresInDom: feats.length, featuresVisible: shown.length, cta: bb ? { top: +bb.top.toFixed(1), bottom: +bb.bottom.toFixed(1), h: +bb.height.toFixed(1), vis: vis(btn) } : null }; }),
         noPaymentText: /no (payment|charge)|nothing (has been|will be) charged|not be charged|demo only|demo-only/i.test([...document.querySelectorAll('#app *')].filter(n => vis(n) && n.children.length === 0).map(n => n.textContent).join(' ')),
         themeToggle: tt ? { visible: vis(tt) && op(tt) > .05, w: tt.getBoundingClientRect().width, h: tt.getBoundingClientRect().height } : null,
         reviewChips: [...document.querySelectorAll('[data-theme-set],[data-action="theme"],.mode-btn')].filter(vis).length,
@@ -140,5 +154,7 @@ for (const [vpName, width, height] of VPS) {
   await ctx.close();
 }
 await browser.close();
+for (const r of out) for (const p of r.packages || []) { p.expected = EXPECTED[p.id]; }
 fs.writeFileSync(`${OUT}/audit-${THEME}.json`, JSON.stringify(out, null, 1));
+console.log('expected inclusions', JSON.stringify(EXPECTED));
 console.log('\nrows', out.length);

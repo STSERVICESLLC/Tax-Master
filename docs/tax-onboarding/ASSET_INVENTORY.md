@@ -2,7 +2,18 @@
 
 Source: `Tax_Master_Masty_Complete_Production_Kit.zip` (folder `web/public/tax-onboarding/masty-purple/`). Every file below was copied without changes; each SHA-256 matches the kit file and appears in the kit's `qa/checksums.sha256`. All files are RGBA with real transparency. The UI serves WebP through `srcset` (384w / 768w / 1024w, browser picks by slot size) with the PNG as the fallback `<img src>`. Images are never stretched, mirrored, recoloured or cropped; they display at their intrinsic aspect ratio with `object-fit: contain`.
 
-## Masty poses used
+## Masty poses in use (current, 7 December 2026)
+
+Masty was reduced to four moments on 7 December (owner spec). Only these four poses are shown; the other files stay in `assets/masty/` unused.
+
+| Moment | Pose | Where |
+|---|---|---|
+| Q1 intro (after Start) | 01 open-arms | Bottom-right corner on desktop/tablet; header message on phones when the corner would cover content |
+| Q7 on load, before answering | 08 reassuring | Same placement rules; never over the ITIN note |
+| Tax Picture | 05 thumbs-up | "Looks like I now understand what you need.", 9 s, never over the fine print |
+| Completion | 11 celebrate | Completion slot above the title |
+
+## Masty poses used (4-6 December; **Outdated**, kept for history)
 
 | Pose (kit name) | Where it appears (Option 03 side) | PNG (native) | WebP sizes | Chest logo |
 |---|---|---|---|---|
