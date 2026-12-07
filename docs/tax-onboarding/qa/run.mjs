@@ -136,7 +136,9 @@ for (vp of VIEWPORTS) {
   await contact(); w = await where(); check(J, 'contact -> packages', w.page === 'pricing', JSON.stringify(w));
   await page.waitForTimeout(500); await shot('P3-packages'); await noOverflow(J, 'packages'); await mastySafe(J, 'packages');
   check(J, 'no Masty and no Masty slot on the packages', !(await mlog()).some(m => m.key === 'greeting' || m.key === 'pricing') && (await page.$$('.price-masty, .masty-slot:not(.done-masty)')).length === 0 && await page.evaluate(() => document.getElementById('masty').hidden));
-  const prices = await page.$$eval('.plan-price', n => n.map(x => x.textContent.replace(/\s*\/\s*year$/, '').trim()));
+  const prices = await page.$$eval('.plan-price', n => n.map(x => x.textContent.replace(/\s*\/\s*year$/, '').replace(/^Early Bird price /, '').trim()));
+  check(J, 'Early Bird line + regular prices + labels on Essential/Plus/Portfolio only', await page.evaluate(() => { const was = [...document.querySelectorAll('.plan')].map(c => c.querySelector(':scope>.plan-was s')?.textContent || null); const off = [...document.querySelectorAll('.plan>.plan-was .plan-off')].map(n => n.textContent); const line = document.querySelector('.promo-line')?.textContent;
+    return JSON.stringify(was) === JSON.stringify(['$1,074', '$1,674', '$2,634', null]) && off.join() === '16.67% OFF,16.67% OFF,16.67% OFF' && line === 'Early Bird Offer · 16.67% off until January 15, 2027'; }));
   check(J, 'new package prices', JSON.stringify(prices) === JSON.stringify(['$895', '$1,395', '$2,195', 'Custom pricing']), prices);
   const summ = await page.textContent('.price-summary'); check(J, 'pricing personalization from answers + name', summ.includes('Dana') && summ.includes('rental properties') && summ.includes('1–2 properties') && summ.includes('1 LLC ·') && !summ.includes('1 LLCs'), summ);
   await plan('plus'); w = await where(); check(J, 'package -> same-page checkout', w.page === 'checkout', JSON.stringify(w));
@@ -256,7 +258,8 @@ for (vp of VIEWPORTS) {
   // ---------- J5 package change after contact keeps the same-page morph; add-on maths ----------
   await fresh({ query: '?stage=pricing' }); J = 'J5 packages & add-ons';
   await plan('portfolio'); w = await where(); check(J, 'deep link: package pick without contact asks for it', w.q === 'contact'); await contact(); await plan('portfolio');
-  check(J, 'Portfolio total $2,195, one receipt line', (await totalText()) === '$2,195' && (await page.$$('.receipt-line')).length === 1, await totalText());
+  const rl = await page.$$eval('.receipt-line', n => n.map(x => x.textContent.replace(/\s+/g, '')));
+  check(J, 'Portfolio Early Bird: regular $2,634, discount -$439, total $2,195', (await totalText()) === '$2,195' && JSON.stringify(rl) === JSON.stringify(['Portfoliotaxpackage$2,634', 'EarlyBirdOffer(16.67%off)−$439']), (await totalText()) + ' ' + JSON.stringify(rl));
   await page.click('#app .foot-back'); await page.waitForTimeout(500); check(J, 'footer Back from checkout -> packages (Change package removed)', (await where()).page === 'pricing');
   await plan('plus'); w = await where(); check(J, 'second package choice goes straight to checkout (contact known)', w.page === 'checkout');
   check(J, 'package change updates the total to $1,395', (await totalText()) === '$1,395', await totalText());
@@ -317,7 +320,7 @@ for (vp of VIEWPORTS) {
   { const sizes = vp.name === '1440' ? [[1440, 900], [1920, 1080], [1024, 768]] : vp.name === '768' ? [[768, 1024]] : vp.name === '390' ? [[390, 844], [430, 932]] : [[390, 667], [375, 667]];
     for (const sz of sizes) {
       const save = vp; vp = { name: `${sz[0]}x${sz[1]}`, width: sz[0], height: sz[1] }; await fresh({ query: '?stage=pricing' }); J = 'JP packages ' + vp.name; await page.waitForTimeout(500);
-      const base = await page.evaluate(() => ({ prices: [...document.querySelectorAll('.plan-price')].map(x => x.textContent.replace(/\s*\/\s*year$/, '').trim()), feats: [...document.querySelectorAll('.plan')].map(c => c.querySelectorAll('.plan-feature').length), hx: document.documentElement.scrollWidth - innerWidth, carousel: !!document.querySelector('.pc-nav') && getComputedStyle(document.querySelector('.pc-nav')).display !== 'none' }));
+      const base = await page.evaluate(() => ({ prices: [...document.querySelectorAll('.plan-price')].map(x => x.textContent.replace(/\s*\/\s*year$/, '').replace(/^Early Bird price /, '').trim()), feats: [...document.querySelectorAll('.plan')].map(c => c.querySelectorAll('.plan-feature').length), hx: document.documentElement.scrollWidth - innerWidth, carousel: !!document.querySelector('.pc-nav') && getComputedStyle(document.querySelector('.pc-nav')).display !== 'none' }));
       check(J, 'new prices and inclusion counts', JSON.stringify(base.prices) === JSON.stringify(['$895', '$1,395', '$2,195', 'Custom pricing']) && base.feats.join() === '6,6,6,4', JSON.stringify(base));
       check(J, 'no horizontal page overflow', base.hx <= 0, base.hx);
       await noOverflow(J, 'packages');
