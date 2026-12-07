@@ -207,7 +207,7 @@ for (vp of VIEWPORTS) {
   check(J, 'builder shows no price, payment or add-ons', !/\$\d/.test(await page.textContent('#sbHost')) && !(await page.$('#sbHost .receipt')));
   await shot('P7-structure-builder'); await noOverflow(J, 'structure builder'); await onlyFourMoments(J, 'complex path');
   await goBackHeader(); await page.waitForTimeout(300); w = await where(); check(J, 'header Back from the builder returns to packages', w.page === 'pricing');
-  const s3 = await st(); check(J, 'answers and contact kept after visiting the builder', s3.firstName === 'Ari' && s3.contactDone === true && s3.llcs === 0 && s3.deals === '16+', JSON.stringify(s3).slice(0, 200));
+  const sB = await st(); check(J, 'answers and contact kept after visiting the builder', sB.firstName === 'Ari' && sB.contactDone === true && sB.llcs === 0 && sB.deals === '16+', JSON.stringify(sB).slice(0, 200));
   check(J, 'no errors', errors.length === 0, errors.join('|'));
 
   // ---------- J3 a bit of everything -> existing activity selection ----------

@@ -76,7 +76,11 @@ for (const [vpName, width, height] of VPS) {
       const small = [], invisible = [];
       for (const n of focusables) {
         const b = n.getBoundingClientRect();
+        /* Structure Builder: chip inputs are transparent overlays on their visible label (the label is the 44px target and shows the focus ring) */
+        if (n.matches('.sb-chip input') && n.nextElementSibling && op(n.nextElementSibling) > .9) continue;
         if (op(n) < 0.05 || getComputedStyle(n).visibility === 'hidden') { invisible.push(lbl(n)); continue; }
+        /* Structure Builder map: edge labels scale with the user's zoom; every link also has 44px controls in the node panel and List view */
+        if (n.closest('.sb-world')) continue;
         if (b.width < 43.5 || b.height < 43.5) small.push({ el: lbl(n), w: +b.width.toFixed(1), h: +b.height.toFixed(1) });
       }
       const fsz = sel => { const n = [...document.querySelectorAll(sel)].filter(vis).at(-1); return n ? parseFloat(getComputedStyle(n).fontSize) : null; };
@@ -117,6 +121,8 @@ for (const [vpName, width, height] of VPS) {
         const k = lbl(n); if (seen.has(k)) continue; seen.add(k);
         const r = document.createRange(); r.selectNodeContents(n); const rects = [...r.getClientRects()].filter(x => x.width > 2 && x.height > 2);
         if (!rects.length) continue;
+        /* Structure Builder: skip text scrolled partly out of its own scroll area (it is not on screen to read) */
+        if (n.closest('.sb-host')) { let clipped = false; for (let a = n.parentElement; a && a !== document.body; a = a.parentElement) { const ov = getComputedStyle(a).overflowY; if (ov === 'auto' || ov === 'scroll' || ov === 'hidden') { const ab = a.getBoundingClientRect(); if (rects.some(x => x.bottom > ab.bottom + 1 || x.top < ab.top - 1)) clipped = true; break; } } if (clipped) continue; }
         const cs = getComputedStyle(n); const fsz = parseFloat(cs.fontSize), w = +cs.fontWeight;
         let fg = [cs.color];
         if (cs.webkitTextFillColor && /rgba?\(0, 0, 0, 0\)|transparent/.test(cs.webkitTextFillColor) && /gradient/.test(cs.backgroundImage)) fg = cs.backgroundImage.match(/rgba?\([^)]*\)|#[0-9a-f]{3,8}/gi) || [];
