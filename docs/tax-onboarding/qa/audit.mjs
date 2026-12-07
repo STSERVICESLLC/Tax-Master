@@ -36,6 +36,13 @@ const STAGES = [
   { id: '15-checkout-portfolio', q: 'stage=checkout&plan=portfolio', state: true },
   { id: '16-complex-consultation', q: 'stage=checkout&plan=complex', state: true },
   { id: '17-done-plus', q: 'stage=done&plan=plus', wait: 2600, state: true },
+  /* Complex Structures Builder (2026-12-07). The fictional example is loaded into the draft by the QA hook only. */
+  { id: '18-structure-empty', q: 'stage=structure', state: true },
+  { id: '19-structure-map', q: 'stage=structure', state: true, eval: 'window.__tm.sb.debug.loadExample()', clicks: ['#sbTab-map'] },
+  { id: '20-structure-list', q: 'stage=structure', state: true, eval: 'window.__tm.sb.debug.loadExample()', clicks: ['#sbTab-list'] },
+  { id: '21-structure-info', q: 'stage=structure', state: true, eval: 'window.__tm.sb.debug.loadExample();window.__tm.sb.debug.setStep("info")' },
+  { id: '22-structure-report', q: 'stage=structure', state: true, eval: 'window.__tm.sb.debug.loadExample();window.__tm.sb.debug.setStep("review")' },
+  { id: '23-structure-done', q: 'stage=structure', state: true, eval: 'window.__tm.sb.debug.loadExample();window.__tm.sb.debug.setStep("done")' },
 ];
 if (process.env.QA_STAGES) { const keep = process.env.QA_STAGES.split(','); for (let i = STAGES.length - 1; i >= 0; i--) if (!keep.some(k => STAGES[i].id.startsWith(k))) STAGES.splice(i, 1); }
 /* Expected inclusions come from the package definitions in the page source, not from the rendered page */
@@ -56,6 +63,7 @@ for (const [vpName, width, height] of VPS) {
         const pg = window.__tm.page, q = window.__tm.question; if (pg === 'question') window.__tm.go('question', q); else window.__tm.go(pg); });
       await page.waitForTimeout(500); }
     if (s.pc != null && await page.isVisible('.pc-nav')) { await page.click(`.pc-dot[data-index="${s.pc}"]`); await page.waitForTimeout(700); }
+    if (s.eval) { await page.evaluate(s.eval); await page.waitForTimeout(400); }
     for (const c of s.clicks || []) { await page.click(c).catch(() => {}); await page.waitForTimeout(150); }
     await page.waitForFunction(() => !document.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('#app')), null, { timeout: 3000 }).catch(() => {});
     await page.waitForTimeout(250);

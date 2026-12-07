@@ -202,10 +202,12 @@ for (vp of VIEWPORTS) {
   await goBackHeader(); w = await where(); check(J, 'Back from Q1 -> welcome', w.page === 'welcome');
   await start(); await pick('flips'); await skip(); await skip(); await pick('16+'); await pick('one'); await multi(['buy']); await pick('no');
   await toPackages(); await contact('Ari', 'Cohen'); await plan('complex');
-  w = await where(); check(J, 'complex -> consultation route after contact', w.page === 'checkout' && (await page.textContent('.checkout')).includes('Custom quote'));
-  check(J, 'quote shows 0 properties / 0 LLCs honestly', (await page.textContent('#quoteProperties')) === '0' && (await page.textContent('#quoteLlcs')) === '0');
-  await shot('P7-complex-quote'); await noOverflow(J, 'quote');
-  await page.click('[data-action=finish-quote]'); await page.waitForTimeout(300); await onlyFourMoments(J, 'quote path'); check(J, 'quote confirmation', (await page.textContent('#doneTotal')) === 'Custom quote');
+  /* 2026-12-07: Complex now branches to the Structure Builder (owner brief "Complex Structures Builder"), not the consultation checkout */
+  w = await where(); check(J, 'complex -> Structure Builder after contact (no checkout)', w.page === 'structure' && (await page.textContent('.sb-title')).includes('Complex structures, made simple.') && !(await page.$('.checkout')), JSON.stringify(w));
+  check(J, 'builder shows no price, payment or add-ons', !/\$\d/.test(await page.textContent('#sbHost')) && !(await page.$('#sbHost .receipt')));
+  await shot('P7-structure-builder'); await noOverflow(J, 'structure builder'); await onlyFourMoments(J, 'complex path');
+  await goBackHeader(); await page.waitForTimeout(300); w = await where(); check(J, 'header Back from the builder returns to packages', w.page === 'pricing');
+  const s3 = await st(); check(J, 'answers and contact kept after visiting the builder', s3.firstName === 'Ari' && s3.contactDone === true && s3.llcs === 0 && s3.deals === '16+', JSON.stringify(s3).slice(0, 200));
   check(J, 'no errors', errors.length === 0, errors.join('|'));
 
   // ---------- J3 a bit of everything -> existing activity selection ----------
@@ -358,7 +360,7 @@ for (vp of VIEWPORTS) {
         check(J, 'Complex is quieter: smaller title than Plus, outline CTA (not filled), 44px+ tall, one line, CTA text >= 12px (11.5px on small laptops)', q.nameC < q.nameB * .75 && /rgba\(0, 0, 0, 0\)|transparent/.test(q.ctaBg) && q.ctaH >= 44 && q.ctaWrap === 'nowrap' && q.ctaFont >= (vp.width > 1366 ? 12 : 11.5) && q.featFont >= 11, JSON.stringify(q));
         check(J, 'Complex has the soft blueprint texture behind the text (no pointer capture)', q.tex && q.texZ === '-1' && q.texPE === 'none', JSON.stringify(q));
         check(J, 'Essential, Plus and Portfolio on the same top edge (no lift, owner 7 Dec) and CTA bottoms within 1px', Math.abs(d.lift) <= 1 && d.ctas <= 1, JSON.stringify(d));
-        check(J, 'Complex: "Advanced needs?", "Complex structures.", Custom pricing, Talk to our team, divider', d.kicker === 'ADVANCED NEEDS?' && d.name === 'Complex structures.' && d.priceShown && d.priceText === 'Custom pricing' && d.cta === 'Talk to our team' && d.divider === '1px', JSON.stringify(d));
+        check(J, 'Complex: "Advanced needs?", "Complex structures.", Custom pricing, Build your structure, divider', d.kicker === 'ADVANCED NEEDS?' && d.name === 'Complex structures.' && d.priceShown && d.priceText === 'Custom pricing' && d.cta === 'Build your structure' && d.divider === '1px', JSON.stringify(d));
         check(J, 'no carousel controls on desktop', !d.nav);
         if (vp.name === '1440x900') await shot('PD-desktop-1440x900');
       }
