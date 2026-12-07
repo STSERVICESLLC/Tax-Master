@@ -1,5 +1,10 @@
 # QA report
 
+## 2026-12-07 Softer Light spotlight (owner approved)
+
+- Light only: question and packages backgrounds use the softer, more cream spotlight from the phase 1-2 proposal. Dark unchanged.
+- Light run.mjs 1818/1818, 375x667 454/454; audit.mjs Light 231 screens, 0 failures.
+
 ## 2026-12-07 Audit correction pass, phases 3-6 (both themes)
 
 - Fixes: Dark field borders 3.35:1+ next to the spotlight; Q7 footer counter slides clear of Masty; carousel neighbours at 95% scale (Dark 80% opacity, Light opaque) so their text keeps 4.5:1; phone theme switch on the footer row; header Back arrow no longer squeezed at 375-420px; fit engine no longer accepts sub-pixel overflow; short-phone headings 26px minimum; Tax Picture with a long summary fits 375/390x667; 16px contact inputs on phones/tablets; desktop CTA bottoms aligned (Plus keeps a raised top cap); Complex blueprint drawing; Complex consultation keeps its inclusions on short phones.

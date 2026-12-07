@@ -22,7 +22,9 @@ Design-review prototype, not a production build. First built 4 December 2026; th
 
 **QA:** `qa/run.mjs` (journeys, both themes via `QA_THEME`, `QA_VP=375` for 375x667), `qa/audit.mjs` (pixel contrast, 44px targets, fit/overflow, carousel inclusions per position, 11 viewports), `qa/masty-audit.mjs` (the four Masty moments by real click-through, visible / hidden / reduced motion). Results and limits: `QA_REPORT.md`, `qa/AUDIT_2026-12-07_CHANGE_REPORT.md`, `qa/AUDIT_2026-12-07_PHASE3-6_REPORT.md`.
 
-**Waiting for owner approval (not implemented):** Light softer spotlight; ITIN note on mobile/tablet; hiding the Masty control on screens where Masty never appears; Q7 Masty figure touching the answer-row edge at 1280x720.
+**Light background:** softer spotlight (more cream, less purple), owner approved 7 Dec.
+
+**Waiting for owner approval (not implemented):** ITIN note on mobile/tablet; hiding the Masty control on screens where Masty never appears; Q7 Masty figure touching the answer-row edge at 1280x720.
 
 ---
 
