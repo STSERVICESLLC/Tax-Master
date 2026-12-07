@@ -123,6 +123,7 @@ def role(prop):
 
 # custom properties: role by name; these are handled by hand in the refinements
 VAR_SKIP = {'--em-grad', '--em-glow'}
+BORDER_SHORTHANDS = {'border', 'border-top', 'border-right', 'border-bottom', 'border-left', 'outline'}
 
 def remap(value, fn):
     return COLOR_RE.sub(lambda m: fmt(*fn(*parse(m.group(0)))), value)
@@ -180,6 +181,7 @@ def scope(sel):
     if s.startswith(':root'): return SCOPE + s[5:]
     if re.match(r'html\b', s): return SCOPE + s[4:]
     if s.startswith('::view-transition'): return None
+    if '::selection' in s: return None   # selection colours are set per theme by hand (generated copy was unreadable, 1.09:1)
     return SCOPE + ' ' + s
 
 def main():
@@ -228,6 +230,14 @@ def main():
                 if on_strong and fn is map_text: fn = lambda rgb, a: (rgb, a)
                 if prop == 'filter' and not COLOR_RE.search(val) and 'var(' not in val: continue
                 if prop.startswith('border') and prop.endswith(('radius', 'width', 'style', 'collapse', 'spacing')): continue
+            if prop in BORDER_SHORTHANDS:
+                # A border/outline shorthand also resets width and style. Copying it would undo a later
+                # border-width in the same rule (e.g. the multi-select checkmark became a diamond), so the
+                # light layer only re-colours it: border:solid #FFF -> border-color:<light colour>.
+                cols = COLOR_RE.findall(resolve(val))
+                if not cols: continue
+                decls.append('%s-color:%s' % (prop, remap(cols[-1], fn)))
+                continue
             decls.append('%s:%s' % (prop, remap(resolve(val), fn)))
         if not decls: continue
         sels = [x for x in (scope(s) for s in split_top(sel, ',')) if x]

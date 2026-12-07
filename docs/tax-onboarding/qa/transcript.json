@@ -127,7 +127,12 @@
  {
   "vp": "1440",
   "q": "activity",
-  "a": "rentals"
+  "a": "mix"
+ },
+ {
+  "vp": "1440",
+  "q": "mix",
+  "a": "rentals+flips"
  },
  {
   "vp": "1440",
@@ -141,8 +146,23 @@
  },
  {
   "vp": "1440",
+  "q": "deals",
+  "a": "8-15"
+ },
+ {
+  "vp": "1440",
   "q": "partners",
   "a": "team"
+ },
+ {
+  "vp": "1440",
+  "q": "year",
+  "a": "income"
+ },
+ {
+  "vp": "1440",
+  "q": "taxId",
+  "a": "no"
  },
  {
   "vp": "1470x723",
@@ -442,7 +462,12 @@
  {
   "vp": "768",
   "q": "activity",
-  "a": "rentals"
+  "a": "mix"
+ },
+ {
+  "vp": "768",
+  "q": "mix",
+  "a": "rentals+flips"
  },
  {
   "vp": "768",
@@ -456,8 +481,23 @@
  },
  {
   "vp": "768",
+  "q": "deals",
+  "a": "8-15"
+ },
+ {
+  "vp": "768",
   "q": "partners",
   "a": "team"
+ },
+ {
+  "vp": "768",
+  "q": "year",
+  "a": "income"
+ },
+ {
+  "vp": "768",
+  "q": "taxId",
+  "a": "no"
  },
  {
   "vp": "768",
@@ -667,7 +707,12 @@
  {
   "vp": "390",
   "q": "activity",
-  "a": "rentals"
+  "a": "mix"
+ },
+ {
+  "vp": "390",
+  "q": "mix",
+  "a": "rentals+flips"
  },
  {
   "vp": "390",
@@ -681,8 +726,23 @@
  },
  {
   "vp": "390",
+  "q": "deals",
+  "a": "8-15"
+ },
+ {
+  "vp": "390",
   "q": "partners",
   "a": "team"
+ },
+ {
+  "vp": "390",
+  "q": "year",
+  "a": "income"
+ },
+ {
+  "vp": "390",
+  "q": "taxId",
+  "a": "no"
  },
  {
   "vp": "390",
@@ -892,7 +952,12 @@
  {
   "vp": "390-short",
   "q": "activity",
-  "a": "rentals"
+  "a": "mix"
+ },
+ {
+  "vp": "390-short",
+  "q": "mix",
+  "a": "rentals+flips"
  },
  {
   "vp": "390-short",
@@ -906,8 +971,23 @@
  },
  {
   "vp": "390-short",
+  "q": "deals",
+  "a": "8-15"
+ },
+ {
+  "vp": "390-short",
   "q": "partners",
   "a": "team"
+ },
+ {
+  "vp": "390-short",
+  "q": "year",
+  "a": "income"
+ },
+ {
+  "vp": "390-short",
+  "q": "taxId",
+  "a": "no"
  },
  {
   "vp": "390-short",

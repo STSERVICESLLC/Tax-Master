@@ -1,6 +1,6 @@
 {
- "pass": 1764,
- "total": 1764,
+ "pass": 1818,
+ "total": 1818,
  "results": [
   {
    "vp": "1440",
@@ -89,13 +89,6 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q2",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q2",
    "ok": true,
    "detail": "0"
@@ -106,13 +99,6 @@
    "name": "fits the screen, no vertical scrolling: Q2",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"1\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q3",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "1440",
@@ -134,13 +120,6 @@
    "name": "rental-only skips the deals question",
    "ok": true,
    "detail": "{\"page\":\"question\",\"q\":\"partners\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q5",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "1440",
@@ -173,13 +152,6 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q6",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q6",
    "ok": true,
    "detail": "0"
@@ -195,6 +167,13 @@
    "vp": "1440",
    "journey": "J1 rentals basic",
    "name": "Continue enabled after selections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q7",
    "ok": true,
    "detail": ""
   },
@@ -383,16 +362,9 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: packages",
+   "name": "no Masty and no Masty slot on the packages",
    "ok": true,
    "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J1 rentals basic",
-   "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
-   "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":216,\"sink\":0.18,\"bo\":0.3}"
   },
   {
    "vp": "1440",
@@ -565,6 +537,13 @@
   {
    "vp": "1440",
    "journey": "J1 rentals basic",
+   "name": "Masty only in his four moments: full payment path",
+   "ok": true,
+   "detail": "intro,taxId,picture,done"
+  },
+  {
+   "vp": "1440",
+   "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
    "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"plus\",\"addons\":{\"personal\""
@@ -608,13 +587,6 @@
    "vp": "1440",
    "journey": "J2 flips zeros complex",
    "name": "deals question shown for flips",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "J2 flips zeros complex",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q4",
    "ok": true,
    "detail": ""
   },
@@ -796,6 +768,13 @@
   {
    "vp": "1440",
    "journey": "J2 flips zeros complex",
+   "name": "Masty only in his four moments: quote path",
+   "ok": true,
+   "detail": "intro,taxId,intro,taxId,picture"
+  },
+  {
+   "vp": "1440",
+   "journey": "J2 flips zeros complex",
    "name": "quote confirmation",
    "ok": true,
    "detail": ""
@@ -818,13 +797,6 @@
    "vp": "1440",
    "journey": "J3 mix branching",
    "name": "continue disabled with nothing selected",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: mix: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -973,7 +945,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "1440",
@@ -987,7 +959,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -1029,7 +1001,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "1440",
@@ -1253,7 +1225,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -1659,7 +1631,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -2093,7 +2065,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2135,7 +2107,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2177,7 +2149,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.5 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2219,7 +2191,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.6 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99993896484375}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "1440",
@@ -2296,7 +2268,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "1440",
@@ -2310,7 +2282,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "1440",
@@ -2338,7 +2310,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x52"
+   "detail": "52x51.99993896484375"
   },
   {
    "vp": "1440",
@@ -2352,7 +2324,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":73.99993896484375}"
   },
   {
    "vp": "1440",
@@ -2574,16 +2546,37 @@
   {
    "vp": "1440",
    "journey": "J7 Masty",
-   "name": "approach reaction (thinking)",
+   "name": "no Masty on the activity mix",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "1440",
    "journey": "J7 Masty",
-   "name": "partners reaction (checklist)",
+   "name": "no post-answer reactions on Q1-Q5",
    "ok": true,
-   "detail": "[\"intro\",\"activity\",\"properties\",\"llcs\",\"partners\"]"
+   "detail": "[\"intro\"]"
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 Masty",
+   "name": "no Masty on Q6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty on load, before an answer (reassuring)",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":\"stack\"},{\"key\":\"taxId\",\"side\":\"right\",\"pose\":\"reassuring\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":\"stack\"}]"
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty message",
+   "ok": true,
+   "detail": "Masty: Don’t have a U.S. tax ID yet? No worries, we can help you with that!"
   },
   {
    "vp": "1440",
@@ -2595,9 +2588,30 @@
   {
    "vp": "1440",
    "journey": "J7 Masty",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q6 with Masty",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q7 with Masty",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty and the ITIN note never overlap",
+   "ok": true,
+   "detail": "clear"
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 Masty",
+   "name": "no reaction after the Q7 answer; tax picture moment follows",
+   "ok": true,
+   "detail": "[\"intro\",\"taxId\",\"picture\"]"
+  },
+  {
+   "vp": "1440",
+   "journey": "J7 Masty",
+   "name": "Hide Masty is respected on Q7",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":432,\"sink\":0,\"bo\":\"stack\"},{\"key\":\"taxId\",\"side\":\"right\",\"pose\":\"reassuring\",\"variant\":\"intro\",\"shown\":false,\"reason\":\"hidden\"}]"
   },
   {
    "vp": "1440",
@@ -2637,34 +2651,6 @@
   {
    "vp": "1470x723",
    "journey": "J8 Masty corner 1470x723",
-   "name": "Masty covers no control or answer text, and clicks pass through him: flips",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1470x723",
-   "journey": "J8 Masty corner 1470x723",
-   "name": "Masty covers no control or answer text, and clicks pass through him: 1-2",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1470x723",
-   "journey": "J8 Masty corner 1470x723",
-   "name": "Masty covers no control or answer text, and clicks pass through him: 1",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1470x723",
-   "journey": "J8 Masty corner 1470x723",
-   "name": "Masty covers no control or answer text, and clicks pass through him: one",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1470x723",
-   "journey": "J8 Masty corner 1470x723",
    "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
    "ok": true,
    "detail": ""
@@ -2674,14 +2660,14 @@
    "journey": "J8 Masty corner 1470x723",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:382\",\"activity:382\",\"properties:382\",\"llcs:441\",\"partners:382\",\"picture:382\"]"
+   "detail": "[\"intro:382\",\"taxId:441\",\"picture:382\"]"
   },
   {
    "vp": "1470x723",
    "journey": "J8 Masty corner 1470x723",
    "name": "Masty stays large (>= 20% of the width)",
    "ok": true,
-   "detail": "[382,382,382,441,382,382]"
+   "detail": "[382,441,382]"
   },
   {
    "vp": "1440x900",
@@ -2693,34 +2679,6 @@
   {
    "vp": "1440x900",
    "journey": "J8 Masty corner 1440x900",
-   "name": "Masty covers no control or answer text, and clicks pass through him: flips",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440x900",
-   "journey": "J8 Masty corner 1440x900",
-   "name": "Masty covers no control or answer text, and clicks pass through him: 1-2",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440x900",
-   "journey": "J8 Masty corner 1440x900",
-   "name": "Masty covers no control or answer text, and clicks pass through him: 1",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440x900",
-   "journey": "J8 Masty corner 1440x900",
-   "name": "Masty covers no control or answer text, and clicks pass through him: one",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440x900",
-   "journey": "J8 Masty corner 1440x900",
    "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
    "ok": true,
    "detail": ""
@@ -2730,14 +2688,14 @@
    "journey": "J8 Masty corner 1440x900",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:432\",\"activity:432\",\"properties:374\",\"llcs:432\",\"partners:374\",\"picture:432\"]"
+   "detail": "[\"intro:432\",\"taxId:432\",\"picture:432\"]"
   },
   {
    "vp": "1440x900",
    "journey": "J8 Masty corner 1440x900",
    "name": "Masty stays large (>= 20% of the width)",
    "ok": true,
-   "detail": "[432,432,374,432,374,432]"
+   "detail": "[432,432,432]"
   },
   {
    "vp": "1280x720",
@@ -2749,34 +2707,6 @@
   {
    "vp": "1280x720",
    "journey": "J8 Masty corner 1280x720",
-   "name": "Masty covers no control or answer text, and clicks pass through him: flips",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1280x720",
-   "journey": "J8 Masty corner 1280x720",
-   "name": "Masty covers no control or answer text, and clicks pass through him: 1-2",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1280x720",
-   "journey": "J8 Masty corner 1280x720",
-   "name": "Masty covers no control or answer text, and clicks pass through him: 1",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1280x720",
-   "journey": "J8 Masty corner 1280x720",
-   "name": "Masty covers no control or answer text, and clicks pass through him: one",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1280x720",
-   "journey": "J8 Masty corner 1280x720",
    "name": "Masty covers no control or answer text, and clicks pass through him: tax picture",
    "ok": true,
    "detail": ""
@@ -2786,14 +2716,14 @@
    "journey": "J8 Masty corner 1280x720",
    "name": "every Masty moment in the bottom-right corner, none in the header",
    "ok": true,
-   "detail": "[\"intro:384\",\"activity:333\",\"properties:282\",\"llcs:384\",\"partners:282\",\"picture:333\"]"
+   "detail": "[\"intro:384\",\"taxId:384\",\"picture:333\"]"
   },
   {
    "vp": "1280x720",
    "journey": "J8 Masty corner 1280x720",
    "name": "Masty stays large (>= 20% of the width)",
    "ok": true,
-   "detail": "[384,333,282,384,282,333]"
+   "detail": "[384,384,333]"
   },
   {
    "vp": "1440x900",
@@ -3049,13 +2979,6 @@
   },
   {
    "vp": "1440",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
    "journey": "JV vortex play",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -3078,6 +3001,13 @@
   {
    "vp": "1440",
    "journey": "JV vortex play",
+   "name": "after the clip the page is live again and focus is on the tax picture",
+   "ok": true,
+   "detail": "{\"inert\":false,\"inApp\":true}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex play",
    "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
@@ -3086,13 +3016,6 @@
    "vp": "1440",
    "journey": "JV vortex play",
    "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -3113,9 +3036,30 @@
   {
    "vp": "1440",
    "journey": "JV vortex skip",
+   "name": "while the clip plays the page behind is inert (audit 11)",
+   "ok": true,
+   "detail": "{\"inert\":true,\"focus\":\"vortex-skip\"}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "Tab / Shift+Tab stay on Skip during the clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
    "name": "clip gone, tax picture usable",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JV vortex skip",
+   "name": "after the clip the page is live again and focus is on the tax picture",
+   "ok": true,
+   "detail": "{\"inert\":false,\"inApp\":true}"
   },
   {
    "vp": "1440",
@@ -3128,13 +3072,6 @@
    "vp": "1440",
    "journey": "JV vortex skip",
    "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "1440",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -3149,6 +3086,83 @@
    "vp": "1440",
    "journey": "JV vortex reduced",
    "name": "reduced motion: no clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "multi-select checkmark keeps its tick geometry (L02): light",
+   "ok": true,
+   "detail": "0px 2px 2px 0px solid solid"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "text selection readable, >= 4.5:1 (L04)",
+   "ok": true,
+   "detail": "rgb(227, 220, 255) / rgb(25, 23, 37) = 13.39"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "contact fields are 44px targets at this fit level",
+   "ok": true,
+   "detail": "48,48,48,48,48"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "checkout essential: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,50"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "checkout essential: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,50],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "checkout plus: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,50"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "checkout plus: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,50],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "checkout portfolio: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,50"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "checkout portfolio: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,50],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "completion copy names only the tax package (no additional services)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "1440",
+   "journey": "JA audit regressions",
+   "name": "no invisible focusable controls on Q1 (audit 10)",
    "ok": true,
    "detail": ""
   },
@@ -3190,9 +3204,9 @@
   {
    "vp": "1440",
    "journey": "JT theme toggle",
-   "name": "header theme toggle visible on desktop/tablet",
+   "name": "theme switch visible after Welcome on every size, 44px target, named (audit 17)",
    "ok": true,
-   "detail": ""
+   "detail": "{\"vis\":true,\"w\":112.375,\"h\":44,\"name\":\"Review: switch to Dark mode\"}"
   },
   {
    "vp": "1440",
@@ -3221,13 +3235,6 @@
    "name": "fits the screen, no vertical scrolling: Q2 after switching to dark",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"1\"}"
-  },
-  {
-   "vp": "1440",
-   "journey": "JT theme toggle",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q2 after switching to dark",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "1440",
@@ -3337,13 +3344,6 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q2",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q2",
    "ok": true,
    "detail": "0"
@@ -3354,13 +3354,6 @@
    "name": "fits the screen, no vertical scrolling: Q2",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"0\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q3",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "768",
@@ -3382,13 +3375,6 @@
    "name": "rental-only skips the deals question",
    "ok": true,
    "detail": "{\"page\":\"question\",\"q\":\"partners\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q5",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "768",
@@ -3421,13 +3407,6 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q6",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q6",
    "ok": true,
    "detail": "0"
@@ -3443,6 +3422,13 @@
    "vp": "768",
    "journey": "J1 rentals basic",
    "name": "Continue enabled after selections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q7",
    "ok": true,
    "detail": ""
   },
@@ -3624,16 +3610,9 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: packages",
+   "name": "no Masty and no Masty slot on the packages",
    "ok": true,
    "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J1 rentals basic",
-   "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
-   "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"right\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":true,\"mw\":154,\"sink\":0,\"bo\":0.5}"
   },
   {
    "vp": "768",
@@ -3703,14 +3682,14 @@
    "journey": "J1 rentals basic",
    "name": "checkout: no Change package button (Back covers it); packages headline hidden; every inclusion visible",
    "ok": true,
-   "detail": "{\"change\":false,\"above\":113,\"below\":94,\"sameH\":true,\"feats\":6,\"headline\":false}"
+   "detail": "{\"change\":false,\"above\":105,\"below\":86,\"sameH\":true,\"feats\":6,\"headline\":false}"
   },
   {
    "vp": "768",
    "journey": "J1 rentals basic",
    "name": "checkout desktop: panels same height and centred vertically between header and footer",
    "ok": true,
-   "detail": "{\"change\":false,\"above\":113,\"below\":94,\"sameH\":true,\"feats\":6,\"headline\":false}"
+   "detail": "{\"change\":false,\"above\":105,\"below\":86,\"sameH\":true,\"feats\":6,\"headline\":false}"
   },
   {
    "vp": "768",
@@ -3806,6 +3785,13 @@
   {
    "vp": "768",
    "journey": "J1 rentals basic",
+   "name": "Masty only in his four moments: full payment path",
+   "ok": true,
+   "detail": "intro,taxId,picture,done"
+  },
+  {
+   "vp": "768",
+   "journey": "J1 rentals basic",
    "name": "saved answers keep stable ids",
    "ok": true,
    "detail": "{\"firstName\":\"Dana\",\"lastName\":\"Rivera\",\"email\":\"dana.rivera@example.com\",\"dialCode\":\"+44\",\"phone\":\"7700 900123\",\"contactDone\":true,\"activity\":\"rentals\",\"mix\":[],\"properties\":\"1-2\",\"llcs\":\"1\",\"deals\":null,\"partners\":\"solo\",\"year\":[\"income\",\"expenses\"],\"taxId\":\"yes\",\"plan\":\"plus\",\"addons\":{\"personal\""
@@ -3849,13 +3835,6 @@
    "vp": "768",
    "journey": "J2 flips zeros complex",
    "name": "deals question shown for flips",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "J2 flips zeros complex",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q4",
    "ok": true,
    "detail": ""
   },
@@ -4008,13 +3987,6 @@
   },
   {
    "vp": "768",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -4044,6 +4016,13 @@
   {
    "vp": "768",
    "journey": "J2 flips zeros complex",
+   "name": "Masty only in his four moments: quote path",
+   "ok": true,
+   "detail": "intro,taxId,taxId,intro,taxId,picture"
+  },
+  {
+   "vp": "768",
+   "journey": "J2 flips zeros complex",
    "name": "quote confirmation",
    "ok": true,
    "detail": ""
@@ -4066,13 +4045,6 @@
    "vp": "768",
    "journey": "J3 mix branching",
    "name": "continue disabled with nothing selected",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: mix: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -4459,7 +4431,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00003051757812}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -4865,7 +4837,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -5243,7 +5215,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "768",
@@ -5257,7 +5229,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -5285,7 +5257,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "52x51.999969482421875"
+   "detail": "52x52.000030517578125"
   },
   {
    "vp": "768",
@@ -5299,7 +5271,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74.00003051757812}"
   },
   {
    "vp": "768",
@@ -5600,7 +5572,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":73.99996948242188}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -5642,7 +5614,7 @@
    "journey": "J4 content & icons",
    "name": "Q7.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":74.00006103515625}"
+   "detail": "{\"o\":true,\"h\":74}"
   },
   {
    "vp": "768",
@@ -5822,16 +5794,37 @@
   {
    "vp": "768",
    "journey": "J7 Masty",
-   "name": "approach reaction (thinking)",
+   "name": "no Masty on the activity mix",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "768",
    "journey": "J7 Masty",
-   "name": "partners reaction (checklist)",
+   "name": "no post-answer reactions on Q1-Q5",
    "ok": true,
-   "detail": "[\"intro\",\"activity\",\"properties\",\"llcs\",\"partners\"]"
+   "detail": "[\"intro\"]"
+  },
+  {
+   "vp": "768",
+   "journey": "J7 Masty",
+   "name": "no Masty on Q6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty on load, before an answer (reassuring)",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":154,\"sink\":0.32,\"bo\":\"stack\"},{\"key\":\"taxId\",\"side\":\"right\",\"pose\":\"reassuring\",\"variant\":\"intro\",\"shown\":true,\"mw\":154,\"sink\":0,\"bo\":0.82}]"
+  },
+  {
+   "vp": "768",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty message",
+   "ok": true,
+   "detail": "Masty: Don’t have a U.S. tax ID yet? No worries, we can help you with that!"
   },
   {
    "vp": "768",
@@ -5843,9 +5836,23 @@
   {
    "vp": "768",
    "journey": "J7 Masty",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q6 with Masty",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q7 with Masty",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "J7 Masty",
+   "name": "no reaction after the Q7 answer; tax picture moment follows",
+   "ok": true,
+   "detail": "[\"intro\",\"taxId\",\"picture\"]"
+  },
+  {
+   "vp": "768",
+   "journey": "J7 Masty",
+   "name": "Hide Masty is respected on Q7",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":154,\"sink\":0.32,\"bo\":\"stack\"},{\"key\":\"taxId\",\"side\":\"right\",\"pose\":\"reassuring\",\"variant\":\"intro\",\"shown\":false,\"reason\":\"hidden\"}]"
   },
   {
    "vp": "768",
@@ -6024,13 +6031,6 @@
   },
   {
    "vp": "768",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
    "journey": "JV vortex play",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -6049,6 +6049,13 @@
    "name": "clip gone, tax picture usable",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex play",
+   "name": "after the clip the page is live again and focus is on the tax picture",
+   "ok": true,
+   "detail": "{\"inert\":false,\"inApp\":true}"
   },
   {
    "vp": "768",
@@ -6066,13 +6073,6 @@
   },
   {
    "vp": "768",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "768",
    "journey": "JV vortex skip",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -6088,9 +6088,30 @@
   {
    "vp": "768",
    "journey": "JV vortex skip",
+   "name": "while the clip plays the page behind is inert (audit 11)",
+   "ok": true,
+   "detail": "{\"inert\":true,\"focus\":\"vortex-skip\"}"
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "Tab / Shift+Tab stay on Skip during the clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
    "name": "clip gone, tax picture usable",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JV vortex skip",
+   "name": "after the clip the page is live again and focus is on the tax picture",
+   "ok": true,
+   "detail": "{\"inert\":false,\"inApp\":true}"
   },
   {
    "vp": "768",
@@ -6117,6 +6138,90 @@
    "vp": "768",
    "journey": "JV vortex reduced",
    "name": "reduced motion: no clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "multi-select checkmark keeps its tick geometry (L02): light",
+   "ok": true,
+   "detail": "0px 2px 2px 0px solid solid"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "text selection readable, >= 4.5:1 (L04)",
+   "ok": true,
+   "detail": "rgb(227, 220, 255) / rgb(25, 23, 37) = 13.39"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "contact fields are 44px targets at this fit level",
+   "ok": true,
+   "detail": "48,48,48,48,48"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "checkout essential: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,50"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "checkout essential: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,50],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "checkout plus: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,50"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "checkout plus: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,50],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "checkout portfolio: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,50"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "checkout portfolio: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,50],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "completion copy names only the tax package (no additional services)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "carousel dots are 44 x 44 targets (D02)",
+   "ok": true,
+   "detail": "[[44,44],[44,44],[44,44],[44,44]]"
+  },
+  {
+   "vp": "768",
+   "journey": "JA audit regressions",
+   "name": "no invisible focusable controls on Q1 (audit 10)",
    "ok": true,
    "detail": ""
   },
@@ -6158,9 +6263,9 @@
   {
    "vp": "768",
    "journey": "JT theme toggle",
-   "name": "header theme toggle visible on desktop/tablet",
+   "name": "theme switch visible after Welcome on every size, 44px target, named (audit 17)",
    "ok": true,
-   "detail": ""
+   "detail": "{\"vis\":true,\"w\":44,\"h\":44,\"name\":\"Review: switch to Dark mode\"}"
   },
   {
    "vp": "768",
@@ -6189,13 +6294,6 @@
    "name": "fits the screen, no vertical scrolling: Q2 after switching to dark",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"0\"}"
-  },
-  {
-   "vp": "768",
-   "journey": "JT theme toggle",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q2 after switching to dark",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "768",
@@ -6243,13 +6341,6 @@
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "no name/email/phone fields before the questions",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: intro on Q1",
    "ok": true,
    "detail": ""
   },
@@ -6305,13 +6396,6 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q2",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q2",
    "ok": true,
    "detail": "0"
@@ -6322,13 +6406,6 @@
    "name": "fits the screen, no vertical scrolling: Q2",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"0\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q3",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "390",
@@ -6350,13 +6427,6 @@
    "name": "rental-only skips the deals question",
    "ok": true,
    "detail": "{\"page\":\"question\",\"q\":\"partners\",\"path\":[\"activity\",\"properties\",\"llcs\",\"partners\",\"year\",\"taxId\"]}"
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q5",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "390",
@@ -6389,13 +6459,6 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q6",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "J1 rentals basic",
    "name": "no horizontal overflow: Q6",
    "ok": true,
    "detail": "0"
@@ -6411,6 +6474,13 @@
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "Continue enabled after selections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q7",
    "ok": true,
    "detail": ""
   },
@@ -6592,9 +6662,9 @@
   {
    "vp": "390",
    "journey": "J1 rentals basic",
-   "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
+   "name": "no Masty and no Masty slot on the packages",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":false,\"reason\":\"collision:.masty-toggle\"}"
+   "detail": ""
   },
   {
    "vp": "390",
@@ -6664,21 +6734,21 @@
    "journey": "J1 rentals basic",
    "name": "checkout: no Change package button (Back covers it); packages headline hidden; every inclusion visible",
    "ok": true,
-   "detail": "{\"change\":false,\"above\":76,\"below\":68,\"sameH\":false,\"feats\":6,\"headline\":false}"
+   "detail": "{\"change\":false,\"above\":56,\"below\":48,\"sameH\":false,\"feats\":6,\"headline\":false}"
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "express checkout heading above the card fields",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390",
    "journey": "J1 rentals basic",
    "name": "Apple Pay and Google Pay buttons, same height (>= 38px), side by side",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390",
@@ -6692,7 +6762,7 @@
    "journey": "J1 rentals basic",
    "name": "\"or pay with card\" divider and the 3 card fields kept",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[40,40],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390",
@@ -6756,6 +6826,13 @@
    "name": "fits the screen, no vertical scrolling: done",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"0\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "J1 rentals basic",
+   "name": "Masty only in his four moments: full payment path",
+   "ok": true,
+   "detail": "intro,taxId,picture,done"
   },
   {
    "vp": "390",
@@ -6955,13 +7032,6 @@
   },
   {
    "vp": "390",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
    "journey": "J2 flips zeros complex",
    "name": "complex -> consultation route after contact",
    "ok": true,
@@ -6991,6 +7061,13 @@
   {
    "vp": "390",
    "journey": "J2 flips zeros complex",
+   "name": "Masty only in his four moments: quote path",
+   "ok": true,
+   "detail": "intro,taxId,taxId,intro,taxId,picture"
+  },
+  {
+   "vp": "390",
+   "journey": "J2 flips zeros complex",
    "name": "quote confirmation",
    "ok": true,
    "detail": ""
@@ -7013,13 +7090,6 @@
    "vp": "390",
    "journey": "J3 mix branching",
    "name": "continue disabled with nothing selected",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: mix: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -7168,7 +7238,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x45.999969482421875"
   },
   {
    "vp": "390",
@@ -7182,7 +7252,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390",
@@ -7448,7 +7518,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":64.00003051757812}"
   },
   {
    "vp": "390",
@@ -7854,7 +7924,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":63.999969482421875}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -7882,7 +7952,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46.00006103515625"
+   "detail": "46x46"
   },
   {
    "vp": "390",
@@ -7896,7 +7966,7 @@
    "journey": "J4 content & icons",
    "name": "Q4.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64.00006103515625}"
+   "detail": "{\"o\":true,\"h\":64}"
   },
   {
    "vp": "390",
@@ -8764,21 +8834,42 @@
    "journey": "J7 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":179,\"sink\":0.58,\"bo\":\"stack\"}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true}]"
   },
   {
    "vp": "390",
    "journey": "J7 Masty",
-   "name": "approach reaction (thinking)",
+   "name": "no Masty on the activity mix",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390",
    "journey": "J7 Masty",
-   "name": "partners reaction (checklist)",
+   "name": "no post-answer reactions on Q1-Q5",
    "ok": true,
-   "detail": "[\"intro\",\"activity\",\"properties\",\"llcs\",\"partners\"]"
+   "detail": "[\"intro\"]"
+  },
+  {
+   "vp": "390",
+   "journey": "J7 Masty",
+   "name": "no Masty on Q6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty on load, before an answer (reassuring)",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true},{\"key\":\"taxId\",\"side\":\"right\",\"pose\":\"reassuring\",\"variant\":\"intro\",\"shown\":true,\"mw\":133,\"sink\":0,\"bo\":0.68}]"
+  },
+  {
+   "vp": "390",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty message",
+   "ok": true,
+   "detail": "Masty: Don’t have a U.S. tax ID yet? No worries, we can help you with that!"
   },
   {
    "vp": "390",
@@ -8790,9 +8881,23 @@
   {
    "vp": "390",
    "journey": "J7 Masty",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q6 with Masty",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q7 with Masty",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "J7 Masty",
+   "name": "no reaction after the Q7 answer; tax picture moment follows",
+   "ok": true,
+   "detail": "[\"intro\",\"taxId\",\"picture\"]"
+  },
+  {
+   "vp": "390",
+   "journey": "J7 Masty",
+   "name": "Hide Masty is respected on Q7",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true},{\"key\":\"taxId\",\"side\":\"right\",\"pose\":\"reassuring\",\"variant\":\"intro\",\"shown\":false,\"reason\":\"hidden\"}]"
   },
   {
    "vp": "390",
@@ -8862,21 +8967,21 @@
    "journey": "JP packages 390x844",
    "name": "starts on the existing Common choice (Plus), not selected",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "card ~82% of the width (305-360px), centered",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "neighbours peek on both sides (3-10% of the width)",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
@@ -8890,49 +8995,49 @@
    "journey": "JP packages 390x844",
    "name": "\"Swipe to explore\" + 4 dots, current one marked",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "dot 1: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "first package: Previous disabled, no invented neighbour on the left",
    "ok": true,
-   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "dot 2: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "dot 3: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "dot 4: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "last package: Next disabled, no invented neighbour on the right",
    "ok": true,
-   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
@@ -8946,14 +9051,14 @@
    "journey": "JP packages 390x844",
    "name": "swipe (scroll) snaps to the next package to the left and marks it",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
    "journey": "JP packages 390x844",
    "name": "tapping a neighbour brings it into focus without selecting it",
    "ok": true,
-   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x844",
@@ -9146,13 +9251,6 @@
   },
   {
    "vp": "390",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
    "journey": "JV vortex play",
    "name": "tax picture ready underneath",
    "ok": true,
@@ -9175,6 +9273,13 @@
   {
    "vp": "390",
    "journey": "JV vortex play",
+   "name": "after the clip the page is live again and focus is on the tax picture",
+   "ok": true,
+   "detail": "{\"inert\":false,\"inApp\":true}"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex play",
    "name": "contact screen reachable after clip",
    "ok": true,
    "detail": ""
@@ -9183,13 +9288,6 @@
    "vp": "390",
    "journey": "JV vortex play",
    "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -9210,9 +9308,30 @@
   {
    "vp": "390",
    "journey": "JV vortex skip",
+   "name": "while the clip plays the page behind is inert (audit 11)",
+   "ok": true,
+   "detail": "{\"inert\":true,\"focus\":\"vortex-skip\"}"
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "Tab / Shift+Tab stay on Skip during the clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
    "name": "clip gone, tax picture usable",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JV vortex skip",
+   "name": "after the clip the page is live again and focus is on the tax picture",
+   "ok": true,
+   "detail": "{\"inert\":false,\"inApp\":true}"
   },
   {
    "vp": "390",
@@ -9225,13 +9344,6 @@
    "vp": "390",
    "journey": "JV vortex skip",
    "name": "no console errors",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390",
-   "journey": "multi-select",
-   "name": "Masty covers no control or answer text, and clicks pass through him: year: Continue stays clear",
    "ok": true,
    "detail": ""
   },
@@ -9246,6 +9358,104 @@
    "vp": "390",
    "journey": "JV vortex reduced",
    "name": "reduced motion: no clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "multi-select checkmark keeps its tick geometry (L02): light",
+   "ok": true,
+   "detail": "0px 2px 2px 0px solid solid"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "text selection readable, >= 4.5:1 (L04)",
+   "ok": true,
+   "detail": "rgb(227, 220, 255) / rgb(25, 23, 37) = 13.39"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "contact fields are 44px targets at this fit level",
+   "ok": true,
+   "detail": "46,46,46,46,46"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "checkout essential: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,46"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "checkout essential: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,46],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "checkout plus: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,46"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "checkout plus: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,46],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "checkout portfolio: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,46"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "checkout portfolio: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,46],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "completion copy names only the tax package (no additional services)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "carousel dots are 44 x 44 targets (D02)",
+   "ok": true,
+   "detail": "[[44,44],[44,44],[44,44],[44,44]]"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "no invisible focusable controls on Q1 (audit 10)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "header Masty shows his whole message and a visible Dismiss",
+   "ok": true,
+   "detail": "{\"inline\":true,\"ghost\":[],\"full\":true,\"close\":true}"
+  },
+  {
+   "vp": "390",
+   "journey": "JA audit regressions",
+   "name": "Dismiss hides him and brings back the Show/Hide switch",
    "ok": true,
    "detail": ""
   },
@@ -9287,9 +9497,9 @@
   {
    "vp": "390",
    "journey": "JT theme toggle",
-   "name": "no header theme toggle on phones (header has no room)",
+   "name": "theme switch visible after Welcome on every size, 44px target, named (audit 17)",
    "ok": true,
-   "detail": ""
+   "detail": "{\"vis\":true,\"w\":44,\"h\":44,\"name\":\"Review: switch to Dark mode\"}"
   },
   {
    "vp": "390",
@@ -9318,13 +9528,6 @@
    "name": "fits the screen, no vertical scrolling: Q2 after switching to dark",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"0\"}"
-  },
-  {
-   "vp": "390",
-   "journey": "JT theme toggle",
-   "name": "Masty covers no control or answer text, and clicks pass through him: Q2 after switching to dark",
-   "ok": true,
-   "detail": ""
   },
   {
    "vp": "390",
@@ -9372,13 +9575,6 @@
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "no name/email/phone fields before the questions",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "vp": "390-short",
-   "journey": "J1 rentals basic",
-   "name": "Masty covers no control or answer text, and clicks pass through him: intro on Q1",
    "ok": true,
    "detail": ""
   },
@@ -9512,6 +9708,13 @@
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "Continue enabled after selections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q7",
    "ok": true,
    "detail": ""
   },
@@ -9693,9 +9896,9 @@
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
-   "name": "Masty greets by first name on the packages (shown where it fits, always announced)",
+   "name": "no Masty and no Masty slot on the packages",
    "ok": true,
-   "detail": "{\"key\":\"greeting\",\"side\":\"left\",\"pose\":\"lightbulb\",\"variant\":\"greeting\",\"shown\":false,\"reason\":\"collision:.masty-toggle\"}"
+   "detail": ""
   },
   {
    "vp": "390-short",
@@ -9765,21 +9968,21 @@
    "journey": "J1 rentals basic",
    "name": "checkout: no Change package button (Back covers it); packages headline hidden; every inclusion visible",
    "ok": true,
-   "detail": "{\"change\":false,\"above\":48,\"below\":40,\"sameH\":false,\"feats\":6,\"headline\":false}"
+   "detail": "{\"change\":false,\"above\":26,\"below\":18,\"sameH\":false,\"feats\":6,\"headline\":false}"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "express checkout heading above the card fields",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390-short",
    "journey": "J1 rentals basic",
    "name": "Apple Pay and Google Pay buttons, same height (>= 38px), side by side",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390-short",
@@ -9793,7 +9996,7 @@
    "journey": "J1 rentals basic",
    "name": "\"or pay with card\" divider and the 3 card fields kept",
    "ok": true,
-   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[38,38],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
+   "detail": "{\"has\":true,\"label\":\"EXPRESS CHECKOUT\",\"names\":[\"Apple Pay\",\"Google Pay\"],\"srcs\":[[\"assets/wallets/apple-pay-logo-black.svg\",true,\"\"],[\"assets/wallets/google-pay-mark-dark.svg\",true,\"\"]],\"allVis\":true,\"sameH\":true,\"h\":[44,44],\"sideBySide\":true,\"above\":true,\"divider\":\"or pay with card\",\"cardFields\":3"
   },
   {
    "vp": "390-short",
@@ -9857,6 +10060,13 @@
    "name": "fits the screen, no vertical scrolling: done",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"1\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J1 rentals basic",
+   "name": "Masty only in his four moments: full payment path",
+   "ok": true,
+   "detail": "intro,taxId,picture,done"
   },
   {
    "vp": "390-short",
@@ -10081,6 +10291,13 @@
    "name": "fits the screen, no vertical scrolling: quote",
    "ok": true,
    "detail": "{\"over\":0,\"fit\":\"6\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J2 flips zeros complex",
+   "name": "Masty only in his four moments: quote path",
+   "ok": true,
+   "detail": "intro,taxId,taxId,intro,taxId,picture,done"
   },
   {
    "vp": "390-short",
@@ -10339,7 +10556,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "42x42"
+   "detail": "42x41.999969482421875"
   },
   {
    "vp": "390-short",
@@ -10353,7 +10570,7 @@
    "journey": "J4 content & icons",
    "name": "Q1.4 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":55.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -10451,7 +10668,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":55.99998474121094}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -10493,7 +10710,7 @@
    "journey": "J4 content & icons",
    "name": "Q2.2 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56.000030517578125}"
+   "detail": "{\"o\":true,\"h\":56}"
   },
   {
    "vp": "390-short",
@@ -10626,7 +10843,7 @@
    "journey": "J4 content & icons",
    "name": "Q3 zero line is a 44px target, not an icon card",
    "ok": true,
-   "detail": "44.000030517578125"
+   "detail": "44"
   },
   {
    "vp": "390-short",
@@ -10675,7 +10892,7 @@
    "journey": "J4 content & icons",
    "name": "Q3.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":56}"
+   "detail": "{\"o\":true,\"h\":56.00001525878906}"
   },
   {
    "vp": "390-short",
@@ -11186,7 +11403,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon square, 28-56px (smaller only when fitting a short screen), inside row",
    "ok": true,
-   "detail": "46x46"
+   "detail": "46x45.999969482421875"
   },
   {
    "vp": "390-short",
@@ -11200,7 +11417,7 @@
    "journey": "J4 content & icons",
    "name": "Q5.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":64}"
+   "detail": "{\"o\":true,\"h\":63.999969482421875}"
   },
   {
    "vp": "390-short",
@@ -11291,7 +11508,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.1 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":44.99998474121094}"
+   "detail": "{\"o\":true,\"h\":45.00001525878906}"
   },
   {
    "vp": "390-short",
@@ -11375,7 +11592,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.3 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":45.000030517578125}"
+   "detail": "{\"o\":true,\"h\":45}"
   },
   {
    "vp": "390-short",
@@ -11501,7 +11718,7 @@
    "journey": "J4 content & icons",
    "name": "Q6.6 icon | text | indicator, full row button >= 44px",
    "ok": true,
-   "detail": "{\"o\":true,\"h\":45.000030517578125}"
+   "detail": "{\"o\":true,\"h\":45}"
   },
   {
    "vp": "390-short",
@@ -11851,21 +12068,42 @@
    "journey": "J7 Masty",
    "name": "intro once after Start (open-arms)",
    "ok": true,
-   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"mw\":110,\"sink\":0.58,\"bo\":\"stack\"}]"
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true}]"
   },
   {
    "vp": "390-short",
    "journey": "J7 Masty",
-   "name": "approach reaction (thinking)",
+   "name": "no Masty on the activity mix",
    "ok": true,
    "detail": ""
   },
   {
    "vp": "390-short",
    "journey": "J7 Masty",
-   "name": "partners reaction (checklist)",
+   "name": "no post-answer reactions on Q1-Q5",
    "ok": true,
-   "detail": "[\"intro\",\"activity\",\"properties\",\"llcs\",\"partners\"]"
+   "detail": "[\"intro\"]"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 Masty",
+   "name": "no Masty on Q6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty on load, before an answer (reassuring)",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true},{\"key\":\"taxId\",\"side\":\"right\",\"pose\":\"reassuring\",\"variant\":\"intro\",\"shown\":true,\"mw\":133,\"sink\":0,\"bo\":0.5}]"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 Masty",
+   "name": "Q7 Masty message",
+   "ok": true,
+   "detail": "Masty: Don’t have a U.S. tax ID yet? No worries, we can help you with that!"
   },
   {
    "vp": "390-short",
@@ -11873,6 +12111,27 @@
    "name": "never more than one Masty on screen",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 Masty",
+   "name": "Masty covers no control or answer text, and clicks pass through him: Q7 with Masty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 Masty",
+   "name": "no reaction after the Q7 answer; tax picture moment follows",
+   "ok": true,
+   "detail": "[\"intro\",\"taxId\",\"picture\"]"
+  },
+  {
+   "vp": "390-short",
+   "journey": "J7 Masty",
+   "name": "Hide Masty is respected on Q7",
+   "ok": true,
+   "detail": "[{\"key\":\"intro\",\"side\":\"right\",\"pose\":\"open-arms\",\"variant\":\"intro\",\"shown\":true,\"inline\":true},{\"key\":\"taxId\",\"side\":\"right\",\"pose\":\"reassuring\",\"variant\":\"intro\",\"shown\":false,\"reason\":\"hidden\"}]"
   },
   {
    "vp": "390-short",
@@ -11942,21 +12201,21 @@
    "journey": "JP packages 390x667",
    "name": "starts on the existing Common choice (Plus), not selected",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "card ~82% of the width (305-360px), centered",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "neighbours peek on both sides (3-10% of the width)",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
@@ -11970,49 +12229,49 @@
    "journey": "JP packages 390x667",
    "name": "\"Swipe to explore\" + 4 dots, current one marked",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "dot 1: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "first package: Previous disabled, no invented neighbour on the left",
    "ok": true,
-   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":0,\"plan\":null,\"w\":319.796875,\"centered\":0.0078125,\"peekL\":0,\"peekR\":23.109375,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "dot 2: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "dot 3: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "dot 4: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "last package: Next disabled, no invented neighbour on the right",
    "ok": true,
-   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":3,\"plan\":null,\"w\":319.796875,\"centered\":0.3828125,\"peekL\":23.484375,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
@@ -12026,14 +12285,14 @@
    "journey": "JP packages 390x667",
    "name": "swipe (scroll) snaps to the next package to the left and marks it",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":319.796875,\"centered\":0.2109375,\"peekL\":22.890625,\"peekR\":23.3125,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
    "journey": "JP packages 390x667",
    "name": "tapping a neighbour brings it into focus without selecting it",
    "ok": true,
-   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":2,\"plan\":null,\"w\":319.796875,\"centered\":0.4140625,\"peekL\":22.6875,\"peekR\":23.515625,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "390x667",
@@ -12103,21 +12362,21 @@
    "journey": "JP packages 375x667",
    "name": "starts on the existing Common choice (Plus), not selected",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "card ~82% of the width (305-360px), centered",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "neighbours peek on both sides (3-10% of the width)",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
@@ -12131,49 +12390,49 @@
    "journey": "JP packages 375x667",
    "name": "\"Swipe to explore\" + 4 dots, current one marked",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "dot 1: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":0,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":0,\"peekR\":21.75,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":0,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":0,\"peekR\":21.75,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "first package: Previous disabled, no invented neighbour on the left",
    "ok": true,
-   "detail": "{\"a\":0,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":0,\"peekR\":21.75,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":0,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":0,\"peekR\":21.75,\"op\":[1,0.45,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"true,false,false,false\",\"prev\":true,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "dot 2: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "dot 3: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":2,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":21.75,\"peekR\":21.75,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":2,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":21.75,\"peekR\":21.75,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "dot 4: that package centered with every inclusion, number, no description (new pricing), 44px+ button; still nothing selected",
    "ok": true,
-   "detail": "{\"a\":3,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":3,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "last package: Next disabled, no invented neighbour on the right",
    "ok": true,
-   "detail": "{\"a\":3,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":3,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":0,\"op\":[0.45,0.45,0.45,1],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,false,true\",\"prev\":false,\"next\":true,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
@@ -12187,14 +12446,14 @@
    "journey": "JP packages 375x667",
    "name": "swipe (scroll) snaps to the next package to the left and marks it",
    "ok": true,
-   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":1,\"plan\":null,\"w\":307.5,\"centered\":0.5,\"peekL\":21.25,\"peekR\":22.25,\"op\":[0.45,1,0.45,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,true,false,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
    "journey": "JP packages 375x667",
    "name": "tapping a neighbour brings it into focus without selecting it",
    "ok": true,
-   "detail": "{\"a\":2,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":21.75,\"peekR\":21.75,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":46,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
+   "detail": "{\"a\":2,\"plan\":null,\"w\":307.5,\"centered\":0,\"peekL\":21.75,\"peekR\":21.75,\"op\":[0.45,0.45,1,0.45],\"allFeat\":true,\"copy\":true,\"idx\":true,\"btnH\":44,\"dots\":\"false,false,true,false\",\"prev\":false,\"next\":false,\"hint\":\"Swipe to explore\"}"
   },
   {
    "vp": "375x667",
@@ -12241,9 +12500,30 @@
   {
    "vp": "390-short",
    "journey": "JV vortex skip",
+   "name": "while the clip plays the page behind is inert (audit 11)",
+   "ok": true,
+   "detail": "{\"inert\":true,\"focus\":\"vortex-skip\"}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "Tab / Shift+Tab stay on Skip during the clip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
    "name": "clip gone, tax picture usable",
    "ok": true,
    "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JV vortex skip",
+   "name": "after the clip the page is live again and focus is on the tax picture",
+   "ok": true,
+   "detail": "{\"inert\":false,\"inApp\":true}"
   },
   {
    "vp": "390-short",
@@ -12256,6 +12536,104 @@
    "vp": "390-short",
    "journey": "JV vortex skip",
    "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "multi-select checkmark keeps its tick geometry (L02): light",
+   "ok": true,
+   "detail": "0px 2px 2px 0px solid solid"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "text selection readable, >= 4.5:1 (L04)",
+   "ok": true,
+   "detail": "rgb(227, 220, 255) / rgb(25, 23, 37) = 13.39"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "contact fields are 44px targets at this fit level",
+   "ok": true,
+   "detail": "44,44,44,44,44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "checkout essential: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "checkout essential: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,44],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "checkout plus: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "checkout plus: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,44],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "checkout portfolio: wallet previews and Finish are >= 44px tall",
+   "ok": true,
+   "detail": "44,44,44"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "checkout portfolio: a no-payment statement and the total stay visible",
+   "ok": true,
+   "detail": "{\"t\":[44,44,44],\"noPay\":true,\"price\":true}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "completion copy names only the tax package (no additional services)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "carousel dots are 44 x 44 targets (D02)",
+   "ok": true,
+   "detail": "[[44,44],[44,44],[44,44],[44,44]]"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "no invisible focusable controls on Q1 (audit 10)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "header Masty shows his whole message and a visible Dismiss",
+   "ok": true,
+   "detail": "{\"inline\":true,\"ghost\":[],\"full\":true,\"close\":true}"
+  },
+  {
+   "vp": "390-short",
+   "journey": "JA audit regressions",
+   "name": "Dismiss hides him and brings back the Show/Hide switch",
    "ok": true,
    "detail": ""
   },
@@ -12297,9 +12675,9 @@
   {
    "vp": "390-short",
    "journey": "JT theme toggle",
-   "name": "no header theme toggle on phones (header has no room)",
+   "name": "theme switch visible after Welcome on every size, 44px target, named (audit 17)",
    "ok": true,
-   "detail": ""
+   "detail": "{\"vis\":true,\"w\":44,\"h\":44,\"name\":\"Review: switch to Dark mode\"}"
   },
   {
    "vp": "390-short",

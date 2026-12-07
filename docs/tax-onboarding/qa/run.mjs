@@ -11,6 +11,8 @@ const VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
   { name: '390-short', width: 390, height: 667 },
 ];
+/* QA_VP=375 runs the whole suite at 375 x 667 only (the shortest phone in the audit) */
+if (process.env.QA_VP === '375') VIEWPORTS.splice(0, VIEWPORTS.length, { name: '390-short', width: 375, height: 667 });
 const results = []; const transcript = [];
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
 let vp, page, errors;
@@ -371,12 +373,57 @@ for (vp of VIEWPORTS) {
     check(J, 'tax picture ready underneath', v.q === 'picture', v.q);
     if (mode === 'reduced') { check(J, 'reduced motion: no clip', !v.on); continue; }
     check(J, 'approved clip plays (unchanged asset)', v.on);
-    if (mode === 'skip') await page.keyboard.press('Escape');
+    if (mode === 'skip') {
+      const t = await page.evaluate(() => ({ inert: document.querySelector('.shell').inert && document.getElementById('masty').inert, focus: document.activeElement && document.activeElement.className }));
+      check(J, 'while the clip plays the page behind is inert (audit 11)', t.inert, JSON.stringify(t));
+      for (const k of ['Tab', 'Shift+Tab', 'Tab']) await page.keyboard.press(k);
+      check(J, 'Tab / Shift+Tab stay on Skip during the clip', await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('vortex-skip')));
+      await page.keyboard.press('Escape');
+    }
     await page.waitForFunction(() => !document.querySelector('.vortex'), null, { timeout: 8000 }).catch(() => {});
     check(J, 'clip gone, tax picture usable', (await page.$$('.picture-row')).length === 6);
+    await page.waitForTimeout(450);
+    { const f = await page.evaluate(() => ({ inert: document.querySelector('.shell').inert, inApp: !!(document.activeElement && document.getElementById('app').contains(document.activeElement)) }));
+      check(J, 'after the clip the page is live again and focus is on the tax picture', !f.inert && f.inApp, JSON.stringify(f)); }
     await toPackages(); check(J, 'contact screen reachable after clip', (await where()).q === 'contact');
     check(J, 'no console errors', errors.length === 0, errors.join(' | '));
   }
+  // ---------- JA audit 2026-12-07 regressions: checkmark, 44px targets, inline Masty, completion copy, selection ----------
+  J = 'JA audit regressions';
+  await fresh({ query: '?stage=year' }); await page.click('.answer[data-answer="income"]'); await page.waitForTimeout(250);
+  { const c = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('.answer[data-answer="income"] .answer-check'), '::after'); return [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth, s.borderTopStyle, s.borderRightStyle].join(' '); });
+    const w = c.split(' '); /* Chrome snaps 2.5px to device pixels (2px at 1x, 2.5px at 2x) */
+    check(J, `multi-select checkmark keeps its tick geometry (L02): ${THEME}`, w[0] === '0px' && w[3] === '0px' && w[1] === w[2] && parseFloat(w[1]) >= 2 && w[5] === 'solid', c); }
+  { const sel = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('.question-desc'), '::selection'); return [s.backgroundColor, s.color]; });
+    const lum = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x /= 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const r = (Math.max(lum(sel[0]), lum(sel[1])) + 0.05) / (Math.min(lum(sel[0]), lum(sel[1])) + 0.05);
+    check(J, 'text selection readable, >= 4.5:1 (L04)', r >= 4.5, sel.join(' / ') + ' = ' + r.toFixed(2)); }
+  await fresh({ query: '?stage=contact' }); await page.click('#contactForm button[type=submit]'); await page.waitForTimeout(200);
+  { const h = await page.$$eval('#contactForm input, #contactForm select', n => n.map(x => x.getBoundingClientRect().height)); check(J, 'contact fields are 44px targets at this fit level', h.every(x => x >= 43.5), h.join()); }
+  for (const pl of ['essential', 'plus', 'portfolio']) {
+    await fresh({ query: '?stage=checkout&plan=' + pl }); await page.waitForTimeout(300);
+    const r = await page.evaluate(() => { const vis = n => n && n.checkVisibility({ visibilityProperty: true, opacityProperty: true }); const t = [...document.querySelectorAll('#app .wallet-btn, #app .demo-submit')].filter(vis).map(b => Math.round(b.getBoundingClientRect().height));
+      const txt = [...document.querySelectorAll('#app *')].filter(n => vis(n) && !n.children.length).map(n => n.textContent).join(' ');
+      return { t, noPay: /no payment/i.test(txt), price: !!vis(document.querySelector('#receiptTotal')) }; });
+    check(J, `checkout ${pl}: wallet previews and Finish are >= 44px tall`, r.t.length >= 3 && r.t.every(x => x >= 44), r.t.join());
+    check(J, `checkout ${pl}: a no-payment statement and the total stay visible`, r.noPay && r.price, JSON.stringify(r));
+  }
+  await fresh({ query: '?stage=done&plan=plus' }); await page.waitForTimeout(300);
+  check(J, 'completion copy names only the tax package (no additional services)', /Your selected tax package is reflected in the summary below\./.test(await bodyText()) && !/additional services/i.test(await bodyText()));
+  if (await page.isVisible('.pc-nav').catch(() => false) || vp.width <= 900) {
+    await fresh({ query: '?stage=pricing' }); await page.waitForTimeout(500);
+    if (await page.isVisible('.pc-nav')) { const d = await page.$$eval('.pc-dot', n => n.map(x => { const r = x.getBoundingClientRect(); return [r.width, r.height]; })); check(J, 'carousel dots are 44 x 44 targets (D02)', d.every(([w, h]) => w >= 44 && h >= 44), JSON.stringify(d)); }
+  }
+  await fresh(); await start(); await page.waitForTimeout(1800);
+  { const r = await page.evaluate(() => { const s = document.querySelector('.masty-inline.is-on'); const vis = n => n.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+      const ghost = [...document.querySelectorAll('#app button, #app a, #app input')].filter(n => n.checkVisibility({ visibilityProperty: true }) && !vis(n)).map(n => n.className); /* opacity 0 but still focusable */
+      if (!s) return { inline: false, ghost }; const t = s.querySelector('.mi-text'), c = s.querySelector('.mi-close');
+      return { inline: true, ghost, full: t.scrollHeight <= t.clientHeight + 1 && getComputedStyle(t).webkitLineClamp !== '2', close: !!c && vis(c) }; });
+    check(J, 'no invisible focusable controls on Q1 (audit 10)', r.ghost.length === 0, r.ghost.join());
+    if (r.inline) { check(J, 'header Masty shows his whole message and a visible Dismiss', r.full && r.close, JSON.stringify(r));
+      await page.click('.masty-inline .mi-close'); await page.waitForTimeout(400);
+      check(J, 'Dismiss hides him and brings back the Show/Hide switch', !(await page.$('.masty-inline.is-on')) && (await page.isVisible('.masty-toggle--head').catch(() => true))); } }
+
   // ---------- JT review theme toggle (Dark default / Light): theme only, flow and answers untouched ----------
   await fresh(); J = 'JT theme toggle';
   { const th = () => page.evaluate(() => document.documentElement.dataset.tmTheme);
@@ -388,8 +435,9 @@ for (vp of VIEWPORTS) {
     await noOverflow(J, 'welcome with theme chips');
     await start(); await pick('rentals'); await page.waitForTimeout(500);
     const before = { w: await where(), s: await st() };
-    if (vp.width > 760) { check(J, 'header theme toggle visible on desktop/tablet', await page.isVisible('#themeBtn')); await page.click('#themeBtn'); }
-    else { check(J, 'no header theme toggle on phones (header has no room)', !(await page.isVisible('#themeBtn'))); await page.evaluate(t => window.__tmTheme.set(t), other); }
+    { const b = await page.evaluate(() => { const n = document.getElementById('themeBtn'), r = n.getBoundingClientRect(); return { vis: n.checkVisibility(), w: r.width, h: r.height, name: n.getAttribute('title') || n.textContent.trim() }; });
+      check(J, 'theme switch visible after Welcome on every size, 44px target, named (audit 17)', b.vis && b.w >= 44 && b.h >= 44 && !!b.name, JSON.stringify(b)); }
+    await page.click('#themeBtn');
     await page.waitForTimeout(150);
     check(J, 'toggle switches the theme', (await th()) === other, await th());
     const after = { w: await where(), s: await st() };
