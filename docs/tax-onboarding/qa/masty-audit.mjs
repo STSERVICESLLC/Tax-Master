@@ -5,7 +5,7 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const [,, URL, OUT, ONLY] = process.argv;
-const THEME = process.env.QA_THEME === 'light' ? 'light' : 'dark';
+const THEME = process.env.QA_THEME === 'dark' ? 'dark' : 'light';
 const ALL = [['375x667', 375, 667], ['390x667', 390, 667], ['390x844', 390, 844], ['430x932', 430, 932], ['768x1024', 768, 1024], ['1024x768', 1024, 768],
   ['1280x720', 1280, 720], ['1366x768', 1366, 768], ['1380x620', 1380, 620], ['1440x900', 1440, 900], ['1920x1080', 1920, 1080]];
 const VPS = ALL.filter(v => !ONLY || ONLY.split(',').includes(v[0]));

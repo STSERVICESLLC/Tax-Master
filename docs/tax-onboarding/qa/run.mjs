@@ -2,8 +2,8 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const [,, URL, OUT] = process.argv;
-/* Theme under test: QA_THEME=light runs every journey in Light Mode (default: Dark, the live theme). */
-const THEME = process.env.QA_THEME === 'light' ? 'light' : 'dark';
+/* Theme under test: QA_THEME=dark|light (default: Light, the live default since 2026-12-07). */
+const THEME = process.env.QA_THEME === 'dark' ? 'dark' : 'light';
 fs.mkdirSync(OUT + '/screens', { recursive: true });
 const VIEWPORTS = [
   { name: '1440', width: 1440, height: 900 },
@@ -20,7 +20,8 @@ function check(journey, name, ok, detail = '') { results.push({ vp: vp.name, jou
 async function fresh(opts = {}) {
   if (page) await page.context().close();
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', deviceScaleFactor: vp.width < 800 ? 2 : 1 });
-  if (THEME === 'light') await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('tm-theme')) sessionStorage.setItem('tm-theme', 'light'); } catch (e) {} });
+  if (!opts.noTheme)
+  await ctx.addInitScript(t => { try { if (!sessionStorage.getItem('tm-theme') && !localStorage.getItem('tm-theme')) sessionStorage.setItem('tm-theme', t); } catch (e) {} }, THEME);
   if (opts.blockMasty) await ctx.route(/assets\/masty\//, r => r.abort());
   page = await ctx.newPage(); errors = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !opts.blockMasty) errors.push(m.text()); });
@@ -428,6 +429,23 @@ for (vp of VIEWPORTS) {
     if (r.inline) { check(J, 'header Masty shows his whole message and a visible Dismiss', r.full && r.close, JSON.stringify(r));
       await page.click('.masty-inline .mi-close'); await page.waitForTimeout(400);
       check(J, 'Dismiss hides him and brings back the Show/Hide switch', !(await page.$('.masty-inline.is-on')) && (await page.isVisible('.masty-toggle--head').catch(() => true))); } }
+
+  // ---------- JD defaults (owner 2026-12-07): Light by default, theme switch top right in the header, no music, sound effects on with a switch ----------
+  await fresh({ noTheme: true }); J = 'JD defaults';
+  { check(J, 'first visit (nothing stored) opens in Light', (await page.evaluate(() => document.documentElement.dataset.tmTheme)) === 'light');
+    const hdr = () => page.evaluate(() => { const t = document.getElementById('themeBtn'), s = document.getElementById('soundBtn'), tb = document.querySelector('.topbar').getBoundingClientRect(), r = t.getBoundingClientRect(), sr = s.getBoundingClientRect();
+      return { inHeader: !!t.closest('.topbar'), vis: t.checkVisibility(), pos: getComputedStyle(t).position, w: r.width, h: r.height, right: r.left > innerWidth / 2, withinBar: r.top >= tb.top - 1 && r.bottom <= tb.bottom + 1, sVis: s.checkVisibility(), sw: sr.width, sh: sr.height, sPressed: s.getAttribute('aria-pressed'), on: window.__sound.on, music: !!document.getElementById('musicBtn') || 'musicOn' in window.__sound || 'setMusic' in window.__sound }; });
+    let h = await hdr();
+    check(J, 'Welcome: theme switch visible in the header, top right, 44px', h.inHeader && h.vis && h.pos !== 'fixed' && h.right && h.withinBar && h.w >= 44 && h.h >= 44, JSON.stringify(h));
+    check(J, 'sound effects on by default, switch visible and 44px', h.sVis && h.sPressed === 'true' && h.on === true && h.sw >= 44 && h.sh >= 44, JSON.stringify(h));
+    check(J, 'no background music and no music switch', h.music === false, JSON.stringify(h));
+    await start(); await page.waitForTimeout(400); h = await hdr();
+    check(J, 'Q1: theme switch still in the header top right', h.inHeader && h.vis && h.pos !== 'fixed' && h.right && h.withinBar && h.w >= 44 && h.h >= 44, JSON.stringify(h));
+    await page.click('#soundBtn'); await page.waitForTimeout(80);
+    check(J, 'sound switch turns effects off', (await page.evaluate(() => window.__sound.on)) === false && (await page.getAttribute('#soundBtn', 'aria-pressed')) === 'false');
+    await page.click('#soundBtn'); await page.waitForTimeout(80);
+    check(J, 'sound switch turns effects back on', (await page.evaluate(() => window.__sound.on)) === true);
+    check(J, 'no console errors', errors.length === 0, errors.join(' | ')); }
 
   // ---------- JT review theme toggle (Dark default / Light): theme only, flow and answers untouched ----------
   await fresh(); J = 'JT theme toggle';

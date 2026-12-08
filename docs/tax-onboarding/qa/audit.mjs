@@ -5,7 +5,7 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const [,, URL, OUT, ONLY] = process.argv;
-const THEME = process.env.QA_THEME === 'light' ? 'light' : 'dark';
+const THEME = process.env.QA_THEME === 'dark' ? 'dark' : 'light';
 const ALL = [
   ['375x667', 375, 667], ['390x667', 390, 667], ['390x844', 390, 844], ['430x932', 430, 932],
   ['768x1024', 768, 1024], ['1024x768', 1024, 768],

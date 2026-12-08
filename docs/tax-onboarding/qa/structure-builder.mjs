@@ -8,7 +8,7 @@
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 const [,, URL, OUT, ONLY] = process.argv;
-const THEME = process.env.QA_THEME === 'light' ? 'light' : 'dark';
+const THEME = process.env.QA_THEME === 'dark' ? 'dark' : 'light';
 const ALL = [['1920x1080', 1920, 1080], ['1440x900', 1440, 900], ['1280x720', 1280, 720], ['768x1024', 768, 1024], ['390x844', 390, 844], ['390x667', 390, 667], ['844x390', 844, 390]];
 const VPS = ALL.filter(v => !ONLY || ONLY.split(',').includes(v[0]));
 fs.mkdirSync(`${OUT}/screens`, { recursive: true });
@@ -18,7 +18,7 @@ const browser = await chromium.launch();
 async function fresh(q = '', opts = {}) {
   if (page) await page.context().close();
   const ctx = await browser.newContext({ viewport: { width: vp[1], height: vp[2] }, acceptDownloads: true, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', deviceScaleFactor: 1 });
-  if (THEME === 'light') await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('tm-theme')) sessionStorage.setItem('tm-theme', 'light'); } catch (e) {} });
+  await ctx.addInitScript(t => { try { if (!sessionStorage.getItem('tm-theme') && !localStorage.getItem('tm-theme')) sessionStorage.setItem('tm-theme', t); } catch (e) {} }, THEME);
   page = await ctx.newPage(); errors = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   const origin = new globalThis.URL(URL).origin; page.on('request', r => { const u = r.url(); if (!u.startsWith(origin) && !u.startsWith('data:') && !u.startsWith('blob:')) errors.push('NETWORK ' + u); });
