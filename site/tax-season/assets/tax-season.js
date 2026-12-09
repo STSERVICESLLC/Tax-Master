@@ -2,9 +2,12 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  var lang = root.lang === 'en' ? 'en' : 'he';
+  var here = document.currentScript && document.currentScript.src;
+  var campaignBase = here ? new URL('../', here) : new URL(location.href); /* the /tax-season/ folder */
   var promo = window.TM_EARLY_BIRD || null;
   var cfg = window.TM_CAMPAIGN || {};
-  var params; try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+  var params; try { params = new URLSearchParams(location.search); } catch { params = null; }
 
   /* ---- 1. Campaign state (same clock rule as the onboarding; UI only, not enforcement) ---- */
   function now() {
@@ -15,9 +18,12 @@
   root.dataset.campaign = active ? 'active' : 'expired';
 
   if (promo) {
-    document.querySelectorAll('[data-promo="pct"]').forEach(function (n) { n.textContent = promo.displayPct + '%'; });
-    document.querySelectorAll('[data-promo="until"]').forEach(function (n) { n.textContent = promo.untilTextHe; });
-    document.querySelectorAll('[data-promo="short"]').forEach(function (n) { n.textContent = promo.untilShortHe; });
+    var words = lang === 'en'
+      ? { pct: promo.displayPct + '%', until: promo.untilText, day: promo.untilDayEn, from: promo.closedFromEn }
+      : { pct: promo.displayPct + '%', until: promo.untilTextHe, day: promo.untilDayHe, from: promo.closedFromHe };
+    Object.keys(words).forEach(function (k) {
+      if (words[k]) document.querySelectorAll('[data-promo="' + k + '"]').forEach(function (n) { n.textContent = words[k]; });
+    });
   }
   document.querySelectorAll('[data-when]').forEach(function (n) {
     var show = n.getAttribute('data-when') === (active ? 'active' : 'expired');
@@ -25,40 +31,42 @@
     n.hidden = !show;
   });
 
-  /* ---- 2. CTA links: canonical onboarding route + safe pass-through of established parameters ---- */
-  /* Only parameters the onboarding already understands, with validated values:
-     partner=1 (co-brand mode) and promoNow (review clock, valid dates only). Nothing else is forwarded. */
-  var href = cfg.ctaHref || '../tax-onboarding/';
+  /* ---- 2. Links: CTA to the existing onboarding, EN/HE switch; safe pass-through of established parameters ---- */
+  /* Forwarded, validated: partner=1 (co-brand) and promoNow (review clock). The CTA also carries lang=he|en so the
+     onboarding can open in the visitor's language once it has a Hebrew version (today it is English only). */
   var pass = [];
   if (params) {
     if (params.get('partner') === '1') pass.push(['partner', '1']);
     var pn = params.get('promoNow');
     if (pn && !isNaN(Date.parse(pn)) && pn.length <= 40) pass.push(['promoNow', pn]);
   }
-  if (pass.length) {
-    var qs = pass.map(function (p) { return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]); }).join('&');
-    href += (href.indexOf('?') < 0 ? '?' : '&') + qs;
-  }
-  document.querySelectorAll('a[data-cta]').forEach(function (a) { a.setAttribute('href', href); });
+  var withQuery = function (base, extra) {
+    var all = pass.concat(extra || []);
+    if (!all.length) return base;
+    return base + (base.indexOf('?') < 0 ? '?' : '&') + all.map(function (p) { return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]); }).join('&');
+  };
+  document.querySelectorAll('a[data-cta]').forEach(function (a) { a.setAttribute('href', withQuery(a.getAttribute('href').split('?')[0], [['lang', lang]])); });
+  document.querySelectorAll('a[data-lang-link]').forEach(function (a) { a.setAttribute('href', withQuery(a.getAttribute('href').split('?')[0])); });
 
   /* ---- 3. VSL: native accessible video when a source is configured, labelled placeholder otherwise ---- */
   var box = document.getElementById('vsl');
-  var v = cfg.video || {};
+  var v = (cfg.video && cfg.video[lang]) || {};
+  var asset = function (p) { try { return new URL(p, campaignBase).href; } catch { return p; } };
   if (box && v.src) {
     var video = document.createElement('video');
     video.controls = true;
     video.playsInline = true;
     video.setAttribute('playsinline', '');
     video.preload = 'metadata';
-    if (v.poster) video.poster = v.poster;
+    if (v.poster) video.poster = asset(v.poster);
     video.setAttribute('aria-label', v.title || 'Tax Master');
     var src = document.createElement('source');
-    src.src = v.src;
+    src.src = asset(v.src);
     src.type = /\.webm(\?|$)/i.test(v.src) ? 'video/webm' : 'video/mp4';
     video.appendChild(src);
     if (v.captions) {
       var tr = document.createElement('track');
-      tr.kind = 'captions'; tr.src = v.captions; tr.srclang = v.captionsLang || 'he'; tr.label = v.captionsLabel || 'עברית'; tr.default = true;
+      tr.kind = 'captions'; tr.src = asset(v.captions); tr.srclang = v.captionsLang || lang; tr.label = v.captionsLabel || lang; tr.default = true;
       video.appendChild(tr);
     }
     var fail = function () {

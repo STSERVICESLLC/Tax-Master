@@ -59,7 +59,15 @@ html[data-campaign="expired"] [data-when="expired"][hidden]{display:block}
 .hero{position:relative;overflow:hidden;text-align:center;padding-bottom:56px;background:radial-gradient(70% 55% at 50% 40%,#33275A 0%,rgba(51,39,90,0) 70%),radial-gradient(120% 80% at 50% 0%,#211C33 0%,var(--tm-ink) 60%)}
 .masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
 .masthead .logo{width:150px;height:auto;margin:5px}
+.masthead-end{display:flex;align-items:center;gap:16px}
 .masthead-note{font-size:13px;color:var(--tm-on-dark)}
+.lang-switch{display:flex;border:1px solid rgba(227,220,255,.22);border-radius:10px;padding:2px}
+.lang-switch a{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:8px;font:600 13px/1 var(--tm-mono);letter-spacing:.06em;color:var(--tm-on-dark);text-decoration:none;transition:background-color var(--tm-ease),color var(--tm-ease)}
+.lang-switch a[href]:hover{color:var(--tm-white);background:rgba(227,220,255,.08)}
+.lang-switch a[aria-current]{background:var(--tm-lavender);color:var(--tm-ink)}
+/* English: Latin brand fonts first, tighter display tracking */
+html[lang="en"] h1,html[lang="en"] h2{letter-spacing:-.03em}
+html[lang="en"] .eyebrow{letter-spacing:.01em}
 .hero-copy{max-width:880px;margin:18px auto 0}
 .hero h1{margin-bottom:16px}
 .hero .accent{display:block;color:var(--tm-accent-on-dark)}
@@ -109,13 +117,18 @@ html[data-campaign="expired"] [data-when="expired"][hidden]{display:block}
 .compare h3{font-size:17px;margin-bottom:8px}
 .compare p{font-size:14px;line-height:1.7;color:var(--tm-ink)}
 
-/* 06 Offer */
-.offer{background:var(--tm-lavender);text-align:center;padding:72px 0;border-block:1px solid #D5CBFC}
-.offer .wrap{max-width:780px}
-.offer-figure{font:800 clamp(64px,9vw,108px)/1 var(--tm-display);letter-spacing:-.04em;color:var(--tm-violet-deep);margin-bottom:6px}
-.offer h2{margin:8px 0 16px}
-.offer-body{font-size:17px;max-width:640px;margin:0 auto 26px}
-.offer .micro{color:var(--tm-muted)}
+/* 06 Open enrollment window: the date leads, the discount is a quiet footnote-level benefit */
+.offer{background:var(--tm-lavender);text-align:center;padding:80px 0;border-block:1px solid #D5CBFC}
+.offer .wrap{max-width:760px}
+.offer h2{margin:0 0 20px}
+.offer-kicker{display:block;font-size:clamp(22px,2.6vw,30px);color:var(--tm-violet-deep);margin-bottom:10px}
+.offer-date{display:block;font-size:clamp(56px,8vw,96px);line-height:1;color:var(--tm-ink)}
+.offer-lead{font-size:19px;font-weight:600;line-height:1.55;max-width:620px;margin:0 auto 14px}
+.offer-body{font-size:16px;color:var(--tm-muted);max-width:620px;margin:0 auto 28px}
+.offer-bonus{font-size:14px;color:var(--tm-muted);margin:18px auto 0;padding-top:16px;border-top:1px solid #CFC4FA;max-width:560px}
+.nw{white-space:nowrap}
+.offer-bonus [data-promo="pct"]{font-weight:600;color:var(--tm-ink)}
+.closing-deadline{font-size:16px;font-weight:600;color:var(--tm-white);margin-top:16px}
 
 /* 07 FAQ */
 .faq{max-width:840px}
@@ -148,7 +161,7 @@ html[data-campaign="expired"] [data-when="expired"][hidden]{display:block}
   .announce{font-size:13px;padding:9px 12px}
   .masthead{padding:16px 0 2px}
   .masthead .logo{width:150px}
-  .masthead-note{font-size:12px}
+  .masthead-note{display:none}
   .hero{padding-bottom:36px}
   .hero-copy{margin-top:18px}
   .eyebrow{font-size:12px;margin-bottom:10px}
@@ -172,8 +185,9 @@ html[data-campaign="expired"] [data-when="expired"][hidden]{display:block}
   .action-row{margin-top:24px}
   .compare{grid-template-columns:1fr}
   .compare>div{padding:16px}
-  .offer{padding:52px 0}
-  .offer-body{font-size:16px}
+  .offer{padding:56px 0}
+  .offer-lead{font-size:17px}
+  .offer-body{font-size:15px}
   .closing{padding:56px 0}
   .closing-sub{font-size:16px}
   .foot{flex-direction:column;align-items:flex-start}

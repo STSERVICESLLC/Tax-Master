@@ -7,7 +7,7 @@ Sister brand of The LLC Master. Static site deployed on Netlify from this reposi
 site/                     Netlify publish folder (web root)
   index.html              Tax Master website (approved V4 landing page), built from the website source
   assets/                 website CSS/JS bundle, fonts (OFL 1.1), brand-kit logos and icons
-  tax-season/             Hebrew tax season VSL campaign page (review build; see docs/tax-season/README.md)
+  tax-season/             tax season VSL campaign page, Hebrew (/tax-season/) + English (/tax-season/en/); review build, see docs/tax-season/README.md
   assets/promo/           early-bird.js: shared Early Bird discount + deadline (onboarding and campaign page)
   tax-onboarding/         dark tax onboarding with the new Masty (UI only: no backend, no payment, nothing saved or sent)
     index.html
