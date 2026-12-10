@@ -6,7 +6,7 @@ Local Chrome (Playwright, /usr/bin/google-chrome) against `python3 -m http.serve
 |---|---|
 | `docs/tax-season/qa/run.mjs`, Hebrew + English x (390x844, 375x667, 768x1024, 1280x720, 1440x900), plus 1024x520 and the promoNow guard | 588/588 passed |
 | `docs/tax-onboarding/qa/run.mjs` Light | 1858/1858 passed |
-| `docs/tax-onboarding/qa/run.mjs` Dark | see the hand-off message (run on the same code) |
+| `docs/tax-onboarding/qa/run.mjs` Dark | 1858/1858 passed |
 | ESLint (website rules: no-undef, no-unused-vars, eqeqeq, strict) on the page scripts + shared config | clean |
 | html-validate (recommended) on both pages | clean |
 | Build / typecheck | none exist for these static pages (no build step, no TypeScript) |
