@@ -25,7 +25,7 @@
 <script src="../assets/promo/early-bird.js"></script>
 <script src="assets/campaign.config.js"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
-(function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
+(function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
 </head>
 <body class="tax-master-theme">
@@ -36,7 +36,7 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
 <a class="skip" href="#main">דילוג לתוכן</a>
 
 <div class="announce" data-when="active">
-  <p><strong>ההרשמה הפתוחה מסתיימת ב־<span data-promo="until">31 בינואר 2027</span></strong><span class="announce-rest"><span aria-hidden="true"> · </span>לאחר מכן, הצטרפות לאחר בחינה פרטנית בלבד</span></p>
+  <p><strong>ההרשמה הפתוחה מסתיימת <span class="nw">ב־<span data-promo="until">31 בינואר 2027</span></span></strong><span class="announce-rest"><span aria-hidden="true"> · </span>לאחר מכן, הצטרפות לאחר בחינה פרטנית בלבד</span></p>
 </div>
 
 <main id="main">
@@ -54,9 +54,9 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
       </div>
     </header>
     <div class="hero-copy">
-      <p class="eyebrow">מיסוי אמריקאי למשקיעי נדל״ן · ממשקיעים, למשקיעים</p>
-      <h1 id="hero-title">אתם תתמקדו בהשקעות.<span class="accent">אנחנו נדאג למיסוי.</span></h1>
-      <p class="sub">הנהלת חשבונות, ניקוי ספרים, דוחות כספיים והגשת דוחות מס בארה״ב, עם הצעת מחיר מותאמת לפני שמתחילים.</p>
+      <p class="eyebrow">מיסוי וחשבונאות אמריקאיים למשקיעי נדל״ן</p>
+      <h1 id="hero-title">אתם תתמקדו בהשקעות. <span class="accent">אנחנו נדאג למיסוי.</span></h1>
+      <p class="sub">הנהלת חשבונות, דוחות כספיים והגשת דוחות מס בארה״ב — מותאמים להשקעות הנדל״ן שלכם.</p>
     </div>
 
     <div class="vsl" id="vsl" data-vsl-state="placeholder">
@@ -66,128 +66,154 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
         <span class="vsl-label">ממשקיעים, למשקיעים</span>
         <span class="vsl-caption">כאן ישולב הסרטון הסופי</span>
       </div>
-      <p class="vsl-error" role="status" hidden>הסרטון לא נטען כרגע. אפשר להמשיך ישר להצעת מחיר.</p>
+      <p class="vsl-error" role="status" hidden><span data-when="active">הסרטון לא נטען כרגע. אפשר להמשיך ישר להצעת המחיר.</span><span data-when="expired" hidden>הסרטון לא נטען כרגע.</span></p>
     </div>
 
     <div class="hero-action">
       <a class="cta" data-cta href="../tax-onboarding/" data-when="active">לקבלת הצעת מחיר מותאמת <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p class="micro" data-when="active">עונים על מספר שאלות, מקבלים הצעה ורק אז מחליטים.</p>
+      <p class="micro" data-when="active">מקבלים הצעת מחיר לפני שמתחייבים.</p>
       <p class="closed-note" data-when="expired" hidden>ההרשמה הפתוחה הסתיימה.</p>
-      <p class="micro" data-when="expired" hidden>הצטרפות לקוחות חדשים מתאפשרת כעת לאחר בחינה פרטנית בלבד.</p>
+      <p class="micro" data-when="expired" hidden>לקוחות חדשים מתקבלים כעת רק לאחר בחינה פרטנית.</p>
     </div>
-
-    <ul class="benefits">
-      <li><svg aria-hidden="true"><use href="#i-tick"/></svg>מחיר ידוע מראש לשירותים שנבחרו</li>
-      <li><svg aria-hidden="true"><use href="#i-tick"/></svg>ניקוי ספרים כלול בהתאם להיקף השירות</li>
-      <li><svg aria-hidden="true"><use href="#i-tick"/></svg>התמחות במשקיעי נדל״ן</li>
-    </ul>
   </div>
 </section>
 
 <!-- 02 The problem -->
-<section class="section" aria-labelledby="pain-title">
-  <div class="wrap split">
-    <div class="section-head">
-      <p class="eyebrow"><bdi>01</bdi> / האתגר</p>
-      <h2 id="pain-title">עונת המס לא צריכה להיות עונת ההפתעות.</h2>
-      <p>השקעתם בנכסים. הקמתם חברות. הגיע הזמן שהצד הכספי והמיסויי יהיה ברור כמו ההשקעות שלכם.</p>
-    </div>
-    <ol class="rows">
-      <li class="row"><span class="num" dir="ltr">01</span><div><h3>לא יודעים מה תהיה העלות הסופית?</h3><p>אתם רוצים לדעת מה כלול בשירות ומה המחיר לפני שמתחילים.</p></div></li>
-      <li class="row"><span class="num" dir="ltr">02</span><div><h3>הספרים לא מסודרים?</h3><p>מסמכים, עסקאות ודוחות שהצטברו לאורך השנה לא תמיד מוכנים להכנת דוחות המס.</p></div></li>
-      <li class="row"><span class="num" dir="ltr">03</span><div><h3>כמה באמת הרווחתם מכל נכס?</h3><p>דוח מס לבדו לא בהכרח נותן לכם את התמונה העסקית שאתם מחפשים.</p></div></li>
-      <li class="row"><span class="num" dir="ltr">04</span><div><h3>כמה נכסים, חברות או שותפים?</h3><p>פעילות עם כמה ישויות ושותפים דורשת להבין את המבנה, לא רק למלא טפסים.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 03 How it works -->
-<section class="section surface" aria-labelledby="process-title">
+<section class="problem" aria-labelledby="pain-title">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow"><bdi>02</bdi> / התהליך</p>
-      <h2 id="process-title">מהצעת מחיר ועד להגשת הדוחות.</h2>
-      <p>תהליך ברור שמתחיל בהבנת הפעילות שלכם, ולא בחבילה שנבחרה מראש.</p>
+    <h2 id="pain-title">עונת המס לא צריכה להיות עונת ההפתעות.</h2>
+    <div class="pains">
+      <div class="pain"><h3>כמה זה באמת יעלה?</h3><p>אתם רוצים לדעת מה כלול ומה המחיר לפני שמתחילים, לא אחרי.</p></div>
+      <div class="pain"><h3>איפה כל המסמכים?</h3><p>הסכמי סגירה, קבלות ודפי בנק מפוזרים בין מיילים ותיקיות.</p></div>
+      <div class="pain"><h3>איזה נכס באמת מרוויח?</h3><p>דוח מס לבדו לא מראה לכם איך כל השקעה הצליחה.</p></div>
     </div>
-    <ol class="steps">
-      <li class="step"><span class="num" dir="ltr">01</span><h3>מספר שאלות</h3><p>ספרו לנו על הנכסים, החברות והפעילות שלכם.</p></li>
-      <li class="step"><span class="num" dir="ltr">02</span><h3>הצעת מחיר מותאמת</h3><p>רואים את ההצעה בהתאם לפעילות, וממשיכים לתשלום רק אם היא מתאימה לכם.</p></li>
-      <li class="step"><span class="num" dir="ltr">03</span><h3>מסדרים את התמונה</h3><p>אוספים מסמכים, מנקים את הספרים ומכינים דוחות כספיים בהתאם להיקף השירות.</p></li>
-      <li class="step"><span class="num" dir="ltr">04</span><h3>מכינים ומגישים</h3><p>מכינים ומגישים את דוחות המס הרלוונטיים לפי השירות שסוכם.</p></li>
+  </div>
+</section>
+
+<!-- 03 Signature section: the Tax Master experience -->
+<section class="exp" id="experience" aria-labelledby="exp-title">
+  <div class="exp-pin">
+    <div class="exp-head">
+      <p class="eyebrow">החוויה של <bdi>Tax Master</bdi></p>
+      <h2 id="exp-title">לא רק להגיש דוחות מס. <span>להבין את המספרים.</span></h2>
+    </div>
+    <ol class="exp-progress" aria-hidden="true">
+      <li><i><b></b></i>הצעה</li><li><i><b></b></i>ספרים</li><li><i><b></b></i>דוחות</li><li><i><b></b></i>מס</li>
     </ol>
-    <div class="action-row" data-when="active"><a class="cta" data-cta href="../tax-onboarding/">לקבלת הצעת מחיר מותאמת <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+
+    <article class="exp-stage is-active">
+      <div class="exp-text"><span class="k" dir="ltr">01 / 04</span><h3>הצעת מחיר מותאמת</h3><p>מספרים לנו על הנכסים, החברות והפעילות שלכם, ורואים בדיוק מה כלול לפני שמתחייבים.</p></div>
+      <div class="exp-shot" aria-hidden="true"><div class="ws">
+        <div class="ws-bar"><span class="ws-brand"><img src="../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">דוגמה להמחשה · נתונים לדוגמה</span></div>
+        <div class="panel">
+          <div class="panel-title"><strong>פרופיל ההשקעות שלכם</strong><span>שנת המס <bdi>2026</bdi></span></div>
+          <dl class="prof">
+            <div><dt>נכסים</dt><dd>3 להשכרה · פליפ אחד</dd></div>
+            <div><dt>חברות ובעלות</dt><dd>2 חברות <bdi>LLC</bdi> · שותף אחד</dd></div>
+            <div><dt>פעילות</dt><dd>השכרה לטווח ארוך ופליפים</dd></div>
+          </dl>
+          <p class="ready"><svg><use href="#i-tick"/></svg><span>הצעת מחיר מותאמת מוכנה<small>היקף השירות ברור לפני שמתחייבים</small></span></p>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="exp-stage">
+      <div class="exp-text"><span class="k" dir="ltr">02 / 04</span><h3>ספרים מסודרים</h3><p>הסכמי סגירה, תנועות בנק וקבלות הופכים לרשומות מסודרות ומסווגות.</p></div>
+      <div class="exp-shot" aria-hidden="true"><div class="ws">
+        <div class="ws-bar"><span class="ws-brand"><img src="../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">דוגמה להמחשה · נתונים לדוגמה</span></div>
+        <div class="panel">
+          <div class="panel-title"><strong>ניקוי ספרים</strong><span><bdi>184</bdi> תנועות</span></div>
+          <p class="docs"><span>הסכם סגירה · <bdi>7 Lake Rd</bdi></span><span>דפי בנק · 12 חודשים</span><span>קבלות · 63</span></p>
+          <div class="ledger">
+            <div><b>הכנסות משכירות</b><i><bdi>412 Oak St</bdi></i><span class="num-ltr pos">+$28,800</span></div>
+            <div><b>תיקונים ותחזוקה</b><i><bdi>18 Birch Ave</bdi></i><span class="num-ltr neg">−$4,120</span></div>
+            <div><b>ניהול נכס</b><i><bdi>412 Oak St</bdi></i><span class="num-ltr neg">−$2,880</span></div>
+            <div><b>ריבית משכנתא</b><i>כל הנכסים</i><span class="num-ltr neg">−$9,410</span></div>
+          </div>
+          <p class="meter"><span></span><bdi>184 / 184</bdi> סווגו</p>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="exp-stage">
+      <div class="exp-text"><span class="k" dir="ltr">03 / 04</span><h3>בהירות פיננסית</h3><p>דוח רווח והפסד לכל נכס ודוחות כספיים מראים איך כל השקעה באמת מתפקדת.</p></div>
+      <div class="exp-shot" aria-hidden="true"><div class="ws">
+        <div class="ws-bar"><span class="ws-brand"><img src="../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">דוגמה להמחשה · נתונים לדוגמה</span></div>
+        <div class="panel">
+          <div class="panel-title"><strong>רווח והפסד לפי נכס</strong><span><bdi>2026</bdi></span></div>
+          <table class="pl">
+            <thead><tr><th>נכס</th><th class="n hide-sm">הכנסות</th><th class="n hide-sm">הוצאות</th><th class="n">נטו</th></tr></thead>
+            <tbody>
+              <tr><td><bdi>412 Oak St</bdi><small>השכרה לטווח ארוך</small></td><td class="n hide-sm"><span class="num-ltr">$28,800</span></td><td class="n hide-sm"><span class="num-ltr">$19,240</span></td><td class="n"><span class="num-ltr">$9,560</span><span class="bar" style="width:65%"></span></td></tr>
+              <tr><td><bdi>18 Birch Ave</bdi><small>השכרה לטווח ארוך</small></td><td class="n hide-sm"><span class="num-ltr">$21,600</span></td><td class="n hide-sm"><span class="num-ltr">$15,920</span></td><td class="n"><span class="num-ltr">$5,680</span><span class="bar" style="width:39%"></span></td></tr>
+              <tr><td><bdi>7 Lake Rd</bdi><small>פליפ</small></td><td class="n hide-sm"><span class="num-ltr">$96,000</span></td><td class="n hide-sm"><span class="num-ltr">$81,300</span></td><td class="n"><span class="num-ltr">$14,700</span><span class="bar" style="width:100%"></span></td></tr>
+            </tbody>
+            <tfoot><tr><td>סה״כ</td><td class="n hide-sm"><span class="num-ltr">$146,400</span></td><td class="n hide-sm"><span class="num-ltr">$116,460</span></td><td class="n"><span class="num-ltr">$29,940</span></td></tr></tfoot>
+          </table>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="exp-stage">
+      <div class="exp-text"><span class="k" dir="ltr">04 / 04</span><h3>מוכנים ומוגשים</h3><p>דוחות המס מוכנים מתוך רשומות מסודרות, נבדקים איתכם ומוגשים לפי השירות שסוכם.</p></div>
+      <div class="exp-shot" aria-hidden="true"><div class="ws">
+        <div class="ws-bar"><span class="ws-brand"><img src="../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">דוגמה להמחשה · נתונים לדוגמה</span></div>
+        <div class="panel">
+          <div class="panel-title"><strong>הכנה והגשה של דוחות המס</strong><span><bdi>2026</bdi></span></div>
+          <ol class="steps-tl">
+            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>הרשומות מסודרות</b><em>הושלם</em></li>
+            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>הדוחות הוכנו</b><em>הושלם</em></li>
+            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>נבדקו איתכם</b><em>הושלם</em></li>
+            <li class="now"><span class="dot"></span><b>הגשה</b><em>בתהליך</em></li>
+          </ol>
+          <p class="fineprint">אילו דוחות נדרשים תלוי במבנה שלכם ובשירות שסוכם.</p>
+        </div>
+      </div></div>
+    </article>
+    <p class="exp-note">דוגמה להמחשה עם נתונים לדוגמה. היקף השירות לפי מה שסוכם.</p>
   </div>
 </section>
 
-<!-- 04 The value (no packages, no prices) -->
-<section class="section" aria-labelledby="value-title">
-  <div class="wrap value">
-    <div class="section-head">
-      <p class="eyebrow"><bdi>03</bdi> / הערך</p>
-      <h2 id="value-title">לא רק להגיש מס.<br>להבין את המספרים.</h2>
-      <p>תמונה פיננסית מסודרת שעוזרת להבין את הפעילות שלכם, לא רק לסגור את עונת המס.</p>
-      <div class="compare">
-        <div><h3>כשהכול מפוזר</h3><p>מסמכים במקום אחד, ספרים במקום אחר, וחוסר בהירות לגבי היקף העבודה והמחיר.</p></div>
-        <div class="is-new"><h3>עם Tax Master</h3><p>הצעת מחיר מותאמת, תהליך מסודר, והנהלת חשבונות ומיסוי במקום אחד.</p></div>
-      </div>
-    </div>
-    <ul class="rows checks">
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>מחיר ידוע מראש</h3><p>רואים את ההצעה ואת היקף השירות לפני התשלום.</p></div></li>
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>ניקוי ספרים</h3><p>מסדרים את הספרים והעסקאות של השנה, בהתאם להיקף השירות.</p></div></li>
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>דוחות כספיים</h3><p>דוחות כספיים מסודרים לפעילות שלכם, בהתאם להיקף השירות.</p></div></li>
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>הנהלת חשבונות ברמת הנכס</h3><p>הכנסות והוצאות לפי נכס, כדי לדעת איפה כל השקעה עומדת.</p></div></li>
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>הכנה והגשה של דוחות המס</h3><p>דוחות המס הפדרליים הנדרשים ודוחות מס אישיים, לפי ההיקף שסוכם.</p></div></li>
-    </ul>
-  </div>
-</section>
+<!-- 04 Credibility ("ממשקיעים, למשקיעים") is not rendered until founder photos/footage and verified facts are supplied. -->
 
-<!-- 05 Trust: intentionally not rendered until verified testimonials / founder material are approved. -->
-
-<!-- 06 Open enrollment window: deadline first, selective acceptance second, discount third -->
+<!-- 05 Enrollment window -->
 <section class="offer" aria-labelledby="offer-title" data-when="active">
   <div class="wrap">
-    <p class="eyebrow"><bdi>04</bdi> / חלון ההרשמה</p>
-    <h2 id="offer-title"><span class="offer-kicker">ההרשמה הפתוחה מסתיימת ב־</span><span class="offer-date"><span data-promo="day">31 בינואר</span>.</span></h2>
-    <p class="offer-lead">החל מ־<span data-promo="from">1 בפברואר</span>, הצטרפות ל־<bdi>Tax Master</bdi> תתאפשר לאחר בחינה פרטנית והתאמה הדדית בלבד.</p>
-    <p class="offer-body">כדי לשמור על רמת השירות, המקצועיות והיחס האישי שאנחנו מעניקים ללקוחות שלנו, החל מ־<span data-promo="from">1 בפברואר</span> נעבור לתהליך קבלה סלקטיבי של לקוחות חדשים. עד אז, תוכלו להצטרף אלינו בתהליך דיגיטלי פשוט ולקבל הצעת מחיר מותאמת לפעילות שלכם.</p>
+    <h2 id="offer-title"><span class="offer-kicker">ההרשמה הפתוחה מסתיימת</span> <span class="offer-date">ב־<span data-promo="day">31 בינואר</span>.</span></h2>
+    <p class="offer-lead">החל <span class="nw">מ־<span data-promo="from">1 בפברואר</span></span>, הצטרפות לקוחות חדשים תתאפשר לאחר בחינה פרטנית בלבד.</p>
+    <p class="offer-body">כך אנחנו שומרים על רמת השירות ועל יחס אישי לכל לקוח.</p>
     <a class="cta" data-cta href="../tax-onboarding/">לקבלת הצעת מחיר מותאמת <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <p class="offer-bonus">בנוסף, המצטרפים עד <span data-promo="day">31 בינואר</span> ייהנו מהנחת הצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi>.</span></p>
+    <p class="offer-bonus">המצטרפים עד <span class="nw"><span data-promo="day">31 בינואר</span></span> נהנים גם מהנחת הצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi>.</span></p>
   </div>
 </section>
 
-<!-- 07 FAQ -->
-<section class="section surface" aria-labelledby="faq-title">
+<!-- 06 FAQ -->
+<section class="faq-sec" aria-labelledby="faq-title">
   <div class="wrap faq">
-    <p class="eyebrow"><bdi>05</bdi> / שאלות נפוצות</p>
-    <h2 id="faq-title">מה חשוב לדעת לפני שמתחילים?</h2>
+    <h2 id="faq-title">שאלות ותשובות.</h2>
     <div class="faq-list">
-      <details><summary>איך אדע כמה זה עולה?</summary><p>עונים על כמה שאלות בתהליך ההתאמה ומקבלים הצעה בהתאם לפעילות שלכם. המחיר והיקף השירות מוצגים לפני התשלום. בעמוד הזה אין מחירון, כי המחיר תלוי בפעילות.</p></details>
-      <details><summary>מה אם הספרים שלי עדיין לא מסודרים?</summary><p>ניקוי ספרים ודוחות כספיים כלולים בשירות, בהתאם להיקף שמתאים לפעילות שלכם. מה בדיוק כלול מוצג בהצעה.</p></details>
-      <details><summary>יש לי כמה חברות או מבנה מורכב. זה מתאים?</summary><p>תהליך ההתאמה שואל על החברות, הנכסים והשותפים שלכם. למבנים מורכבים יש מסלול שבו מתארים את המבנה, וההיקף והמחיר נקבעים אחרי בחינה. זה לא אישור קבלה אוטומטי.</p></details>
-      <details><summary>האם אני מחויב לשלם כשאני מקבל הצעה?</summary><p>לא. רואים את ההצעה ומחליטים בעצמכם אם להמשיך לתשלום.</p></details>
-      <details><summary>למי השירות מתאים?</summary><p>Tax Master מתמחה במיסוי ובחשבונאות אמריקאיים למשקיעי נדל״ן בארה״ב, כולל משקיעים שאינם תושבי ארה״ב.</p></details>
-      <details data-when="active"><summary>עד מתי אפשר להצטרף בהרשמה הפתוחה?</summary><p>ההרשמה הפתוחה מסתיימת ב־<span data-promo="until">31 בינואר 2027</span>. עד אז מצטרפים בתהליך דיגיטלי פשוט: עונים על השאלות, מקבלים הצעת מחיר מותאמת ומחליטים.</p></details>
-      <details data-when="active"><summary>מה קורה אחרי 31 בינואר?</summary><p>ההצטרפות הדיגיטלית הפתוחה תיסגר. לקוחות חדשים יתקבלו לאחר בחינה פרטנית והתאמה הדדית בלבד, והקבלה לא תהיה אוטומטית. גם הנחת ההצטרפות מסתיימת באותו מועד.</p></details>
-      <details data-when="active"><summary>למה אתם עוברים לקבלה סלקטיבית?</summary><p>כדי לשמור על רמת השירות, המקצועיות והיחס האישי שאנחנו מעניקים ללקוחות שלנו.</p></details>
-      <details data-when="active"><summary>יש הטבה למצטרפים עכשיו?</summary><p>כן. המצטרפים עד <span data-promo="day">31 בינואר</span> ייהנו גם מהנחת הצטרפות של <bdi dir="ltr" data-promo="pct">16.67%</bdi>, שמוצגת בהצעת המחיר.</p></details>
+      <details><summary>איך נקבע המחיר?</summary><p>לפי הפעילות שלכם: נכסים, חברות, היקף התנועות והדוחות שנדרשים. עונים על כמה שאלות ורואים את המחיר והיקף השירות לפני התשלום.</p></details>
+      <details><summary>ומה אם הספרים לא מסודרים?</summary><p>אין בעיה. ניקוי ספרים ודוחות כספיים הם חלק מהשירות, בהתאם להיקף הפעילות שלכם.</p></details>
+      <details><summary>אפשר לטפל בכמה חברות או במבנה מורכב?</summary><p>במקרים רבים, כן. למבנים מורכבים יש מסלול ייעודי שבו מתארים את המבנה, וההיקף והמחיר נקבעים לאחר בחינה.</p></details>
+      <details><summary>בקשת הצעת מחיר מחייבת במשהו?</summary><p>לא. רואים את ההצעה ומחליטים אם להמשיך לתשלום.</p></details>
+      <details><summary>השירות מתאים גם למי שאינו תושב ארה״ב?</summary><p>כן. <bdi>Tax Master</bdi> עובדת עם משקיעי נדל״ן בארה״ב, כולל משקיעים שאינם תושבי ארה״ב.</p></details>
+      <details data-when="active"><summary>מה קורה אחרי 31 בינואר?</summary><p>ההרשמה הפתוחה נסגרת. לקוחות חדשים יתקבלו רק לאחר בחינה פרטנית, והנחת ההצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi></span> מסתיימת.</p></details>
+      <details data-when="expired" hidden><summary>אפשר עדיין להצטרף?</summary><p>ההרשמה הפתוחה הסתיימה. לקוחות חדשים מתקבלים כעת רק לאחר בחינה פרטנית.</p></details>
     </div>
   </div>
 </section>
 
-<!-- 08 Final CTA -->
+<!-- 07 Final CTA -->
 <section class="closing dark" aria-labelledby="closing-title">
   <div class="wrap">
-    <p class="eyebrow">עונת המס <bdi>2026</bdi></p>
     <div data-when="active">
-      <h2 id="closing-title">בואו נבין מה מתאים להשקעות שלכם.</h2>
-      <p class="closing-sub">התחילו עם הצעת מחיר מותאמת. בלי לבחור חבילה לפני שמבינים את הפעילות.</p>
+      <h2 id="closing-title">בואו נעשה סדר במיסוי שלכם.</h2>
       <a class="cta" data-cta href="../tax-onboarding/">לקבלת הצעת מחיר מותאמת <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p class="closing-deadline">ההרשמה הפתוחה מסתיימת ב־<span data-promo="until">31 בינואר 2027</span>. לאחר מכן, הצטרפות לאחר בחינה פרטנית בלבד.</p>
-      <p class="micro">המצטרפים עד אז ייהנו גם מהנחת הצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi>.</span></p>
+      <p class="micro">ההרשמה הפתוחה מסתיימת <span class="nw">ב־<span data-promo="until">31 בינואר 2027</span></span>.</p>
     </div>
     <div data-when="expired" hidden>
       <h2 class="closed-title">ההרשמה הפתוחה הסתיימה.</h2>
-      <p class="closing-sub">הצטרפות לקוחות חדשים מתאפשרת כעת לאחר בחינה פרטנית בלבד.</p>
+      <p class="closing-sub">לקוחות חדשים מתקבלים כעת רק לאחר בחינה פרטנית.</p>
     </div>
   </div>
 </section>
@@ -196,8 +222,7 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
 <footer class="footer">
   <div class="wrap foot">
     <img class="logo" src="../assets/logo/lockup-white.svg" width="449" height="99" alt="Tax Master">
-    <p>מיסוי וחשבונאות אמריקאיים למשקיעי נדל״ן ולתושבי חוץ.</p>
-    <p class="fine"><bdi>© Tax Master</bdi> · מידע כללי בלבד ואינו ייעוץ מס אישי. היקף השירות לפי ההצעה וההסכם.</p>
+    <p>מיסוי וחשבונאות אמריקאיים למשקיעי נדל״ן ולמשקיעים שאינם תושבי ארה״ב. <bdi>© Tax Master</bdi> · מידע כללי בלבד ואינו ייעוץ מס אישי.</p>
   </div>
 </footer>
 

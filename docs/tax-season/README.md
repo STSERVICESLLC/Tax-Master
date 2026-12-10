@@ -9,6 +9,31 @@ Positioning (owner, 2026-12-09): we are closing an enrollment window, not runnin
 deadline also gets the 16.67% early-bird discount (small, never in the announcement bar or hero).
 No prices, package names, forms, navigation, tracking or external requests on this page.
 
+## Page structure (V2, 2026-12-10)
+1. Announcement strip (deadline first, individual review second, no discount).
+2. Hero: headline, sub-copy, VSL (focal point), CTA + "See your quote before you commit." The CTA stays in the
+   first screen at every tested size (1280x720 up to 1920x1080, tablets, 375x667 phones).
+3. Problem: three pains in an editorial row (cost, paperwork, per-property results).
+4. Signature section `#experience` "Don't just file. Understand your numbers.": four stages (quote, books,
+   per-property P&L, tax prep and filing). See below.
+5. Enrollment: "Open enrollment closes / January 31." dominant, Feb 1 individual review second, one-line reason,
+   CTA, 16.67% in small type.
+6. FAQ (6 questions, last one "What happens after January 31?").
+7. Closing CTA, minimal footer. The credibility section ("Built by investors, for investors") is deliberately
+   not rendered until real founder photos and bios exist.
+
+### Signature section
+Native `position: sticky`; the script only reads scroll position and marks the active stage. No scroll
+hijacking, snapping, autoplay, clickable steps or forced pauses, and it reverses when scrolling up.
+- Desktop and tablet: text left / workspace visual right (mirrored in Hebrew), progress bar under the headline.
+  The section's extra height is the scroll runway for the four stages (about 62% of a screen per stage, 40% on
+  phones), after which the page continues with no gap.
+- Phones: headline, progress, compact visual, then the stage text, all inside one screen.
+- `prefers-reduced-motion` or windows under 560px tall: no pinning, the four stages are shown one after another.
+- The workspace panels are illustrative (labelled "Illustrative example · sample data") and hidden from
+  screen readers; the four stage texts stay readable by assistive technology at all times.
+- The phone sticky CTA hides while the section is in the upper 60% of the screen, so it never covers the visual.
+
 Status: review build on a feature branch. Not on `main`, not deployed. Copy, route and claims are subject to owner approval.
 
 ## Files
@@ -18,7 +43,7 @@ site/tax-season/index.html              Hebrew page (markup + native Hebrew copy
 site/tax-season/en/index.html           English page (markup + native English copy)
 site/tax-season/assets/campaign.config.js   per-language VSL video/poster/captions paths (edit this to add the videos)
 site/tax-season/assets/tax-season.css   scoped styles (Royal Violet tokens)
-site/tax-season/assets/tax-season.js    campaign state, CTA parameter pass-through, video player, phone sticky CTA
+site/tax-season/assets/tax-season.js    campaign state, CTA parameter pass-through, video player, signature section, phone sticky CTA
 site/tax-season/assets/fonts/           Noto Sans Hebrew variable (OFL 1.1, licence included); brand fonts come from /assets/fonts
 docs/tax-season/qa/run.mjs              QA suite
 ```
@@ -37,10 +62,13 @@ Large video files may be better hosted on a CDN; the `src` can be any same-site 
 ## Deadline and states
 `site/assets/promo/early-bird.js` holds the deadline: `endsAt: 2027-02-01T00:00:00-05:00`
 (= through January 31, 2027 11:59:59 PM US Eastern, same convention as the previous Jan 15 deadline).
-- Before it: announcement strip, offer section, CTAs, deadline FAQ rows.
+- Before it: announcement strip, enrollment section, CTAs, the "What happens after January 31?" FAQ row.
 - From it: all of the above removed; hero and closing show **ההרשמה הפתוחה הסתיימה.** / **Open enrollment has closed.**
-  plus "new clients by individual review only". No route for that review exists yet.
+  plus "new clients by individual review only"; the last FAQ becomes "Can new clients still join?"; title and
+  meta description switch to neutral wording. No route for that review exists yet, so nothing links to it.
 - Review any moment with `?promoNow=2027-02-01T00:00:00-05:00` (also forwarded to the onboarding).
+  `promoNow` is ignored on taxmasterglobal.com / .co / .net (and their subdomains), so it cannot change live
+  eligibility there. It still works on localhost and Netlify preview URLs for review.
 
 This is a visitor-clock UI switch, not enforcement. The onboarding has no backend, so nothing on the server
 blocks a late enrollment or a late discount today.

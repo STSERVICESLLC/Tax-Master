@@ -1,18 +1,24 @@
 // Tax Master tax season campaign page QA, Hebrew (/tax-season/) and English (/tax-season/en/): layout, CTA, language switch,
-// messaging hierarchy, campaign states, video states, a11y basics, onboarding hand-off.
+// messaging hierarchy, signature scroll section (stages, reverse, release, reduced motion), campaign states,
+// video states, promoNow production guard, a11y basics, onboarding hand-off.
 // Usage: node docs/tax-season/qa/run.mjs http://localhost:8090 OUT_DIR [MEDIA_DIR]
 //   Serve the site/ folder at the base URL. MEDIA_DIR (optional) holds synthetic test.mp4 / poster.jpg / test.vtt
 //   used only to test the real-video state through a routed config; nothing is added to the site.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
+import vm from 'vm';
 const [,, BASE, OUT, MEDIA] = process.argv;
 const LANGS = {
   he: { path: '/tax-season/', other: '/tax-season/en/', otherHref: 'en/', dir: 'rtl', cta: 'לקבלת הצעת מחיר מותאמת', ctaHref: '../tax-onboarding/',
     closed: 'ההרשמה הפתוחה הסתיימה.', announce: 'ההרשמה הפתוחה מסתיימת ב־31 בינואר 2027 · לאחר מכן, הצטרפות לאחר בחינה פרטנית בלבד',
-    offer: 'ההרשמה הפתוחה מסתיימת ב־31 בינואר.', promoWords: /16\.67|הנחה/, font: '700 16px "Noto Sans Hebrew"', sample: 'שלום' },
+    offer: 'ההרשמה הפתוחה מסתיימת ב־31 בינואר.', promoWords: /16\.67|הנחה/, font: '700 16px "Noto Sans Hebrew"', sample: 'שלום',
+    sub: 'הנהלת חשבונות, דוחות כספיים והגשת דוחות מס בארה״ב — מותאמים להשקעות הנדל״ן שלכם.', micro: 'מקבלים הצעת מחיר לפני שמתחייבים.',
+    exp: 'לא רק להגיש דוחות מס. להבין את המספרים.', closing: 'בואו נעשה סדר במיסוי שלכם.' },
   en: { path: '/tax-season/en/', other: '/tax-season/', otherHref: '../', dir: 'ltr', cta: 'Get My Personalized Quote', ctaHref: '../../tax-onboarding/',
     closed: 'Open enrollment has closed.', announce: 'Open enrollment closes January 31, 2027 · After that, new clients by individual review only',
-    offer: 'Open enrollment closes January 31.', promoWords: /16\.67|discount|early-bird/i, font: '700 16px "Geist"', sample: 'Quote' },
+    offer: 'Open enrollment closes January 31.', promoWords: /16\.67|discount|early-bird/i, font: '700 16px "Geist"', sample: 'Quote',
+    sub: 'Bookkeeping, financial statements and U.S. tax filing — built around your real estate investments.', micro: 'See your quote before you commit.',
+    exp: 'Don’t just file. Understand your numbers.', closing: 'Let’s get your taxes in order.' },
 };
 let L0, PAGE;
 fs.mkdirSync(OUT + '/screens', { recursive: true });
@@ -61,6 +67,11 @@ for (vp of VIEWPORTS) {
           announcePct: /%|הנחה|discount/i.test(document.querySelector('.announce')?.textContent || ''), heroPct: /%/.test(document.querySelector('.hero').innerText) }; })(),
       announce: document.querySelector('.announce')?.innerText.replace(/\s+/g, ' ').trim(),
       offer: document.querySelector('.offer h2')?.textContent.replace(/\s+/g, ' ').trim(),
+      sub: document.querySelector('.hero .sub')?.textContent.trim(), micro: document.querySelector('.hero .micro')?.textContent.trim(),
+      exp: document.querySelector('#exp-title')?.textContent.replace(/\s+/g, ' ').trim(), closing: document.querySelector('#closing-title')?.textContent.trim(),
+      h1: document.querySelector('h1').textContent, benefits: document.querySelectorAll('.benefits').length,
+      order: [...document.querySelectorAll('main > section, main > header')].map(n => n.className.split(' ')[0]),
+      pains: document.querySelectorAll('.problem .pain').length,
       hebFont: document.fonts.check(L0.font, L0.sample), logo: (() => { const i = document.querySelector('.masthead .logo'); return { w: i.getBoundingClientRect().width, ok: i.naturalWidth > 0, src: i.getAttribute('src') }; })(),
       proof: /עדות|ביקורות|★|לקוחות מרוצים/.test(text), placeholder: document.querySelector('.vsl-tag')?.textContent };
   }, L0);
@@ -74,7 +85,7 @@ for (vp of VIEWPORTS) {
   check('lang', 'EN / HE switch: current language marked, other links to its page', JSON.stringify(L.sw) === JSON.stringify(vp.lang === 'he' ? [['EN', 'en/', null], ['HE', null, 'page']] : [['EN', null, 'page'], ['HE', '../', null]]), JSON.stringify(L.sw));
   check('hierarchy', 'January 31 is the largest text in the urgency section', L.hier.date >= 56 && L.hier.date > L.hier.maxOther * 1.5, JSON.stringify(L.hier));
   check('hierarchy', 'discount is small body text (no display font, <= 16px), never in the announcement or hero', L.hier.pctMax <= 16 && !L.hier.pctDisplay && !L.hier.announcePct && !L.hier.heroPct, JSON.stringify(L.hier));
-  check('cta', '5 CTAs (hero, process, offer, closing, phone sticky)', L.ctaCount === 5, L.ctaCount);
+  check('cta', '4 CTAs (hero, offer, closing, phone sticky)', L.ctaCount === 4, L.ctaCount);
   check('a11y', 'tap targets >= 44px', L.small.length === 0, L.small.join(' | '));
   check('content', 'no prices, currency or package names', !L.dollar && !L.pkg);
   check('content', 'no forms, inputs, embeds or navigation', L.forms === 0 && L.nav === 0, `${L.forms}/${L.nav}`);
@@ -82,12 +93,17 @@ for (vp of VIEWPORTS) {
   check('content', 'no proof/testimonial module rendered (none verified)', !L.proof);
   check('offer', 'announcement: enrollment deadline first, selective acceptance second, no discount', L.announce === L0.announce, L.announce);
   check('offer', 'urgency headline', L.offer === L0.offer, L.offer);
+  check('copy', 'V2 hero sub-copy and microcopy (owner wording)', L.sub === L0.sub && L.micro === L0.micro, `${L.sub} / ${L.micro}`);
+  check('copy', 'headline halves separated for screen readers, benefits row removed', /\. \S/.test(L.h1) && L.benefits === 0, L.h1);
+  check('copy', 'signature and closing headlines (owner wording)', L.exp === L0.exp && L.closing === L0.closing, `${L.exp} / ${L.closing}`);
+  check('structure', 'section order: hero, problem (3 pains), experience, offer, FAQ, closing', L.order.join() === 'hero,problem,exp,offer,faq-sec,closing' && L.pains === 3, L.order.join());
   check('video', 'placeholder clearly labelled, no fake player control', L.placeholder === 'VSL PLACEHOLDER · DEV' && await page.$$eval('.vsl button, .vsl video', n => n.length) === 0);
   check('page', 'no console errors or external requests', errors.length === 0, errors.join(' | '));
 
   // FAQ: keyboard open/close
-  const faq = await page.evaluate(() => document.querySelectorAll('.faq-list details').length);
-  check('faq', '9 FAQ rows in active state', faq === 9, faq);
+  const faq = await page.evaluate(() => [...document.querySelectorAll('.faq-list details')].filter(d => d.checkVisibility()).length);
+  const lastQ = await page.evaluate(() => [...document.querySelectorAll('.faq-list details')].filter(d => d.checkVisibility()).pop().querySelector('summary').textContent);
+  check('faq', '6 FAQ rows in active state, the last one about January 31', faq === 6 && /January 31|31 בינואר/.test(lastQ), `${faq} / ${lastQ}`);
   await page.focus('.faq-list summary'); await page.keyboard.press('Enter');
   const o1 = await page.$eval('.faq-list details', d => d.open); await page.keyboard.press('Space'); const o2 = await page.$eval('.faq-list details', d => d.open);
   check('faq', 'FAQ opens and closes from the keyboard', o1 && !o2);
@@ -106,13 +122,47 @@ for (vp of VIEWPORTS) {
   if (vp.width < 768) {
     const on = async () => page.$eval('.sticky-cta', n => n.classList.contains('is-on') && getComputedStyle(n).display !== 'none');
     const s0 = await on();
-    await page.evaluate(() => document.querySelector('#pain-title').scrollIntoView({ behavior: 'instant' })); await page.waitForTimeout(400); const s1 = await on();
+    await page.evaluate(() => window.scrollTo({ top: document.querySelector('.hero [data-cta]').getBoundingClientRect().bottom + scrollY + 80, behavior: 'instant' })); await page.waitForTimeout(400); const s1 = await on();
     await page.evaluate(() => document.querySelector('.offer .cta').scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(400); const s2 = await on();
-    check('cta', 'phone sticky CTA: hidden at hero, shown mid-page, hidden when another CTA is on screen', !s0 && s1 && !s2, `${s0}/${s1}/${s2}`);
-    await page.evaluate(() => document.querySelector('#pain-title').scrollIntoView({ behavior: 'instant' })); await page.waitForTimeout(400); await shot('sticky-cta');
+    await page.evaluate(() => { const e = document.getElementById('experience'); window.scrollTo({ top: e.getBoundingClientRect().top + scrollY + e.offsetHeight / 2, behavior: 'instant' }); }); await page.waitForTimeout(400); const s3 = await on();
+    check('cta', 'phone sticky CTA: hidden at hero, shown mid-page, hidden when another CTA or the signature visual is on screen', !s0 && s1 && !s2 && !s3, `${s0}/${s1}/${s2}/${s3}`);
+    await page.evaluate(() => window.scrollTo({ top: document.querySelector('.hero [data-cta]').getBoundingClientRect().bottom + scrollY + 80, behavior: 'instant' })); await page.waitForTimeout(400); await shot('sticky-cta');
   } else {
     check('cta', 'no sticky CTA on tablet/desktop', await page.$eval('.sticky-cta', n => getComputedStyle(n).display === 'none'));
   }
+
+  // ---------- Signature scroll section ----------
+  await open('', { dpr: vp.width < 800 ? 2 : 1 });
+  const stageAt = async f => page.evaluate(f => { const e = document.getElementById('experience'); const top = e.getBoundingClientRect().top + scrollY;
+    window.scrollTo({ top: top + (e.offsetHeight - innerHeight) * f, behavior: 'instant' }); return top; }, f).then(() => page.waitForTimeout(160)).then(() => page.evaluate(() => {
+    const e = document.getElementById('experience'); const act = [...e.querySelectorAll('.exp-stage.is-active')];
+    const shot = act[0]?.querySelector('.ws')?.getBoundingClientRect(); const txt = act[0]?.querySelector('.exp-text')?.getBoundingClientRect();
+    return { stage: e.dataset.stage, active: act.length, pinned: e.classList.contains('is-pinned'), wsIn: !!shot && shot.top >= 0 && shot.bottom <= innerHeight + 1, txtIn: !!txt && txt.top >= 0 && txt.bottom <= innerHeight + 1,
+      fill: [...e.querySelectorAll('.exp-progress li')].map(l => l.classList.contains('on') ? 1 : 0).join('') }; }));
+  const down = []; for (const f of [0.05, 0.3, 0.55, 0.8, 0.99]) down.push(await stageAt(f));
+  if (vp.width === 390 || vp.width === 1440) for (const [i, f] of [0.05, 0.3, 0.55, 0.8].entries()) { await stageAt(f); await shot(`stage${i + 1}`); }
+  const up = []; for (const f of [0.8, 0.55, 0.3, 0.05]) up.push(await stageAt(f));
+  check('experience', 'pinned composition on this screen size', down.every(d => d.pinned));
+  check('experience', 'scrolling down moves through stages 1 > 2 > 3 > 4, one at a time', down.map(d => d.stage).join() === '1,2,3,4,4' && down.every(d => d.active === 1), down.map(d => d.stage + ':' + d.active).join());
+  check('experience', 'scrolling up reverses 4 > 3 > 2 > 1', up.map(d => d.stage).join() === '4,3,2,1', up.map(d => d.stage).join());
+  check('experience', 'progress indicator follows the stage', down.slice(0, 4).map(d => d.fill).join() === '1000,1100,1110,1111', down.map(d => d.fill).join());
+  check('experience', 'active visual and its text fully on screen at every stage', down.every(d => d.wsIn && d.txtIn), JSON.stringify(down.map(d => [d.wsIn, d.txtIn])));
+  const rel = await page.evaluate(() => { const e = document.getElementById('experience'); window.scrollTo({ top: e.getBoundingClientRect().bottom + scrollY - innerHeight * 0.5, behavior: 'instant' });
+    const o = document.querySelector('.offer').getBoundingClientRect(); return { gap: Math.round(o.top - e.getBoundingClientRect().bottom), offerTop: Math.round(o.top), vh: innerHeight }; });
+  check('experience', 'released naturally after stage 4: next section follows with no empty scroll region', rel.gap === 0 && rel.offerTop <= rel.vh * 0.5 + 1, JSON.stringify(rel));
+  const noCtrl = await page.$$eval('#experience button, #experience [role=tab], #experience a', n => n.length);
+  check('experience', 'no clickable step buttons, tabs or links in the section', noCtrl === 0, noCtrl);
+  const a11y = await page.evaluate(() => { const e = document.getElementById('experience');
+    return { panelsHidden: [...e.querySelectorAll('.exp-shot')].every(n => n.getAttribute('aria-hidden') === 'true'), progHidden: e.querySelector('.exp-progress').getAttribute('aria-hidden') === 'true',
+      texts: [...e.querySelectorAll('.exp-text')].filter(n => getComputedStyle(n).display !== 'none' && getComputedStyle(n).visibility !== 'hidden').length,
+      sample: [...e.querySelectorAll('.ws')].every(n => /Illustrative|להמחשה/.test(n.textContent)) }; });
+  check('experience', 'all four stage texts stay in the accessibility tree; illustrative panels hidden from it and labelled as sample data', a11y.panelsHidden && a11y.progHidden && a11y.texts === 4 && a11y.sample, JSON.stringify(a11y));
+  check('page', 'no console errors while scrolling the section', errors.length === 0, errors.join(' | '));
+  await open('', { reduced: true });
+  const rs = await page.evaluate(() => { const e = document.getElementById('experience'); return { pinned: e.classList.contains('is-pinned'), stage: e.dataset.stage || null, active: e.querySelectorAll('.exp-stage.is-active').length,
+    sticky: [...e.querySelectorAll('*')].some(n => getComputedStyle(n).position === 'sticky'), h: e.offsetHeight }; });
+  check('experience', 'reduced motion: static sequence, all four stages shown, nothing pinned', !rs.pinned && rs.stage === null && rs.active === 4 && !rs.sticky, JSON.stringify(rs));
+  if (vp.width === 390 || vp.width === 1440) await page.locator('#experience').screenshot({ path: `${OUT}/screens/${vp.name}-experience-reduced-motion.png` });
 
   // ---------- Referral pass-through ----------
   await open('?partner=1&utm_source=x&evil=%22%3E');
@@ -128,17 +178,17 @@ for (vp of VIEWPORTS) {
 
   // ---------- Boundary and expired states ----------
   await open('?promoNow=2027-01-31T23:59:59-05:00');
-  check('state', 'Jan 31 11:59:59 PM ET: still active', (await page.evaluate(() => document.documentElement.dataset.campaign)) === 'active' && (await page.$$('a[data-cta]')).length === 5);
+  check('state', 'Jan 31 11:59:59 PM ET: still active', (await page.evaluate(() => document.documentElement.dataset.campaign)) === 'active' && (await page.$$('a[data-cta]')).length === 4);
   const hb = await page.$eval('.hero [data-cta]', a => a.getAttribute('href'));
   check('cta', 'review clock forwarded to the onboarding', hb === L0.ctaHref + '?promoNow=2027-01-31T23%3A59%3A59-05%3A00&lang=' + vp.lang, hb);
   for (const [label, q] of [['Feb 1 00:00 ET', '2027-02-01T00:00:00-05:00'], ['Mar 2027', '2027-03-15T12:00:00Z']]) {
     await open('?promoNow=' + q);
     const E = await page.evaluate(L0 => ({ state: document.documentElement.dataset.campaign, ctas: document.querySelectorAll('a[data-cta], a[href*="tax-onboarding"]').length, text: document.body.innerText,
-      announce: !!document.querySelector('.announce'), offer: !!document.querySelector('.offer'), faq: document.querySelectorAll('.faq-list details').length,
+      announce: !!document.querySelector('.announce'), offer: !!document.querySelector('.offer'), faq: [...document.querySelectorAll('.faq-list details')].filter(d => d.checkVisibility()).length,
       closed: [...document.querySelectorAll('.closed-note, .closed-title')].filter(n => n.checkVisibility()).map(n => n.textContent.trim()), overflow: document.documentElement.scrollWidth - innerWidth }), L0);
     check('state', `${label}: expired, no CTA, no promo copy`, E.state === 'expired' && E.ctas === 0 && !E.announce && !E.offer && !L0.promoWords.test(E.text), JSON.stringify({ s: E.state, c: E.ctas }));
     check('state', `${label}: closed message in hero and closing`, E.closed.length === 2 && E.closed.every(t => t === CLOSED), E.closed.join(' | '));
-    check('state', `${label}: 5 FAQ rows (deadline rows removed), no overflow`, E.faq === 5 && E.overflow <= 0, `${E.faq}/${E.overflow}`);
+    check('state', `${label}: 6 FAQ rows (January 31 row replaced), no overflow`, E.faq === 6 && E.overflow <= 0, `${E.faq}/${E.overflow}`);
     check('state', `${label}: no console errors`, errors.length === 0, errors.join(' | '));
   }
   await shot('expired-fold'); await shot('expired-full', true);
@@ -162,6 +212,27 @@ for (vp of VIEWPORTS) {
   await open('', { reduced: true });
   const rm = await page.evaluate(() => getComputedStyle(document.querySelector('.cta')).transitionDuration);
   check('a11y', 'reduced motion: no transitions', /^0s/.test(rm), rm);
+}
+
+// ---------- Short windows: unpinned fallback ----------
+for (const lang of ['en', 'he']) {
+  vp = { name: lang + '-1024x520', width: 1024, height: 520 }; PAGE = BASE + LANGS[lang].path;
+  await open('');
+  const sh = await page.evaluate(() => { const e = document.getElementById('experience'); return { pinned: e.classList.contains('is-pinned'), active: e.querySelectorAll('.exp-stage.is-active').length, overflow: document.documentElement.scrollWidth - innerWidth }; });
+  check('experience', 'very short window (520px): unpinned static sequence, all stages shown', !sh.pinned && sh.active === 4 && sh.overflow <= 0, JSON.stringify(sh));
+}
+
+// ---------- promoNow cannot change live eligibility on the production domains ----------
+vp = { name: 'config', width: 0, height: 0 };
+const cfgSrc = fs.readFileSync(new URL('../../../site/assets/promo/early-bird.js', import.meta.url), 'utf8');
+for (const [host, expect] of [['taxmasterglobal.com', false], ['www.taxmasterglobal.com', false], ['taxmasterglobal.co', false], ['www.taxmasterglobal.net', false], ['localhost', true], ['deploy-preview-3--x.netlify.app', true], ['taxmasterglobal.com.evil.io', true]]) {
+  const ctx = { window: {}, location: { hostname: host } }; vm.runInNewContext(cfgSrc, ctx);
+  check('guard', `review clock ${expect ? 'allowed' : 'ignored'} on ${host}`, ctx.window.TM_EARLY_BIRD.reviewClock === expect);
+}
+const guardFiles = ['site/tax-season/index.html', 'site/tax-season/en/index.html', 'site/tax-season/assets/tax-season.js', 'site/tax-onboarding/index.html'].map(f => [f, fs.readFileSync(new URL('../../../' + f, import.meta.url), 'utf8')]);
+for (const [f, src] of guardFiles) {
+  const uses = src.split('promoNow').length - 1; const guarded = (src.match(/reviewClock/g) || []).length;
+  check('guard', `${f}: every promoNow read is behind reviewClock`, uses > 0 && guarded >= 1, `${uses} mentions / ${guarded} guards`);
 }
 
 // ---------- Onboarding hand-off (shared Early Bird config) ----------

@@ -25,7 +25,7 @@
 <script src="../../assets/promo/early-bird.js"></script>
 <script src="../assets/campaign.config.js"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
-(function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
+(function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
 </head>
 <body class="tax-master-theme">
@@ -54,9 +54,9 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
       </div>
     </header>
     <div class="hero-copy">
-      <p class="eyebrow">U.S. tax &amp; accounting for real estate investors · Built by investors, for investors</p>
-      <h1 id="hero-title">You focus on the deals.<span class="accent">We’ll handle the taxes.</span></h1>
-      <p class="sub">Bookkeeping, books cleanup, financial statements and U.S. tax filing, with a personalized quote before you commit to anything.</p>
+      <p class="eyebrow">U.S. tax &amp; accounting for real estate investors</p>
+      <h1 id="hero-title">You focus on the deals. <span class="accent">We’ll handle the taxes.</span></h1>
+      <p class="sub">Bookkeeping, financial statements and U.S. tax filing — built around your real estate investments.</p>
     </div>
 
     <div class="vsl" id="vsl" data-vsl-state="placeholder">
@@ -66,128 +66,154 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
         <span class="vsl-label">Built by investors, for investors</span>
         <span class="vsl-caption">The final video goes here</span>
       </div>
-      <p class="vsl-error" role="status" hidden>The video couldn’t load right now. You can go straight to your quote.</p>
+      <p class="vsl-error" role="status" hidden><span data-when="active">The video couldn’t load right now. You can go straight to your quote.</span><span data-when="expired" hidden>The video couldn’t load right now.</span></p>
     </div>
 
     <div class="hero-action">
       <a class="cta" data-cta href="../../tax-onboarding/" data-when="active">Get My Personalized Quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p class="micro" data-when="active">Answer a few questions, see your quote, then decide.</p>
+      <p class="micro" data-when="active">See your quote before you commit.</p>
       <p class="closed-note" data-when="expired" hidden>Open enrollment has closed.</p>
-      <p class="micro" data-when="expired" hidden>New clients are now accepted by individual review only.</p>
+      <p class="micro" data-when="expired" hidden>New clients are now accepted only after an individual review.</p>
     </div>
-
-    <ul class="benefits">
-      <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Upfront pricing for the services you choose</li>
-      <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Books cleanup included, based on your scope</li>
-      <li><svg aria-hidden="true"><use href="#i-tick"/></svg>Built for real estate investors</li>
-    </ul>
   </div>
 </section>
 
 <!-- 02 The problem -->
-<section class="section" aria-labelledby="pain-title">
-  <div class="wrap split">
-    <div class="section-head">
-      <p class="eyebrow">01 / The challenge</p>
-      <h2 id="pain-title">Tax season shouldn’t be surprise season.</h2>
-      <p>You’ve bought the properties and set up the LLCs. Your books and taxes deserve the same clarity as your investments.</p>
-    </div>
-    <ol class="rows">
-      <li class="row"><span class="num">01</span><div><h3>Not sure what it will cost?</h3><p>You want to know what’s included and what you’ll pay before you start.</p></div></li>
-      <li class="row"><span class="num">02</span><div><h3>Books not in order?</h3><p>Receipts, transactions and statements pile up during the year and aren’t always ready for tax prep.</p></div></li>
-      <li class="row"><span class="num">03</span><div><h3>What did each property really earn?</h3><p>A tax return alone doesn’t always give you the business picture you’re after.</p></div></li>
-      <li class="row"><span class="num">04</span><div><h3>Multiple properties, LLCs or partners?</h3><p>Multi-entity activity takes someone who understands the structure, not just the forms.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 03 How it works -->
-<section class="section surface" aria-labelledby="process-title">
+<section class="problem" aria-labelledby="pain-title">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">02 / How it works</p>
-      <h2 id="process-title">From personalized quote to filed returns.</h2>
-      <p>A clear process that starts with your activity, not with a package picked in advance.</p>
+    <h2 id="pain-title">Tax season shouldn’t be surprise season.</h2>
+    <div class="pains">
+      <div class="pain"><h3>What will this actually cost?</h3><p>You want the full scope and price before you start, not after.</p></div>
+      <div class="pain"><h3>Where’s last year’s paperwork?</h3><p>Closing statements, receipts and bank records scattered across inboxes and folders.</p></div>
+      <div class="pain"><h3>Which property is really making money?</h3><p>A tax return alone won’t show you how each investment performed.</p></div>
     </div>
-    <ol class="steps">
-      <li class="step"><span class="num">01</span><h3>A few questions</h3><p>Tell us about your properties, entities and activity.</p></li>
-      <li class="step"><span class="num">02</span><h3>Your personalized quote</h3><p>See an offer based on your activity, and move to payment only if it’s right for you.</p></li>
-      <li class="step"><span class="num">03</span><h3>We organize the picture</h3><p>We collect documents, clean up your books and prepare financial statements within your scope.</p></li>
-      <li class="step"><span class="num">04</span><h3>We prepare and file</h3><p>We prepare and file the relevant tax returns under your agreed engagement.</p></li>
+  </div>
+</section>
+
+<!-- 03 Signature section: the Tax Master experience -->
+<section class="exp" id="experience" aria-labelledby="exp-title">
+  <div class="exp-pin">
+    <div class="exp-head">
+      <p class="eyebrow">The Tax Master experience</p>
+      <h2 id="exp-title">Don’t just file. <span>Understand your numbers.</span></h2>
+    </div>
+    <ol class="exp-progress" aria-hidden="true">
+      <li><i><b></b></i>Quote</li><li><i><b></b></i>Books</li><li><i><b></b></i>Reports</li><li><i><b></b></i>Tax</li>
     </ol>
-    <div class="action-row" data-when="active"><a class="cta" data-cta href="../../tax-onboarding/">Get My Personalized Quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+
+    <article class="exp-stage is-active">
+      <div class="exp-text"><span class="k">01 / 04</span><h3>Your personalized quote</h3><p>Tell us about your properties, LLCs and activity. You see exactly what’s included before you commit.</p></div>
+      <div class="exp-shot" aria-hidden="true"><div class="ws">
+        <div class="ws-bar"><span class="ws-brand"><img src="../../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">Illustrative example · sample data</span></div>
+        <div class="panel">
+          <div class="panel-title"><strong>Your investment profile</strong><span>2026 tax year</span></div>
+          <dl class="prof">
+            <div><dt>Properties</dt><dd>3 rentals · 1 flip</dd></div>
+            <div><dt>LLCs &amp; ownership</dt><dd>2 LLCs · 1 partner</dd></div>
+            <div><dt>Activity</dt><dd>Long-term rentals, fix-and-flip</dd></div>
+          </dl>
+          <p class="ready"><svg><use href="#i-tick"/></svg><span>Personalized quote prepared<small>Scope confirmed before you commit</small></span></p>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="exp-stage">
+      <div class="exp-text"><span class="k">02 / 04</span><h3>Organized books</h3><p>Closing statements, bank activity and receipts become clean, categorized records.</p></div>
+      <div class="exp-shot" aria-hidden="true"><div class="ws">
+        <div class="ws-bar"><span class="ws-brand"><img src="../../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">Illustrative example · sample data</span></div>
+        <div class="panel">
+          <div class="panel-title"><strong>Books cleanup</strong><span>184 transactions</span></div>
+          <p class="docs"><span>Closing statement · 7 Lake Rd</span><span>Bank statements · 12 months</span><span>Receipts · 63</span></p>
+          <div class="ledger">
+            <div><b>Rental income</b><i>412 Oak St</i><span class="num-ltr pos">+$28,800</span></div>
+            <div><b>Repairs &amp; maintenance</b><i>18 Birch Ave</i><span class="num-ltr neg">−$4,120</span></div>
+            <div><b>Property management</b><i>412 Oak St</i><span class="num-ltr neg">−$2,880</span></div>
+            <div><b>Mortgage interest</b><i>All properties</i><span class="num-ltr neg">−$9,410</span></div>
+          </div>
+          <p class="meter"><span></span>184 / 184 categorized</p>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="exp-stage">
+      <div class="exp-text"><span class="k">03 / 04</span><h3>Financial clarity</h3><p>Profit and loss by property, plus financial statements, show how each investment is really performing.</p></div>
+      <div class="exp-shot" aria-hidden="true"><div class="ws">
+        <div class="ws-bar"><span class="ws-brand"><img src="../../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">Illustrative example · sample data</span></div>
+        <div class="panel">
+          <div class="panel-title"><strong>Profit &amp; loss by property</strong><span>2026</span></div>
+          <table class="pl">
+            <thead><tr><th>Property</th><th class="n hide-sm">Income</th><th class="n hide-sm">Expenses</th><th class="n">Net</th></tr></thead>
+            <tbody>
+              <tr><td>412 Oak St<small>Long-term rental</small></td><td class="n hide-sm"><span class="num-ltr">$28,800</span></td><td class="n hide-sm"><span class="num-ltr">$19,240</span></td><td class="n"><span class="num-ltr">$9,560</span><span class="bar" style="width:65%"></span></td></tr>
+              <tr><td>18 Birch Ave<small>Long-term rental</small></td><td class="n hide-sm"><span class="num-ltr">$21,600</span></td><td class="n hide-sm"><span class="num-ltr">$15,920</span></td><td class="n"><span class="num-ltr">$5,680</span><span class="bar" style="width:39%"></span></td></tr>
+              <tr><td>7 Lake Rd<small>Fix-and-flip</small></td><td class="n hide-sm"><span class="num-ltr">$96,000</span></td><td class="n hide-sm"><span class="num-ltr">$81,300</span></td><td class="n"><span class="num-ltr">$14,700</span><span class="bar" style="width:100%"></span></td></tr>
+            </tbody>
+            <tfoot><tr><td>Total</td><td class="n hide-sm"><span class="num-ltr">$146,400</span></td><td class="n hide-sm"><span class="num-ltr">$116,460</span></td><td class="n"><span class="num-ltr">$29,940</span></td></tr></tfoot>
+          </table>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="exp-stage">
+      <div class="exp-text"><span class="k">04 / 04</span><h3>Prepared and filed</h3><p>Your returns are prepared from organized records, reviewed and filed under your agreed engagement.</p></div>
+      <div class="exp-shot" aria-hidden="true"><div class="ws">
+        <div class="ws-bar"><span class="ws-brand"><img src="../../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">Illustrative example · sample data</span></div>
+        <div class="panel">
+          <div class="panel-title"><strong>Tax preparation &amp; filing</strong><span>2026</span></div>
+          <ol class="steps-tl">
+            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>Records organized</b><em>Done</em></li>
+            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>Returns prepared</b><em>Done</em></li>
+            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>Reviewed with you</b><em>Done</em></li>
+            <li class="now"><span class="dot"></span><b>Filing</b><em>In progress</em></li>
+          </ol>
+          <p class="fineprint">Which returns you need depends on your structure and engagement.</p>
+        </div>
+      </div></div>
+    </article>
+    <p class="exp-note">Illustrative example with sample data. Scope depends on your engagement.</p>
   </div>
 </section>
 
-<!-- 04 The value (no packages, no prices) -->
-<section class="section" aria-labelledby="value-title">
-  <div class="wrap value">
-    <div class="section-head">
-      <p class="eyebrow">03 / What you get</p>
-      <h2 id="value-title">Don’t just file.<br>Understand your numbers.</h2>
-      <p>A clear financial picture of your investments, not just a way to get through tax season.</p>
-      <div class="compare">
-        <div><h3>When everything’s scattered</h3><p>Documents in one place, books in another, and no clear sense of scope or cost.</p></div>
-        <div class="is-new"><h3>With Tax Master</h3><p>A personalized quote, a structured process, and bookkeeping and tax under one roof.</p></div>
-      </div>
-    </div>
-    <ul class="rows checks">
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>Know the price upfront</h3><p>See your quote and scope before you pay.</p></div></li>
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>Books cleanup</h3><p>We get the year’s books and transactions in order, within your scope.</p></div></li>
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>Financial statements</h3><p>Organized financial statements for your activity, within your scope.</p></div></li>
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>Property-level bookkeeping</h3><p>Income and expenses by property, so you know where each investment stands.</p></div></li>
-      <li class="row"><svg class="tick" aria-hidden="true"><use href="#i-tick"/></svg><div><h3>Tax prep and filing</h3><p>Required federal filings and personal returns, within your agreed scope.</p></div></li>
-    </ul>
-  </div>
-</section>
+<!-- 04 Credibility ("Built by investors, for investors") is not rendered until founder photos/footage and verified facts are supplied. -->
 
-<!-- 05 Trust: intentionally not rendered until verified testimonials / founder material are approved. -->
-
-<!-- 06 Open enrollment window: deadline first, selective acceptance second, discount third -->
+<!-- 05 Enrollment window -->
 <section class="offer" aria-labelledby="offer-title" data-when="active">
   <div class="wrap">
-    <p class="eyebrow">04 / Enrollment window</p>
-    <h2 id="offer-title"><span class="offer-kicker">Open enrollment closes </span><span class="offer-date"><span data-promo="day">January 31</span>.</span></h2>
-    <p class="offer-lead">Starting <span data-promo="from">February 1</span>, we will accept new clients on a selective basis, following an individual review to ensure the right fit.</p>
-    <p class="offer-body">To maintain the level of expertise, personal attention and quality of service our clients expect, we are moving to a selective client acceptance process starting <span data-promo="from">February 1</span>. Until then, you can join Tax Master through our streamlined digital onboarding and receive a quote tailored to your investment activity.</p>
+    <h2 id="offer-title"><span class="offer-kicker">Open enrollment closes</span> <span class="offer-date"><span data-promo="day">January 31</span>.</span></h2>
+    <p class="offer-lead">Starting <span data-promo="from">February 1</span>, new clients will be accepted only after an individual review.</p>
+    <p class="offer-body">It’s how we protect the quality of our work and the personal attention every client gets.</p>
     <a class="cta" data-cta href="../../tax-onboarding/">Get My Personalized Quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <p class="offer-bonus">Join before enrollment closes and receive an additional <span class="nw"><span data-promo="pct">16.67%</span> early-bird discount.</span></p>
+    <p class="offer-bonus">Join by <span data-promo="day">January 31</span> and also receive a <span class="nw"><span data-promo="pct">16.67%</span> early-bird discount.</span></p>
   </div>
 </section>
 
-<!-- 07 FAQ -->
-<section class="section surface" aria-labelledby="faq-title">
+<!-- 06 FAQ -->
+<section class="faq-sec" aria-labelledby="faq-title">
   <div class="wrap faq">
-    <p class="eyebrow">05 / FAQ</p>
-    <h2 id="faq-title">Good to know before you start.</h2>
+    <h2 id="faq-title">Questions, answered.</h2>
     <div class="faq-list">
-      <details><summary>How do I know what it will cost?</summary><p>Answer a few questions and you’ll get a quote based on your activity. You see the price and scope before you pay. There’s no price list on this page because the price depends on what you own and how it’s structured.</p></details>
-      <details><summary>What if my books are a mess?</summary><p>Books cleanup and financial statements are part of the service, scaled to your activity. Your quote shows exactly what’s included.</p></details>
-      <details><summary>I have multiple LLCs or a complex structure. Is this a fit?</summary><p>The quote process asks about your entities, properties and partners. Complex structures have their own path where you map out the structure, and scope and price are set after review. It’s not an automatic acceptance.</p></details>
-      <details><summary>Am I committed once I get a quote?</summary><p>No. You see your quote and decide for yourself whether to move forward to payment.</p></details>
-      <details><summary>Who is Tax Master for?</summary><p>Tax Master specializes in U.S. tax and accounting for real estate investors, including investors who aren’t U.S. residents.</p></details>
-      <details data-when="active"><summary>How long is open enrollment?</summary><p>Open enrollment closes <span data-promo="until">January 31, 2027</span>. Until then, joining is simple and digital: answer the questions, get your personalized quote and decide.</p></details>
-      <details data-when="active"><summary>What happens after January 31?</summary><p>The open digital enrollment closes. New clients are accepted only after an individual review to make sure it’s the right fit for both sides, and acceptance is no longer automatic. The early-bird discount ends on the same date.</p></details>
-      <details data-when="active"><summary>Why move to selective acceptance?</summary><p>To maintain the level of expertise, personal attention and quality of service our clients expect.</p></details>
-      <details data-when="active"><summary>Is there a benefit to joining now?</summary><p>Yes. Clients who join by <span data-promo="day">January 31</span> also receive a <span data-promo="pct">16.67%</span> early-bird discount, shown in your quote.</p></details>
+      <details><summary>How is my price determined?</summary><p>By your activity: properties, entities, transaction volume and the returns you need. Answer a few questions and you’ll see the price and scope before you pay.</p></details>
+      <details><summary>What if my bookkeeping isn’t organized?</summary><p>That’s fine. Books cleanup and financial statements are part of the service, scaled to your activity.</p></details>
+      <details><summary>Can you handle multiple LLCs or complex structures?</summary><p>Often, yes. Complex structures have their own path where you map out the structure, and scope and price are set after review.</p></details>
+      <details><summary>Do I commit to anything by requesting a quote?</summary><p>No. You see your quote and decide whether to move forward to payment.</p></details>
+      <details><summary>Is this suitable for non-U.S. investors?</summary><p>Yes. Tax Master works with U.S. real estate investors, including investors who aren’t U.S. residents.</p></details>
+      <details data-when="active"><summary>What happens after January 31?</summary><p>Open enrollment closes. New clients are accepted only after an individual review, and the <span data-promo="pct">16.67%</span> early-bird discount ends.</p></details>
+      <details data-when="expired" hidden><summary>Can new clients still join?</summary><p>Open enrollment has closed. New clients are now accepted only after an individual review.</p></details>
     </div>
   </div>
 </section>
 
-<!-- 08 Final CTA -->
+<!-- 07 Final CTA -->
 <section class="closing dark" aria-labelledby="closing-title">
   <div class="wrap">
-    <p class="eyebrow">Tax season 2026</p>
     <div data-when="active">
-      <h2 id="closing-title">Let’s find the right fit for your portfolio.</h2>
-      <p class="closing-sub">Start with a personalized quote. No need to pick a package before we understand your activity.</p>
+      <h2 id="closing-title">Let’s get your taxes in order.</h2>
       <a class="cta" data-cta href="../../tax-onboarding/">Get My Personalized Quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p class="closing-deadline">Open enrollment closes <span data-promo="until">January 31, 2027</span>. After that, new clients by individual review only.</p>
-      <p class="micro">Join before then and also receive a <span data-promo="pct">16.67%</span> early-bird discount.</p>
+      <p class="micro">Open enrollment closes <span data-promo="until">January 31, 2027</span>.</p>
     </div>
     <div data-when="expired" hidden>
       <h2 class="closed-title">Open enrollment has closed.</h2>
-      <p class="closing-sub">New clients are now accepted by individual review only.</p>
+      <p class="closing-sub">New clients are now accepted only after an individual review.</p>
     </div>
   </div>
 </section>
@@ -196,8 +222,7 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
 <footer class="footer">
   <div class="wrap foot">
     <img class="logo" src="../../assets/logo/lockup-white.svg" width="449" height="99" alt="Tax Master">
-    <p>U.S. tax and accounting for real estate investors and non-U.S. residents.</p>
-    <p class="fine">© Tax Master · General information only, not individual tax advice. Service scope per your quote and engagement.</p>
+    <p>U.S. tax and accounting for real estate investors and non-U.S. residents. © Tax Master · General information only, not individual tax advice.</p>
   </div>
 </footer>
 

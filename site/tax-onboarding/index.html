@@ -1590,7 +1590,7 @@ const plans={essential:{name:'Essential',price:895,regular:1074,desc:'',sub:'1 s
    Deadline and labels come from ../assets/promo/early-bird.js (shared with /tax-season/).
    Review/QA only: ?promoNow=2027-02-01T00:00:00-05:00 pretends it is that moment. The visitor's clock decides here; a real checkout must re-check on the server. */
 const PROMO=(()=>{const c=window.TM_EARLY_BIRD;/* shared config: ../assets/promo/early-bird.js. If it fails to load, no discount is shown. */return c?{name:c.name,pct:c.pct,untilText:c.untilText,endsAt:Date.parse(c.endsAt)}:{name:'Early Bird Offer',pct:'',untilText:'',endsAt:0};})();
-const promoNow=()=>{try{const q=new URLSearchParams(location.search).get('promoNow');const t=q?Date.parse(q):NaN;if(!isNaN(t))return t;}catch(e){}return Date.now();};
+const promoNow=()=>{try{const q=window.TM_EARLY_BIRD&&window.TM_EARLY_BIRD.reviewClock&&new URLSearchParams(location.search).get('promoNow');const t=q?Date.parse(q):NaN;if(!isNaN(t))return t;}catch(e){}return Date.now();};
 const promoOn=()=>promoNow()<PROMO.endsAt;
 const discounted=id=>promoOn()&&plans[id]&&plans[id].price!=null&&plans[id].regular!=null;
 const priceOf=id=>{const p=plans[id];if(!p||p.price==null)return null;return discounted(id)?p.price:p.regular;};

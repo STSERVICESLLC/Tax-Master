@@ -10,7 +10,9 @@
                inclusivity and in-progress sessions is still to be confirmed.
 
    This is a visitor-clock UI switch for review, not enforcement: a real checkout must re-check the
-   deadline on the server. Review only: ?promoNow=2027-02-01T00:00:00-05:00 pretends it is that moment. */
+   deadline on the server. Review only: ?promoNow=2027-02-01T00:00:00-05:00 pretends it is that moment.
+   reviewClock: ?promoNow is ignored on the production domains (taxmasterglobal.com/.co/.net), so nobody can
+   bring the offer back on the live site by editing the URL. It still works locally and on Netlify previews. */
 window.TM_EARLY_BIRD = Object.freeze({
   name: 'Early Bird Offer',
   pct: '16.67',
@@ -22,5 +24,6 @@ window.TM_EARLY_BIRD = Object.freeze({
   untilDayEn: 'January 31',
   closedFromEn: 'February 1',
   closedFromHe: '1 בפברואר',
-  endsAt: '2027-02-01T00:00:00-05:00'
+  endsAt: '2027-02-01T00:00:00-05:00',
+  reviewClock: !/(^|\.)taxmasterglobal\.(com|co|net)$/i.test(location.hostname)
 });
