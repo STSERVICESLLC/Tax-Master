@@ -10,7 +10,7 @@ import { resolveZone } from './zones';
 
 /* Tax Master privacy layer entry point: one c15t runtime per page, one consent state, privacy zones first. */
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 export const STORAGE_KEY = 'tm-consent';
 
 declare global {
@@ -64,6 +64,9 @@ const readConfig = (raw: Partial<PrivacyConfig> | undefined): PrivacyConfig => {
       mode: r.backend?.mode === 'hosted' && /^https:\/\//.test(r.backend.backendURL || '') ? 'hosted' : 'local',
       backendURL: r.backend?.backendURL || '',
     },
+    records: {
+      endpoint: typeof r.records?.endpoint === 'string' && /^\/[A-Za-z0-9/_-]+$/.test(r.records.endpoint) ? siteHref(r.records.endpoint) : '',
+    },
     categories: cats.length ? cats : ['measurement', 'marketing'],
     marketingRoutes: Array.isArray(r.marketingRoutes) ? r.marketingRoutes.filter((x) => typeof x === 'string') : [],
     legal: {
@@ -115,7 +118,7 @@ const boot = (): void => {
 
   let ui: ConsentUI | null = null;
   try {
-    ui = mountConsentUI({ kernel, cfg, zone, lang, t, categories: cfg.categories });
+    ui = mountConsentUI({ kernel, cfg, zone, lang, t, categories: cfg.categories, path: sitePath() });
   } catch {
     ui = null;
   }

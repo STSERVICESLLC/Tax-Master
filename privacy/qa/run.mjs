@@ -374,6 +374,60 @@ group = 'a11y';
   await z.close();
 }
 
+/* ================================== Consent records (own endpoint, Netlify Blobs) ================================== */
+group = 'records';
+{
+  const posts = [];
+  const ctx = await ctxFor();
+  await ctx.route(ORIGIN + '/api/consent', r => { posts.push({ body: r.request().postData() || '', cookie: r.request().headers()['cookie'] || '' }); return r.fulfill({ status: 201, contentType: 'application/json', body: '{"ok":true}' }); });
+  const p = await open(ctx, '/');
+  check('no record before a choice', posts.length === 0);
+  await p.click('.tmc-banner [data-tmc="reject"]'); await p.waitForTimeout(600);
+  const r1 = posts[0] ? JSON.parse(posts[0].body) : null;
+  check('Reject all sends one record', posts.length === 1, posts.length);
+  check('record: reject_all, both off, policy version, lang, path', r1 && r1.v === 1 && r1.method === 'reject_all' && r1.choices.measurement === false && r1.choices.marketing === false && r1.policyVersion === '2026-12-10.1' && r1.lang === 'en' && r1.path === '/', JSON.stringify(r1));
+  check('record: anonymous id only, no personal fields', r1 && /^[A-Za-z0-9_-]{16,64}$/.test(r1.id) && Object.keys(r1).sort().join() === 'choices,clientTime,gpc,id,lang,method,path,policyVersion,v', r1 && Object.keys(r1).join());
+  await p.evaluate(() => window.TMPrivacy.openSettings()); await p.waitForTimeout(300);
+  await p.click('.tmc-dialog input[name="measurement"]', { force: true }); await p.click('.tmc-dialog [data-tmc="save"]'); await p.waitForTimeout(600);
+  const r2 = posts[1] ? JSON.parse(posts[1].body) : null;
+  check('custom save: analytics on, advertising off', r2 && r2.method === 'custom' && r2.choices.measurement === true && r2.choices.marketing === false, JSON.stringify(r2));
+  check('same anonymous id across choices', r1 && r2 && r1.id === r2.id);
+  check('status says saved (not "this browser only")', /privacy preferences are saved/.test(await p.evaluate(() => document.querySelector('.tmc-sr').textContent)));
+  check('records go to our own origin only (no third party)', ctx.log.third.length === 0, ctx.log.third.join());
+  await ctx.close();
+  // onboarding never sends records (no privacy script there)
+  const ctx2 = await ctxFor(); const posts2 = [];
+  await ctx2.route(ORIGIN + '/api/consent', r => { posts2.push(1); return r.fulfill({ status: 201, body: '{}' }); });
+  const p2 = await ctx2.newPage(); await p2.goto(BASE + '/tax-onboarding/'); await p2.waitForTimeout(800);
+  check('onboarding: no consent record request', posts2.length === 0);
+  await ctx2.close();
+  // endpoint unavailable: choice still saved, no page error
+  const ctx3 = await ctxFor();
+  await ctx3.route(ORIGIN + '/api/consent', r => r.fulfill({ status: 503, body: '{"ok":false}' }));
+  const p3 = await open(ctx3, '/');
+  await p3.click('.tmc-banner [data-tmc="accept"]'); await p3.waitForTimeout(600);
+  check('endpoint down: choice still applied, no errors', JSON.stringify(await perms(p3)) === '{"measurement":true,"marketing":true}' && ctx3.log.errors.length === 0, ctx3.log.errors.join());
+  await ctx3.close();
+  // config off: no request at all
+  const ctx4 = await ctxFor({ configPatch: "window.TM_PRIVACY_CONFIG.records={endpoint:''};" }); const posts4 = [];
+  await ctx4.route(ORIGIN + '/api/consent', r => { posts4.push(1); return r.fulfill({ status: 201, body: '{}' }); });
+  const p4 = await open(ctx4, '/'); await p4.click('.tmc-banner [data-tmc="accept"]'); await p4.waitForTimeout(600);
+  check('records endpoint empty: nothing sent, "saved in this browser"', posts4.length === 0 && /this browser/.test(await p4.evaluate(() => document.querySelector('.tmc-sr').textContent)));
+  await ctx4.close();
+  // server-side validation (function module, no Netlify runtime)
+  const fn = await import(new URL('../../netlify/functions/consent-record.mjs', import.meta.url).href);
+  const good = { v: 1, id: 'abcdef0123456789abcd', policyVersion: '2026-12-10.1', method: 'custom', choices: { measurement: true, marketing: false }, gpc: false, lang: 'he', path: '/he/', clientTime: new Date().toISOString() };
+  const ok = fn.validate(good);
+  check('function: valid record accepted, necessary always true', ok && ok.choices.necessary === true && ok.lang === 'he' && ok.path === '/he/');
+  check('function: extra fields (email, ip) are dropped', (() => { const v = fn.validate({ ...good, email: 'x@example.com', ip: '1.2.3.4' }); return v && !('email' in v) && !('ip' in v); })());
+  check('function: bad method / id / choices rejected', !fn.validate({ ...good, method: 'x' }) && !fn.validate({ ...good, id: 'short' }) && !fn.validate({ ...good, choices: { measurement: 'yes', marketing: false } }));
+  const call = (init) => fn.default(new Request('http://localhost/api/consent', init));
+  check('function: GET refused (405)', (await call({ method: 'GET' })).status === 405);
+  check('function: foreign origin refused (403)', (await call({ method: 'POST', headers: { origin: 'https://evil.example' }, body: JSON.stringify(good) })).status === 403);
+  check('function: oversized body refused (400)', (await call({ method: 'POST', body: 'x'.repeat(5000) })).status === 400);
+  check('function: invalid record refused (422)', (await call({ method: 'POST', body: JSON.stringify({ ...good, v: 2 }) })).status === 422);
+}
+
 /* ================================== 8. Visual QA screenshots (2x) ================================== */
 group = 'visual';
 const S = async (name, path, o = {}) => {

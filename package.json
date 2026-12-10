@@ -1,0 +1,8 @@
+{
+  "name": "tax-master-site",
+  "private": true,
+  "description": "Dependencies for the Netlify Functions in netlify/functions. The site itself (site/) has no build step.",
+  "dependencies": {
+    "@netlify/blobs": "11.1.13"
+  }
+}

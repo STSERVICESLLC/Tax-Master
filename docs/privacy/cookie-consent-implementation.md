@@ -187,3 +187,18 @@ Roll back: revert the merge commit, or as a quick switch remove the three `asset
 - On tablets and small laptops (≈ 600–1279 px wide) the floating banner can cover the left edge of the VSL control bar until the visitor chooses; ≥ 1280 px it narrows itself to stay clear. Phones use the bottom sheet, which may cover the video while open.
 - The onboarding has no footer and no privacy link (left untouched by design; nothing optional runs there). A small "Privacy" link can be added if the owner wants one.
 - No Spanish pages, no co-branded landing page (co-branding is inside the onboarding).
+
+## Consent records (self-hosted on Netlify, owner decision 2026-12-10)
+
+- After every saved choice (Accept all, Reject all, Save choices) the banner posts one record to
+  `POST /api/consent` (`netlify/functions/consent-record.mjs`), with `navigator.sendBeacon` and a `fetch` keepalive fallback.
+- Stored in Netlify Blobs, store `tm-consent-records`, key `records/YYYY-MM-DD/<received time>-<random>.json`,
+  on Tax Master's own Netlify site only. View or export: Netlify > Project > Blobs.
+- Record fields: `v, id` (c15t's random subject id), `policyVersion, method` (accept_all | reject_all | custom),
+  `choices {necessary, measurement, marketing}, gpc, lang, path, clientTime, receivedAt, site`.
+  No IP address, name, email, user agent or tax data. The function whitelists fields, caps the body at 2 KB and
+  only accepts Tax Master origins.
+- Fire-and-forget: if the endpoint is down the visitor's choice still applies. Set `records.endpoint` to `''` in
+  `privacy.config.js` to stop sending records.
+- Dependency: root `package.json` (`@netlify/blobs`), installed by Netlify for Functions. The site itself still has no build step.
+- Retention period for records: to be confirmed (placeholder in the Cookie Policy).

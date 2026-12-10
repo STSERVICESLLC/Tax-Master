@@ -21,6 +21,11 @@ window.TM_PRIVACY_CONFIG = {
      Switching to 'hosted' needs the owner's approval (account, data processing terms, region). */
   backend: { mode: 'local', backendURL: '' },
 
+  /* Tax Master's own consent records (owner decision 2026-12-10: self-hosted on Netlify).
+     Each saved choice is posted to this Netlify Function and kept in Netlify Blobs (store "tm-consent-records").
+     No IP address, name, email or tax data is sent. Set endpoint to '' to stop sending records. */
+  records: { endpoint: '/api/consent' },
+
   /* Optional categories offered to visitors (c15t ids). "measurement" = Analytics, "marketing" = Advertising.
      Do not add a category no configured vendor uses. */
   categories: ['measurement', 'marketing'],

@@ -1,6 +1,7 @@
 import type { ConsentKernel, ConsentSnapshot } from '@c15t/core';
 import { createPreferenceDraft, type PreferenceDraft } from '@c15t/core/preference-draft';
 import { saveConsentBlanket, saveConsentSurface, showConsentSurface } from '@c15t/core/surface-actions';
+import { sendConsentRecord, type RecordMethod } from './records';
 import type { Strings } from './strings';
 import type { Lang, OptionalCategory, PrivacyConfig, PrivacyZone } from './types';
 import { zoneAllowsOptionalVendors } from './zones';
@@ -32,9 +33,11 @@ export interface UIOptions {
   lang: Lang;
   t: Strings;
   categories: OptionalCategory[];
+  /** Current path relative to the site root, for the consent record. */
+  path: string;
 }
 
-export const mountConsentUI = ({ kernel, cfg, zone, lang, t, categories }: UIOptions): ConsentUI => {
+export const mountConsentUI = ({ kernel, cfg, zone, lang, t, categories, path }: UIOptions): ConsentUI => {
   const dir = lang === 'he' ? 'rtl' : 'ltr';
   const privacyHref = cfg.legal.privacyPolicy[lang];
   const cookieHref = cfg.legal.cookiePolicy[lang];
@@ -230,9 +233,10 @@ export const mountConsentUI = ({ kernel, cfg, zone, lang, t, categories }: UIOpt
     }
   });
 
-  const afterSave = (ok: boolean) => {
+  const afterSave = (ok: boolean, method: RecordMethod) => {
     if (!ok) return;
-    announce(cfg.backend.mode === 'hosted' ? t.saved : t.savedLocalOnly);
+    const recorded = sendConsentRecord(kernel, cfg, method, lang, path);
+    announce(cfg.backend.mode === 'hosted' || recorded ? t.saved : t.savedLocalOnly);
   };
 
   const act = async (action: string, source: HTMLElement) => {
@@ -249,12 +253,12 @@ export const mountConsentUI = ({ kernel, cfg, zone, lang, t, categories }: UIOpt
         const r = await saveConsentBlanket(kernel, action === 'accept' ? 'all' : 'none', null);
         draft?.reset();
         closeDialog();
-        afterSave(!!(r && r.ok));
+        afterSave(!!(r && r.ok), action === 'accept' ? 'accept_all' : 'reject_all');
       } else if (action === 'save' && draft) {
         const d = draft;
         const r = await saveConsentSurface(kernel, () => d.save(), () => !d.getState().isDirty);
         if (r && r.ok) closeDialog();
-        afterSave(!!(r && r.ok));
+        afterSave(!!(r && r.ok), 'custom');
       }
     } finally {
       saving = false;

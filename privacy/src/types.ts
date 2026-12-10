@@ -26,6 +26,8 @@ export interface PrivacyConfig {
   policyVersion: string;
   consentLifetimeDays: number;
   backend: { mode: 'local' | 'hosted'; backendURL: string };
+  /** Own consent-records endpoint (absolute URL). Empty = no server-side record. */
+  records: { endpoint: string };
   categories: OptionalCategory[];
   marketingRoutes: string[];
   legal: { approved: boolean; privacyPolicy: LocalizedPath; cookiePolicy: LocalizedPath };
