@@ -1,6 +1,7 @@
 /* Tax Master · main page (tax season campaign): English / and Hebrew /he/. Scoped to this page; Royal Violet tokens from the brand kit. */
 @font-face{font-family:'Funnel Display';src:url('../fonts/funnel-display-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Geist';src:url('../fonts/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Rubik';src:url('../fonts/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Geist Mono';src:url('../fonts/geist-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 /* Hebrew: Noto Sans Hebrew (OFL 1.1, licence in fonts/). The brand fonts have no Hebrew glyphs. */
 @font-face{font-family:'Noto Sans Hebrew';src:url('fonts/noto-sans-hebrew-hebrew-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -66,6 +67,10 @@ html[data-campaign="expired"] [data-when="expired"][hidden]{display:block}
 .lang-switch a[href]:hover{color:var(--tm-white);background:rgba(227,220,255,.08)}
 .lang-switch a[aria-current]{background:var(--tm-lavender);color:var(--tm-ink)}
 /* English: Latin brand fonts first, tighter display tracking */
+/* English page: Rubik (OFL 1.1, owner's pick 2026-12-10, chosen to match the full look of the Hebrew page). Hebrew keeps Noto Sans Hebrew. */
+html[lang="en"] .tax-master-theme{--tm-display:'Rubik',Arial,sans-serif;--tm-body:'Rubik',Arial,sans-serif}
+html[lang="en"] h1,html[lang="en"] h2{font-weight:700}
+html[lang="en"] .tmc:not([dir="rtl"]){--tmc-display:'Rubik',Arial,sans-serif;--tmc-body:'Rubik',Arial,sans-serif}
 html[lang="en"] h1,html[lang="en"] h2{letter-spacing:-.03em}
 html[lang="en"] .eyebrow{letter-spacing:.01em}
 .hero-copy{max-width:880px;margin:18px auto 0}
