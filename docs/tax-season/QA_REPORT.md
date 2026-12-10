@@ -4,7 +4,7 @@ Local Chrome (Playwright, /usr/bin/google-chrome) against `python3 -m http.serve
 
 | Check | Result |
 |---|---|
-| `docs/tax-season/qa/run.mjs`, Hebrew + English x (390x844, 375x667, 768x1024, 1280x720, 1440x900), plus 1024x520, no-JS, sample-file and promoNow checks (`KIT_DIR` set) | 624/624 passed |
+| `docs/tax-season/qa/run.mjs`, Hebrew + English x (390x844, 375x667, 768x1024, 1280x720, 1440x900), plus 1024x520, no-JS, sample-file and promoNow checks (`KIT_DIR` set) | 694/694 passed |
 | `docs/tax-onboarding/qa/run.mjs` Light | 1858/1858 passed |
 | `docs/tax-onboarding/qa/run.mjs` Dark | 1858/1858 passed |
 | ESLint (website rules: no-undef, no-unused-vars, eqeqeq, strict) on the page scripts + shared config | clean |

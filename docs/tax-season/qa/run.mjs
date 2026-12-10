@@ -236,17 +236,47 @@ for (vp of VIEWPORTS) {
 
   // ---------- Video states ----------
   if (MEDIA) {
-    await open('', { video: { src: '/__qa-media/test.mp4', poster: '/__qa-media/poster.jpg', captions: '/__qa-media/test.vtt', captionsLang: 'he', captionsLabel: 'עברית', title: 'Tax Master test' } });
-    await page.waitForFunction(() => { const v = document.querySelector('.vsl video'); return v && v.readyState >= 1; }, null, { timeout: 5000 }).catch(() => {});
-    const V = await page.evaluate(() => { const v = document.querySelector('.vsl video'); const b = document.querySelector('.hero [data-cta]').getBoundingClientRect(); return v && { controls: v.controls, inline: v.playsInline, preload: v.preload, autoplay: v.autoplay, muted: v.muted, poster: !!v.poster, tracks: v.textTracks.length, ready: v.readyState, w: v.videoWidth, ph: getComputedStyle(document.querySelector('.vsl-placeholder')).display, cta: b.bottom <= innerHeight }; });
-    check('video', 'configured video: native controls, playsinline, preload metadata, no autoplay, poster, captions, loads', V && V.controls && V.inline && V.preload === 'metadata' && !V.autoplay && V.poster && V.tracks === 1 && V.ready >= 1 && V.w === 1280 && V.ph === 'none', JSON.stringify(V));
+    // MP4 fallback (used only without a Mux playback ID): nothing downloaded before Play, no captions (owner's choice)
+    await open('', { video: { src: '/__qa-media/test.mp4', poster: '/__qa-media/poster.jpg', title: 'Tax Master test' } });
+    const V = await page.evaluate(() => { const v = document.querySelector('.vsl video'); const b = document.querySelector('.hero [data-cta]').getBoundingClientRect(); return v && { controls: v.controls, inline: v.playsInline, preload: v.preload, autoplay: v.autoplay, muted: v.muted, poster: !!v.poster, tracks: v.textTracks.length, ph: getComputedStyle(document.querySelector('.vsl-placeholder')).display, cta: b.bottom <= innerHeight }; });
+    check('video', 'MP4 fallback: native controls, playsinline, preload none, no autoplay, poster, no captions', V && V.controls && V.inline && V.preload === 'none' && !V.autoplay && V.poster && V.tracks === 0 && V.ph === 'none', JSON.stringify(V));
     check('video', 'CTA still in first screen with a real video', V && V.cta);
+    await page.evaluate(() => document.querySelector('.vsl video').play().catch(() => {}));
+    await page.waitForFunction(() => { const v = document.querySelector('.vsl video'); return v && v.readyState >= 1; }, null, { timeout: 5000 }).catch(() => {});
+    const VP2 = await page.evaluate(() => { const v = document.querySelector('.vsl video'); return v && { ready: v.readyState, w: v.videoWidth }; });
+    check('video', 'MP4 fallback plays the file after Play', VP2 && VP2.ready >= 1 && VP2.w === 1280, JSON.stringify(VP2));
     await shot('video-configured');
     await open('', { video: { src: '/__qa-media/missing.mp4', poster: '' }, expectErrors: true });
+    await page.evaluate(() => document.querySelector('.vsl video').play().catch(() => {}));
     await page.waitForTimeout(800);
     const F = await page.evaluate(() => ({ state: document.getElementById('vsl').dataset.vslState, msg: !document.querySelector('.vsl-error').hidden, video: !!document.querySelector('.vsl video'), cta: !!document.querySelector('.hero [data-cta]') }));
-    check('video', 'missing video file: error message, placeholder back, CTA kept', F.state === 'error' && F.msg && !F.video && F.cta, JSON.stringify(F));
+    check('video', 'missing video file: error message, CTA kept', F.state === 'error' && F.msg && !F.video && F.cta, JSON.stringify(F));
     await shot('video-error');
+  }
+  // Mux: facade (own poster + play button) until Play; the player script and the stream load only after the click.
+  {
+    const MUX_ID = 'QAplaybackId0123456789abc';
+    await open('', { video: { muxPlaybackId: MUX_ID, poster: `assets/campaign/media/vsl-${vp.lang}-poster-1280.webp`, posterSmall: `assets/campaign/media/vsl-${vp.lang}-poster-640.webp`, playPosition: 'bottom-start', title: 'Tax Master test' } });
+    await page.route('https://**', r => r.abort());
+    await page.waitForTimeout(400);
+    const reqs = []; page.on('request', r => reqs.push(r.url()));
+    const M = await page.evaluate(() => { const b = document.getElementById('vsl'); const f = b.querySelector('.vsl-facade'); const r = f && f.getBoundingClientRect(); const c = document.querySelector('.hero [data-cta]').getBoundingClientRect();
+      return { state: b.dataset.vslState, tag: f && f.tagName, type: f && f.type, label: f && f.getAttribute('aria-label'), img: f && f.querySelector('img').currentSrc, ph: getComputedStyle(b.querySelector('.vsl-placeholder')).display,
+        w: r && Math.round(r.width), h: r && Math.round(r.height), player: !!b.querySelector('mux-player, video'), script: [...document.scripts].some(s => /mux-player/.test(s.src)), defined: !!customElements.get('mux-player'), cta: c.bottom <= innerHeight }; });
+    const pre = errors.filter(e => e.startsWith('EXTERNAL'));
+    check('video', 'Mux: facade button with accessible label and our own poster, placeholder hidden', M.state === 'facade' && M.tag === 'BUTTON' && M.type === 'button' && /Tax Master test/.test(M.label) && /vsl-(en|he)-poster-(640|1280)\.webp$/.test(M.img) && M.ph === 'none', JSON.stringify(M));
+    check('video', 'Mux: 16:9 box, CTA still in the first screen', M.w && Math.abs(M.w / M.h - 16 / 9) < 0.02 && M.cta, `${M.w}x${M.h}`);
+    check('video', 'Mux: nothing from Mux before Play (no player script, no stream, no external request)', !M.player && !M.script && !M.defined && pre.length === 0, pre.join(' | '));
+    await shot('video-mux-facade');
+    await page.click('.vsl-facade');
+    await page.waitForFunction(() => document.querySelector('.vsl mux-player'), null, { timeout: 8000 }).catch(() => {});
+    const P = await page.evaluate(() => { const p = document.querySelector('.vsl mux-player'); return { state: document.getElementById('vsl').dataset.vslState, facade: !!document.querySelector('.vsl-facade'), defined: !!customElements.get('mux-player'),
+      pid: p && p.getAttribute('playback-id'), stream: p && p.getAttribute('stream-type'), hidCaps: p && p.hasAttribute('default-hidden-captions'), noCookies: p && p.hasAttribute('disable-cookies'), inline: p && p.hasAttribute('playsinline') }; });
+    check('video', 'Mux: Play loads the self-hosted player and starts the stream for this playback ID', P.state === 'video' && !P.facade && P.defined && P.pid === MUX_ID && P.stream === 'on-demand' && P.inline
+      && reqs.some(u => /assets\/vendor\/mux-player\/mux-player-[\d.]+\.js$/.test(u)) && reqs.some(u => u.startsWith('https://stream.mux.com/' + MUX_ID)), JSON.stringify(P));
+    check('video', 'Mux: captions hidden by default, no Mux Data cookie', P.hidCaps && P.noCookies);
+    check('video', 'Mux: only Mux hosts contacted after Play', reqs.filter(u => !u.startsWith(BASE) && !/^https:\/\/([a-z0-9-]+\.)*(mux\.com|litix\.io)\//.test(u) && !u.startsWith('data:') && !u.startsWith('blob:') && !u.startsWith('https://www.gstatic.com/cv/js/sender/') /* Chrome Cast SDK, used by the player's Cast button */).length === 0, reqs.filter(u => !u.startsWith(BASE)).slice(0, 4).join(' | '));
+    await shot('video-mux-after-play');
   }
 
   // ---------- Reduced motion ----------

@@ -1,4 +1,5 @@
-/* Tax Master · tax season campaign page behaviour. No dependencies, no tracking, nothing sent anywhere. */
+/* Tax Master · main campaign page behaviour. No runtime dependencies on page load. The Mux video player is loaded only
+   when the visitor presses Play. Measurement hooks send nothing unless GA4 / Meta Pixel are installed on the page. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -54,34 +55,134 @@
   document.querySelectorAll('a[data-cta]').forEach(function (a) { a.setAttribute('href', withQuery(a.getAttribute('href').split('?')[0], [['lang', lang]])); });
   document.querySelectorAll('a[data-lang-link]').forEach(function (a) { a.setAttribute('href', withQuery(a.getAttribute('href').split('?')[0])); });
 
-  /* ---- 3. VSL: native accessible video when a source is configured, labelled placeholder otherwise ---- */
+  /* ---- 3. VSL ----
+     Mux (preferred): a lightweight facade (poster + play button) until the visitor presses Play; only then is the
+     self-hosted Mux Player script loaded (site/assets/vendor/mux-player/) and the video streamed (adaptive HLS from Mux).
+     Nothing video-related is downloaded on page load. No captions are shown (owner's choice).
+     MP4 (fallback): native <video> when src is set and no Mux playback ID.
+     Neither: the labelled development placeholder stays. */
   var box = document.getElementById('vsl');
   var v = (cfg.video && cfg.video[lang]) || {};
   var asset = function (p) { try { return new URL(p, campaignBase).href; } catch { return p; } };
-  if (box && v.src) {
+  var vslFail = function (el) {
+    box.dataset.vslState = 'error';
+    if (el && el.parentNode) el.remove();
+    var e = box.querySelector('.vsl-error'); if (e) e.hidden = false;
+  };
+  /* Measurement hooks: VSL events go to GA4 (dataLayer/gtag) and Meta Pixel only if those are installed on the page.
+     Nothing is sent otherwise. Never add these to the onboarding (client tax data). */
+  var vslEvent = function (name, extra) {
+    var data = { vsl_lang: lang }; Object.keys(extra || {}).forEach(function (k) { data[k] = extra[k]; });
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, data);
+      else if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: name }, data));
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', name, data);
+      document.dispatchEvent(new window.CustomEvent('tm:vsl', { detail: Object.assign({ name: name }, data) }));
+    } catch { /* measurement must never break playback */ }
+  };
+  var watchProgress = function (media) {
+    var sent = {};
+    media.addEventListener('play', function () { if (!sent.play) { sent.play = 1; vslEvent('vsl_play'); } });
+    media.addEventListener('timeupdate', function () {
+      var d = media.duration, t = media.currentTime;
+      if (!d || !isFinite(d)) return;
+      [25, 50, 75].forEach(function (p) { if (!sent[p] && t / d >= p / 100) { sent[p] = 1; vslEvent('vsl_progress', { vsl_percent: p }); } });
+    });
+    media.addEventListener('ended', function () { if (!sent[100]) { sent[100] = 1; vslEvent('vsl_progress', { vsl_percent: 100 }); } });
+  };
+  document.querySelectorAll('a[data-cta]').forEach(function (a) {
+    a.addEventListener('click', function () { var sec = a.closest('[id]'); vslEvent('onboarding_start', { cta_place: sec ? sec.id : 'page' }); });
+  });
+
+  var MUX_SRC = 'assets/vendor/mux-player/mux-player-3.14.1.js';
+  var muxLoading = null;
+  var loadMux = function () {
+    if (window.customElements && window.customElements.get('mux-player')) return Promise.resolve();
+    if (muxLoading) return muxLoading;
+    muxLoading = new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = asset(MUX_SRC); sc.async = true;
+      sc.onload = function () { window.customElements && window.customElements.get('mux-player') ? resolve() : reject(new Error('mux-player missing')); };
+      sc.onerror = function () { muxLoading = null; reject(new Error('mux-player script failed')); };
+      document.head.appendChild(sc);
+    });
+    return muxLoading;
+  };
+  var playLabel = lang === 'en' ? 'Play the video' : 'הפעלת הסרטון';
+  var muxId = typeof v.muxPlaybackId === 'string' && /^[A-Za-z0-9]{10,80}$/.test(v.muxPlaybackId) ? v.muxPlaybackId : '';
+
+  if (box && muxId) {
+    var posterSrc = v.poster ? asset(v.poster) : 'https://image.mux.com/' + muxId + '/thumbnail.webp?width=1280' + (v.posterTime ? '&time=' + encodeURIComponent(v.posterTime) : '');
+    var posterSmall = v.posterSmall ? asset(v.posterSmall) : (v.poster ? '' : 'https://image.mux.com/' + muxId + '/thumbnail.webp?width=640' + (v.posterTime ? '&time=' + encodeURIComponent(v.posterTime) : ''));
+    var facade = document.createElement('button');
+    facade.type = 'button';
+    facade.className = 'vsl-facade';
+    facade.setAttribute('aria-label', playLabel + (v.title ? ': ' + v.title : ''));
+    var img = document.createElement('img');
+    img.src = posterSrc;
+    if (posterSmall) { img.srcset = posterSmall + ' 640w, ' + posterSrc + ' 1280w'; img.sizes = '(max-width: 767px) 100vw, 800px'; }
+    img.alt = ''; img.width = 1280; img.height = 720; img.decoding = 'async';
+    img.setAttribute('fetchpriority', 'high');
+    var btn = document.createElement('span');
+    btn.className = 'vsl-play'; btn.setAttribute('aria-hidden', 'true');
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13L18.5 12Z" fill="currentColor"/></svg>';
+    if (v.playPosition === 'bottom-start') { /* keeps a headline in the thumbnail readable */
+      facade.classList.add('vsl-facade--corner');
+      var pl = document.createElement('span'); pl.className = 'vsl-play-label'; pl.textContent = lang === 'en' ? 'Watch the video' : 'לצפייה בסרטון';
+      btn.appendChild(pl);
+    }
+    facade.appendChild(img); facade.appendChild(btn);
+    box.insertBefore(facade, box.firstChild);
+    box.dataset.vslState = 'facade';
+
+    /* warm up on intent (hover/touch/focus) so the click feels instant; still nothing on plain page load */
+    ['pointerenter', 'touchstart', 'focus'].forEach(function (ev) { facade.addEventListener(ev, function () { loadMux().catch(function () {}); }, { once: true, passive: true }); });
+
+    facade.addEventListener('click', function () {
+      if (box.dataset.vslState === 'loading') return;
+      box.dataset.vslState = 'loading';
+      facade.setAttribute('aria-busy', 'true');
+      loadMux().then(function () {
+        var p = document.createElement('mux-player');
+        p.setAttribute('playback-id', muxId);
+        p.setAttribute('stream-type', 'on-demand');
+        p.setAttribute('poster', posterSrc);
+        p.setAttribute('accent-color', '#6B4DFF');
+        p.setAttribute('primary-color', '#FFFFFF');
+        p.setAttribute('default-hidden-captions', '');
+        p.setAttribute('disable-cookies', '');
+        p.setAttribute('playsinline', '');
+        p.setAttribute('autoplay', '');
+        p.setAttribute('title', v.title || 'Tax Master');
+        p.setAttribute('metadata-video-title', v.title || 'Tax Master VSL');
+        p.setAttribute('metadata-video-id', 'vsl-' + lang);
+        if (v.muxEnvKey && /^[A-Za-z0-9]{8,64}$/.test(v.muxEnvKey)) p.setAttribute('env-key', v.muxEnvKey);
+        if (lang === 'he') p.setAttribute('dir', 'ltr'); /* player controls keep the usual left-to-right timeline */
+        /* playback errors are shown by Mux Player's own dialog (with retry); the page CTA stays available */
+        watchProgress(p);
+        box.insertBefore(p, facade);
+        box.dataset.vslState = 'video';
+        facade.remove();
+        var tryPlay = function () { try { var r = p.play(); if (r && r.catch) r.catch(function () {}); } catch { /* the player shows its own play button */ } };
+        if (p.media) tryPlay(); else window.setTimeout(tryPlay, 0);
+        try { p.focus({ preventScroll: true }); } catch { /* ignore */ }
+      }).catch(function () { vslFail(facade); });
+    });
+  } else if (box && v.src) {
     var video = document.createElement('video');
     video.controls = true;
     video.playsInline = true;
     video.setAttribute('playsinline', '');
-    video.preload = 'metadata';
+    video.preload = 'none';
     if (v.poster) video.poster = asset(v.poster);
     video.setAttribute('aria-label', v.title || 'Tax Master');
     var src = document.createElement('source');
     src.src = asset(v.src);
     src.type = /\.webm(\?|$)/i.test(v.src) ? 'video/webm' : 'video/mp4';
     video.appendChild(src);
-    if (v.captions) {
-      var tr = document.createElement('track');
-      tr.kind = 'captions'; tr.src = asset(v.captions); tr.srclang = v.captionsLang || lang; tr.label = v.captionsLabel || lang; tr.default = true;
-      video.appendChild(tr);
-    }
-    var fail = function () {
-      box.dataset.vslState = 'error';
-      if (video.parentNode) video.remove();
-      var e = box.querySelector('.vsl-error'); if (e) e.hidden = false;
-    };
-    src.addEventListener('error', fail);
-    video.addEventListener('error', fail);
+    src.addEventListener('error', function () { vslFail(video); });
+    video.addEventListener('error', function () { vslFail(video); });
+    watchProgress(video);
     box.insertBefore(video, box.firstChild);
     box.dataset.vslState = 'video';
   }

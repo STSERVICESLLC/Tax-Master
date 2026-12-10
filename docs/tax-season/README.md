@@ -45,7 +45,7 @@ workspace panels of the V2 signature section in the same place, so there is no d
 site/assets/promo/early-bird.js         shared Early Bird config (discount label + deadline), read by this page AND the onboarding
 site/he/index.html                      Hebrew page (markup + native Hebrew copy)
 site/index.html                         English page, the site root (markup + native English copy)
-site/assets/campaign/campaign.config.js   per-language VSL video/poster/captions paths (edit this to add the videos)
+site/assets/campaign/campaign.config.js   per-language Mux playback IDs and posters (edit this to add the videos)
 site/assets/campaign/tax-season.css   scoped styles (Royal Violet tokens)
 site/assets/campaign/tax-season.js    campaign state, CTA parameter pass-through, video player, signature section, phone sticky CTA
 site/assets/campaign/reports/         6 sample report page renders (WebP); no PDFs
@@ -54,15 +54,22 @@ docs/tax-season/qa/run.mjs              QA suite
 ```
 Logo, favicon and Latin fonts are reused from the website's `/assets/` (brand kit files, byte-identical).
 
-## Adding the final video
-1. Put the files in `site/assets/campaign/media/`: per language an MP4 (H.264/AAC, 16:9, 1280x720 or 1920x1080,
-   `+faststart`), a 16:9 poster (JPG/WebP, ~1280x720, under ~200 KB) and, if you have them, captions as WebVTT.
-2. In `site/assets/campaign/campaign.config.js` fill `video.he` and `video.en`, e.g.
-   `src: 'assets/campaign/media/vsl-he.mp4'`, `poster: 'assets/campaign/media/vsl-he-poster.jpg'`, `captions: 'assets/campaign/media/vsl-he.vtt'`
-   (paths relative to the site root, used by both pages). Never machine-translate captions or voiceover.
-3. The page switches from the labelled placeholder to a native player (controls, playsinline, preload metadata,
-   no autoplay). If the file fails to load, visitors see a short message and the CTA stays.
-Large video files may be better hosted on a CDN; the `src` can be any same-site or absolute URL.
+## The VSL videos (Mux, 2026-12-10)
+The videos are hosted on Mux (owner's choice; Mux org "Tax Master", environment "Production"; uploads vsl-en and
+vsl-he, public playback, basic quality, 1080p max). No captions (owner's choice).
+1. In `site/assets/campaign/campaign.config.js` set `video.en.muxPlaybackId` and `video.he.muxPlaybackId` to the
+   PUBLIC playback IDs. Never put an API access token or signing key in the site. Optional: `muxEnvKey` (Mux Data
+   environment key, public).
+2. Posters are the owner's thumbnails, `site/assets/campaign/media/vsl-{en,he}-poster-{1280,640}.webp`
+   (`playPosition: 'bottom-start'` puts a "Watch the video" pill in the corner so the thumbnail headline stays readable).
+3. Facade: on page load only the poster loads. On Play, the self-hosted Mux Player
+   (`site/assets/vendor/mux-player/mux-player-3.14.1.js`, MIT, from npm `@mux/mux-player`) is loaded and streams
+   adaptive HLS from stream.mux.com. It is warmed up on hover/touch/focus of the poster. Cookies off, captions hidden.
+   The player's Cast button loads Google's Cast SDK after Play.
+4. Measurement hooks: `vsl_play`, `vsl_progress` (25/50/75/100) and `onboarding_start` go to GA4 (`gtag` or
+   `dataLayer`) and Meta Pixel (`fbq`) only if those are installed on the page; otherwise nothing is sent. Never
+   install GA4/Meta Pixel in the onboarding (client tax data, IRC 7216).
+Fallback without Mux: an MP4 in `src` plays in a native player (preload none, no autoplay).
 
 ## Deadline and states
 `site/assets/promo/early-bird.js` holds the deadline: `endsAt: 2027-02-01T00:00:00-05:00`
