@@ -1,0 +1,203 @@
+// Builds the webinar landing pages from the live main pages, so the two never drift apart:
+//   site/index.html     -> site/webinar/index.html     (English, /webinar/)
+//   site/he/index.html  -> site/he/webinar/index.html  (Hebrew,  /he/webinar/)
+// Same layout, VSL, pain points, sample reports, January 31 section, FAQ design, footer and consent layer.
+// Only the webinar copy below is swapped in; event details come from site/assets/webinar/webinar.config.js.
+// Re-run after any change to the main pages:   node tools/build-webinar.mjs
+// Each swap must match exactly once, so a changed main page stops the build instead of producing a broken page.
+import fs from 'fs';
+import path from 'path';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const V = '20261210-w1'; // cache-busting tag for the webinar assets
+
+const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+
+const COPY = {
+  en: {
+    src: 'site/index.html', out: 'site/webinar/index.html',
+    langLinkFrom: 'href="../he/"', langLinkTo: 'href="../he/webinar/"',
+    alternates: '<link rel="alternate" hreflang="en" href="./">\n<link rel="alternate" hreflang="he" href="../he/webinar/">',
+    title: 'Tax Season Webinar · January 6, 2027 | Tax Master',
+    desc: 'Join Tax Master’s live tax season webinar for U.S. real estate investors on Wednesday, January 6, 2027.',
+    ogDesc: 'Learn how to prepare your U.S. real estate investments for tax season. Register for the webinar on January 6, 2027.',
+    announce: '<strong>Live Tax Season Webinar</strong><span aria-hidden="true"> · </span><span class="nw" data-ev="date">January 6, 2027</span>',
+    sub: 'Join our live webinar and learn how to prepare your U.S. real estate investments for the upcoming tax season.',
+    vslError: 'The video couldn’t load right now. You can still register for the webinar.',
+    live: 'Live webinar', dateLong: 'Wednesday, January 6, 2027', tba: 'Start time to be announced',
+    partnerWith: 'In partnership with',
+    cta: 'Register for the Webinar', micro: 'Register to receive your joining details.',
+    pending: 'REGISTRATION LINK PENDING · DEV',
+    quote: 'Get My Personalized Quote',
+    closedNote: 'Registration for this webinar has closed.',
+    liveNote: 'The webinar is live now.', liveMicro: 'Registered? Join with the details you received.',
+    doneNote: 'This webinar has ended.', replay: 'Watch the Replay',
+    cancelledNote: 'This webinar has been cancelled.',
+    agendaEyebrow: 'On the webinar',
+    agendaTitle: 'Everything you need to know before tax season.',
+    topics: ['Preparing your documents and financial records.', 'Understanding your U.S. tax filing obligations.', 'Common mistakes real estate investors should avoid.', 'Understanding the actual financial performance of your properties.'],
+    offerBody: 'The webinar on <span class="offer-when nw" data-ev="date">January 6, 2027</span> is a chance to understand how we work before open enrollment closes.',
+    offerBonus: 'Join Tax Master by <span data-promo="day">January 31</span> and also receive a <span class="nw"><span data-promo="pct">16.67%</span> early-bird discount</span> on eligible Tax Master services. The discount is for Tax Master services, not for registering for the webinar.',
+    faqTitle: 'Questions, answered.',
+    faq: [
+      ['Who is this webinar for?', 'Real estate investors with U.S. properties, whether you live in the U.S. or abroad, who want to go into tax season prepared.'],
+      ['What will we cover?', 'Preparing your documents and financial records, understanding your U.S. tax filing obligations, common mistakes real estate investors should avoid, and understanding the actual financial performance of your properties.'],
+      ['How do I participate?', 'Register through the Register for the Webinar button on this page. After you register, you’ll receive your joining details.'],
+      ['Is it relevant to international investors?', 'Yes. Tax Master works with U.S. real estate investors, including investors who aren’t U.S. residents.'],
+      ['Am I committing to Tax Master by registering?', 'No. Registering for the webinar doesn’t commit you to anything. If you’d like to work with us later, you can request a personalized quote and decide from there.'],
+    ],
+    faqAfter: ['What happens after January 31?', 'Tax Master’s open enrollment closes. Starting <span data-promo="from">February 1</span>, new clients are accepted only after an individual review, and the <span data-promo="pct">16.67%</span> early-bird discount ends. This deadline is separate from the webinar on <span class="nw" data-ev="date">January 6, 2027</span>.'],
+    faqExpired: ['Can new clients still join?', 'Open enrollment has closed. New clients are now accepted only after an individual review.'],
+    closingTitle: 'Get ready for tax season.',
+  },
+  he: {
+    src: 'site/he/index.html', out: 'site/he/webinar/index.html',
+    langLinkFrom: 'href="../../"', langLinkTo: 'href="../../webinar/"',
+    alternates: '<link rel="alternate" hreflang="he" href="./">\n<link rel="alternate" hreflang="en" href="../../webinar/">',
+    title: 'וובינר עונת המס · 6 בינואר 2027 | Tax Master',
+    desc: 'וובינר עונת המס בשידור חי של Tax Master למשקיעי נדל״ן בארה״ב, ביום רביעי, 6 בינואר 2027.',
+    ogDesc: 'כל מה שחשוב לדעת לקראת עונת המס בארה״ב. להרשמה לוובינר ב־6 בינואר 2027.',
+    announce: '<strong>וובינר עונת המס בשידור חי</strong><span aria-hidden="true"> · </span><span class="nw" data-ev="date">6 בינואר 2027</span>',
+    sub: 'הצטרפו אלינו לוובינר שבו נעשה סדר בכל מה שחשוב לדעת לקראת עונת המס בארה״ב.',
+    vslError: 'הסרטון לא נטען כרגע. אפשר להירשם לוובינר גם בלי לצפות בו.',
+    live: 'בשידור חי', dateLong: 'יום רביעי, 6 בינואר 2027', tba: 'שעת הפתיחה תפורסם בהמשך',
+    partnerWith: 'בשיתוף',
+    cta: 'להרשמה לוובינר', micro: 'נרשמים ומקבלים את פרטי ההשתתפות.',
+    pending: 'REGISTRATION LINK PENDING · DEV',
+    quote: 'לקבלת הצעת מחיר מותאמת',
+    closedNote: 'ההרשמה לוובינר הזה נסגרה.',
+    liveNote: 'הוובינר משודר עכשיו.', liveMicro: 'נרשמתם? מצטרפים עם הפרטים שקיבלתם.',
+    doneNote: 'הוובינר הסתיים.', replay: 'לצפייה בהקלטה',
+    cancelledNote: 'הוובינר בוטל.',
+    agendaEyebrow: 'בוובינר',
+    agendaTitle: 'כל מה שחשוב לדעת לפני עונת המס.',
+    topics: ['הכנת המסמכים והרשומות הכספיות.', 'הבנת חובות הדיווח והגשת דוחות המס בארה״ב.', 'טעויות נפוצות שמשקיעי נדל״ן צריכים להימנע מהן.', 'הבנת הביצועים הכספיים האמיתיים של הנכסים שלכם.'],
+    offerBody: 'הוובינר <span class="offer-when nw">ב־<span data-ev="date">6 בינואר 2027</span></span> הוא הזדמנות להכיר את הדרך שבה אנחנו עובדים, לפני שההרשמה הפתוחה נסגרת.',
+    offerBonus: 'המצטרפים ל־<bdi>Tax Master</bdi> עד <span class="nw"><span data-promo="day">31 בינואר</span></span> נהנים גם מהנחת הצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi></span> על שירותי <bdi>Tax Master</bdi> הזכאים. ההנחה חלה על השירותים, ואינה קשורה להרשמה לוובינר.',
+    faqTitle: 'שאלות ותשובות.',
+    faq: [
+      ['למי הוובינר מתאים?', 'למשקיעי נדל״ן עם נכסים בארה״ב, בין אם אתם גרים בארה״ב ובין אם מחוץ לה, שרוצים להגיע מוכנים לעונת המס.'],
+      ['על מה נדבר?', 'הכנת המסמכים והרשומות הכספיות, חובות הדיווח והגשת דוחות המס בארה״ב, טעויות נפוצות שמשקיעי נדל״ן צריכים להימנע מהן, ואיך להבין את הביצועים הכספיים האמיתיים של הנכסים שלכם.'],
+      ['איך משתתפים?', 'נרשמים דרך כפתור ההרשמה בעמוד הזה, ולאחר ההרשמה מקבלים את פרטי ההשתתפות.'],
+      ['הוובינר רלוונטי גם למשקיעים שאינם תושבי ארה״ב?', 'כן. <bdi>Tax Master</bdi> עובדת עם משקיעי נדל״ן בארה״ב, כולל משקיעים שאינם תושבי ארה״ב.'],
+      ['ההרשמה לוובינר מחייבת אותי במשהו?', 'לא. ההרשמה לוובינר לא מחייבת בכלום. אם תרצו לעבוד איתנו בהמשך, תוכלו לבקש הצעת מחיר מותאמת ולהחליט.'],
+    ],
+    faqAfter: ['מה קורה אחרי 31 בינואר?', 'ההרשמה הפתוחה ל־<bdi>Tax Master</bdi> נסגרת. החל <span class="nw">מ־<span data-promo="from">1 בפברואר</span></span> לקוחות חדשים יתקבלו רק לאחר בחינה פרטנית, והנחת ההצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi></span> מסתיימת. המועד הזה נפרד מהוובינר <span class="nw">ב־<span data-ev="date">6 בינואר 2027</span></span>.'],
+    faqExpired: ['אפשר עדיין להצטרף?', 'ההרשמה הפתוחה הסתיימה. לקוחות חדשים מתקבלים כעת רק לאחר בחינה פרטנית.'],
+    closingTitle: 'בואו נגיע מוכנים לעונת המס.',
+  },
+};
+
+for (const lang of ['en', 'he']) {
+  const c = COPY[lang];
+  let h = fs.readFileSync(path.join(ROOT, c.src), 'utf8');
+  const once = (from, to, label) => {
+    const n = typeof from === 'string' ? h.split(from).length - 1 : (h.match(new RegExp(from.source, from.flags.includes('g') ? from.flags : from.flags + 'g')) || []).length;
+    if (n !== 1) throw new Error(`[${lang}] ${label || from}: expected 1 match, found ${n}. The main page changed; update tools/build-webinar.mjs.`);
+    h = h.replace(from, () => to);
+  };
+  const between = (start, end, to, label) => {
+    const a = h.indexOf(start), b = h.indexOf(end, a + start.length);
+    if (a < 0 || b < 0 || h.indexOf(start, a + 1) >= 0) throw new Error(`[${lang}] ${label}: section markers not found once. Update tools/build-webinar.mjs.`);
+    h = h.slice(0, a) + to + h.slice(b);
+  };
+
+  // 1. one folder deeper: every relative URL gets one more ../
+  const rel = u => (/^(#|[a-z][a-z0-9+.-]*:|\/)/i.test(u) || u === '' ? u : '../' + u);
+  h = h.replace(/\b(href|src)="([^"]*)"/g, (m, a, u) => `${a}="${rel(u)}"`);
+  h = h.replace(/\bsrcset="([^"]*)"/g, (m, s) => `srcset="${s.split(',').map(p => { const t = p.trim().split(/\s+/); t[0] = rel(t[0]); return t.join(' '); }).join(', ')}"`);
+  // language switch goes to the other webinar page
+  once(c.langLinkFrom + ' data-lang-link', c.langLinkTo + ' data-lang-link', 'language link');
+
+  // 2. head
+  once(/<title>[^<]*<\/title>/, `<title>${c.title}</title>`, 'title');
+  once(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${c.desc}">`, 'description');
+  h = h.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${c.title}">`);
+  h = h.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${c.ogDesc}">`);
+  h = h.replace(/(<link rel="alternate" hreflang="[a-z]+" href="[^"]*">\n?)+/, c.alternates + '\n');
+  once('<html lang=', `<!-- GENERATED by tools/build-webinar.mjs from ${c.src}. Do not edit by hand: edit the main page or the build script, then re-run it. -->\n<html data-event="open" lang=`, 'html tag');
+  once(/(<link rel="stylesheet" href="[^"]*tax-season\.css[^"]*">)/, `$1\n<link rel="stylesheet" href="../${lang === 'he' ? '../' : ''}assets/webinar/webinar.css?v=${V}">`.replace('$1', h.match(/<link rel="stylesheet" href="[^"]*tax-season\.css[^"]*">/)[0]), 'stylesheet');
+  once(/(<script src="[^"]*campaign\.config\.js[^"]*"><\/script>)/, h.match(/<script src="[^"]*campaign\.config\.js[^"]*"><\/script>/)[0] + `\n<script src="../${lang === 'he' ? '../' : ''}assets/webinar/webinar.config.js?v=${V}"></script>\n<script src="../${lang === 'he' ? '../' : ''}assets/webinar/webinar.js?v=${V}"></script>`, 'config script');
+  once('<body class="tax-master-theme">', '<body class="tax-master-theme webinar-page">', 'body');
+
+  // 3. announcement bar: the webinar while it is ahead; afterwards the main page's enrollment bar returns
+  const announceRe = /<div class="announce" data-when="active">([\s\S]*?)<\/div>/;
+  const enrollAnnounce = h.match(announceRe)[0].replace('<div class="announce" data-when="active">', '<div class="announce" data-when="active" data-event-when="completed cancelled">');
+  once(announceRe, `<div class="announce" data-event-when="open closed live">\n  <p>${c.announce}</p>\n</div>\n${enrollAnnounce}`, 'announcement');
+
+  // 4. hero: same headline, webinar supporting copy, event line, Register CTA
+  once(/<p class="sub">[^<]*<\/p>/, `<p class="sub">${c.sub}</p>`, 'hero sub');
+  once(/<p class="vsl-error" role="status" hidden>[\s\S]*?<\/p>\n/, `<p class="vsl-error" role="status" hidden>${c.vslError}</p>\n`, 'video error');
+  const quoteCta = (where, extra = '') => `<a class="cta" data-cta href="../${lang === 'he' ? '../' : ''}tax-onboarding/" data-when="active" data-event-when="${where}" data-replay="no"${extra}>${c.quote} ${ARROW}</a>`;
+  between('<div class="hero-action">', '</section>', `<div class="ev-info" aria-label="${lang === 'en' ? 'Webinar details' : 'פרטי הוובינר'}">
+      <span class="ev-live">${c.live}</span>
+      <span class="ev-date" data-ev="date-long">${c.dateLong}</span>
+      <span class="ev-meta"><span class="ev-time is-tba" data-ev="time">${c.tba}</span><span class="ev-lang" data-ev="language" hidden></span><span class="ev-partner" data-ev="partner" hidden>${c.partnerWith} <span data-ev="partner-mark"></span></span></span>
+    </div>
+    <div class="hero-action">
+      <a class="cta" data-cta data-register href="#register" data-event-when="open">${c.cta} ${ARROW}</a>
+      <p class="micro" data-event-when="open">${c.micro}</p>
+      <span class="ev-pending" data-event-when="open">${c.pending}</span>
+      <p class="closed-note" data-event-when="closed">${c.closedNote}</p>
+      <p class="closed-note" data-event-when="live">${c.liveNote}</p>
+      <p class="micro" data-event-when="live">${c.liveMicro}</p>
+      <p class="closed-note" data-event-when="completed">${c.doneNote}</p>
+      <p class="closed-note" data-event-when="cancelled">${c.cancelledNote}</p>
+      <a class="cta" data-replay-link href="#replay" data-event-when="completed" data-replay="yes">${c.replay} ${ARROW}</a>
+      ${quoteCta('closed completed cancelled')}
+    </div>
+  </div>
+`, 'hero action');
+
+  // 5. agenda, right after the pain points
+  once('<!-- 03 Signature section', `<!-- 02b Webinar agenda -->
+<section class="agenda" aria-labelledby="agenda-title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">${c.agendaEyebrow}</p>
+      <h2 id="agenda-title">${c.agendaTitle}</h2>
+    </div>
+    <ol>
+${c.topics.map(t => `      <li>${t}</li>`).join('\n')}
+    </ol>
+  </div>
+</section>
+
+<!-- 03 Signature section`, 'agenda insert');
+
+  // 6. January 31 section: same message and design, webinar CTA, discount clearly about services
+  once(/<p class="offer-body">[^<]*<\/p>/, `<p class="offer-body">${c.offerBody}</p>`, 'offer body');
+  once(/(<section class="offer"[\s\S]*?)<a class="cta" data-cta href="[^"]*">[^<]*<svg aria-hidden="true"><use href="#i-arrow"\/><\/svg><\/a>/,
+    h.match(/<section class="offer"[\s\S]*?(?=<a class="cta")/)[0] + `<a class="cta" data-cta data-register href="#register" data-event-when="open">${c.cta} ${ARROW}</a>\n    ${quoteCta('closed live completed cancelled')}\n    <span class="ev-pending" data-event-when="open">${c.pending}</span>`, 'offer cta');
+  once(/<p class="offer-bonus">[\s\S]*?<\/p>/, `<p class="offer-bonus">${c.offerBonus}</p>`, 'offer bonus');
+
+  // 7. FAQ for webinar attendees
+  between('<div class="faq-list">', '</div>\n  </div>\n</section>', `<div class="faq-list">
+${c.faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}
+      <details data-when="active"><summary>${c.faqAfter[0]}</summary><p>${c.faqAfter[1]}</p></details>
+      <details data-when="expired" hidden><summary>${c.faqExpired[0]}</summary><p>${c.faqExpired[1]}</p></details>
+    `, 'faq');
+  once(/<h2 id="faq-title">[^<]*<\/h2>/, `<h2 id="faq-title">${c.faqTitle}</h2>`, 'faq title');
+
+  // 8. closing: the webinar while registration is open; afterwards the main page's closing
+  const closeRe = /(<section class="closing dark" aria-labelledby="closing-title">\n  <div class="wrap">\n)([\s\S]*?)(  <\/div>\n<\/section>)/;
+  const m = h.match(closeRe);
+  if (!m) throw new Error(`[${lang}] closing section not found`);
+  const mainClosing = m[2].replace('<div data-when="active">', '<div data-when="active" data-event-when="closed live completed cancelled">').replace('<div data-when="expired" hidden>', '<div data-when="expired" data-event-when="closed live completed cancelled" hidden>').replace('id="closing-title"', 'id="closing-title-after"');
+  h = h.replace(closeRe, () => `${m[1]}    <div data-event-when="open">
+      <h2 id="closing-title">${c.closingTitle}</h2>
+      <p class="closing-sub" data-ev="date">${lang === 'en' ? 'January 6, 2027' : '6 בינואר 2027'}</p>
+      <a class="cta" data-cta data-register href="#register">${c.cta} ${ARROW}</a>
+      <p class="micro">${c.micro}</p>
+      <span class="ev-pending">${c.pending}</span>
+    </div>
+${mainClosing}${m[3]}`);
+
+  // 9. phone sticky button: register, only while registration is open
+  once(/<a class="sticky-cta cta" data-cta data-when="active" href="[^"]*" aria-hidden="true" tabindex="-1">[^<]*<svg/, `<a class="sticky-cta cta" data-cta data-register data-event-when="open" href="#register" aria-hidden="true" tabindex="-1">${c.cta} <svg`, 'sticky');
+
+  if (/tax-onboarding\/" data-when="active">[^<]*(Quote|הצעת)/.test(h.replace(/data-event-when="[^"]*" data-replay="no"/g, ''))) throw new Error(`[${lang}] a quote CTA is left without a lifecycle state`);
+  fs.mkdirSync(path.dirname(path.join(ROOT, c.out)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, c.out), h);
+  console.log('wrote', c.out);
+}
