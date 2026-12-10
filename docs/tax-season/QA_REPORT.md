@@ -22,15 +22,13 @@ it, hidden when another CTA or the signature visual is on screen).
 
 Report showcase, per language and size: 5 chapters and exactly 6 actual report images (2 covers + 4 pages) as WebP with
 560w/1050w srcset, lazy, fixed 1050x1359 aspect ratio, descriptive alt text; "Illustrative sample · fictional data"
-on every caption and beside the links; two "view sample report" links opening the real PDF in a new tab (Hebrew marked
-as English) and two labelled download links (>=44px). Desktop (1280x720, 1440x900): pinned; chapters 1 > 5 scrolling
+on every caption and under the section; no PDF view or download links anywhere (owner, 2026-12-10). Desktop (1280x720, 1440x900): pinned; chapters 1 > 5 scrolling
 down and 5 > 1 up; progress matches; active sheet (>=330px wide) and chapter text fully on screen; covers stay in place,
 the portfolio cover comes forward for the portfolio chapter; off-screen pages hidden from assistive technology, chapter
 texts kept; released with no gap; runway <= 2 screens; no tabs/buttons; images never upscaled. Phones and 768x1024:
 tabs in normal flow (nothing sticky), correct ARIA roles, tab tap shows its page at a readable width, arrow keys follow
 the reading direction (reversed in Hebrew), Home/End, focus follows selection, no overflow. Reduced motion: tabs, no
-pinning. 1024x520: tabs. No JavaScript: all chapters shown, PDF links present. Files: both PDFs served as PDF and
-byte-identical to the kit; only the 6 needed pages shipped (WebP only); full-size renders byte-identical to the kit.
+pinning. 1024x520: tabs. No JavaScript: all chapters shown, no links. Files: both PDF URLs return 404 (not published); only the 6 needed pages shipped (WebP only); full-size renders byte-identical to the kit.
 
 States: Jan 31 23:59:59 ET active; Feb 1 00:00 ET and March 2027 expired (no CTA, no discount copy, closed + review
 messages in hero and closing, 6 FAQ rows with the January 31 row replaced). Native video with a synthetic file and the

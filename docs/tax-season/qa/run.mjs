@@ -89,7 +89,7 @@ for (vp of VIEWPORTS) {
   check('a11y', 'tap targets >= 44px', L.small.length === 0, L.small.join(' | '));
   check('content', 'no prices, currency or package names', !L.dollar && !L.pkg);
   check('content', 'no forms, inputs, embeds or navigation', L.forms === 0 && L.nav === 0, `${L.forms}/${L.nav}`);
-  check('content', 'no external or extra links (only the two sample report PDFs, view + download)', L.links.length === 4 && L.links.every(h => /^(\.\.\/)?assets\/campaign\/reports\/Tax_Master_(Property|Portfolio)_Year_in_Review_V2\.pdf$/.test(h)), L.links.join());
+  check('content', 'no external or extra links (the full sample PDFs are not offered)', L.links.length === 0, L.links.join());
   check('content', 'no proof/testimonial module rendered (none verified)', !L.proof);
   check('offer', 'announcement: enrollment deadline first, selective acceptance second, no discount', L.announce === L0.announce, L.announce);
   check('offer', 'urgency headline', L.offer === L0.offer, L.offer);
@@ -143,9 +143,9 @@ for (vp of VIEWPORTS) {
   await page.waitForFunction(() => [...document.querySelectorAll('#experience img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => {});
   check('reports', 'all 6 report images already loaded before the visitor reaches the section', await page.evaluate(() => scrollY < 50 && [...document.querySelectorAll('#experience img')].every(i => i.complete && i.naturalWidth > 0)));
   check('reports', '"Illustrative sample · fictional data" label next to the previews and on every caption', RP.label >= 6, RP.label);
+  /* full PDFs intentionally not offered (owner, 2026-12-10) */
   const viewTxt = vp.lang === 'he' ? ['לצפייה בדוח נכס לדוגמה', 'לצפייה בדוח פורטפוליו לדוגמה'] : ['View sample property report', 'View sample portfolio report'];
-  check('reports', 'two "view sample report" links open the real PDF in a new tab' + (vp.lang === 'he' ? ', marked as English' : ''), RP.view.length === 2 && RP.view.every((v, i) => v[0].startsWith(viewTxt[i]) && v[1] === '_blank' && v[2] === 'noopener' && (vp.lang !== 'he' || /באנגלית/.test(v[0]))), JSON.stringify(RP.view));
-  check('reports', 'two labelled download links (download attribute, >=44px)', RP.dl.length === 2 && RP.dl.every(d => d[0] && d[1] && d[2] >= 44) && (vp.lang !== 'he' || RP.dl.every(d => /באנגלית/.test(d[1]))), JSON.stringify(RP.dl));
+  check('reports', 'no PDF view or download links anywhere on the page', RP.view.length === 0 && RP.dl.length === 0 && !(await page.$('a[href$=".pdf"], a[download]')), JSON.stringify([RP.view, RP.dl]));
   const pinnedVp = vp.width > 900 && vp.height >= 600;
   if (pinnedVp) {
     const stageAt = async f => page.evaluate(f => { const e = document.getElementById('experience'); const top = e.getBoundingClientRect().top + scrollY;
@@ -265,7 +265,7 @@ for (const lang of ['en', 'he']) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false }); const pg = await ctx.newPage();
   await pg.goto(PAGE); await pg.waitForTimeout(300);
   const nj = await pg.evaluate(() => { const e = document.getElementById('experience'); return { stages: [...e.querySelectorAll('.exp-stage')].filter(s => s.checkVisibility()).length, tabs: e.querySelector('.rp-tabs').checkVisibility(), links: e.querySelectorAll('.rp-links a').length }; });
-  check('reports', 'without JavaScript every chapter and page is shown, PDF links still work', nj.stages === 5 && !nj.tabs && nj.links === 4, JSON.stringify(nj));
+  check('reports', 'without JavaScript every chapter and page is shown', nj.stages === 5 && !nj.tabs && nj.links === 0, JSON.stringify(nj));
   await ctx.close();
 }
 
@@ -275,11 +275,10 @@ vp = { name: 'files', width: 0, height: 0 };
   const crypto = await import('crypto');
   const KIT = process.env.KIT_DIR;
   for (const f of ['Tax_Master_Property_Year_in_Review_V2.pdf', 'Tax_Master_Portfolio_Year_in_Review_V2.pdf']) {
-    const r = await fetch(BASE + '/assets/campaign/reports/' + f); const buf = Buffer.from(await r.arrayBuffer());
-    const ok = r.status === 200 && /pdf/.test(r.headers.get('content-type') || '') && buf.slice(0, 5).toString() === '%PDF-';
-    const same = KIT ? crypto.createHash('sha256').update(buf).digest('hex') === crypto.createHash('sha256').update(fs.readFileSync(KIT + '/reports/' + f)).digest('hex') : true;
-    check('reports', `${f}: served as a PDF${KIT ? ', byte-identical to the supplied kit' : ''}`, ok && same, `${r.status} ${r.headers.get('content-type')}`);
+    const r = await fetch(BASE + '/assets/campaign/reports/' + f);
+    check('reports', `${f}: not published on the site (only the selected pages are shown)`, r.status === 404, r.status);
   }
+  void crypto;
   const imgs = fs.readdirSync(new URL('../../../site/assets/campaign/reports/pages/', import.meta.url));
   check('reports', 'only the 6 needed pages are shipped (WebP, no PNG)', imgs.length === 12 && imgs.every(f => f.endsWith('.webp')), imgs.join());
   if (KIT) check('reports', 'full-size page images byte-identical to the kit renders', imgs.filter(f => !f.includes('-560')).every(f => fs.readFileSync(new URL('../../../site/assets/campaign/reports/pages/' + f, import.meta.url)).equals(fs.readFileSync(KIT + '/assets/pages/webp/' + f))));

@@ -17,7 +17,7 @@ No prices, package names, forms, navigation, tracking or external requests on th
 3. Problem: three pains in an editorial row (cost, paperwork, per-property results).
 4. Report showcase `#experience` "Don't just file your taxes. Know your numbers.": the actual V2 sample Property and
    Portfolio Year-in-Review reports (fictional data), five chapters: the two covers, rent income (property p.3),
-   expenses (p.5), profit vs cash (p.11), whole portfolio (portfolio p.3). Links to view and download both full PDFs.
+   expenses (p.5), profit vs cash (p.11), whole portfolio (portfolio p.3). The full sample PDFs are not offered (owner, 2026-12-10).
 5. Enrollment: "Open enrollment closes / January 31." dominant, Feb 1 individual review second, one-line reason,
    CTA, 16.67% in small type.
 6. FAQ (6 questions, last one "What happens after January 31?").
@@ -36,8 +36,8 @@ workspace panels of the V2 signature section in the same place, so there is no d
 - No JavaScript: every chapter and page is shown in sequence.
 - Pages are the kit's WebP renders, untouched (1050 px) plus 560 px versions made from the kit PNGs for phones;
   lazy-loaded, fixed aspect ratio, never cropped or recoloured. Only 6 of the 24 pages ship.
-- PDFs: `site/assets/campaign/reports/`, byte-identical to the kit. "View" opens in a new tab, the icon button
-  downloads. Hebrew labels say the PDFs are in English. Every preview carries "Illustrative sample · fictional data".
+- No full PDFs: the owner chose (2026-12-10) not to give the complete sample reports away. There are no view or
+  download links and the PDF files are not published. Every preview carries "Illustrative sample · fictional data".
 - The phone sticky CTA hides while the section is in the upper 60% of the screen.
 
 ## Files
@@ -48,7 +48,7 @@ site/index.html                         English page, the site root (markup + na
 site/assets/campaign/campaign.config.js   per-language VSL video/poster/captions paths (edit this to add the videos)
 site/assets/campaign/tax-season.css   scoped styles (Royal Violet tokens)
 site/assets/campaign/tax-season.js    campaign state, CTA parameter pass-through, video player, signature section, phone sticky CTA
-site/assets/campaign/reports/         sample report PDFs (unchanged) + 6 page renders (WebP)
+site/assets/campaign/reports/         6 sample report page renders (WebP); no PDFs
 site/assets/campaign/fonts/           Noto Sans Hebrew variable (OFL 1.1, licence included); brand fonts come from /assets/fonts
 docs/tax-season/qa/run.mjs              QA suite
 ```
@@ -90,4 +90,4 @@ KIT_DIR=/path/to/Tax_Master_Report_Integration_Kit node docs/tax-season/qa/run.m
 ```
 `MEDIA_DIR` optionally holds synthetic `test.mp4`, `poster.jpg`, `test.vtt` to test the real-video and error states
 (served through a routed config; nothing is added to the site). `KIT_DIR` (optional) enables the byte-identical
-checks of the PDFs and page renders against the supplied kit. Uses `/usr/bin/google-chrome` (H.264 support).
+checks that the PDFs are not published and the page renders match the supplied kit. Uses `/usr/bin/google-chrome` (H.264 support).

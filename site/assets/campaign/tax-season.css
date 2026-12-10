@@ -125,18 +125,10 @@ html[dir="rtl"] .exp{background:radial-gradient(70% 60% at 25% 50%,#2B2150 0%,rg
 html[dir="rtl"] .rp-stack .rp-cover--portfolio{transform-origin:0 0;transform:translate(-30%,-4%) scale(.9)}
 .exp-stage figcaption{font:500 11px/1.4 var(--tm-mono);letter-spacing:.04em;color:#A9A0CA;margin-top:14px;text-align:center}
 .exp-stage .rp-stack figcaption{margin-inline-end:calc(var(--sheet-w) * -.3)}
-/* Sample access */
+/* Sample label */
 .rp-actions{grid-column:1/-1;margin-top:48px}
-.rp-label{font:500 11px/1.4 var(--tm-mono);letter-spacing:.06em;text-transform:uppercase;color:#A9A0CA;margin-bottom:12px}
-.rp-links{display:flex;flex-wrap:wrap;gap:10px 16px}
-.rp-links li{display:flex;gap:6px}
-.rp-view,.rp-dl{display:inline-flex;min-height:48px;border:1px solid rgba(227,220,255,.28);border-radius:10px;color:var(--tm-white);text-decoration:none;transition:background var(--tm-ease),border-color var(--tm-ease)}
-.rp-view{flex-direction:column;justify-content:center;padding:7px 16px;font-weight:600;font-size:15px;line-height:1.25}
-.rp-view small{font-weight:500;font-size:12px;color:var(--tm-on-dark)}
-.rp-dl{width:48px;align-items:center;justify-content:center}
-.rp-dl svg{width:20px;height:20px}
-.rp-view:hover,.rp-dl:hover{background:rgba(227,220,255,.08);border-color:rgba(227,220,255,.5)}
-.rp-view:focus-visible,.rp-dl:focus-visible,.rp-tabs button:focus-visible{outline:2px solid var(--tm-white);outline-offset:3px}
+.rp-label{font:500 11px/1.4 var(--tm-mono);letter-spacing:.06em;text-transform:uppercase;color:#A9A0CA}
+.rp-tabs button:focus-visible{outline:2px solid var(--tm-white);outline-offset:3px}
 
 /* Pinned mode: the covers stay in place, the narrative advances, real inner pages are revealed over the cover */
 .exp.is-pinned{height:calc(100vh + 4 * var(--stage-len,44vh));height:calc(100svh + 4 * var(--stage-len,44svh))}
@@ -280,9 +272,6 @@ html[dir="rtl"] .exp.is-pinned[data-stage="5"] .rp-cover--property{transform-ori
   .exp-text h3{font-size:24px}
   .exp-text p{font-size:16px;line-height:1.55}
   .rp-actions{margin-top:36px}
-  .rp-links{flex-direction:column}
-  .rp-links li{width:100%}
-  .rp-view{flex:1}
   .offer{padding:56px 0}
   .offer-lead{font-size:17px}
   .offer-body{font-size:15px;margin-bottom:22px}
