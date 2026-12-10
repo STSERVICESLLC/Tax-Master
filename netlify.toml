@@ -9,6 +9,33 @@
   to = "/tax-onboarding/"
   status = 301
 
+# The tax-season campaign page became the main page (2026-12-10): English at /, Hebrew at /he/.
+# Old campaign URLs keep working (query strings such as partner=1 are passed through).
+[[redirects]]
+  from = "/tax-season/en/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tax-season/en"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tax-season/*"
+  to = "/he/"
+  status = 301
+
+[[redirects]]
+  from = "/tax-season"
+  to = "/he/"
+  status = 301
+
+[[redirects]]
+  from = "/en/*"
+  to = "/"
+  status = 301
+
 # Prototype: keep it out of search engines until launch.
 [[headers]]
   for = "/tax-onboarding/*"

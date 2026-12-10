@@ -4,7 +4,7 @@
   var root = document.documentElement;
   var lang = root.lang === 'en' ? 'en' : 'he';
   var here = document.currentScript && document.currentScript.src;
-  var campaignBase = here ? new URL('../', here) : new URL(location.href); /* the /tax-season/ folder */
+  var campaignBase = here ? new URL('../../', here) : new URL(location.href); /* the site root */
   var promo = window.TM_EARLY_BIRD || null;
   var cfg = window.TM_CAMPAIGN || {};
   var params; try { params = new URLSearchParams(location.search); } catch { params = null; }

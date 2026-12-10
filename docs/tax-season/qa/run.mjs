@@ -1,4 +1,4 @@
-// Tax Master tax season campaign page QA, Hebrew (/tax-season/) and English (/tax-season/en/): layout, CTA, language switch,
+// Tax Master main page (tax season campaign) QA, English (/) and Hebrew (/he/): layout, CTA, language switch,
 // messaging hierarchy, signature scroll section (stages, reverse, release, reduced motion), campaign states,
 // video states, promoNow production guard, a11y basics, onboarding hand-off.
 // Usage: [KIT_DIR=path/to/unzipped/report-kit] node docs/tax-season/qa/run.mjs http://localhost:8090 OUT_DIR [MEDIA_DIR]
@@ -9,12 +9,12 @@ import fs from 'fs';
 import vm from 'vm';
 const [,, BASE, OUT, MEDIA] = process.argv;
 const LANGS = {
-  he: { path: '/tax-season/', other: '/tax-season/en/', otherHref: 'en/', dir: 'rtl', cta: 'לקבלת הצעת מחיר מותאמת', ctaHref: '../tax-onboarding/',
+  he: { path: '/he/', other: '/', otherHref: '../', dir: 'rtl', cta: 'לקבלת הצעת מחיר מותאמת', ctaHref: '../tax-onboarding/',
     closed: 'ההרשמה הפתוחה הסתיימה.', announce: 'ההרשמה הפתוחה מסתיימת ב־31 בינואר 2027 · לאחר מכן, הצטרפות לאחר בחינה פרטנית בלבד',
     offer: 'ההרשמה הפתוחה מסתיימת ב־31 בינואר.', promoWords: /16\.67|הנחה/, font: '700 16px "Noto Sans Hebrew"', sample: 'שלום',
     sub: 'הנהלת חשבונות, דוחות כספיים והגשת דוחות מס בארה״ב — מותאמים להשקעות הנדל״ן שלכם.', micro: 'מקבלים הצעת מחיר לפני שמתחייבים.',
     exp: 'לא רק להגיש את הדוחות. להבין באמת את ההשקעות שלכם.', closing: 'בואו נעשה סדר במיסוי שלכם.' },
-  en: { path: '/tax-season/en/', other: '/tax-season/', otherHref: '../', dir: 'ltr', cta: 'Get My Personalized Quote', ctaHref: '../../tax-onboarding/',
+  en: { path: '/', other: '/he/', otherHref: 'he/', dir: 'ltr', cta: 'Get My Personalized Quote', ctaHref: 'tax-onboarding/',
     closed: 'Open enrollment has closed.', announce: 'Open enrollment closes January 31, 2027 · After that, new clients by individual review only',
     offer: 'Open enrollment closes January 31.', promoWords: /16\.67|discount|early-bird/i, font: '700 16px "Geist"', sample: 'Quote',
     sub: 'Bookkeeping, financial statements and U.S. tax filing — built around your real estate investments.', micro: 'See your quote before you commit.',
@@ -34,7 +34,7 @@ const check = (group, name, ok, detail = '') => { results.push({ vp: vp?.name ||
 async function open(query = '', opts = {}) {
   if (page) await page.context().close();
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', deviceScaleFactor: opts.dpr || 1 });
-  if (opts.video) await ctx.route('**/tax-season/assets/campaign.config.js', r => r.fulfill({ contentType: 'application/javascript', body: `window.TM_CAMPAIGN={video:{he:${JSON.stringify(opts.video)},en:${JSON.stringify(opts.video)}}};` }));
+  if (opts.video) await ctx.route('**/assets/campaign/campaign.config.js', r => r.fulfill({ contentType: 'application/javascript', body: `window.TM_CAMPAIGN={video:{he:${JSON.stringify(opts.video)},en:${JSON.stringify(opts.video)}}};` }));
   if (MEDIA) await ctx.route('**/__qa-media/**', r => { const f = MEDIA + '/' + r.request().url().split('/__qa-media/')[1]; return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: '' }); });
   page = await ctx.newPage(); errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -82,14 +82,14 @@ for (vp of VIEWPORTS) {
   check('brand', 'official kit lockup (white on ink), >=150px wide, loaded', L.logo.ok && L.logo.w >= 150 && L.logo.src.endsWith('logo/lockup-white.svg'), JSON.stringify(L.logo));
   check('cta', 'every CTA has the same wording', L.ctaTexts.length === 1 && L.ctaTexts[0] === CTA, L.ctaTexts.join(' | '));
   check('cta', 'every CTA goes to the existing onboarding with the page language', L.ctaHrefs.length === 1 && L.ctaHrefs[0] === Q, L.ctaHrefs.join());
-  check('lang', 'EN / HE switch: current language marked, other links to its page', JSON.stringify(L.sw) === JSON.stringify(vp.lang === 'he' ? [['EN', 'en/', null], ['HE', null, 'page']] : [['EN', null, 'page'], ['HE', '../', null]]), JSON.stringify(L.sw));
+  check('lang', 'EN / HE switch: current language marked, other links to its page', JSON.stringify(L.sw) === JSON.stringify(vp.lang === 'he' ? [['EN', '../', null], ['HE', null, 'page']] : [['EN', null, 'page'], ['HE', 'he/', null]]), JSON.stringify(L.sw));
   check('hierarchy', 'January 31 is the largest text in the urgency section', L.hier.date >= 56 && L.hier.date > L.hier.maxOther * 1.5, JSON.stringify(L.hier));
   check('hierarchy', 'discount is small body text (no display font, <= 16px), never in the announcement or hero', L.hier.pctMax <= 16 && !L.hier.pctDisplay && !L.hier.announcePct && !L.hier.heroPct, JSON.stringify(L.hier));
   check('cta', '4 CTAs (hero, offer, closing, phone sticky)', L.ctaCount === 4, L.ctaCount);
   check('a11y', 'tap targets >= 44px', L.small.length === 0, L.small.join(' | '));
   check('content', 'no prices, currency or package names', !L.dollar && !L.pkg);
   check('content', 'no forms, inputs, embeds or navigation', L.forms === 0 && L.nav === 0, `${L.forms}/${L.nav}`);
-  check('content', 'no external or extra links (only the two sample report PDFs, view + download)', L.links.length === 4 && L.links.every(h => /^(\.\.\/)?assets\/reports\/Tax_Master_(Property|Portfolio)_Year_in_Review_V2\.pdf$/.test(h)), L.links.join());
+  check('content', 'no external or extra links (only the two sample report PDFs, view + download)', L.links.length === 4 && L.links.every(h => /^(\.\.\/)?assets\/campaign\/reports\/Tax_Master_(Property|Portfolio)_Year_in_Review_V2\.pdf$/.test(h)), L.links.join());
   check('content', 'no proof/testimonial module rendered (none verified)', !L.proof);
   check('offer', 'announcement: enrollment deadline first, selective acceptance second, no discount', L.announce === L0.announce, L.announce);
   check('offer', 'urgency headline', L.offer === L0.offer, L.offer);
@@ -273,14 +273,14 @@ vp = { name: 'files', width: 0, height: 0 };
   const crypto = await import('crypto');
   const KIT = process.env.KIT_DIR;
   for (const f of ['Tax_Master_Property_Year_in_Review_V2.pdf', 'Tax_Master_Portfolio_Year_in_Review_V2.pdf']) {
-    const r = await fetch(BASE + '/tax-season/assets/reports/' + f); const buf = Buffer.from(await r.arrayBuffer());
+    const r = await fetch(BASE + '/assets/campaign/reports/' + f); const buf = Buffer.from(await r.arrayBuffer());
     const ok = r.status === 200 && /pdf/.test(r.headers.get('content-type') || '') && buf.slice(0, 5).toString() === '%PDF-';
     const same = KIT ? crypto.createHash('sha256').update(buf).digest('hex') === crypto.createHash('sha256').update(fs.readFileSync(KIT + '/reports/' + f)).digest('hex') : true;
     check('reports', `${f}: served as a PDF${KIT ? ', byte-identical to the supplied kit' : ''}`, ok && same, `${r.status} ${r.headers.get('content-type')}`);
   }
-  const imgs = fs.readdirSync(new URL('../../../site/tax-season/assets/reports/pages/', import.meta.url));
+  const imgs = fs.readdirSync(new URL('../../../site/assets/campaign/reports/pages/', import.meta.url));
   check('reports', 'only the 6 needed pages are shipped (WebP, no PNG)', imgs.length === 12 && imgs.every(f => f.endsWith('.webp')), imgs.join());
-  if (KIT) check('reports', 'full-size page images byte-identical to the kit renders', imgs.filter(f => !f.includes('-560')).every(f => fs.readFileSync(new URL('../../../site/tax-season/assets/reports/pages/' + f, import.meta.url)).equals(fs.readFileSync(KIT + '/assets/pages/webp/' + f))));
+  if (KIT) check('reports', 'full-size page images byte-identical to the kit renders', imgs.filter(f => !f.includes('-560')).every(f => fs.readFileSync(new URL('../../../site/assets/campaign/reports/pages/' + f, import.meta.url)).equals(fs.readFileSync(KIT + '/assets/pages/webp/' + f))));
 }
 
 // ---------- promoNow cannot change live eligibility on the production domains ----------
@@ -290,14 +290,14 @@ for (const [host, expect] of [['taxmasterglobal.com', false], ['www.taxmasterglo
   const ctx = { window: {}, location: { hostname: host } }; vm.runInNewContext(cfgSrc, ctx);
   check('guard', `review clock ${expect ? 'allowed' : 'ignored'} on ${host}`, ctx.window.TM_EARLY_BIRD.reviewClock === expect);
 }
-const guardFiles = ['site/tax-season/index.html', 'site/tax-season/en/index.html', 'site/tax-season/assets/tax-season.js', 'site/tax-onboarding/index.html'].map(f => [f, fs.readFileSync(new URL('../../../' + f, import.meta.url), 'utf8')]);
+const guardFiles = ['site/he/index.html', 'site/index.html', 'site/assets/campaign/tax-season.js', 'site/tax-onboarding/index.html'].map(f => [f, fs.readFileSync(new URL('../../../' + f, import.meta.url), 'utf8')]);
 for (const [f, src] of guardFiles) {
   const uses = src.split('promoNow').length - 1; const guarded = (src.match(/reviewClock/g) || []).length;
   check('guard', `${f}: every promoNow read is behind reviewClock`, uses > 0 && guarded >= 1, `${uses} mentions / ${guarded} guards`);
 }
 
 // ---------- Onboarding hand-off (shared Early Bird config) ----------
-vp = { name: 'he-1440x900', width: 1440, height: 900 }; PAGE = BASE + '/tax-season/';
+vp = { name: 'he-1440x900', width: 1440, height: 900 }; PAGE = BASE + '/he/';
 await open('');
 await page.click('.hero [data-cta]'); await page.waitForLoadState('load'); await page.waitForTimeout(300);
 check('handoff', 'hero CTA opens the onboarding welcome screen (lang=he passed)', page.url().endsWith('/tax-onboarding/?lang=he') && await page.isVisible('[data-action=start]'), page.url());

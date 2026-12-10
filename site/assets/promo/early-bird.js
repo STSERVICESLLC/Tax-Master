@@ -1,5 +1,5 @@
 /* Tax Master Early Bird: the one place the campaign discount and deadline live.
-   Read by the tax onboarding (/tax-onboarding/) and the tax season campaign page (/tax-season/).
+   Read by the tax onboarding (/tax-onboarding/) and the main campaign page (/ and /he/).
 
    pct         exact discount label used in the onboarding packages and receipt (prices there are the
                owner-approved fixed amounts; this file does not change any price or calculation)

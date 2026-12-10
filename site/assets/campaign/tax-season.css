@@ -1,7 +1,7 @@
-/* Tax Master · tax season campaign page (/tax-season/). Scoped to this page; Royal Violet tokens from the brand kit. */
-@font-face{font-family:'Funnel Display';src:url('../../assets/fonts/funnel-display-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Geist';src:url('../../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Geist Mono';src:url('../../assets/fonts/geist-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+/* Tax Master · main page (tax season campaign): English / and Hebrew /he/. Scoped to this page; Royal Violet tokens from the brand kit. */
+@font-face{font-family:'Funnel Display';src:url('../fonts/funnel-display-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist';src:url('../fonts/geist-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('../fonts/geist-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 /* Hebrew: Noto Sans Hebrew (OFL 1.1, licence in fonts/). The brand fonts have no Hebrew glyphs. */
 @font-face{font-family:'Noto Sans Hebrew';src:url('fonts/noto-sans-hebrew-hebrew-wght-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 

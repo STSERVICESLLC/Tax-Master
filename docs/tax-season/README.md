@@ -1,6 +1,7 @@
-# Tax season campaign page (`/tax-season/`)
+# Main page: tax season campaign page (English `/`, Hebrew `/he/`)
 
-Bilingual VSL landing page for the 2026 tax season: Hebrew (RTL) at `/tax-season/`, English (LTR) at `/tax-season/en/`,
+Bilingual VSL landing page for the 2026 tax season, the site's main page since 2026-12-10 (owner): English (LTR) at `/`,
+Hebrew (RTL) at `/he/`. Old `/tax-season/` URLs redirect there,
 with an EN / HE switch in the header. One action only: every button reads **לקבלת הצעת מחיר מותאמת** /
 **Get My Personalized Quote** and opens the existing quote onboarding at `/tax-onboarding/?lang=he|en`.
 
@@ -35,30 +36,30 @@ workspace panels of the V2 signature section in the same place, so there is no d
 - No JavaScript: every chapter and page is shown in sequence.
 - Pages are the kit's WebP renders, untouched (1050 px) plus 560 px versions made from the kit PNGs for phones;
   lazy-loaded, fixed aspect ratio, never cropped or recoloured. Only 6 of the 24 pages ship.
-- PDFs: `site/tax-season/assets/reports/`, byte-identical to the kit. "View" opens in a new tab, the icon button
+- PDFs: `site/assets/campaign/reports/`, byte-identical to the kit. "View" opens in a new tab, the icon button
   downloads. Hebrew labels say the PDFs are in English. Every preview carries "Illustrative sample · fictional data".
 - The phone sticky CTA hides while the section is in the upper 60% of the screen.
 
 ## Files
 ```
 site/assets/promo/early-bird.js         shared Early Bird config (discount label + deadline), read by this page AND the onboarding
-site/tax-season/index.html              Hebrew page (markup + native Hebrew copy)
-site/tax-season/en/index.html           English page (markup + native English copy)
-site/tax-season/assets/campaign.config.js   per-language VSL video/poster/captions paths (edit this to add the videos)
-site/tax-season/assets/tax-season.css   scoped styles (Royal Violet tokens)
-site/tax-season/assets/tax-season.js    campaign state, CTA parameter pass-through, video player, signature section, phone sticky CTA
-site/tax-season/assets/reports/         sample report PDFs (unchanged) + 6 page renders (WebP)
-site/tax-season/assets/fonts/           Noto Sans Hebrew variable (OFL 1.1, licence included); brand fonts come from /assets/fonts
+site/he/index.html                      Hebrew page (markup + native Hebrew copy)
+site/index.html                         English page, the site root (markup + native English copy)
+site/assets/campaign/campaign.config.js   per-language VSL video/poster/captions paths (edit this to add the videos)
+site/assets/campaign/tax-season.css   scoped styles (Royal Violet tokens)
+site/assets/campaign/tax-season.js    campaign state, CTA parameter pass-through, video player, signature section, phone sticky CTA
+site/assets/campaign/reports/         sample report PDFs (unchanged) + 6 page renders (WebP)
+site/assets/campaign/fonts/           Noto Sans Hebrew variable (OFL 1.1, licence included); brand fonts come from /assets/fonts
 docs/tax-season/qa/run.mjs              QA suite
 ```
 Logo, favicon and Latin fonts are reused from the website's `/assets/` (brand kit files, byte-identical).
 
 ## Adding the final video
-1. Put the files in `site/tax-season/assets/media/`: per language an MP4 (H.264/AAC, 16:9, 1280x720 or 1920x1080,
+1. Put the files in `site/assets/campaign/media/`: per language an MP4 (H.264/AAC, 16:9, 1280x720 or 1920x1080,
    `+faststart`), a 16:9 poster (JPG/WebP, ~1280x720, under ~200 KB) and, if you have them, captions as WebVTT.
-2. In `site/tax-season/assets/campaign.config.js` fill `video.he` and `video.en`, e.g.
-   `src: 'assets/media/vsl-he.mp4'`, `poster: 'assets/media/vsl-he-poster.jpg'`, `captions: 'assets/media/vsl-he.vtt'`
-   (paths relative to `/tax-season/`, used by both pages). Never machine-translate captions or voiceover.
+2. In `site/assets/campaign/campaign.config.js` fill `video.he` and `video.en`, e.g.
+   `src: 'assets/campaign/media/vsl-he.mp4'`, `poster: 'assets/campaign/media/vsl-he-poster.jpg'`, `captions: 'assets/campaign/media/vsl-he.vtt'`
+   (paths relative to the site root, used by both pages). Never machine-translate captions or voiceover.
 3. The page switches from the labelled placeholder to a native player (controls, playsinline, preload metadata,
    no autoplay). If the file fails to load, visitors see a short message and the CTA stays.
 Large video files may be better hosted on a CDN; the `src` can be any same-site or absolute URL.

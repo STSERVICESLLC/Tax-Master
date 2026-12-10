@@ -5,9 +5,10 @@ Sister brand of The LLC Master. Static site deployed on Netlify from this reposi
 ## Layout
 ```
 site/                     Netlify publish folder (web root)
-  index.html              Tax Master website (approved V4 landing page), built from the website source
-  assets/                 website CSS/JS bundle, fonts (OFL 1.1), brand-kit logos and icons
-  tax-season/             tax season VSL campaign page, Hebrew (/tax-season/) + English (/tax-season/en/); review build, see docs/tax-season/README.md
+  index.html              MAIN PAGE (since 2026-12-10): tax season campaign page, English; see docs/tax-season/README.md
+  he/index.html           the same page in Hebrew (/he/)
+  assets/campaign/        campaign page CSS/JS, video config, Hebrew font, sample report PDFs + page renders
+  assets/                 shared fonts (OFL 1.1), brand-kit logos and icons, V4 website CSS/JS bundle
   assets/promo/           early-bird.js: shared Early Bird discount + deadline (onboarding and campaign page)
   tax-onboarding/         dark tax onboarding with the new Masty (UI only: no backend, no payment, nothing saved or sent)
     index.html
@@ -17,11 +18,12 @@ website/                  website source (src, build tool, QA suite); see websit
 netlify.toml              publish = "site", redirects and headers
 ```
 
-Every "Start tax onboarding" / "Get started" CTA on the website links to `/tax-onboarding/`.
+Every CTA on the main page links to `/tax-onboarding/` (with `lang=en|he`). Old `/tax-season/` URLs redirect
+(`/tax-season/en/` to `/`, `/tax-season/` to `/he/`), see netlify.toml.
 
-`site/index.html` and `site/assets/` are build output of the website source (maintainable
-section CSS, JS modules, SVG partials, QA suite): `cd website && python3 tools/build.py --hosted --out ../site --onboarding-href tax-onboarding/`.
-Edit the source, not the built files.
+The previous V4 website homepage (`website/` source) is no longer published at `/`. Do NOT build it into `../site`
+any more: that would overwrite the main page. Build it into another folder if it is needed again
+(`cd website && python3 tools/build.py --hosted --out /tmp/v4 --onboarding-href tax-onboarding/`).
 
 ## Netlify settings
 - Base directory: (leave empty)
