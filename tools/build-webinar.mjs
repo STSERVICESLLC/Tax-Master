@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const V = '20261210-w2'; // cache-busting tag for the webinar assets
+const V = '20261210-w3'; // cache-busting tag for the webinar assets
 
 const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 
@@ -49,6 +49,12 @@ const COPY = {
     faqAfter: ['What happens after January 31?', 'Tax Master’s open enrollment closes. Starting <span data-promo="from">February 1</span>, new clients are accepted only after an individual review, and the <span data-promo="pct">16.67%</span> early-bird discount ends. This deadline is separate from the webinar on <span class="nw" data-ev="date">January 6, 2027</span>.'],
     faqExpired: ['Can new clients still join?', 'Open enrollment has closed. New clients are now accepted only after an individual review.'],
     closingTitle: 'Get ready for tax season.',
+    dlg: { title: 'Register for the Webinar', when: 'Wednesday, January 6, 2027', name: 'Full name', phone: 'Mobile phone', email: 'Email',
+      submit: 'Register for the Webinar', sending: 'Sending…', close: 'Close',
+      privacy: 'We’ll use your details to send you the webinar information and to follow up about Tax Master. See our <a href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.',
+      errName: 'Please enter your full name.', errPhone: 'Please enter a valid phone number.', errEmail: 'Please enter a valid email address.',
+      okTitle: 'You’re registered.', okBody: 'Thank you. Your joining details will be sent to you before the webinar.', okClose: 'Back to the page',
+      failTitle: 'We couldn’t complete your registration.', failBody: 'Please try again in a moment, or', failLink: 'register through our form' },
   },
   he: {
     src: 'site/he/index.html', out: 'site/he/webinar/index.html',
@@ -85,6 +91,12 @@ const COPY = {
     faqAfter: ['מה קורה אחרי 31 בינואר?', 'ההרשמה הפתוחה ל־<bdi>Tax Master</bdi> נסגרת. החל <span class="nw">מ־<span data-promo="from">1 בפברואר</span></span> לקוחות חדשים יתקבלו רק לאחר בחינה פרטנית, והנחת ההצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi></span> מסתיימת. המועד הזה נפרד מהוובינר <span class="nw">ב־<span data-ev="date">6 בינואר 2027</span></span>.'],
     faqExpired: ['אפשר עדיין להצטרף?', 'ההרשמה הפתוחה הסתיימה. לקוחות חדשים מתקבלים כעת רק לאחר בחינה פרטנית.'],
     closingTitle: 'בואו נגיע מוכנים לעונת המס.',
+    dlg: { title: 'הרשמה לוובינר', when: 'יום רביעי, 6 בינואר 2027', name: 'שם מלא', phone: 'טלפון נייד', email: 'אימייל',
+      submit: 'להרשמה לוובינר', sending: 'שולחים…', close: 'סגירה',
+      privacy: 'נשתמש בפרטים כדי לשלוח לכם את פרטי הוובינר ולחזור אליכם בנוגע ל־<bdi>Tax Master</bdi>. <a href="../../privacy-policy/" hreflang="en" target="_blank" rel="noopener">למדיניות הפרטיות</a>.',
+      errName: 'נא למלא שם מלא.', errPhone: 'נא למלא מספר טלפון תקין.', errEmail: 'נא למלא כתובת אימייל תקינה.',
+      okTitle: 'נרשמתם לוובינר.', okBody: 'תודה. פרטי ההשתתפות יישלחו אליכם לפני הוובינר.', okClose: 'חזרה לעמוד',
+      failTitle: 'לא הצלחנו להשלים את ההרשמה.', failBody: 'נסו שוב בעוד רגע, או', failLink: 'הירשמו דרך הטופס שלנו' },
   },
 };
 
@@ -195,6 +207,37 @@ ${mainClosing}${m[3]}`);
 
   // 9. phone sticky button: register, only while registration is open
   once(/<a class="sticky-cta cta" data-cta data-when="active" href="[^"]*" aria-hidden="true" tabindex="-1">[^<]*<svg/, `<a class="sticky-cta cta" data-cta data-register data-event-when="open" href="#register" aria-hidden="true" tabindex="-1">${c.cta} <svg`, 'sticky');
+
+  // 10. registration popup (opened by every Register button when the event has a registerEndpoint)
+  const d = c.dlg;
+  once('</footer>\n', `</footer>
+
+<dialog class="reg" id="reg-dialog" aria-labelledby="reg-title" aria-describedby="reg-when">
+  <button type="button" class="reg-x" data-reg-close aria-label="${d.close}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="reg-view" data-reg-view="form">
+    <h2 id="reg-title">${d.title}</h2>
+    <p class="reg-when" id="reg-when"><span data-ev="date-long">${d.when}</span></p>
+    <form class="reg-form" novalidate>
+      <label class="reg-field"><span>${d.name}</span><input name="name" type="text" autocomplete="name" maxlength="100" required><em class="reg-err" data-err="name" hidden>${d.errName}</em></label>
+      <label class="reg-field"><span>${d.phone}</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="30" required><em class="reg-err" data-err="phone" hidden>${d.errPhone}</em></label>
+      <label class="reg-field"><span>${d.email}</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required><em class="reg-err" data-err="email" hidden>${d.errEmail}</em></label>
+      <label class="reg-hp" aria-hidden="true">Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+      <button class="cta reg-submit" type="submit" data-label="${d.submit}" data-sending="${d.sending}">${d.submit} ${ARROW}</button>
+      <p class="reg-privacy">${d.privacy}</p>
+    </form>
+  </div>
+  <div class="reg-view" data-reg-view="done" hidden>
+    <span class="reg-tick" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
+    <h2 tabindex="-1">${d.okTitle}</h2>
+    <p>${d.okBody}</p>
+    <button type="button" class="cta reg-back" data-reg-close>${d.okClose}</button>
+  </div>
+  <div class="reg-view" data-reg-view="fail" hidden>
+    <h2 tabindex="-1">${d.failTitle}</h2>
+    <p>${d.failBody} <a data-reg-fallback href="#">${d.failLink}</a>.</p>
+  </div>
+</dialog>
+`, 'dialog');
 
   if (/tax-onboarding\/" data-when="active">[^<]*(Quote|הצעת)/.test(h.replace(/data-event-when="[^"]*" data-replay="no"/g, ''))) throw new Error(`[${lang}] a quote CTA is left without a lifecycle state`);
   fs.mkdirSync(path.dirname(path.join(ROOT, c.out)), { recursive: true });

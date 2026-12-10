@@ -23,14 +23,14 @@
 <link rel="preload" href="../../assets/campaign/fonts/noto-sans-hebrew-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/campaign/tax-season.css?v=20261210-3">
-<link rel="stylesheet" href="../../assets/webinar/webinar.css?v=20261210-w2">
+<link rel="stylesheet" href="../../assets/webinar/webinar.css?v=20261210-w3">
 <link rel="stylesheet" href="../../assets/privacy/tm-privacy.css?v=1.0.0">
 <script src="../../assets/privacy/privacy.config.js?v=1.0.0"></script>
 <script src="../../assets/privacy/tm-privacy.js?v=1.0.0" defer></script>
 <script src="../../assets/promo/early-bird.js"></script>
 <script src="../../assets/campaign/campaign.config.js?v=20261210-4"></script>
-<script src="../../assets/webinar/webinar.config.js?v=20261210-w2"></script>
-<script src="../../assets/webinar/webinar.js?v=20261210-w2"></script>
+<script src="../../assets/webinar/webinar.config.js?v=20261210-w3"></script>
+<script src="../../assets/webinar/webinar.js?v=20261210-w3"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -224,6 +224,32 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
     <nav class="tm-legal" aria-label="מידע משפטי"><a href="../../privacy-policy/" hreflang="en">מדיניות פרטיות</a><a href="../../cookie-policy/" hreflang="en">מדיניות עוגיות</a><button type="button" data-tm-cookie-settings hidden>הגדרות עוגיות</button></nav>
   </div>
 </footer>
+
+<dialog class="reg" id="reg-dialog" aria-labelledby="reg-title" aria-describedby="reg-when">
+  <button type="button" class="reg-x" data-reg-close aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="reg-view" data-reg-view="form">
+    <h2 id="reg-title">הרשמה לוובינר</h2>
+    <p class="reg-when" id="reg-when"><span data-ev="date-long">יום רביעי, 6 בינואר 2027</span></p>
+    <form class="reg-form" novalidate>
+      <label class="reg-field"><span>שם מלא</span><input name="name" type="text" autocomplete="name" maxlength="100" required><em class="reg-err" data-err="name" hidden>נא למלא שם מלא.</em></label>
+      <label class="reg-field"><span>טלפון נייד</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="30" required><em class="reg-err" data-err="phone" hidden>נא למלא מספר טלפון תקין.</em></label>
+      <label class="reg-field"><span>אימייל</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required><em class="reg-err" data-err="email" hidden>נא למלא כתובת אימייל תקינה.</em></label>
+      <label class="reg-hp" aria-hidden="true">Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+      <button class="cta reg-submit" type="submit" data-label="להרשמה לוובינר" data-sending="שולחים…">להרשמה לוובינר <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="reg-privacy">נשתמש בפרטים כדי לשלוח לכם את פרטי הוובינר ולחזור אליכם בנוגע ל־<bdi>Tax Master</bdi>. <a href="../../privacy-policy/" hreflang="en" target="_blank" rel="noopener">למדיניות הפרטיות</a>.</p>
+    </form>
+  </div>
+  <div class="reg-view" data-reg-view="done" hidden>
+    <span class="reg-tick" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
+    <h2 tabindex="-1">נרשמתם לוובינר.</h2>
+    <p>תודה. פרטי ההשתתפות יישלחו אליכם לפני הוובינר.</p>
+    <button type="button" class="cta reg-back" data-reg-close>חזרה לעמוד</button>
+  </div>
+  <div class="reg-view" data-reg-view="fail" hidden>
+    <h2 tabindex="-1">לא הצלחנו להשלים את ההרשמה.</h2>
+    <p>נסו שוב בעוד רגע, או <a data-reg-fallback href="#">הירשמו דרך הטופס שלנו</a>.</p>
+  </div>
+</dialog>
 
 <a class="sticky-cta cta" data-cta data-register data-event-when="open" href="#register" aria-hidden="true" tabindex="-1">להרשמה לוובינר <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 

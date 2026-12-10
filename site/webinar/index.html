@@ -23,14 +23,14 @@
 <link rel="preload" href="../assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/campaign/tax-season.css?v=20261210-3">
-<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w2">
+<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w3">
 <link rel="stylesheet" href="../assets/privacy/tm-privacy.css?v=1.0.0">
 <script src="../assets/privacy/privacy.config.js?v=1.0.0"></script>
 <script src="../assets/privacy/tm-privacy.js?v=1.0.0" defer></script>
 <script src="../assets/promo/early-bird.js"></script>
 <script src="../assets/campaign/campaign.config.js?v=20261210-4"></script>
-<script src="../assets/webinar/webinar.config.js?v=20261210-w2"></script>
-<script src="../assets/webinar/webinar.js?v=20261210-w2"></script>
+<script src="../assets/webinar/webinar.config.js?v=20261210-w3"></script>
+<script src="../assets/webinar/webinar.js?v=20261210-w3"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -224,6 +224,32 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
     <nav class="tm-legal" aria-label="Legal"><a href="../privacy-policy/">Privacy Policy</a><a href="../cookie-policy/">Cookie Policy</a><button type="button" data-tm-cookie-settings hidden>Cookie Settings</button></nav>
   </div>
 </footer>
+
+<dialog class="reg" id="reg-dialog" aria-labelledby="reg-title" aria-describedby="reg-when">
+  <button type="button" class="reg-x" data-reg-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="reg-view" data-reg-view="form">
+    <h2 id="reg-title">Register for the Webinar</h2>
+    <p class="reg-when" id="reg-when"><span data-ev="date-long">Wednesday, January 6, 2027</span></p>
+    <form class="reg-form" novalidate>
+      <label class="reg-field"><span>Full name</span><input name="name" type="text" autocomplete="name" maxlength="100" required><em class="reg-err" data-err="name" hidden>Please enter your full name.</em></label>
+      <label class="reg-field"><span>Mobile phone</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="30" required><em class="reg-err" data-err="phone" hidden>Please enter a valid phone number.</em></label>
+      <label class="reg-field"><span>Email</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required><em class="reg-err" data-err="email" hidden>Please enter a valid email address.</em></label>
+      <label class="reg-hp" aria-hidden="true">Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+      <button class="cta reg-submit" type="submit" data-label="Register for the Webinar" data-sending="Sending…">Register for the Webinar <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="reg-privacy">We’ll use your details to send you the webinar information and to follow up about Tax Master. See our <a href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+    </form>
+  </div>
+  <div class="reg-view" data-reg-view="done" hidden>
+    <span class="reg-tick" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
+    <h2 tabindex="-1">You’re registered.</h2>
+    <p>Thank you. Your joining details will be sent to you before the webinar.</p>
+    <button type="button" class="cta reg-back" data-reg-close>Back to the page</button>
+  </div>
+  <div class="reg-view" data-reg-view="fail" hidden>
+    <h2 tabindex="-1">We couldn’t complete your registration.</h2>
+    <p>Please try again in a moment, or <a data-reg-fallback href="#">register through our form</a>.</p>
+  </div>
+</dialog>
 
 <a class="sticky-cta cta" data-cta data-register data-event-when="open" href="#register" aria-hidden="true" tabindex="-1">Register for the Webinar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
 

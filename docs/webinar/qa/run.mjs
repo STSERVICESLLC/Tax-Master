@@ -86,6 +86,45 @@ for (const lang of ['en', 'he']) {
     }
     await ctx.close();
   }
+  // ---- registration popup ----
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    tag = `${lang}-popup-${w}`;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+    let posted = null, reply = { status: 200, body: { ok: true } };
+    await ctx.route('**/api/webinar-register', r => { posted = JSON.parse(r.request().postData()); return r.fulfill({ status: reply.status, contentType: 'application/json', body: JSON.stringify(reply.body) }); });
+    const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto(BASE + L.path + '?partner=project-x&utm_source=wa'); await page.waitForTimeout(300);
+    await page.evaluate(() => document.querySelectorAll('.tmc,.tmc-sr').forEach(n => n.remove()));
+    await page.click('.hero a[data-register]');
+    await page.waitForTimeout(300);
+    check('popup opens (no navigation)', await page.evaluate(() => document.getElementById('reg-dialog').open) && page.url().includes(L.path), page.url());
+    check('focus in name field', await page.evaluate(() => document.activeElement?.name === 'name'));
+    await page.screenshot({ path: `${OUT}/screens/${tag}-form.png` });
+    await page.click('.reg-submit'); await page.waitForTimeout(150);
+    check('empty submit: 3 field errors, nothing sent', (await page.evaluate(() => [...document.querySelectorAll('.reg-err')].filter(e => !e.hidden).length)) === 3 && posted === null);
+    await page.screenshot({ path: `${OUT}/screens/${tag}-errors.png` });
+    await page.fill('input[name="name"]', lang === 'he' ? 'דנה כהן' : 'Dana Cohen');
+    await page.fill('input[name="phone"]', '+972 50-123-4567');
+    await page.fill('input[name="email"]', 'dana@example.com');
+    await page.click('.reg-submit'); await page.waitForTimeout(400);
+    check('posted name/phone/email + lang, event, partner, utm', posted && posted.email === 'dana@example.com' && posted.lang === lang && posted.event === 'tax-season-2027-01-06' && posted.partner === 'project-x' && posted.utm_source === 'wa' && !posted.company, JSON.stringify(posted));
+    check('success view', await page.evaluate(() => !document.querySelector('[data-reg-view="done"]').hidden));
+    await page.screenshot({ path: `${OUT}/screens/${tag}-done.png` });
+    await page.click('.reg-back'); await page.waitForTimeout(200);
+    check('closes and returns focus to the button', await page.evaluate(() => !document.getElementById('reg-dialog').open && document.activeElement?.matches('a[data-register]')));
+    // failure -> fallback to the monday form
+    reply = { status: 503, body: { ok: false, error: 'not_configured' } };
+    await page.click('.hero a[data-register]'); await page.waitForTimeout(200);
+    await page.fill('input[name="name"]', 'Dana Cohen'); await page.fill('input[name="phone"]', '0501234567'); await page.fill('input[name="email"]', 'dana@example.com');
+    await page.click('.reg-submit'); await page.waitForTimeout(400);
+    const fb = await page.evaluate(() => !document.querySelector('[data-reg-view="fail"]').hidden && document.querySelector('[data-reg-fallback]').href);
+    check('failure view offers the monday form', fb && fb.startsWith(L.form), fb);
+    await page.screenshot({ path: `${OUT}/screens/${tag}-fail.png` });
+    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    check('Escape closes', !(await page.evaluate(() => document.getElementById('reg-dialog').open)));
+    check('no errors', !errors.length, errors);
+    await ctx.close();
+  }
   // ---- reduced motion ----
   tag = `${lang}-reduced`;
   { const { page, ctx, errors } = await open(lang, 1440, 900, '', { reduced: true }); const m = await page.evaluate(() => document.getElementById('experience').className);
