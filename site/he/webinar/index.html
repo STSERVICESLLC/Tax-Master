@@ -23,14 +23,14 @@
 <link rel="preload" href="../../assets/campaign/fonts/noto-sans-hebrew-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/campaign/tax-season.css?v=20261210-rubik">
-<link rel="stylesheet" href="../../assets/webinar/webinar.css?v=20261210-w5">
+<link rel="stylesheet" href="../../assets/webinar/webinar.css?v=20261210-w7">
 <link rel="stylesheet" href="../../assets/privacy/tm-privacy.css?v=1.0.0">
 <script src="../../assets/privacy/privacy.config.js?v=1.0.0"></script>
 <script src="../../assets/privacy/tm-privacy.js?v=1.0.0" defer></script>
 <script src="../../assets/promo/early-bird.js"></script>
 <script src="../../assets/campaign/campaign.config.js?v=20261210-4"></script>
-<script src="../../assets/webinar/webinar.config.js?v=20261210-w5"></script>
-<script src="../../assets/webinar/webinar.js?v=20261210-w5"></script>
+<script src="../../assets/webinar/webinar.config.js?v=20261210-w7"></script>
+<script src="../../assets/webinar/webinar.js?v=20261210-w7"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -99,30 +99,26 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
   </div>
 </section>
 
-<!-- 02 The problem -->
-<section class="problem" aria-labelledby="pain-title">
+<!-- 02 The question -->
+<section class="wq" aria-labelledby="wq-title">
   <div class="wrap">
-    <h2 id="pain-title">עונת המס לא צריכה להיות עונת ההפתעות.</h2>
-    <div class="pains">
-      <div class="pain"><h3>כמה זה באמת יעלה?</h3><p>אתם רוצים לדעת מה כלול ומה המחיר לפני שמתחילים, לא אחרי.</p></div>
-      <div class="pain"><h3>איפה כל המסמכים?</h3><p>הסכמי סגירה, קבלות ודפי בנק מפוזרים בין מיילים ותיקיות.</p></div>
-      <div class="pain"><h3>איזה נכס באמת מרוויח?</h3><p>דוח מס לבדו לא מראה לכם איך כל השקעה הצליחה.</p></div>
-    </div>
+    <p class="wq-intro">השקעתם. רכשתם. שיפצתם. השכרתם.</p>
+    <h2 class="wq-title" id="wq-title">אבל כמה באמת<br> <span>הרווחתם?</span></h2>
+    <p class="wq-fig" dir="ltr" aria-hidden="true"><span class="wq-cur">$</span><span class="wq-d">—</span><span class="wq-d">—</span><span class="wq-d">—</span></p>
+    <p class="wq-support">דוח המס הוא רק חלק מהתמונה.<br> הגיע הזמן להבין מה באמת קורה בהשקעות שלכם.</p>
   </div>
 </section>
 
-<!-- 02b Webinar agenda -->
-<section class="agenda" aria-labelledby="agenda-title">
+<!-- 02b What you'll learn: the webinar as one roadmap -->
+<section class="wmap" aria-labelledby="wmap-title">
   <div class="wrap">
-    <div>
-      <p class="eyebrow">בוובינר</p>
-      <h2 id="agenda-title">כל מה שחשוב לדעת לפני עונת המס.</h2>
-    </div>
-    <ol>
-      <li>הכנת המסמכים והרשומות הכספיות.</li>
-      <li>הבנת חובות הדיווח והגשת דוחות המס בארה״ב.</li>
-      <li>טעויות נפוצות שמשקיעי נדל״ן צריכים להימנע מהן.</li>
-      <li>הבנת הביצועים הכספיים האמיתיים של הנכסים שלכם.</li>
+    <p class="eyebrow">מה מחכה לכם בוובינר</p>
+    <h2 id="wmap-title">מגיעים עם שאלות.<br> <span>יוצאים עם תשובות.</span></h2>
+    <ol class="wmap-list">
+      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">01</span><h3>מגיעים מוכנים</h3><p>אילו מסמכים ורשומות כספיות כדאי להכין לקראת עונת המס.</p></li>
+      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">02</span><h3>מבינים את חובות הדיווח</h3><p>מה חשוב לדעת על חובות הדיווח והגשת דוחות המס בארה״ב.</p></li>
+      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">03</span><h3>נמנעים מטעויות</h3><p>הטעויות הנפוצות שמשקיעי נדל״ן צריכים להכיר ולהימנע מהן.</p></li>
+      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">04</span><h3>מבינים את הרווחיות</h3><p>איך להבין טוב יותר את הביצועים הכספיים האמיתיים של הנכסים שלכם.</p></li>
     </ol>
   </div>
 </section>

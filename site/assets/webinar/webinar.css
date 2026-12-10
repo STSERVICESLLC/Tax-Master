@@ -23,8 +23,8 @@ html[lang="he"] .ev-live{font:700 13px/1 var(--tm-body);letter-spacing:0}
 .ev-partner [data-ev="partner-mark"]{margin-inline-start:.35em}
 .ev-local{color:#B9B1D3}
 /* more than the time to show: details get their own line under the date */
-.ev-info:has(.ev-local,.ev-lang:not([hidden]),.ev-partner:not([hidden])) .ev-meta{flex-basis:100%;margin-top:2px}
-.ev-info:has(.ev-local,.ev-lang:not([hidden]),.ev-partner:not([hidden])) > .ev-meta::before{display:none}
+.ev-info:has(.ev-local,.ev-lang:not([hidden]),.ev-partner:not([hidden])) .ev-meta,html[data-ev-wide] .ev-info .ev-meta{flex-basis:100%;margin-top:2px}
+.ev-info:has(.ev-local,.ev-lang:not([hidden]),.ev-partner:not([hidden])) > .ev-meta::before,html[data-ev-wide] .ev-info > .ev-meta::before{display:none}
 .ev-partner img{height:24px;width:auto}
 .ev-partner [data-ev="partner-mark"]{font-weight:700;color:var(--tm-white)}
 
@@ -36,29 +36,12 @@ html[lang="he"] .ev-live{font:700 13px/1 var(--tm-body);letter-spacing:0}
 html[data-registration="pending"] .ev-pending{display:inline-block}
 html[data-registration="pending"] .sticky-cta .ev-pending{display:none}
 
-/* Agenda: compact editorial list, same rhythm as the pain points */
-.agenda{padding:88px 0;background:var(--tm-white)}
-.agenda .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
-.agenda h2{max-width:13ch}
-html[lang="he"] .agenda h2{max-width:15ch}
-.agenda ol{counter-reset:ag}
-.agenda li{counter-increment:ag;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;gap:12px;padding:18px 0;border-top:1px solid var(--tm-border);font:700 clamp(19px,1.8vw,22px)/1.3 var(--tm-display);letter-spacing:-.01em}
-html[lang="en"] .agenda li{letter-spacing:-.015em}
-.agenda li:first-child{border-top:2px solid var(--tm-ink)}
-.agenda li:last-child{border-bottom:1px solid var(--tm-border)}
-.agenda li::before{content:counter(ag,decimal-leading-zero);font:500 13px/1 var(--tm-mono);letter-spacing:.04em;color:var(--tm-violet-deep)}
-
 .offer-when{font-weight:600;color:var(--tm-ink)}
 
-@media (max-width:900px){
-  .agenda .wrap{grid-template-columns:1fr;gap:24px}
-}
 @media (max-width:767px){
   .ev-info{font-size:14px;margin-bottom:16px}
   .ev-meta{flex-basis:100%;margin-top:2px}
   .ev-info > .ev-meta::before{display:none}
-  .agenda{padding:56px 0}
-  .agenda li{grid-template-columns:36px minmax(0,1fr);padding:14px 0;font-size:18px}
 }
 @media (max-width:767px) and (max-height:740px){
   .ev-info{font-size:13px;margin-bottom:12px}
@@ -108,3 +91,76 @@ html.reg-open .sticky-cta{opacity:0!important;pointer-events:none}
 @media (max-width:767px){.reg{padding:30px 20px 22px;border-radius:18px}}
 @media (prefers-reduced-motion:reduce){.reg[open]{animation:none}}
 .ev-meta > .ev-time{display:inline-block}
+
+/* ---------- 02 The question: one editorial moment (webinar only) ---------- */
+.wq{padding:56px 0 20px;text-align:center}
+.wq-intro{font-size:18px;color:var(--tm-muted);margin:0 auto 12px;max-width:62ch;text-wrap:balance}
+.wq-title{font-size:clamp(44px,5.4vw,76px);line-height:1.02;letter-spacing:-.035em;margin:0 auto;text-wrap:balance}
+html[lang="he"] .wq-title{letter-spacing:-.02em;line-height:1.08}
+.wq-title span{color:var(--tm-violet)}
+.wq-fig{display:inline-flex;align-items:baseline;gap:.32em;margin:20px auto 16px;padding:0 .2em .24em;font:500 clamp(32px,3.4vw,44px)/1 var(--tm-mono);color:var(--tm-ink);border-bottom:4px double rgba(25,23,37,.55)}
+.wq-d{display:inline-block;color:var(--tm-violet);opacity:.55;transform-origin:0 50%}
+.wq-support{font-size:18px;line-height:1.5;color:var(--tm-ink);max-width:52ch;margin:0 auto}
+/* one-time entrance (added by webinar.js only when motion is allowed; without it everything is simply visible) */
+.wq.wq-anim .wq-intro,.wq.wq-anim .wq-title,.wq.wq-anim .wq-cur,.wq.wq-anim .wq-support{opacity:0;transform:translateY(12px)}
+.wq.wq-anim .wq-d{transform:scaleX(0)}
+.wq.wq-anim .wq-fig{border-bottom-color:transparent}
+.wq.wq-anim.is-in .wq-intro,.wq.wq-anim.is-in .wq-title,.wq.wq-anim.is-in .wq-cur,.wq.wq-anim.is-in .wq-support{opacity:1;transform:none;transition:opacity 420ms ease,transform 520ms cubic-bezier(.2,.7,.2,1)}
+.wq.wq-anim.is-in .wq-title{transition-delay:90ms}
+.wq.wq-anim.is-in .wq-cur{transition-delay:260ms}
+.wq.wq-anim.is-in .wq-d{transform:none;transition:transform 260ms cubic-bezier(.2,.7,.2,1)}
+.wq.wq-anim.is-in .wq-d:nth-of-type(2){transition-delay:340ms}
+.wq.wq-anim.is-in .wq-d:nth-of-type(3){transition-delay:400ms}
+.wq.wq-anim.is-in .wq-d:nth-of-type(4){transition-delay:460ms}
+.wq.wq-anim.is-in .wq-fig{border-bottom-color:rgba(25,23,37,.55);transition:border-color 300ms ease 500ms}
+.wq.wq-anim.is-in .wq-support{transition-delay:420ms}
+
+/* ---------- 02b What you'll learn: one connected roadmap ---------- */
+.wmap{padding:40px 0 88px}
+.wmap .eyebrow{text-align:center;margin-bottom:12px}
+.wmap h2{text-align:center;font-size:clamp(32px,3.6vw,48px);line-height:1.08;margin:0 auto 48px}
+.wmap h2 span{color:var(--tm-violet)}
+.wmap-list{--p:1;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:40px;padding-top:38px}
+/* the connector: a quiet track and a violet fill that grows in the reading direction */
+.wmap-list::before,.wmap-list::after{content:"";position:absolute;top:4px;inset-inline:0;height:2px;border-radius:2px;background:var(--tm-border)}
+.wmap-list::after{background:var(--tm-violet);transform:scaleX(var(--p));transform-origin:0 50%}
+html[dir="rtl"] .wmap-list::after{transform-origin:100% 50%}
+.wmap-step{position:relative;min-width:0}
+.wmap-step::before{content:"";position:absolute;top:-38px;inset-inline-start:0;width:10px;height:10px;border-radius:50%;background:var(--tm-violet);box-shadow:0 0 0 5px var(--tm-cream);z-index:1;transition:background-color 260ms ease,transform 260ms ease}
+.wmap-n{display:block;font:500 13px/1 var(--tm-mono);letter-spacing:.06em;color:var(--tm-violet-deep);margin-bottom:12px;transition:color 260ms ease}
+.wmap-step h3{font:700 clamp(19px,1.7vw,22px)/1.25 var(--tm-display);letter-spacing:-.01em;margin-bottom:8px}
+.wmap-step p{font-size:15.5px;line-height:1.55;color:var(--tm-muted);max-width:30ch}
+.wmap-step:last-child h3{color:var(--tm-violet-deep)}
+.wmap-step:last-child::before{background:var(--tm-violet);box-shadow:0 0 0 5px var(--tm-cream),0 0 0 7px rgba(107,77,255,.25)}
+/* progressive state (JS + motion only): steps the line hasn't reached keep full text, with a quieter marker */
+.wmap.wmap-js .wmap-step:not(.is-on)::before{background:var(--tm-cream);box-shadow:0 0 0 5px var(--tm-cream),inset 0 0 0 2px var(--tm-lilac)}
+.wmap.wmap-js .wmap-step:not(.is-on) .wmap-n{color:var(--tm-lilac)}
+.wmap.wmap-js .wmap-step.is-on::before{transform:scale(1.15)}
+.wmap.wmap-js .wmap-step h3,.wmap.wmap-js .wmap-step p{transition:color 260ms ease,transform 260ms ease}
+.wmap.wmap-js .wmap-step:not(.is-on) h3,.wmap.wmap-js .wmap-step:not(.is-on) p{transform:translateY(4px)}
+
+@media (max-width:900px){
+  /* vertical roadmap: one continuous line on the inline-start side */
+  .wmap h2{margin-bottom:32px}
+  .wmap-list{grid-template-columns:1fr;row-gap:26px;padding-top:0;padding-inline-start:34px;max-width:560px;margin-inline:auto}
+  .wmap-list::before,.wmap-list::after{top:6px;bottom:6px;inset-inline:4px auto;width:2px;height:auto}
+  .wmap-list::after{transform:scaleY(var(--p));transform-origin:50% 0}
+  html[dir="rtl"] .wmap-list::after{transform-origin:50% 0}
+  .wmap-step::before{top:5px;inset-inline-start:-34px}
+  .wmap-n{display:inline-block;margin:0 0 6px}
+  .wmap-step p{max-width:none}
+}
+@media (max-width:767px){
+  .wq{padding:40px 0 12px}
+  .wq-intro{font-size:15px;margin-bottom:8px;max-width:32ch}
+  .wq-title{font-size:clamp(34px,9.6vw,40px)}
+  .wq-fig{font-size:28px;margin:14px auto 12px}
+  .wq-support{font-size:15.5px;line-height:1.5;max-width:34ch}
+  .wq-support br{display:none}
+  .wmap{padding:28px 0 52px}
+  .wmap h2{font-size:28px;margin-bottom:24px}
+  .wmap-list{row-gap:20px;padding-inline-start:30px}
+  .wmap-step::before{inset-inline-start:-30px}
+  .wmap-step h3{font-size:19px;margin-bottom:4px}
+  .wmap-step p{font-size:15px}
+}

@@ -9,13 +9,13 @@ const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome'
 const results = []; let tag = '';
 const check = (name, ok, detail = '') => { results.push({ tag, name, ok: !!ok, detail: String(detail).slice(0, 300) }); if (!ok) console.log('FAIL', tag, name, detail); };
 const LANG = {
-  en: { path: '/webinar/', form: 'https://wkf.ms/4AHC9KG', cta: 'Register for the Webinar', date: 'Wednesday, January 6, 2027', other: '/he/webinar/', dir: 'ltr', announce: 'Live Tax Season Webinar · January 6, 2027' },
-  he: { path: '/he/webinar/', form: 'https://wkf.ms/49MSx0v', cta: 'להרשמה לוובינר', date: 'יום רביעי, 6 בינואר 2027', other: '/webinar/', dir: 'rtl', announce: 'וובינר עונת המס בשידור חי · 6 בינואר 2027' },
+  en: { path: '/webinar/', form: 'https://wkf.ms/4AHC9KG', cta: 'Register for the Webinar', date: 'Wednesday, January 6, 2027', other: '/he/webinar/', dir: 'ltr', announce: 'Live Tax Season Webinar · January 6, 2027', wqTitle: 'But how much did you actually make?', steps: ['Get prepared', 'Understand your obligations', 'Avoid common mistakes', 'Understand your returns'] },
+  he: { path: '/he/webinar/', form: 'https://wkf.ms/49MSx0v', cta: 'להרשמה לוובינר', date: 'יום רביעי, 6 בינואר 2027', other: '/webinar/', dir: 'rtl', announce: 'וובינר עונת המס בשידור חי · 6 בינואר 2027', wqTitle: 'אבל כמה באמת הרווחתם?', steps: ['מגיעים מוכנים', 'מבינים את חובות הדיווח', 'נמנעים מטעויות', 'מבינים את הרווחיות'] },
 };
 const REG = 'https://register.example.org/webinar/jan6';
 const cfg = (ev, extra = {}) => `window.TM_WEBINARS=${JSON.stringify({ defaultEvent: 'jan6', events: { jan6: Object.assign({ name: { en: 'x', he: 'x' }, date: '2027-01-06', startTime: '', timeZone: '', spokenLanguage: '', registrationUrl: '', forwardParams: true, liveWindowMinutes: 120, status: 'auto', replayUrl: '', partner: '' }, ev), ...(extra.events || {}) }, partners: extra.partners || {} })};`;
 async function open(lang, w, h, q = '', opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', timezoneId: opts.tz || 'America/New_York' });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, javaScriptEnabled: opts.noJs ? false : true, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', timezoneId: opts.tz || 'America/New_York' });
   if (opts.cfg) await ctx.route('**/assets/webinar/webinar.config.js*', r => r.fulfill({ contentType: 'application/javascript', body: opts.cfg }));
   const page = await ctx.newPage(); const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -34,12 +34,14 @@ const info = page => page.evaluate(() => {
     regTexts: [...new Set(regs.map(a => a.textContent.trim()))], regHrefs: [...new Set(regs.map(a => a.getAttribute('href')))], regCount: regs.length,
     onboardingVisible: allLinks.filter(a => /tax-onboarding/.test(a.getAttribute('href') || '')).map(a => a.textContent.trim()),
     heroCta: (() => { const c = document.querySelector('.hero a.cta'); if (!c) return null; const b = c.getBoundingClientRect(); return { bottom: Math.round(b.bottom), text: c.textContent.trim() }; })(),
-    vh: innerHeight, date: document.querySelector('[data-ev="date-long"]')?.textContent, time: document.querySelector('.ev-meta')?.innerText.replace(/\s+/g, ' '),
+    vh: innerHeight, date: document.querySelector('[data-ev="date-long"]')?.textContent, meta: document.querySelector('.ev-meta')?.innerText.replace(/\s+/g, ' '), time: document.querySelector('[data-ev="time"]')?.innerText.replace(/\s+/g, ' '),
     announce: document.querySelector('.announce')?.innerText.trim(), langHref: document.querySelector('a[data-lang-link]')?.getAttribute('href'),
     partner: document.querySelector('[data-ev="partner"]')?.innerText.trim() || '', language: document.querySelector('[data-ev="language"]')?.innerText || '',
     heroNotes: [...document.querySelectorAll('.hero .closed-note')].filter(vis).map(n => n.textContent.trim()),
     pending: [...document.querySelectorAll('.ev-pending')].filter(vis).length, hasPrice: /\$\s?\d/.test(document.body.innerText),
-    agenda: document.querySelectorAll('.agenda li').length, stages: document.querySelectorAll('#experience .exp-stage').length,
+    wq: (() => { const q = document.querySelector('.wq'); if (!q) return null; const f = q.querySelector('.wq-fig'); return { h: Math.round(q.getBoundingClientRect().height), idx: [...document.querySelectorAll('main > section')].indexOf(q), title: q.querySelector('h2').innerText.replace(/\s+/g, ' ').trim(), figDir: getComputedStyle(f).direction, fig: f.textContent, accent: getComputedStyle(q.querySelector('h2 span')).color }; })(),
+    wmap: (() => { const m = document.querySelector('.wmap'); if (!m) return null; const st = [...m.querySelectorAll('.wmap-step')]; return { idx: [...document.querySelectorAll('main > section')].indexOf(m), nums: st.map(s => s.querySelector('.wmap-n').textContent).join(','), titles: st.map(s => s.querySelector('h3').textContent), xs: st.map(s => Math.round(s.getBoundingClientRect().left)), ys: st.map(s => Math.round(s.getBoundingClientRect().top)), shadows: st.some(s => getComputedStyle(s).boxShadow !== 'none' || getComputedStyle(s).backgroundImage !== 'none'), last: getComputedStyle(st[3].querySelector('h3')).color, first: getComputedStyle(st[0].querySelector('h3')).color }; })(),
+    oldSections: document.querySelectorAll('.problem,.agenda').length, stages: document.querySelectorAll('#experience .exp-stage').length,
     pdf: [...document.querySelectorAll('a')].some(a => /\.pdf/i.test(a.href)), small: allLinks.concat([...document.querySelectorAll('summary,button')].filter(vis)).filter(n => !n.classList.contains('skip') && n.getBoundingClientRect().height < 44 && !n.closest('.foot')).map(n => n.textContent.trim().slice(0, 20)) };
 });
 
@@ -63,16 +65,28 @@ for (const lang of ['en', 'he']) {
     check('localized date', i.date === L.date, i.date);
     check('announcement', i.announce === L.announce, i.announce);
     check('start time: Israel + EST, no extra local line for a New York visitor', lang === 'en' ? i.time === '8:00 PM Israel time / 1:00 PM EST' : /^20:00 שעון ישראל \/ 13:00 EST$/.test(i.time.trim()), i.time);
-    check('language not shown until configured', i.language === '', i.language);
+    check('spoken language Hebrew shown', lang === 'en' ? i.language === 'Presented in Hebrew' : i.language === 'בעברית', i.language);
     check('no partner branding by default', i.partner === '', i.partner);
-    check('agenda 4 topics, report section 5 stages', i.agenda === 4 && i.stages === 5);
+    check('report section 5 stages', i.stages === 5);
+    check('old problem/agenda sections gone', i.oldSections === 0, i.oldSections);
+    check('question section right after hero, roadmap right after it', i.wq && i.wmap && i.wq.idx === 1 && i.wmap.idx === 2, JSON.stringify([i.wq?.idx, i.wmap?.idx]));
+    check('question headline copy', i.wq.title === L.wqTitle, i.wq.title);
+    check('question accent violet', i.wq.accent === 'rgb(107, 77, 255)', i.wq.accent);
+    check('dollar figure LTR', i.wq.figDir === 'ltr' && i.wq.fig.startsWith('$'), i.wq.figDir + ' ' + i.wq.fig);
+    { const [lo, hi] = w >= 1280 ? [350, 450] : w <= 390 ? [260, 370] : [260, 460]; check(`question height ${lo}-${hi}`, i.wq.h >= lo && i.wq.h <= hi, i.wq.h); }
+    check('roadmap 4 steps 01-04 in DOM order', i.wmap.nums === '01,02,03,04', i.wmap.nums);
+    check('roadmap titles', JSON.stringify(i.wmap.titles) === JSON.stringify(L.steps), i.wmap.titles);
+    check('roadmap: no card shadows/gradients', !i.wmap.shadows);
+    check('roadmap step 4 stronger violet', i.wmap.last === 'rgb(71, 48, 189)' && i.wmap.first !== i.wmap.last, i.wmap.last);
+    if (w >= 1280) check('roadmap horizontal, reading direction', i.wmap.ys.every(y => y === i.wmap.ys[0]) && (lang === 'he' ? i.wmap.xs[0] > i.wmap.xs[3] : i.wmap.xs[0] < i.wmap.xs[3]), JSON.stringify(i.wmap.xs));
+    if (w <= 768) check('roadmap vertical on small screens', i.wmap.ys[0] < i.wmap.ys[1] && i.wmap.ys[1] < i.wmap.ys[3] && new Set(i.wmap.xs).size === 1, JSON.stringify(i.wmap.ys));
     check('no prices, no PDFs', !i.hasPrice && !i.pdf);
     check('tap targets >= 44px', i.small.length === 0, i.small);
     check('lang switch goes to other webinar page', new URL(i.langHref, page.url()).pathname === L.other, i.langHref);
     await page.screenshot({ path: `${OUT}/screens/${tag}-fold.png` });
     if (w === 390 || w === 1440) await page.screenshot({ path: `${OUT}/screens/${tag}-full.png`, fullPage: true });
     if (w < 768) { // sticky CTA appears only after the hero, never over the reports
-      await page.evaluate(() => window.scrollTo({ top: document.querySelector('.problem').getBoundingClientRect().top + scrollY + 50, behavior: 'instant' })); await page.waitForTimeout(400);
+      await page.evaluate(() => window.scrollTo({ top: document.querySelector('.wq').getBoundingClientRect().top + scrollY + 50, behavior: 'instant' })); await page.waitForTimeout(400);
       const on = await page.evaluate(() => document.querySelector('.sticky-cta')?.classList.contains('is-on'));
       check('sticky shows after hero', on);
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(400);
@@ -85,6 +99,33 @@ for (const lang of ['en', 'he']) {
       check('report reaches stage 5', (await page.evaluate(() => document.getElementById('experience').dataset.stage)) === '5');
     }
     await ctx.close();
+  }
+  // ---- question + roadmap motion, reduced motion, no JS ----
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    tag = `${lang}-${w}-motion`;
+    { const { page, ctx, errors } = await open(lang, w, h);
+      const cls = await page.evaluate(() => new Promise(res => { let v = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) v += e.value; }).observe({ type: 'layout-shift', buffered: true }); setTimeout(() => res(v), 50); }));
+      const sec = await page.evaluate(() => { const q = document.querySelector('.wq'); return { anim: q.classList.contains('wq-anim'), below: q.getBoundingClientRect().top > innerHeight * 0.85 }; });
+      check('question entrance armed only when below the fold', sec.anim === sec.below, JSON.stringify(sec));
+      const at = async f => { await page.evaluate(f => { const m = document.querySelector('.wmap-list'); window.scrollTo({ top: m.getBoundingClientRect().top + scrollY - innerHeight * f, behavior: 'instant' }); }, f); await page.waitForTimeout(250); return page.evaluate(() => { const m = document.querySelector('.wmap-list'); return { p: +getComputedStyle(m).getPropertyValue('--p'), on: m.querySelectorAll('.is-on').length, js: m.closest('.wmap').classList.contains('wmap-js') }; }); };
+      const a = await at(0.9), b = await at(0.45), c = await at(-0.6);
+      check('roadmap fills with scroll', a.js && a.p < b.p && b.p <= c.p && c.p === 1 && c.on === 4, JSON.stringify([a, b, c]));
+      await page.evaluate(() => window.scrollTo({ top: document.querySelector('.wq').getBoundingClientRect().top + scrollY - 100, behavior: 'instant' })); await page.waitForTimeout(1200);
+      check('question fully visible after entrance', await page.evaluate(() => [...document.querySelectorAll('.wq h2,.wq-intro,.wq-support,.wq-cur')].every(n => getComputedStyle(n).opacity === '1') && [...document.querySelectorAll('.wq-d')].every(n => getComputedStyle(n).transform === 'none')));
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(300);
+      check('question does not replay', await page.evaluate(() => document.querySelector('.wq').classList.contains('is-in') || !document.querySelector('.wq').classList.contains('wq-anim')));
+      check('no layout shift on load', cls < 0.02, cls);
+      check('no errors', !errors.length, errors.join(' | '));
+      await ctx.close(); }
+    { const { page, ctx } = await open(lang, w, h, '', { reduced: true });
+      const r = await page.evaluate(() => ({ anim: !!document.querySelector('.wq-anim,.wmap-js'), op: [...document.querySelectorAll('.wq *:not(.wq-d),.wmap-step *')].every(n => getComputedStyle(n).opacity === '1'), p: getComputedStyle(document.querySelector('.wmap-list')).getPropertyValue('--p').trim() }));
+      check('reduced motion: static, complete roadmap', !r.anim && r.op && r.p === '1', JSON.stringify(r));
+      await page.screenshot({ path: `${OUT}/screens/${tag}-reduced.png`, fullPage: true });
+      await ctx.close(); }
+    { const { page, ctx } = await open(lang, w, h, '', { noJs: true });
+      const r = await page.evaluate(() => ({ steps: [...document.querySelectorAll('.wmap-step')].filter(n => n.checkVisibility()).length, q: document.querySelector('.wq h2').checkVisibility(), op: [...document.querySelectorAll('.wq *:not(.wq-d)')].every(n => getComputedStyle(n).opacity === '1') }));
+      check('no JS: both sections fully visible', r.steps === 4 && r.q && r.op, JSON.stringify(r));
+      await ctx.close(); }
   }
   // ---- registration popup ----
   for (const [w, h] of [[390, 844], [1440, 900]]) {
@@ -141,8 +182,8 @@ for (const lang of ['en', 'he']) {
     check('all register CTAs share one destination', i.regHrefs.length === 1, i.regHrefs);
     check('destination is the configured link', u.origin + u.pathname === REG, i.regHrefs[0]);
     check('attribution forwarded (partner, utm), junk dropped', u.searchParams.get('partner') === 'project-x' && u.searchParams.get('utm_source') === 'mail' && u.searchParams.get('utm_campaign') === 'jan6' && !u.searchParams.has('evil') && !u.searchParams.has('lang'), u.search);
-    check('time shown in event zone + visitor time', lang === 'en' ? /8:00\s?PM Israel.*1:00\s?PM your time/.test(i.time) : /20:00.*ישראל.*13:00/.test(i.time), i.time);
-    check('spoken language shown', lang === 'en' ? i.language === 'In Hebrew' : i.language === 'בעברית', i.language);
+    check('time shown in event zone + visitor time', lang === 'en' ? /8:00\s?PM Israel.*1:00\s?PM your time/.test(i.meta) : /20:00.*ישראל.*13:00/.test(i.meta), i.meta);
+    check('spoken language shown', lang === 'en' ? i.language === 'Presented in Hebrew' : i.language === 'בעברית', i.language);
     check('unknown partner: no branding', i.partner === '');
     const lh = new URL(i.langHref, page.url());
     check('lang switch keeps attribution + review clock', lh.searchParams.get('partner') === 'project-x' && lh.searchParams.get('utm_source') === 'mail' && lh.searchParams.get('webinarNow'), i.langHref);
