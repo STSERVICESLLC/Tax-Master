@@ -22,14 +22,14 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/campaign/tax-season.css?v=20261210-rubik">
-<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w5">
+<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w7">
 <link rel="stylesheet" href="../assets/privacy/tm-privacy.css?v=1.1.0">
 <script src="../assets/privacy/privacy.config.js?v=1.1.0"></script>
 <script src="../assets/privacy/tm-privacy.js?v=1.1.0" defer></script>
 <script src="../assets/promo/early-bird.js"></script>
 <script src="../assets/campaign/campaign.config.js?v=20261210-4"></script>
-<script src="../assets/webinar/webinar.config.js?v=20261210-w5"></script>
-<script src="../assets/webinar/webinar.js?v=20261210-w5"></script>
+<script src="../assets/webinar/webinar.config.js?v=20261210-w7"></script>
+<script src="../assets/webinar/webinar.js?v=20261210-w7"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -98,30 +98,26 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
   </div>
 </section>
 
-<!-- 02 The problem -->
-<section class="problem" aria-labelledby="pain-title">
+<!-- 02 The question -->
+<section class="wq" aria-labelledby="wq-title">
   <div class="wrap">
-    <h2 id="pain-title">Tax season shouldn’t be surprise season.</h2>
-    <div class="pains">
-      <div class="pain"><h3>What will this actually cost?</h3><p>You want the full scope and price before you start, not after.</p></div>
-      <div class="pain"><h3>Where’s last year’s paperwork?</h3><p>Closing statements, receipts and bank records scattered across inboxes and folders.</p></div>
-      <div class="pain"><h3>Which property is really making money?</h3><p>A tax return alone won’t show you how each investment performed.</p></div>
-    </div>
+    <p class="wq-intro">You’ve bought properties, renovated them and rented them out.</p>
+    <h2 class="wq-title" id="wq-title">But how much did you<br> <span>actually make?</span></h2>
+    <p class="wq-fig" dir="ltr" aria-hidden="true"><span class="wq-cur">$</span><span class="wq-d">—</span><span class="wq-d">—</span><span class="wq-d">—</span></p>
+    <p class="wq-support">Your tax return is only part of the picture.<br> It’s time to understand how your investments are really performing.</p>
   </div>
 </section>
 
-<!-- 02b Webinar agenda -->
-<section class="agenda" aria-labelledby="agenda-title">
+<!-- 02b What you'll learn: the webinar as one roadmap -->
+<section class="wmap" aria-labelledby="wmap-title">
   <div class="wrap">
-    <div>
-      <p class="eyebrow">On the webinar</p>
-      <h2 id="agenda-title">Everything you need to know before tax season.</h2>
-    </div>
-    <ol>
-      <li>Preparing your documents and financial records.</li>
-      <li>Understanding your U.S. tax filing obligations.</li>
-      <li>Common mistakes real estate investors should avoid.</li>
-      <li>Understanding the actual financial performance of your properties.</li>
+    <p class="eyebrow">What you’ll learn</p>
+    <h2 id="wmap-title">Come with questions.<br> <span>Leave with answers.</span></h2>
+    <ol class="wmap-list">
+      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">01</span><h3>Get prepared</h3><p>Know which documents and financial records to gather for tax season.</p></li>
+      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">02</span><h3>Understand your obligations</h3><p>Get clarity on U.S. tax reporting and filing requirements.</p></li>
+      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">03</span><h3>Avoid common mistakes</h3><p>Learn which mistakes real estate investors should watch out for.</p></li>
+      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">04</span><h3>Understand your returns</h3><p>Get a clearer picture of how your properties are actually performing.</p></li>
     </ol>
   </div>
 </section>

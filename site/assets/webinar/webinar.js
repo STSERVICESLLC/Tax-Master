@@ -72,6 +72,8 @@
   var replay = state === 'completed' ? httpsUrl(ev.replayUrl || '') : null;
   root.dataset.event = state;
   root.dataset.replay = replay ? 'yes' : 'no';
+  /* language/partner known before first paint: put the time row on its own line now, so the hero never shifts */
+  if (ev.spokenLanguage || partner) root.dataset.evWide = '1';
   window.TM_WEBINAR = { id: eventId, state: state, partner: partner ? ev.partner : '', start: start };
 
   /* ---- 3. after the page (and tax-season.js) is ready ---- */
@@ -112,7 +114,7 @@
         if (local) { var l = document.createElement('span'); l.className = 'ev-local'; l.textContent = local; n.after(l); }
       });
     }
-    var spoken = { he: { he: 'בעברית', en: 'באנגלית' }, en: { he: 'In Hebrew', en: 'In English' } }[lang][ev.spokenLanguage];
+    var spoken = { he: { he: 'בעברית', en: 'באנגלית' }, en: { he: 'Presented in Hebrew', en: 'Presented in English' } }[lang][ev.spokenLanguage];
     document.querySelectorAll('[data-ev="language"]').forEach(function (n) { if (spoken) { n.textContent = spoken; n.hidden = false; } else n.remove(); });
     document.querySelectorAll('[data-ev="partner"]').forEach(function (n) {
       var name = partner && ((partner.name && (partner.name[lang] || partner.name.en)) || '');
@@ -162,8 +164,52 @@
     var dlg = document.getElementById('reg-dialog');
     if (endpoint && dlg && typeof dlg.showModal === 'function') setupPopup(dlg, endpoint, reg, attribution);
     root.dataset.registration = reg || (endpoint && dlg) ? 'ready' : 'pending';
+    setupStory();
     if (replay) document.querySelectorAll('a[data-replay-link]').forEach(function (a) { a.setAttribute('href', replay.href); });
   });
+  /* ---- 5. The question + roadmap (owner brief 2026-12-10). Motion only when allowed; never pins, snaps or hides text. ---- */
+  function setupStory() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return; /* static: everything visible, line fully drawn */
+    /* 1. one-time entrance of the question (about 900 ms) */
+    var wq = document.querySelector('.wq');
+    if (wq) {
+      var r0 = wq.getBoundingClientRect();
+      if (r0.top > window.innerHeight * 0.85) { /* only if it is still below the fold, so nothing visible ever blinks */
+        wq.classList.add('wq-anim');
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { wq.classList.add('is-in'); io.disconnect(); } });
+        }, { threshold: 0.3 });
+        io.observe(wq);
+      }
+    }
+    /* 2. the roadmap line follows the reader (reversible, no extra scroll distance) */
+    var sec = document.querySelector('.wmap'), list = sec && sec.querySelector('.wmap-list');
+    if (!list) return;
+    var steps = Array.prototype.slice.call(list.querySelectorAll('.wmap-step'));
+    sec.classList.add('wmap-js');
+    var queued = false;
+    var update = function () {
+      queued = false;
+      var vh = window.innerHeight, lr = list.getBoundingClientRect();
+      var vertical = getComputedStyle(list).gridTemplateColumns.split(' ').length < 2;
+      var rtl = root.dir === 'rtl', p;
+      if (vertical) p = (vh * 0.72 - lr.top) / Math.max(1, lr.height);
+      else p = (vh * 0.95 - lr.top) / (vh * 0.42);
+      p = Math.min(1, Math.max(0, p));
+      list.style.setProperty('--p', p.toFixed(3));
+      steps.forEach(function (st) {
+        var sr = st.getBoundingClientRect();
+        var at = vertical ? (sr.top - lr.top) / Math.max(1, lr.height) : (rtl ? lr.right - sr.right : sr.left - lr.left) / Math.max(1, lr.width);
+        st.classList.toggle('is-on', p > 0 && p >= at - 0.001);
+      });
+    };
+    var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
   /* ---- 4. Registration popup: name, phone, email -> same-site relay (Netlify Function) -> monday board ---- */
   function setupPopup(dlg, endpoint, fallback, attribution) {
     var form = dlg.querySelector('form'), submit = dlg.querySelector('.reg-submit');

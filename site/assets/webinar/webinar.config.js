@@ -41,7 +41,7 @@ window.TM_WEBINARS = {
       timeZoneLabel: { en: 'Israel time', he: 'שעון ישראל' },
       /* also shown next to the main time (owner: "add the EST time too") */
       alsoIn: [{ timeZone: 'America/New_York', label: { en: 'EST', he: 'EST' } }],
-      spokenLanguage: '',     /* PENDING from owner: 'he' or 'en' */
+      spokenLanguage: 'he',   /* owner confirmed 2026-12-10: Hebrew */
       /* monday.com forms on the board "Regisretaion crm for Webinar" (one form per language, same board) */
       registrationUrl: { en: 'https://wkf.ms/4AHC9KG', he: 'https://wkf.ms/49MSx0v' },
       /* Register opens the on-page popup; it posts to this endpoint (netlify/functions/webinar-register.mjs), which adds

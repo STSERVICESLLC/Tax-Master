@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const V = '20261210-w5'; // cache-busting tag for the webinar assets
+const V = '20261210-w7'; // cache-busting tag for the webinar assets
 
 const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 
@@ -33,9 +33,6 @@ const COPY = {
     liveNote: 'The webinar is live now.', liveMicro: 'Registered? Join with the details you received.',
     doneNote: 'This webinar has ended.', replay: 'Watch the Replay',
     cancelledNote: 'This webinar has been cancelled.',
-    agendaEyebrow: 'On the webinar',
-    agendaTitle: 'Everything you need to know before tax season.',
-    topics: ['Preparing your documents and financial records.', 'Understanding your U.S. tax filing obligations.', 'Common mistakes real estate investors should avoid.', 'Understanding the actual financial performance of your properties.'],
     offerBody: 'The webinar on <span class="offer-when nw" data-ev="date">January 6, 2027</span> is a chance to understand how we work before open enrollment closes.',
     offerBonus: 'Join Tax Master by <span data-promo="day">January 31</span> and also receive a <span class="nw"><span data-promo="pct">16.67%</span> early-bird discount</span> on eligible Tax Master services. The discount is for Tax Master services, not for registering for the webinar.',
     faqTitle: 'Questions, answered.',
@@ -49,6 +46,13 @@ const COPY = {
     faqAfter: ['What happens after January 31?', 'Tax Master’s open enrollment closes. Starting <span data-promo="from">February 1</span>, new clients are accepted only after an individual review, and the <span data-promo="pct">16.67%</span> early-bird discount ends. This deadline is separate from the webinar on <span class="nw" data-ev="date">January 6, 2027</span>.'],
     faqExpired: ['Can new clients still join?', 'Open enrollment has closed. New clients are now accepted only after an individual review.'],
     closingTitle: 'Get ready for tax season.',
+    wq: { intro: 'You’ve bought properties, renovated them and rented them out.', a: 'But how much did you', b: 'actually make?',
+      s1: 'Your tax return is only part of the picture.', s2: 'It’s time to understand how your investments are really performing.' },
+    wmap: { eyebrow: 'What you’ll learn', a: 'Come with questions.', b: 'Leave with answers.', steps: [
+      ['Get prepared', 'Know which documents and financial records to gather for tax season.'],
+      ['Understand your obligations', 'Get clarity on U.S. tax reporting and filing requirements.'],
+      ['Avoid common mistakes', 'Learn which mistakes real estate investors should watch out for.'],
+      ['Understand your returns', 'Get a clearer picture of how your properties are actually performing.']] },
     dlg: { title: 'Register for the Webinar', when: 'Wednesday, January 6, 2027', name: 'Full name', phone: 'Mobile phone', email: 'Email',
       submit: 'Register for the Webinar', sending: 'Sending…', close: 'Close',
       privacy: 'We’ll use your details to send you the webinar information and to follow up about Tax Master. See our <a href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.',
@@ -75,9 +79,6 @@ const COPY = {
     liveNote: 'הוובינר משודר עכשיו.', liveMicro: 'נרשמתם? מצטרפים עם הפרטים שקיבלתם.',
     doneNote: 'הוובינר הסתיים.', replay: 'לצפייה בהקלטה',
     cancelledNote: 'הוובינר בוטל.',
-    agendaEyebrow: 'בוובינר',
-    agendaTitle: 'כל מה שחשוב לדעת לפני עונת המס.',
-    topics: ['הכנת המסמכים והרשומות הכספיות.', 'הבנת חובות הדיווח והגשת דוחות המס בארה״ב.', 'טעויות נפוצות שמשקיעי נדל״ן צריכים להימנע מהן.', 'הבנת הביצועים הכספיים האמיתיים של הנכסים שלכם.'],
     offerBody: 'הוובינר <span class="offer-when nw">ב־<span data-ev="date">6 בינואר 2027</span></span> הוא הזדמנות להכיר את הדרך שבה אנחנו עובדים, לפני שההרשמה הפתוחה נסגרת.',
     offerBonus: 'המצטרפים ל־<bdi>Tax Master</bdi> עד <span class="nw"><span data-promo="day">31 בינואר</span></span> נהנים גם מהנחת הצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi></span> על שירותי <bdi>Tax Master</bdi> הזכאים. ההנחה חלה על השירותים, ואינה קשורה להרשמה לוובינר.',
     faqTitle: 'שאלות ותשובות.',
@@ -91,6 +92,13 @@ const COPY = {
     faqAfter: ['מה קורה אחרי 31 בינואר?', 'ההרשמה הפתוחה ל־<bdi>Tax Master</bdi> נסגרת. החל <span class="nw">מ־<span data-promo="from">1 בפברואר</span></span> לקוחות חדשים יתקבלו רק לאחר בחינה פרטנית, והנחת ההצטרפות <span class="nw">של <bdi dir="ltr" data-promo="pct">16.67%</bdi></span> מסתיימת. המועד הזה נפרד מהוובינר <span class="nw">ב־<span data-ev="date">6 בינואר 2027</span></span>.'],
     faqExpired: ['אפשר עדיין להצטרף?', 'ההרשמה הפתוחה הסתיימה. לקוחות חדשים מתקבלים כעת רק לאחר בחינה פרטנית.'],
     closingTitle: 'בואו נגיע מוכנים לעונת המס.',
+    wq: { intro: 'השקעתם. רכשתם. שיפצתם. השכרתם.', a: 'אבל כמה באמת', b: 'הרווחתם?',
+      s1: 'דוח המס הוא רק חלק מהתמונה.', s2: 'הגיע הזמן להבין מה באמת קורה בהשקעות שלכם.' },
+    wmap: { eyebrow: 'מה מחכה לכם בוובינר', a: 'מגיעים עם שאלות.', b: 'יוצאים עם תשובות.', steps: [
+      ['מגיעים מוכנים', 'אילו מסמכים ורשומות כספיות כדאי להכין לקראת עונת המס.'],
+      ['מבינים את חובות הדיווח', 'מה חשוב לדעת על חובות הדיווח והגשת דוחות המס בארה״ב.'],
+      ['נמנעים מטעויות', 'הטעויות הנפוצות שמשקיעי נדל״ן צריכים להכיר ולהימנע מהן.'],
+      ['מבינים את הרווחיות', 'איך להבין טוב יותר את הביצועים הכספיים האמיתיים של הנכסים שלכם.']] },
     dlg: { title: 'הרשמה לוובינר', when: 'יום רביעי, 6 בינואר 2027', name: 'שם מלא', phone: 'טלפון נייד', email: 'אימייל',
       submit: 'להרשמה לוובינר', sending: 'שולחים…', close: 'סגירה',
       privacy: 'נשתמש בפרטים כדי לשלוח לכם את פרטי הוובינר ולחזור אליכם בנוגע ל־<bdi>Tax Master</bdi>. <a href="../../privacy-policy/" hreflang="en" target="_blank" rel="noopener">למדיניות הפרטיות</a>.',
@@ -161,21 +169,30 @@ for (const lang of ['en', 'he']) {
   </div>
 `, 'hero action');
 
-  // 5. agenda, right after the pain points
-  once('<!-- 03 Signature section', `<!-- 02b Webinar agenda -->
-<section class="agenda" aria-labelledby="agenda-title">
+  // 5. the pain points become one question, followed by the webinar roadmap (owner brief 2026-12-10, webinar only)
+  const q = c.wq, mp = c.wmap;
+  between('<!-- 02 The problem -->', '<!-- 03 Signature section', `<!-- 02 The question -->
+<section class="wq" aria-labelledby="wq-title">
   <div class="wrap">
-    <div>
-      <p class="eyebrow">${c.agendaEyebrow}</p>
-      <h2 id="agenda-title">${c.agendaTitle}</h2>
-    </div>
-    <ol>
-${c.topics.map(t => `      <li>${t}</li>`).join('\n')}
+    <p class="wq-intro">${q.intro}</p>
+    <h2 class="wq-title" id="wq-title">${q.a}<br> <span>${q.b}</span></h2>
+    <p class="wq-fig" dir="ltr" aria-hidden="true"><span class="wq-cur">$</span><span class="wq-d">—</span><span class="wq-d">—</span><span class="wq-d">—</span></p>
+    <p class="wq-support">${q.s1}<br> ${q.s2}</p>
+  </div>
+</section>
+
+<!-- 02b What you'll learn: the webinar as one roadmap -->
+<section class="wmap" aria-labelledby="wmap-title">
+  <div class="wrap">
+    <p class="eyebrow">${mp.eyebrow}</p>
+    <h2 id="wmap-title">${mp.a}<br> <span>${mp.b}</span></h2>
+    <ol class="wmap-list">
+${mp.steps.map(([t, d], i) => `      <li class="wmap-step"><span class="wmap-n" aria-hidden="true">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('\n')}
     </ol>
   </div>
 </section>
 
-<!-- 03 Signature section`, 'agenda insert');
+`, 'question + roadmap');
 
   // 6. January 31 section: same message and design, webinar CTA, discount clearly about services
   once(/<p class="offer-body">[^<]*<\/p>/, `<p class="offer-body">${c.offerBody}</p>`, 'offer body');
