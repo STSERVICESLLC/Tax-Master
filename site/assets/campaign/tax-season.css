@@ -82,10 +82,10 @@ html[lang="en"] .eyebrow{letter-spacing:.01em}
 .vsl-label{font-size:19px;font-weight:700;color:var(--tm-white)}
 .vsl-caption{font-size:13px;color:var(--tm-on-dark)}
 .vsl[data-vsl-state="video"] .vsl-placeholder{display:none}
-.vsl[data-vsl-state="facade"] .vsl-placeholder,.vsl[data-vsl-state="loading"] .vsl-placeholder,.vsl[data-vsl-state="error"] .vsl-placeholder{display:none}
+.vsl[data-vsl-state="poster"] .vsl-placeholder,.vsl[data-vsl-state="facade"] .vsl-placeholder,.vsl[data-vsl-state="loading"] .vsl-placeholder,.vsl[data-vsl-state="error"] .vsl-placeholder{display:none}
 .vsl mux-player{position:absolute;inset:0;width:100%;height:100%;display:block;--media-object-fit:contain;--controls-backdrop-color:rgba(25,23,37,.55);background:#000}
 .vsl-facade{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:#221D33;cursor:pointer;display:block;color:var(--tm-white)}
-.vsl-facade img{width:100%;height:100%;object-fit:cover;display:block}
+.vsl-facade img,.vsl-still{width:100%;height:100%;object-fit:cover;display:block}
 .vsl-play{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:var(--tm-violet);box-shadow:0 10px 34px rgba(17,10,48,.55),0 0 0 8px rgba(107,77,255,.22);transition:transform var(--tm-ease),background var(--tm-ease)}
 .vsl-play svg{width:32px;height:32px;margin-left:4px}
 .vsl-facade:hover .vsl-play,.vsl-facade:focus-visible .vsl-play{transform:scale(1.06);background:var(--tm-violet-hover)}

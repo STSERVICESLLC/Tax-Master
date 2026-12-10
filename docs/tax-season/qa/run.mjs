@@ -98,7 +98,10 @@ for (vp of VIEWPORTS) {
   check('copy', 'headline halves separated for screen readers, benefits row removed', /\. \S/.test(L.h1) && L.benefits === 0, L.h1);
   check('copy', 'report section and closing headlines (owner wording)', L.exp === L0.exp && L.closing === L0.closing, `${L.exp} / ${L.closing}`);
   check('structure', 'section order: hero, problem (3 pains), experience, offer, FAQ, closing', L.order.join() === 'hero,problem,exp,offer,faq-sec,closing' && L.pains === 3, L.order.join());
-  check('video', 'placeholder clearly labelled, no fake player control', L.placeholder === 'VSL PLACEHOLDER · DEV' && await page.$$eval('.vsl button, .vsl video', n => n.length) === 0);
+  {
+    const S = await page.evaluate(() => { const b = document.getElementById('vsl'); const i = b.querySelector('.vsl-still'); return { state: b.dataset.vslState, img: i && i.currentSrc, done: i && i.complete && i.naturalWidth > 0, alt: i && i.alt, ph: getComputedStyle(b.querySelector('.vsl-placeholder')).display, ctrl: b.querySelectorAll('button, video, mux-player').length, dev: /PLACEHOLDER|DEV|goes here|ישולב/.test(b.innerText) }; });
+    check('video', 'before the video is connected: real thumbnail, no dev placeholder text, no fake play control', S.state === 'poster' && new RegExp('vsl-' + vp.lang + '-poster-(640|1280)\\.webp$').test(S.img) && S.done && S.alt && S.ph === 'none' && S.ctrl === 0 && !S.dev, JSON.stringify(S));
+  }
   check('page', 'no console errors or external requests', errors.length === 0, errors.join(' | '));
 
   // FAQ: keyboard open/close

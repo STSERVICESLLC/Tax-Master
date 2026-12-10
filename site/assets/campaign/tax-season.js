@@ -162,6 +162,16 @@
         try { p.focus({ preventScroll: true }); } catch { /* ignore */ }
       }).catch(function () { vslFail(facade); });
     });
+  } else if (box && !v.src && v.poster) {
+    /* no video yet: show the real thumbnail (no play button, nothing to click) instead of the development placeholder */
+    var still = document.createElement('img');
+    still.className = 'vsl-still';
+    still.src = asset(v.poster);
+    if (v.posterSmall) { still.srcset = asset(v.posterSmall) + ' 640w, ' + asset(v.poster) + ' 1280w'; still.sizes = '(max-width: 767px) 100vw, 800px'; }
+    still.alt = v.title ? v.title.replace(/^Tax Master · /, '') : 'Tax Master';
+    still.width = 1280; still.height = 720; still.decoding = 'async';
+    box.insertBefore(still, box.firstChild);
+    box.dataset.vslState = 'poster';
   } else if (box && v.src) {
     var video = document.createElement('video');
     video.controls = true;
