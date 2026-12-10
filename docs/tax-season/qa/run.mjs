@@ -99,8 +99,8 @@ for (vp of VIEWPORTS) {
   check('copy', 'report section and closing headlines (owner wording)', L.exp === L0.exp && L.closing === L0.closing, `${L.exp} / ${L.closing}`);
   check('structure', 'section order: hero, problem (3 pains), experience, offer, FAQ, closing', L.order.join() === 'hero,problem,exp,offer,faq-sec,closing' && L.pains === 3, L.order.join());
   {
-    const S = await page.evaluate(() => { const b = document.getElementById('vsl'); const i = b.querySelector('.vsl-still'); return { state: b.dataset.vslState, img: i && i.currentSrc, done: i && i.complete && i.naturalWidth > 0, alt: i && i.alt, ph: getComputedStyle(b.querySelector('.vsl-placeholder')).display, ctrl: b.querySelectorAll('button, video, mux-player').length, dev: /PLACEHOLDER|DEV|goes here|ישולב/.test(b.innerText) }; });
-    check('video', 'before the video is connected: real thumbnail, no dev placeholder text, no fake play control', S.state === 'poster' && new RegExp('vsl-' + vp.lang + '-poster-(640|1280)\\.webp$').test(S.img) && S.done && S.alt && S.ph === 'none' && S.ctrl === 0 && !S.dev, JSON.stringify(S));
+    const S = await page.evaluate(() => { const b = document.getElementById('vsl'); const i = b.querySelector('.vsl-still, .vsl-facade img'); return { state: b.dataset.vslState, img: i && i.currentSrc, done: i && i.complete && i.naturalWidth > 0, alt: i && i.alt, ph: getComputedStyle(b.querySelector('.vsl-placeholder')).display, ctrl: b.querySelectorAll('button, video, mux-player').length, dev: /PLACEHOLDER|DEV|goes here|ישולב/.test(b.innerText) }; });
+    check('video', 'hero video: real thumbnail, no dev placeholder text; a play control only when a Mux ID is set (facade)', (S.state === 'poster' ? S.ctrl === 0 : S.state === 'facade' && S.ctrl === 1) && new RegExp('vsl-' + vp.lang + '-poster-(640|1280)\\.webp$').test(S.img) && S.done && (S.state === 'facade' || S.alt) && S.ph === 'none' && !S.dev, JSON.stringify(S));
   }
   check('page', 'no console errors or external requests', errors.length === 0, errors.join(' | '));
 
@@ -117,8 +117,10 @@ for (vp of VIEWPORTS) {
   // Keyboard: first tab stops
   await page.goto(PAGE); await page.keyboard.press('Tab'); const t1 = await page.evaluate(() => document.activeElement.className);
   await page.keyboard.press('Tab'); const t2 = await page.evaluate(() => document.activeElement.textContent.trim());
-  await page.keyboard.press('Tab'); const t3 = await page.evaluate(() => document.activeElement.textContent.trim());
-  check('a11y', 'Tab: skip link, language switch, then the hero CTA', t1 === 'skip' && t2 === (vp.lang === 'he' ? 'EN' : 'HE') && t3 === CTA, `${t1} / ${t2} / ${t3}`);
+  await page.keyboard.press('Tab'); let t3 = await page.evaluate(() => document.activeElement.textContent.trim());
+  const playFirst = await page.evaluate(() => document.activeElement.classList.contains('vsl-facade'));
+  if (playFirst) { await page.keyboard.press('Tab'); t3 = await page.evaluate(() => document.activeElement.textContent.trim()); }
+  check('a11y', 'Tab: skip link, language switch, (video play button,) then the hero CTA', t1 === 'skip' && t2 === (vp.lang === 'he' ? 'EN' : 'HE') && t3 === CTA, `${t1} / ${t2} / ${playFirst ? 'play / ' : ''}${t3}`);
   const sticky = await page.$eval('.sticky-cta', n => ({ tab: n.tabIndex, hidden: n.getAttribute('aria-hidden') }));
   check('a11y', 'phone sticky CTA is a visual duplicate only (not in tab order or a11y tree)', sticky.tab === -1 && sticky.hidden === 'true');
 
