@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const V = '20261210-w3'; // cache-busting tag for the webinar assets
+const V = '20261210-w4'; // cache-busting tag for the webinar assets
 
 const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 
@@ -24,7 +24,7 @@ const COPY = {
     announce: '<strong>Live Tax Season Webinar</strong><span aria-hidden="true"> · </span><span class="nw" data-ev="date">January 6, 2027</span>',
     sub: 'Join our live webinar and learn how to prepare your U.S. real estate investments for the upcoming tax season.',
     vslError: 'The video couldn’t load right now. You can still register for the webinar.',
-    live: 'Live webinar', dateLong: 'Wednesday, January 6, 2027', tba: 'Start time to be announced',
+    live: 'Live webinar', dateLong: 'Wednesday, January 6, 2027', tba: '8:00 PM Israel time / 1:00 PM EST',
     partnerWith: 'In partnership with',
     cta: 'Register for the Webinar', micro: 'Register to receive your joining details.',
     pending: 'REGISTRATION LINK PENDING · DEV',
@@ -66,7 +66,7 @@ const COPY = {
     announce: '<strong>וובינר עונת המס בשידור חי</strong><span aria-hidden="true"> · </span><span class="nw" data-ev="date">6 בינואר 2027</span>',
     sub: 'הצטרפו אלינו לוובינר שבו נעשה סדר בכל מה שחשוב לדעת לקראת עונת המס בארה״ב.',
     vslError: 'הסרטון לא נטען כרגע. אפשר להירשם לוובינר גם בלי לצפות בו.',
-    live: 'בשידור חי', dateLong: 'יום רביעי, 6 בינואר 2027', tba: 'שעת הפתיחה תפורסם בהמשך',
+    live: 'בשידור חי', dateLong: 'יום רביעי, 6 בינואר 2027', tba: '20:00 שעון ישראל / 13:00 EST',
     partnerWith: 'בשיתוף',
     cta: 'להרשמה לוובינר', micro: 'נרשמים ומקבלים את פרטי ההשתתפות.',
     pending: 'REGISTRATION LINK PENDING · DEV',
