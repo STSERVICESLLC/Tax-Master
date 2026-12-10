@@ -97,88 +97,88 @@ html[lang="he"] .problem h2{max-width:16ch}
 html[lang="en"] .pain h3{letter-spacing:-.02em}
 .pain p{font-size:16px;color:var(--tm-muted);max-width:32ch}
 
-/* ---------- 03 Signature section: one pinned workspace, four stages driven by scroll ---------- */
-.exp{position:relative;background:radial-gradient(70% 60% at 75% 50%,#2B2150 0%,rgba(43,33,80,0) 70%),#17142A;color:var(--tm-white)}
+/* ---------- 03 Signature section: the actual sample year-end reports (pages are untouched renders of the V2 PDFs) ---------- */
+/* Three modes, set by tax-season.js: .is-pinned (desktop/tablet, motion allowed: covers stay, pages reveal with scroll),
+   .is-tabs (phones, reduced motion, short windows: tabs switch instantly), none (no JS: everything in sequence). */
+.exp{position:relative;background:radial-gradient(70% 60% at 75% 50%,#2B2150 0%,rgba(43,33,80,0) 70%),#17142A;color:var(--tm-white);
+  --sheet-w:min(calc((100vh - 190px) * .7726),calc((min(100vw,1180px) - 64px) * .58 / 1.3),500px)}
+@supports (height:100svh){.exp{--sheet-w:min(calc((100svh - 190px) * .7726),calc((min(100vw,1180px) - 64px) * .58 / 1.3),500px)}}
 html[dir="rtl"] .exp{background:radial-gradient(70% 60% at 25% 50%,#2B2150 0%,rgba(43,33,80,0) 70%),#17142A}
 .exp .eyebrow{color:var(--tm-lavender)}
-.exp-pin{width:min(1180px,calc(100% - 64px));margin-inline:auto;padding:88px 0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:64px;row-gap:0;align-items:start}
-.exp-head h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:0}
+.exp-pin{width:min(1180px,calc(100% - 64px));margin-inline:auto;padding:88px 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:64px}
+.exp-head{grid-column:1/-1;max-width:760px}
+.exp-head h2{font-size:clamp(30px,3.3vw,44px);margin-bottom:14px}
 .exp-head h2 span{display:block;color:var(--tm-accent-on-dark)}
-.exp-progress{display:none}
-.exp-stage{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:64px;align-items:center;grid-column:1/-1;margin-top:56px}
+.rp-lead{font-size:17px;line-height:1.6;color:var(--tm-on-dark);max-width:54ch}
+.exp-progress,.rp-tabs[hidden]{display:none}
+.exp-stage{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:64px;align-items:center;margin-top:56px}
+.exp-stage[hidden]{display:none}
 .exp-text .k{font:500 12px/1 var(--tm-mono);letter-spacing:.08em;color:var(--tm-accent-on-dark);margin-bottom:12px;display:block}
 .exp-text h3{font:700 clamp(24px,2.4vw,32px)/1.15 var(--tm-display);margin-bottom:10px}
 .exp-text p{font-size:17px;line-height:1.6;color:var(--tm-on-dark);max-width:40ch}
-.exp-note{font:500 11px/1 var(--tm-mono);letter-spacing:.06em;color:#9D94BC;margin-top:24px}
+/* Report sheets: never recoloured, cropped or rotated */
+.exp-stage figure{margin:0;justify-self:center;position:relative;width:var(--sheet-w);min-width:0}
+.rp-page img,.rp-cover{display:block;width:100%;height:auto;aspect-ratio:1050/1359;border-radius:4px;background:var(--tm-cream);box-shadow:0 26px 60px rgba(5,3,14,.5),0 0 0 1px rgba(227,220,255,.1)}
+.exp-stage .rp-stack{margin-inline-end:calc(var(--sheet-w) * .3)}
+.rp-stack .rp-cover--property{position:relative;z-index:2}
+.rp-stack .rp-cover--portfolio{position:absolute;inset:0;z-index:1;transform-origin:100% 0;transform:translate(30%,-4%) scale(.9);filter:brightness(.82)}
+html[dir="rtl"] .rp-stack .rp-cover--portfolio{transform-origin:0 0;transform:translate(-30%,-4%) scale(.9)}
+.exp-stage figcaption{font:500 11px/1.4 var(--tm-mono);letter-spacing:.04em;color:#A9A0CA;margin-top:14px;text-align:center}
+.exp-stage .rp-stack figcaption{margin-inline-end:calc(var(--sheet-w) * -.3)}
+/* Sample access */
+.rp-actions{grid-column:1/-1;margin-top:48px}
+.rp-label{font:500 11px/1.4 var(--tm-mono);letter-spacing:.06em;text-transform:uppercase;color:#A9A0CA;margin-bottom:12px}
+.rp-links{display:flex;flex-wrap:wrap;gap:10px 16px}
+.rp-links li{display:flex;gap:6px}
+.rp-view,.rp-dl{display:inline-flex;min-height:48px;border:1px solid rgba(227,220,255,.28);border-radius:10px;color:var(--tm-white);text-decoration:none;transition:background var(--tm-ease),border-color var(--tm-ease)}
+.rp-view{flex-direction:column;justify-content:center;padding:7px 16px;font-weight:600;font-size:15px;line-height:1.25}
+.rp-view small{font-weight:500;font-size:12px;color:var(--tm-on-dark)}
+.rp-dl{width:48px;align-items:center;justify-content:center}
+.rp-dl svg{width:20px;height:20px}
+.rp-view:hover,.rp-dl:hover{background:rgba(227,220,255,.08);border-color:rgba(227,220,255,.5)}
+.rp-view:focus-visible,.rp-dl:focus-visible,.rp-tabs button:focus-visible{outline:2px solid var(--tm-white);outline-offset:3px}
 
-/* Workspace (illustrative product view, sample data) */
-.ws{background:var(--tm-white);color:var(--tm-ink);border-radius:16px;box-shadow:0 24px 70px rgba(5,3,14,.5),0 0 0 1px rgba(227,220,255,.12);overflow:hidden;font-size:14px}
-.ws-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--tm-border);background:var(--tm-cream)}
-.ws-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px}
-.ws-brand img{width:22px;height:auto}
-.ws-tag{font:500 10px/1 var(--tm-mono);letter-spacing:.06em;color:var(--tm-muted);text-transform:uppercase}
-.panel{padding:22px 24px 24px}
-.panel-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
-.panel-title strong{font:700 19px/1.2 var(--tm-display)}
-.panel-title span{font:500 12px/1 var(--tm-mono);color:var(--tm-muted)}
-.num-ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--tm-mono);font-variant-numeric:tabular-nums}
-/* profile */
-.prof{display:grid;gap:8px}
-.prof div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--tm-border);border-radius:10px}
-.prof dt{color:var(--tm-muted);font-size:13px}
-.prof dd{margin:0;font-weight:600;text-align:end}
-.ready{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--tm-lavender);font-weight:700;color:var(--tm-violet-deep)}
-.ready svg{width:18px;height:18px;flex:none}
-.ready small{display:block;font-weight:500;color:var(--tm-muted);font-size:12px}
-/* books */
-.docs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.docs span{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--tm-cream);border:1px dashed #C9C1E4;color:var(--tm-muted)}
-.ledger{display:grid;gap:0;border-top:1px solid var(--tm-border)}
-.ledger div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:9px 0;border-bottom:1px solid var(--tm-border)}
-.ledger b{font-weight:600}
-.ledger i{font-style:normal;font-size:12px;color:var(--tm-muted);grid-row:2}
-.ledger .num-ltr{grid-row:1/3;align-self:center}
-.pos{color:#1F7A4D}.neg{color:var(--tm-ink)}
-.meter{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:var(--tm-muted)}
-.meter span{flex:1;height:6px;border-radius:3px;background:var(--tm-violet)}
-/* P&L */
-.pl{width:100%;border-collapse:collapse;font-size:13px}
-.pl th{font-weight:500;color:var(--tm-muted);font-size:12px;text-align:start;padding:0 0 8px}
-.pl th.n,.pl td.n{text-align:end}
-.pl td{padding:10px 0;border-top:1px solid var(--tm-border);vertical-align:middle}
-.pl td:first-child{font-weight:600}
-.pl td:first-child small{display:block;font-weight:400;color:var(--tm-muted);font-size:11px}
-.pl .bar{display:block;height:6px;border-radius:3px;background:var(--tm-violet);margin-top:6px;margin-inline-start:auto}
-.pl tfoot td{font-weight:700;border-top:2px solid var(--tm-ink)}
-/* filing */
-.steps-tl{display:grid;gap:0}
-.steps-tl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--tm-border)}
-.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--tm-violet);color:#fff}
-.dot svg{width:13px;height:13px}
-.steps-tl .now .dot{background:#fff;border:2px solid var(--tm-violet)}
-.steps-tl .now .dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--tm-violet)}
-.steps-tl b{font-weight:600}
-.steps-tl em{font-style:normal;font-size:12px;color:var(--tm-muted)}
-.steps-tl .now em{color:var(--tm-violet-deep);font-weight:600}
-.fineprint{margin-top:12px;font-size:12px;color:var(--tm-muted)}
-
-/* Pinned mode (JS on, motion allowed, tall enough): the composition stays while scrolling changes the stage */
-.exp.is-pinned{height:calc(100vh + 3 * var(--stage-len,62vh));height:calc(100svh + 3 * var(--stage-len,62svh))}
-.exp.is-pinned .exp-pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;align-content:center;grid-template-areas:"head ws" "prog ws" "text ws";grid-template-rows:auto auto minmax(170px,auto);row-gap:28px}
+/* Pinned mode: the covers stay in place, the narrative advances, real inner pages are revealed over the cover */
+.exp.is-pinned{height:calc(100vh + 4 * var(--stage-len,44vh));height:calc(100svh + 4 * var(--stage-len,44svh))}
+.exp.is-pinned .exp-pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;align-content:center;
+  grid-template-areas:"head vis" "prog vis" "text vis" "acts vis";grid-template-rows:auto auto minmax(140px,auto) auto;row-gap:22px}
 .exp.is-pinned .exp-head{grid-area:head;align-self:end}
-.exp.is-pinned .exp-progress{grid-area:prog;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.exp-progress li{font:500 11px/1 var(--tm-mono);letter-spacing:.06em;color:#8F86AE;text-transform:uppercase}
+.exp.is-pinned .exp-head h2{font-size:clamp(28px,2.9vw,40px)}
+.exp.is-pinned .rp-lead{font-size:16px;line-height:1.55}
+.exp.is-pinned .exp-progress{grid-area:prog;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.exp-progress li{font:500 11px/1 var(--tm-mono);letter-spacing:.06em;color:#8F86AE;text-transform:uppercase;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .exp-progress li i{display:block;height:3px;border-radius:2px;background:rgba(227,220,255,.18);margin-bottom:10px;overflow:hidden}
 .exp-progress li i b{display:block;height:100%;width:calc(var(--fill,0) * 100%);background:var(--tm-accent-on-dark)}
 .exp-progress li.on{color:var(--tm-white)}
 .exp.is-pinned .exp-stage{display:contents}
-/* inactive stage text stays in the accessibility tree (opacity only); the visual is decorative and fully hidden */
-.exp.is-pinned .exp-text{grid-area:text;align-self:start;opacity:0;transform:translateY(10px);transition:opacity 260ms ease,transform 260ms ease}
-.exp.is-pinned .exp-shot{grid-area:ws;align-self:center;opacity:0;visibility:hidden;transform:translateY(14px) scale(.985);transition:opacity 300ms ease,transform 300ms ease,visibility 0s linear 300ms}
-.exp.is-pinned .exp-stage.is-active .exp-text,.exp.is-pinned .exp-stage.is-active .exp-shot{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.exp.is-pinned .exp-note{grid-area:text;align-self:end}
-.exp-shot{min-width:0}
-.exp.is-pinned .ws{min-height:min(440px,58vh)}
+/* inactive stage text stays in the accessibility tree (opacity only) */
+.exp.is-pinned .exp-text{grid-area:text;align-self:start;opacity:0;transform:translateY(10px);transition:opacity 240ms ease,transform 240ms ease}
+.exp.is-pinned .exp-stage.is-active .exp-text{opacity:1;transform:none}
+.exp.is-pinned .exp-text h3{font-size:clamp(22px,2.2vw,28px)}
+.exp.is-pinned .exp-text p{font-size:16px;line-height:1.55}
+.exp.is-pinned figure{grid-area:vis;align-self:center;justify-self:center;margin-inline-end:calc(var(--sheet-w) * .3)}
+.exp.is-pinned .rp-page{z-index:3;visibility:hidden;clip-path:inset(100% 0 0 0);transform:translate(-3%,4%) translateY(28px);
+  transition:clip-path 420ms cubic-bezier(.2,.7,.2,1),transform 420ms cubic-bezier(.2,.7,.2,1),visibility 0s linear 420ms}
+html[dir="rtl"] .exp.is-pinned .rp-page{transform:translate(3%,4%) translateY(28px)}
+.exp.is-pinned .exp-stage.is-active .rp-page{visibility:visible;clip-path:inset(0 0 -40px 0);transform:translate(-3%,4%);transition:clip-path 420ms cubic-bezier(.2,.7,.2,1),transform 420ms cubic-bezier(.2,.7,.2,1),visibility 0s}
+html[dir="rtl"] .exp.is-pinned .exp-stage.is-active .rp-page{transform:translate(3%,4%)}
+.exp.is-pinned .rp-page figcaption{margin-top:10px}
+.exp.is-pinned .rp-stack figcaption{transition:opacity 200ms ease}
+.exp.is-pinned:not([data-stage="1"]) .rp-stack figcaption{opacity:0}
+.exp.is-pinned .rp-cover{transition:transform 460ms cubic-bezier(.2,.7,.2,1),filter 460ms ease}
+/* the portfolio chapter brings the portfolio cover forward and moves the property report back */
+.exp.is-pinned[data-stage="5"] .rp-cover--portfolio{position:absolute;z-index:2;transform:none;filter:none}
+.exp.is-pinned[data-stage="5"] .rp-cover--property{z-index:1;transform-origin:100% 0;transform:translate(30%,-4%) scale(.9);filter:brightness(.82)}
+html[dir="rtl"] .exp.is-pinned[data-stage="5"] .rp-cover--property{transform-origin:0 0;transform:translate(-30%,-4%) scale(.9)}
+.exp.is-pinned .rp-actions{grid-area:acts;margin-top:0}
+
+/* Tabs mode: one chapter at a time, instant switch */
+.exp.is-tabs .rp-tabs{display:grid;grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:28px;max-width:640px}
+.rp-tabs button{min-height:44px;border-radius:10px;border:1px solid rgba(227,220,255,.24);background:transparent;color:var(--tm-on-dark);font:600 13px/1.15 var(--tm-body);padding:6px 4px;cursor:pointer}
+.rp-tabs button:hover{border-color:rgba(227,220,255,.5);color:var(--tm-white)}
+.rp-tabs button[aria-selected="true"]{background:var(--tm-violet);border-color:var(--tm-violet);color:var(--tm-white)}
+.exp.is-tabs .exp-stage{margin-top:32px}
+.exp.is-tabs .exp-stage:focus-visible{outline:2px solid var(--tm-lavender);outline-offset:8px;border-radius:8px}
 
 /* ---------- 05 Enrollment window ---------- */
 .offer{background:var(--tm-lavender);text-align:center;padding:88px 0;border-block:1px solid #D5CBFC}
@@ -228,13 +228,17 @@ html[dir="rtl"] .exp{background:radial-gradient(70% 60% at 25% 50%,#2B2150 0%,rg
   .pain h3{margin:0}
   .faq{grid-template-columns:1fr;gap:24px}
   .faq h2{position:static}
-  /* signature section, stacked: head, progress, workspace, stage text */
+  /* signature section, stacked: head, progress, report, chapter text, sample links */
+  .exp{--sheet-w:min(calc((100vw - 48px) / 1.3),400px)}
+  @supports (height:100svh){.exp{--sheet-w:min(calc((100vw - 48px) / 1.3),400px)}}
+  .rp-page{width:min(100%,460px)!important}
   .exp-pin{grid-template-columns:minmax(0,1fr);width:min(640px,calc(100% - 48px))}
-  .exp-stage{grid-template-columns:minmax(0,1fr);row-gap:20px;margin-top:40px}
-  .exp.is-pinned .exp-pin{grid-template-areas:"head" "prog" "ws" "text";grid-template-rows:auto auto auto minmax(110px,auto);row-gap:18px;align-content:center}
+  .exp-stage{grid-template-columns:minmax(0,1fr);row-gap:24px;margin-top:40px}
+  .exp-stage figure{order:-1}
+  .exp.is-pinned .exp-pin{grid-template-areas:"head" "prog" "vis" "text" "acts";grid-template-rows:auto auto auto minmax(96px,auto) auto;row-gap:16px}
   .exp.is-pinned .exp-head{align-self:auto}
-  .exp.is-pinned .ws{min-height:0;height:clamp(300px,40svh,420px)}
-  .exp.is-pinned .exp-note{display:none}
+  .exp.is-pinned .rp-lead{font-size:15px}
+  .exp.is-pinned .exp-head h2{font-size:28px;margin-bottom:8px}
   .exp-text p{max-width:none}
 }
 
@@ -260,38 +264,25 @@ html[dir="rtl"] .exp{background:radial-gradient(70% 60% at 25% 50%,#2B2150 0%,rg
   .pain{grid-template-columns:1fr;gap:4px;padding:16px 0}
   .pain h3{font-size:21px}
   .pain p{font-size:15px;max-width:none}
+  .exp{--sheet-w:min(calc((100vw - 36px) / 1.26),290px)}
   .exp-pin{width:calc(100% - 36px);padding:56px 0}
   .exp-head h2{font-size:28px}
-  .exp-stage{margin-top:32px;row-gap:16px}
-  .exp.is-pinned{--stage-len:40svh}
-  .exp.is-pinned .exp-pin{row-gap:14px;padding-top:8px}
-  .exp.is-pinned .exp-head h2{font-size:24px}
-  .exp.is-pinned .exp-head .eyebrow{display:none}
-  .exp.is-pinned .ws{height:clamp(270px,40svh,340px)}
-  .exp.is-pinned .exp-text h3{font-size:22px;margin-bottom:6px}
-  .exp.is-pinned .exp-text p{font-size:15px;line-height:1.5}
-  .exp.is-pinned .exp-text .k{display:none}
-  .exp-progress li{font-size:9px;letter-spacing:.04em}
-  .exp-progress li i{margin-bottom:6px}
-  .ws{font-size:13px}
-  .ws-bar{padding:9px 14px}
-  .panel{padding:14px 16px 16px}
-  .panel-title{margin-bottom:10px}
-  .panel-title strong{font-size:16px}
-  .prof{gap:6px}
-  .prof div{padding:8px 12px}
-  .ready{margin-top:10px;padding:9px 12px}
-  .ready small{display:none}
-  .docs{margin-bottom:8px}
-  .docs span{font-size:11px;padding:4px 8px}
-  .ledger div{padding:6px 0}
-  .ledger i{display:none}
-  .ledger .num-ltr{grid-row:auto}
-  .meter{margin-top:8px}
-  .pl .hide-sm{display:none}
-  .pl td{padding:7px 0}
-  .steps-tl li{padding:8px 0}
-  .fineprint{display:none}
+  .rp-lead{font-size:16px}
+  .exp-stage{margin-top:28px;row-gap:18px}
+  .exp.is-tabs .rp-tabs{margin-top:24px;gap:4px}
+  .rp-tabs button{font-size:12.5px;padding:6px 2px}
+  .exp.is-tabs .exp-stage,.exp:not(.is-tabs) .exp-stage{margin-top:24px}
+  .rp-page{width:min(100%,360px)!important}
+  .exp-stage .rp-stack{margin-inline-end:calc(var(--sheet-w) * .26)}
+  .rp-stack .rp-cover--portfolio{transform:translate(26%,-3%) scale(.9)}
+  html[dir="rtl"] .rp-stack .rp-cover--portfolio{transform:translate(-26%,-3%) scale(.9)}
+  .exp-stage .rp-stack figcaption{margin-inline-end:calc(var(--sheet-w) * -.26)}
+  .exp-text h3{font-size:24px}
+  .exp-text p{font-size:16px;line-height:1.55}
+  .rp-actions{margin-top:36px}
+  .rp-links{flex-direction:column}
+  .rp-links li{width:100%}
+  .rp-view{flex:1}
   .offer{padding:56px 0}
   .offer-lead{font-size:17px}
   .offer-body{font-size:15px;margin-bottom:22px}
@@ -312,9 +303,6 @@ html[dir="rtl"] .exp{background:radial-gradient(70% 60% at 25% 50%,#2B2150 0%,rg
   .hero .sub{font-size:15px;line-height:1.45}
   .vsl{margin:12px auto 12px;width:88%}
   .vsl-glyph{display:none}
-  .exp.is-pinned .ws{height:clamp(250px,42svh,300px)}
-  .exp.is-pinned .exp-head h2 span{display:inline}
-  .exp.is-pinned .exp-head h2{font-size:21px}
 }
 /* Desktop hero: bigger video, CTA still in the first screen */
 @media (min-width:768px) and (max-height:820px){

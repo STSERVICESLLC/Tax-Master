@@ -90,87 +90,40 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
   </div>
 </section>
 
-<!-- 03 Signature section: the Tax Master experience -->
+<!-- 03 Signature section: sample year-end reports (actual V2 sample report pages, fictional data) -->
 <section class="exp" id="experience" aria-labelledby="exp-title">
   <div class="exp-pin">
     <div class="exp-head">
-      <p class="eyebrow">The Tax Master experience</p>
-      <h2 id="exp-title">Don’t just file. <span>Understand your numbers.</span></h2>
+      <p class="eyebrow">Sample year-end reports</p>
+      <h2 id="exp-title">Don’t just file your taxes. <span>Know your numbers.</span></h2>
+      <p class="rp-lead">See how each property performed, where the money went, and what deserves your attention next. A clear picture of your investments, in a report you can actually understand.</p>
     </div>
-    <ol class="exp-progress" aria-hidden="true">
-      <li><i><b></b></i>Quote</li><li><i><b></b></i>Books</li><li><i><b></b></i>Reports</li><li><i><b></b></i>Tax</li>
-    </ol>
-
-    <article class="exp-stage is-active">
-      <div class="exp-text"><span class="k">01 / 04</span><h3>Your personalized quote</h3><p>Tell us about your properties, LLCs and activity. You see exactly what’s included before you commit.</p></div>
-      <div class="exp-shot" aria-hidden="true"><div class="ws">
-        <div class="ws-bar"><span class="ws-brand"><img src="../../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">Illustrative example · sample data</span></div>
-        <div class="panel">
-          <div class="panel-title"><strong>Your investment profile</strong><span>2026 tax year</span></div>
-          <dl class="prof">
-            <div><dt>Properties</dt><dd>3 rentals · 1 flip</dd></div>
-            <div><dt>LLCs &amp; ownership</dt><dd>2 LLCs · 1 partner</dd></div>
-            <div><dt>Activity</dt><dd>Long-term rentals, fix-and-flip</dd></div>
-          </dl>
-          <p class="ready"><svg><use href="#i-tick"/></svg><span>Personalized quote prepared<small>Scope confirmed before you commit</small></span></p>
-        </div>
-      </div></div>
+    <div class="rp-tabs" role="tablist" aria-label="Report chapters" hidden><button type="button" role="tab" id="rp-tab-1" aria-controls="rp-ch-1" aria-selected="true">Reports</button><button type="button" role="tab" id="rp-tab-2" aria-controls="rp-ch-2" aria-selected="false" tabindex="-1">Income</button><button type="button" role="tab" id="rp-tab-3" aria-controls="rp-ch-3" aria-selected="false" tabindex="-1">Expenses</button><button type="button" role="tab" id="rp-tab-4" aria-controls="rp-ch-4" aria-selected="false" tabindex="-1">Profit</button><button type="button" role="tab" id="rp-tab-5" aria-controls="rp-ch-5" aria-selected="false" tabindex="-1">Portfolio</button></div>
+    <ol class="exp-progress" aria-hidden="true"><li><i><b></b></i>Reports</li><li><i><b></b></i>Income</li><li><i><b></b></i>Expenses</li><li><i><b></b></i>Profit</li><li><i><b></b></i>Portfolio</li></ol>
+    <article class="exp-stage is-active" id="rp-ch-1">
+      <div class="exp-text"><span class="k"><bdi dir="ltr">01 / 05</bdi></span><h3>Two reports. One clear picture.</h3><p>A sample year-end review of one property, and one of a whole portfolio. Here’s what understanding your numbers can look like.</p></div>
+      <figure class="rp-stack"><img class="rp-cover rp-cover--portfolio" src="../assets/reports/pages/portfolio-01-cover.webp" srcset="../assets/reports/pages/portfolio-01-cover-560.webp 560w, ../assets/reports/pages/portfolio-01-cover.webp 1050w" sizes="(max-width: 767px) 86vw, 500px" width="1050" height="1359" loading="lazy" decoding="async" alt="Cover of the sample Portfolio report: four properties, one clear picture, with a violet illustration of four buildings."><img class="rp-cover rp-cover--property" src="../assets/reports/pages/property-01-cover.webp" srcset="../assets/reports/pages/property-01-cover-560.webp 560w, ../assets/reports/pages/property-01-cover.webp 1050w" sizes="(max-width: 767px) 86vw, 500px" width="1050" height="1359" loading="lazy" decoding="async" alt="Cover of the sample Property report: 123 Main Street, Orlando, Florida, January 1 to December 31, 2026, with a violet illustration of a house."><figcaption>Property report · Portfolio report · Illustrative sample · fictional data</figcaption></figure>
     </article>
-
-    <article class="exp-stage">
-      <div class="exp-text"><span class="k">02 / 04</span><h3>Organized books</h3><p>Closing statements, bank activity and receipts become clean, categorized records.</p></div>
-      <div class="exp-shot" aria-hidden="true"><div class="ws">
-        <div class="ws-bar"><span class="ws-brand"><img src="../../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">Illustrative example · sample data</span></div>
-        <div class="panel">
-          <div class="panel-title"><strong>Books cleanup</strong><span>184 transactions</span></div>
-          <p class="docs"><span>Closing statement · 7 Lake Rd</span><span>Bank statements · 12 months</span><span>Receipts · 63</span></p>
-          <div class="ledger">
-            <div><b>Rental income</b><i>412 Oak St</i><span class="num-ltr pos">+$28,800</span></div>
-            <div><b>Repairs &amp; maintenance</b><i>18 Birch Ave</i><span class="num-ltr neg">−$4,120</span></div>
-            <div><b>Property management</b><i>412 Oak St</i><span class="num-ltr neg">−$2,880</span></div>
-            <div><b>Mortgage interest</b><i>All properties</i><span class="num-ltr neg">−$9,410</span></div>
-          </div>
-          <p class="meter"><span></span>184 / 184 categorized</p>
-        </div>
-      </div></div>
+    <article class="exp-stage" id="rp-ch-2">
+      <div class="exp-text"><span class="k"><bdi dir="ltr">02 / 05</bdi></span><h3>Know what came in.</h3><p>Rent collected month by month, late payments and other income, all in one view.</p></div>
+      <figure class="rp-page"><img src="../assets/reports/pages/property-03-rental-income.webp" srcset="../assets/reports/pages/property-03-rental-income-560.webp 560w, ../assets/reports/pages/property-03-rental-income.webp 1050w" sizes="(max-width: 767px) 86vw, 500px" width="1050" height="1359" loading="lazy" decoding="async" alt="Sample property report, page 3, “Every rent dollar.”: rent collected month by month, a 100% collection rate and other income."><figcaption>Illustrative property report · p. 3 of 14 · fictional data</figcaption></figure>
     </article>
-
-    <article class="exp-stage">
-      <div class="exp-text"><span class="k">03 / 04</span><h3>Financial clarity</h3><p>Profit and loss by property, plus financial statements, show how each investment is really performing.</p></div>
-      <div class="exp-shot" aria-hidden="true"><div class="ws">
-        <div class="ws-bar"><span class="ws-brand"><img src="../../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">Illustrative example · sample data</span></div>
-        <div class="panel">
-          <div class="panel-title"><strong>Profit &amp; loss by property</strong><span>2026</span></div>
-          <table class="pl">
-            <thead><tr><th>Property</th><th class="n hide-sm">Income</th><th class="n hide-sm">Expenses</th><th class="n">Net</th></tr></thead>
-            <tbody>
-              <tr><td>412 Oak St<small>Long-term rental</small></td><td class="n hide-sm"><span class="num-ltr">$28,800</span></td><td class="n hide-sm"><span class="num-ltr">$19,240</span></td><td class="n"><span class="num-ltr">$9,560</span><span class="bar" style="width:65%"></span></td></tr>
-              <tr><td>18 Birch Ave<small>Long-term rental</small></td><td class="n hide-sm"><span class="num-ltr">$21,600</span></td><td class="n hide-sm"><span class="num-ltr">$15,920</span></td><td class="n"><span class="num-ltr">$5,680</span><span class="bar" style="width:39%"></span></td></tr>
-              <tr><td>7 Lake Rd<small>Fix-and-flip</small></td><td class="n hide-sm"><span class="num-ltr">$96,000</span></td><td class="n hide-sm"><span class="num-ltr">$81,300</span></td><td class="n"><span class="num-ltr">$14,700</span><span class="bar" style="width:100%"></span></td></tr>
-            </tbody>
-            <tfoot><tr><td>Total</td><td class="n hide-sm"><span class="num-ltr">$146,400</span></td><td class="n hide-sm"><span class="num-ltr">$116,460</span></td><td class="n"><span class="num-ltr">$29,940</span></td></tr></tfoot>
-          </table>
-        </div>
-      </div></div>
+    <article class="exp-stage" id="rp-ch-3">
+      <div class="exp-text"><span class="k"><bdi dir="ltr">03 / 05</bdi></span><h3>Understand where it went.</h3><p>Taxes, management, repairs and insurance, kept apart from your mortgage, so you see what running the property really costs.</p></div>
+      <figure class="rp-page"><img src="../assets/reports/pages/property-05-operating-expenses.webp" srcset="../assets/reports/pages/property-05-operating-expenses-560.webp 560w, ../assets/reports/pages/property-05-operating-expenses.webp 1050w" sizes="(max-width: 767px) 86vw, 500px" width="1050" height="1359" loading="lazy" decoding="async" alt="Sample property report, page 5, “Where the money went.”: total operating costs and how they split between property taxes, management, repairs, insurance and utilities."><figcaption>Illustrative property report · p. 5 of 14 · fictional data</figcaption></figure>
     </article>
-
-    <article class="exp-stage">
-      <div class="exp-text"><span class="k">04 / 04</span><h3>Prepared and filed</h3><p>Your returns are prepared from organized records, reviewed and filed under your agreed engagement.</p></div>
-      <div class="exp-shot" aria-hidden="true"><div class="ws">
-        <div class="ws-bar"><span class="ws-brand"><img src="../../assets/logo/mark-violet.svg" width="24" height="17" alt=""></span><span class="ws-tag">Illustrative example · sample data</span></div>
-        <div class="panel">
-          <div class="panel-title"><strong>Tax preparation &amp; filing</strong><span>2026</span></div>
-          <ol class="steps-tl">
-            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>Records organized</b><em>Done</em></li>
-            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>Returns prepared</b><em>Done</em></li>
-            <li><span class="dot"><svg><use href="#i-tick"/></svg></span><b>Reviewed with you</b><em>Done</em></li>
-            <li class="now"><span class="dot"></span><b>Filing</b><em>In progress</em></li>
-          </ol>
-          <p class="fineprint">Which returns you need depends on your structure and engagement.</p>
-        </div>
-      </div></div>
+    <article class="exp-stage" id="rp-ch-4">
+      <div class="exp-text"><span class="k"><bdi dir="ltr">04 / 05</bdi></span><h3>Know what you really earned.</h3><p>Book profit and cash generated are two different numbers. The report shows both and explains the gap.</p></div>
+      <figure class="rp-page"><img src="../assets/reports/pages/property-11-profit-versus-cash.webp" srcset="../assets/reports/pages/property-11-profit-versus-cash-560.webp 560w, ../assets/reports/pages/property-11-profit-versus-cash.webp 1050w" sizes="(max-width: 767px) 86vw, 500px" width="1050" height="1359" loading="lazy" decoding="async" alt="Sample property report, page 11, “What did you really earn?”: book profit next to cash generated, with the items that explain the difference."><figcaption>Illustrative property report · p. 11 of 14 · fictional data</figcaption></figure>
     </article>
-    <p class="exp-note">Illustrative example with sample data. Scope depends on your engagement.</p>
+    <article class="exp-stage" id="rp-ch-5">
+      <div class="exp-text"><span class="k"><bdi dir="ltr">05 / 05</bdi></span><h3>See your whole portfolio.</h3><p>Compare your properties side by side and see which ones carried the year.</p></div>
+      <figure class="rp-page"><img src="../assets/reports/pages/portfolio-03-property-comparison.webp" srcset="../assets/reports/pages/portfolio-03-property-comparison-560.webp 560w, ../assets/reports/pages/portfolio-03-property-comparison.webp 1050w" sizes="(max-width: 767px) 86vw, 500px" width="1050" height="1359" loading="lazy" decoding="async" alt="Sample portfolio report, page 3, “Which property delivered?”: cash generated by each of four properties, compared in bars and a table."><figcaption>Illustrative portfolio report · p. 3 of 10 · fictional data</figcaption></figure>
+    </article>
+    <div class="rp-actions">
+      <p class="rp-label">Illustrative sample · fictional data</p>
+      <ul class="rp-links"><li><a class="rp-view" href="../assets/reports/Tax_Master_Property_Year_in_Review_V2.pdf" target="_blank" rel="noopener">View sample property report<small>PDF · 14 pages<span class="sr-only"> · opens in a new tab</span></small></a><a class="rp-dl" href="../assets/reports/Tax_Master_Property_Year_in_Review_V2.pdf" download aria-label="Download the sample property report (PDF)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="rp-view" href="../assets/reports/Tax_Master_Portfolio_Year_in_Review_V2.pdf" target="_blank" rel="noopener">View sample portfolio report<small>PDF · 10 pages<span class="sr-only"> · opens in a new tab</span></small></a><a class="rp-dl" href="../assets/reports/Tax_Master_Portfolio_Year_in_Review_V2.pdf" download aria-label="Download the sample portfolio report (PDF)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+    </div>
   </div>
 </section>
 

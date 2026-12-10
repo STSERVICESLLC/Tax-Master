@@ -1,7 +1,7 @@
 // Tax Master tax season campaign page QA, Hebrew (/tax-season/) and English (/tax-season/en/): layout, CTA, language switch,
 // messaging hierarchy, signature scroll section (stages, reverse, release, reduced motion), campaign states,
 // video states, promoNow production guard, a11y basics, onboarding hand-off.
-// Usage: node docs/tax-season/qa/run.mjs http://localhost:8090 OUT_DIR [MEDIA_DIR]
+// Usage: [KIT_DIR=path/to/unzipped/report-kit] node docs/tax-season/qa/run.mjs http://localhost:8090 OUT_DIR [MEDIA_DIR]
 //   Serve the site/ folder at the base URL. MEDIA_DIR (optional) holds synthetic test.mp4 / poster.jpg / test.vtt
 //   used only to test the real-video state through a routed config; nothing is added to the site.
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
@@ -13,12 +13,12 @@ const LANGS = {
     closed: 'ההרשמה הפתוחה הסתיימה.', announce: 'ההרשמה הפתוחה מסתיימת ב־31 בינואר 2027 · לאחר מכן, הצטרפות לאחר בחינה פרטנית בלבד',
     offer: 'ההרשמה הפתוחה מסתיימת ב־31 בינואר.', promoWords: /16\.67|הנחה/, font: '700 16px "Noto Sans Hebrew"', sample: 'שלום',
     sub: 'הנהלת חשבונות, דוחות כספיים והגשת דוחות מס בארה״ב — מותאמים להשקעות הנדל״ן שלכם.', micro: 'מקבלים הצעת מחיר לפני שמתחייבים.',
-    exp: 'לא רק להגיש דוחות מס. להבין את המספרים.', closing: 'בואו נעשה סדר במיסוי שלכם.' },
+    exp: 'לא רק להגיש את הדוחות. להבין באמת את ההשקעות שלכם.', closing: 'בואו נעשה סדר במיסוי שלכם.' },
   en: { path: '/tax-season/en/', other: '/tax-season/', otherHref: '../', dir: 'ltr', cta: 'Get My Personalized Quote', ctaHref: '../../tax-onboarding/',
     closed: 'Open enrollment has closed.', announce: 'Open enrollment closes January 31, 2027 · After that, new clients by individual review only',
     offer: 'Open enrollment closes January 31.', promoWords: /16\.67|discount|early-bird/i, font: '700 16px "Geist"', sample: 'Quote',
     sub: 'Bookkeeping, financial statements and U.S. tax filing — built around your real estate investments.', micro: 'See your quote before you commit.',
-    exp: 'Don’t just file. Understand your numbers.', closing: 'Let’s get your taxes in order.' },
+    exp: 'Don’t just file your taxes. Know your numbers.', closing: 'Let’s get your taxes in order.' },
 };
 let L0, PAGE;
 fs.mkdirSync(OUT + '/screens', { recursive: true });
@@ -57,7 +57,7 @@ for (vp of VIEWPORTS) {
     return { lang: document.documentElement.lang, dir: document.documentElement.dir, state: document.documentElement.dataset.campaign,
       overflow: document.documentElement.scrollWidth - innerWidth, heroBottom: Math.round(hero.bottom), vh: innerHeight,
       ctaTexts: [...new Set(ctas.map(a => a.textContent.trim()))], ctaHrefs: [...new Set(ctas.map(a => a.getAttribute('href')))], ctaCount: ctas.length,
-      small, dollar: /\$\s?\d|\d\s?\$|USD|₪/.test(text), pkg: /\b(Essential|Portfolio|Plus)\b|Complex (package|plan)|חבילת /.test(text),
+      small, dollar: /\$\s?\d|\d\s?\$|USD|₪/.test(text), pkg: /\b(Essential|Plus)\b|\b(Essential|Portfolio|Plus|Complex) (package|plan)|חבילת /i.test(text) /* "Portfolio" alone is the sample report's name */,
       forms: document.querySelectorAll('form,input,select,textarea,iframe').length, nav: document.querySelectorAll('nav').length,
       links: [...document.querySelectorAll('a[href]:not([data-cta]):not([data-lang-link])')].map(a => a.getAttribute('href')).filter(h => !h.startsWith('#')),
       sw: [...document.querySelectorAll('.lang-switch a')].map(a => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('aria-current')]),
@@ -89,13 +89,13 @@ for (vp of VIEWPORTS) {
   check('a11y', 'tap targets >= 44px', L.small.length === 0, L.small.join(' | '));
   check('content', 'no prices, currency or package names', !L.dollar && !L.pkg);
   check('content', 'no forms, inputs, embeds or navigation', L.forms === 0 && L.nav === 0, `${L.forms}/${L.nav}`);
-  check('content', 'no external or extra links', L.links.length === 0, L.links.join());
+  check('content', 'no external or extra links (only the two sample report PDFs, view + download)', L.links.length === 4 && L.links.every(h => /^(\.\.\/)?assets\/reports\/Tax_Master_(Property|Portfolio)_Year_in_Review_V2\.pdf$/.test(h)), L.links.join());
   check('content', 'no proof/testimonial module rendered (none verified)', !L.proof);
   check('offer', 'announcement: enrollment deadline first, selective acceptance second, no discount', L.announce === L0.announce, L.announce);
   check('offer', 'urgency headline', L.offer === L0.offer, L.offer);
   check('copy', 'V2 hero sub-copy and microcopy (owner wording)', L.sub === L0.sub && L.micro === L0.micro, `${L.sub} / ${L.micro}`);
   check('copy', 'headline halves separated for screen readers, benefits row removed', /\. \S/.test(L.h1) && L.benefits === 0, L.h1);
-  check('copy', 'signature and closing headlines (owner wording)', L.exp === L0.exp && L.closing === L0.closing, `${L.exp} / ${L.closing}`);
+  check('copy', 'report section and closing headlines (owner wording)', L.exp === L0.exp && L.closing === L0.closing, `${L.exp} / ${L.closing}`);
   check('structure', 'section order: hero, problem (3 pains), experience, offer, FAQ, closing', L.order.join() === 'hero,problem,exp,offer,faq-sec,closing' && L.pains === 3, L.order.join());
   check('video', 'placeholder clearly labelled, no fake player control', L.placeholder === 'VSL PLACEHOLDER · DEV' && await page.$$eval('.vsl button, .vsl video', n => n.length) === 0);
   check('page', 'no console errors or external requests', errors.length === 0, errors.join(' | '));
@@ -131,38 +131,77 @@ for (vp of VIEWPORTS) {
     check('cta', 'no sticky CTA on tablet/desktop', await page.$eval('.sticky-cta', n => getComputedStyle(n).display === 'none'));
   }
 
-  // ---------- Signature scroll section ----------
+  // ---------- Report showcase (actual sample report pages) ----------
   await open('', { dpr: vp.width < 800 ? 2 : 1 });
-  const stageAt = async f => page.evaluate(f => { const e = document.getElementById('experience'); const top = e.getBoundingClientRect().top + scrollY;
-    window.scrollTo({ top: top + (e.offsetHeight - innerHeight) * f, behavior: 'instant' }); return top; }, f).then(() => page.waitForTimeout(160)).then(() => page.evaluate(() => {
-    const e = document.getElementById('experience'); const act = [...e.querySelectorAll('.exp-stage.is-active')];
-    const shot = act[0]?.querySelector('.ws')?.getBoundingClientRect(); const txt = act[0]?.querySelector('.exp-text')?.getBoundingClientRect();
-    return { stage: e.dataset.stage, active: act.length, pinned: e.classList.contains('is-pinned'), wsIn: !!shot && shot.top >= 0 && shot.bottom <= innerHeight + 1, txtIn: !!txt && txt.top >= 0 && txt.bottom <= innerHeight + 1,
-      fill: [...e.querySelectorAll('.exp-progress li')].map(l => l.classList.contains('on') ? 1 : 0).join('') }; }));
-  const down = []; for (const f of [0.05, 0.3, 0.55, 0.8, 0.99]) down.push(await stageAt(f));
-  if (vp.width === 390 || vp.width === 1440) for (const [i, f] of [0.05, 0.3, 0.55, 0.8].entries()) { await stageAt(f); await shot(`stage${i + 1}`); }
-  const up = []; for (const f of [0.8, 0.55, 0.3, 0.05]) up.push(await stageAt(f));
-  check('experience', 'pinned composition on this screen size', down.every(d => d.pinned));
-  check('experience', 'scrolling down moves through stages 1 > 2 > 3 > 4, one at a time', down.map(d => d.stage).join() === '1,2,3,4,4' && down.every(d => d.active === 1), down.map(d => d.stage + ':' + d.active).join());
-  check('experience', 'scrolling up reverses 4 > 3 > 2 > 1', up.map(d => d.stage).join() === '4,3,2,1', up.map(d => d.stage).join());
-  check('experience', 'progress indicator follows the stage', down.slice(0, 4).map(d => d.fill).join() === '1000,1100,1110,1111', down.map(d => d.fill).join());
-  check('experience', 'active visual and its text fully on screen at every stage', down.every(d => d.wsIn && d.txtIn), JSON.stringify(down.map(d => [d.wsIn, d.txtIn])));
-  const rel = await page.evaluate(() => { const e = document.getElementById('experience'); window.scrollTo({ top: e.getBoundingClientRect().bottom + scrollY - innerHeight * 0.5, behavior: 'instant' });
-    const o = document.querySelector('.offer').getBoundingClientRect(); return { gap: Math.round(o.top - e.getBoundingClientRect().bottom), offerTop: Math.round(o.top), vh: innerHeight }; });
-  check('experience', 'released naturally after stage 4: next section follows with no empty scroll region', rel.gap === 0 && rel.offerTop <= rel.vh * 0.5 + 1, JSON.stringify(rel));
-  const noCtrl = await page.$$eval('#experience button, #experience [role=tab], #experience a', n => n.length);
-  check('experience', 'no clickable step buttons, tabs or links in the section', noCtrl === 0, noCtrl);
-  const a11y = await page.evaluate(() => { const e = document.getElementById('experience');
-    return { panelsHidden: [...e.querySelectorAll('.exp-shot')].every(n => n.getAttribute('aria-hidden') === 'true'), progHidden: e.querySelector('.exp-progress').getAttribute('aria-hidden') === 'true',
-      texts: [...e.querySelectorAll('.exp-text')].filter(n => getComputedStyle(n).display !== 'none' && getComputedStyle(n).visibility !== 'hidden').length,
-      sample: [...e.querySelectorAll('.ws')].every(n => /Illustrative|להמחשה/.test(n.textContent)) }; });
-  check('experience', 'all four stage texts stay in the accessibility tree; illustrative panels hidden from it and labelled as sample data', a11y.panelsHidden && a11y.progHidden && a11y.texts === 4 && a11y.sample, JSON.stringify(a11y));
-  check('page', 'no console errors while scrolling the section', errors.length === 0, errors.join(' | '));
+  const RP = await page.evaluate(() => { const e = document.getElementById('experience'); const imgs = [...e.querySelectorAll('img')];
+    return { n: e.querySelectorAll('.exp-stage').length, imgs: imgs.map(i => i.getAttribute('src')), lazy: imgs.every(i => i.loading === 'lazy' && i.getAttribute('width') === '1050' && i.getAttribute('height') === '1359'),
+      alts: imgs.every(i => i.alt.length > 40), webp: imgs.every(i => /\.webp$/.test(i.getAttribute('src')) && /-560\.webp 560w/.test(i.srcset)),
+      label: [...e.querySelectorAll('.rp-label, figcaption')].filter(n => /Illustrative sample · fictional data|fictional data|דוח להמחשה · נתונים פיקטיביים|נתונים פיקטיביים/.test(n.textContent)).length,
+      view: [...e.querySelectorAll('.rp-view')].map(a => [a.textContent.trim(), a.target, a.rel]), dl: [...e.querySelectorAll('.rp-dl')].map(a => [a.hasAttribute('download'), a.getAttribute('aria-label'), a.getBoundingClientRect().width]) }; });
+  check('reports', 'five chapters, six actual report images (2 covers + 4 inner pages), WebP with 560w/1050w srcset, lazy, fixed aspect ratio', RP.n === 5 && RP.imgs.length === 6 && RP.webp && RP.lazy, JSON.stringify(RP.imgs));
+  check('reports', 'every report image has descriptive alt text', RP.alts);
+  check('reports', '"Illustrative sample · fictional data" label next to the previews and on every caption', RP.label >= 6, RP.label);
+  const viewTxt = vp.lang === 'he' ? ['לצפייה בדוח נכס לדוגמה', 'לצפייה בדוח פורטפוליו לדוגמה'] : ['View sample property report', 'View sample portfolio report'];
+  check('reports', 'two "view sample report" links open the real PDF in a new tab' + (vp.lang === 'he' ? ', marked as English' : ''), RP.view.length === 2 && RP.view.every((v, i) => v[0].startsWith(viewTxt[i]) && v[1] === '_blank' && v[2] === 'noopener' && (vp.lang !== 'he' || /באנגלית/.test(v[0]))), JSON.stringify(RP.view));
+  check('reports', 'two labelled download links (download attribute, >=44px)', RP.dl.length === 2 && RP.dl.every(d => d[0] && d[1] && d[2] >= 44) && (vp.lang !== 'he' || RP.dl.every(d => /באנגלית/.test(d[1]))), JSON.stringify(RP.dl));
+  const pinnedVp = vp.width > 900 && vp.height >= 600;
+  if (pinnedVp) {
+    const stageAt = async f => page.evaluate(f => { const e = document.getElementById('experience'); const top = e.getBoundingClientRect().top + scrollY;
+      window.scrollTo({ top: top + (e.offsetHeight - innerHeight) * f, behavior: 'instant' }); }, f).then(() => page.waitForTimeout(520)).then(() => page.evaluate(() => {
+      const e = document.getElementById('experience'); const act = [...e.querySelectorAll('.exp-stage.is-active')];
+      const fig = (act[0]?.querySelector('.rp-page') || e.querySelector('.rp-stack')).querySelector('img').getBoundingClientRect(); const txt = act[0]?.querySelector('.exp-text')?.getBoundingClientRect();
+      const front = [...e.querySelectorAll('.rp-cover')].sort((a, b) => +getComputedStyle(b).zIndex - +getComputedStyle(a).zIndex)[0];
+      const stack = e.querySelector('.rp-stack').getBoundingClientRect();
+      const hiddenPages = [...e.querySelectorAll('.exp-stage:not(.is-active) .rp-page img')].every(i => i.getAttribute('aria-hidden') === 'true');
+      return { stage: e.dataset.stage, active: act.length, pinned: e.classList.contains('is-pinned'), figIn: fig.top >= 0 && fig.bottom <= innerHeight + 1 && fig.width >= 330, txtIn: !!txt && txt.top >= 0 && txt.bottom <= innerHeight + 1,
+        coversStay: Math.round(stack.left), front: front.className.replace('rp-cover rp-cover--', ''), hiddenPages,
+        fill: [...e.querySelectorAll('.exp-progress li')].map(l => l.classList.contains('on') ? 1 : 0).join('') }; }));
+    const F = [0.04, 0.25, 0.45, 0.65, 0.85, 0.995];
+    const down = []; for (const f of F) down.push(await stageAt(f));
+    if (vp.width === 1440 || vp.width === 1280) for (const [i, f] of F.slice(0, 5).entries()) { await stageAt(f); await shot(`reports-stage${i + 1}`); }
+    const up = []; for (const f of [0.85, 0.65, 0.45, 0.25, 0.04]) up.push(await stageAt(f));
+    check('reports', 'desktop: pinned composition (short sticky region, normal scrolling)', down.every(d => d.pinned));
+    check('reports', 'scrolling down: covers, then income, expenses, profit vs cash, portfolio (one chapter at a time)', down.map(d => d.stage).join() === '1,2,3,4,5,5' && down.every(d => d.active === 1), down.map(d => d.stage + ':' + d.active).join());
+    check('reports', 'scrolling up reverses 5 > 4 > 3 > 2 > 1', up.map(d => d.stage).join() === '5,4,3,2,1', up.map(d => d.stage).join());
+    check('reports', 'progress indicator follows the chapter', down.slice(0, 5).map(d => d.fill).join() === '10000,11000,11100,11110,11111', down.map(d => d.fill).join());
+    check('reports', 'active report sheet (>=330px wide) and its chapter text fully on screen', down.every(d => d.figIn && d.txtIn), JSON.stringify(down.map(d => [d.figIn, d.txtIn])));
+    check('reports', 'covers stay in place while pages change; the portfolio cover comes forward for the portfolio chapter', new Set(down.map(d => d.coversStay)).size === 1 && down.slice(0, 4).every(d => d.front === 'property') && down[4].front === 'portfolio', JSON.stringify(down.map(d => [d.coversStay, d.front])));
+    check('reports', 'pages not on screen are hidden from assistive technology; chapter texts stay readable', down.every(d => d.hiddenPages) && await page.$$eval('#experience .exp-text', n => n.filter(x => getComputedStyle(x).display !== 'none').length) === 5);
+    const rel = await page.evaluate(() => { const e = document.getElementById('experience'); window.scrollTo({ top: e.getBoundingClientRect().bottom + scrollY - innerHeight * 0.5, behavior: 'instant' });
+      const o = document.querySelector('.offer').getBoundingClientRect(); return { gap: Math.round(o.top - e.getBoundingClientRect().bottom), offerTop: Math.round(o.top), vh: innerHeight, run: Math.round((e.offsetHeight - innerHeight) / innerHeight * 100) }; });
+    check('reports', 'released after the last chapter with no gap; scroll runway bounded (<= 2 screens)', rel.gap === 0 && rel.offerTop <= rel.vh * 0.5 + 1 && rel.run <= 200, JSON.stringify(rel));
+    const ctl = await page.evaluate(() => ({ tabs: document.querySelector('.rp-tabs').hidden, sharp: [...document.querySelectorAll('#experience .exp-stage.is-active img, #experience .rp-stack img')].every(i => i.naturalWidth >= i.getBoundingClientRect().width) }));
+    check('reports', 'no tabs or step buttons in scroll mode; images not upscaled', ctl.tabs && ctl.sharp, JSON.stringify(ctl));
+  } else {
+    // phones and portrait tablets: natural flow with accessible tabs
+    const T = async () => page.evaluate(() => { const e = document.getElementById('experience'); const tl = e.querySelector('.rp-tabs');
+      return { tabs: e.classList.contains('is-tabs') && !tl.hidden, sticky: getComputedStyle(e.querySelector('.exp-pin')).position, sel: [...tl.querySelectorAll('[role=tab]')].map(t => t.getAttribute('aria-selected') === 'true' ? 1 : 0).join(''),
+        shown: [...e.querySelectorAll('.exp-stage')].map(s => s.hidden ? 0 : 1).join(''), roles: [...e.querySelectorAll('.exp-stage')].every((s, i) => s.getAttribute('role') === 'tabpanel' && s.getAttribute('aria-labelledby') === 'rp-tab-' + (i + 1)),
+        small: [...tl.querySelectorAll('button')].filter(b => b.getBoundingClientRect().height < 44).length, focus: document.activeElement.id,
+        img: (() => { const i = e.querySelector('.exp-stage:not([hidden]) img:last-of-type'); const r = i.getBoundingClientRect(); return { w: Math.round(r.width), ok: i.complete && i.naturalWidth > 0 }; })(),
+        overflow: document.documentElement.scrollWidth - innerWidth }; });
+    const t0 = await T();
+    check('reports', 'phone/tablet: tabs in normal flow (nothing sticky), first chapter selected', t0.tabs && t0.sticky !== 'sticky' && t0.sel === '10000' && t0.shown === '10000' && t0.roles && t0.small === 0, JSON.stringify(t0));
+    await page.evaluate(() => document.getElementById('experience').scrollIntoView({ behavior: 'instant' }));
+    if (vp.width === 390 || vp.width === 768) await page.locator('#experience').screenshot({ path: `${OUT}/screens/${vp.name}-reports-tab1.png` });
+    await page.click('#rp-tab-3'); await page.waitForTimeout(400);
+    const t3 = await T();
+    check('reports', 'tapping a tab shows its real report page at a readable size', t3.sel === '00100' && t3.shown === '00100' && t3.img.ok && t3.img.w >= Math.min(300, vp.width - 60), JSON.stringify(t3));
+    if (vp.width === 390 || vp.width === 768) await page.locator('#experience').screenshot({ path: `${OUT}/screens/${vp.name}-reports-tab3.png` });
+    await page.focus('#rp-tab-3'); await page.keyboard.press(vp.lang === 'he' ? 'ArrowLeft' : 'ArrowRight'); await page.waitForTimeout(100);
+    const t4 = await T();
+    await page.keyboard.press('End'); const tEnd = await T(); await page.keyboard.press('Home'); const tHome = await T();
+    check('reports', 'keyboard: arrow keys follow reading direction' + (vp.lang === 'he' ? ' (RTL)' : '') + ', Home/End, focus moves with the selection', t4.sel === '00010' && t4.focus === 'rp-tab-4' && tEnd.sel === '00001' && tHome.sel === '10000' && tHome.focus === 'rp-tab-1', [t4.sel, t4.focus, tEnd.sel, tHome.sel].join());
+    await page.click('#rp-tab-5'); await page.waitForTimeout(400);
+    if (vp.width === 390 || vp.width === 768) await page.locator('#experience').screenshot({ path: `${OUT}/screens/${vp.name}-reports-tab5.png` });
+    check('reports', 'no horizontal overflow with any tab open', (await T()).overflow <= 0);
+  }
+  check('page', 'no console errors in the report section', errors.length === 0, errors.join(' | '));
   await open('', { reduced: true });
-  const rs = await page.evaluate(() => { const e = document.getElementById('experience'); return { pinned: e.classList.contains('is-pinned'), stage: e.dataset.stage || null, active: e.querySelectorAll('.exp-stage.is-active').length,
-    sticky: [...e.querySelectorAll('*')].some(n => getComputedStyle(n).position === 'sticky'), h: e.offsetHeight }; });
-  check('experience', 'reduced motion: static sequence, all four stages shown, nothing pinned', !rs.pinned && rs.stage === null && rs.active === 4 && !rs.sticky, JSON.stringify(rs));
-  if (vp.width === 390 || vp.width === 1440) await page.locator('#experience').screenshot({ path: `${OUT}/screens/${vp.name}-experience-reduced-motion.png` });
+  const rs = await page.evaluate(() => { const e = document.getElementById('experience'); return { tabs: e.classList.contains('is-tabs'), pinned: e.classList.contains('is-pinned'), shown: [...e.querySelectorAll('.exp-stage')].filter(s => !s.hidden).length,
+    sticky: [...e.querySelectorAll('*')].some(n => getComputedStyle(n).position === 'sticky') }; });
+  check('reports', 'reduced motion: no pinning or animation, chapters switch instantly with tabs', rs.tabs && !rs.pinned && rs.shown === 1 && !rs.sticky, JSON.stringify(rs));
+  if (vp.width === 1440 || vp.width === 390) await page.locator('#experience').screenshot({ path: `${OUT}/screens/${vp.name}-reports-reduced-motion.png` });
 
   // ---------- Referral pass-through ----------
   await open('?partner=1&utm_source=x&evil=%22%3E');
@@ -214,12 +253,34 @@ for (vp of VIEWPORTS) {
   check('a11y', 'reduced motion: no transitions', /^0s/.test(rm), rm);
 }
 
-// ---------- Short windows: unpinned fallback ----------
+// ---------- Short windows and no JavaScript ----------
 for (const lang of ['en', 'he']) {
   vp = { name: lang + '-1024x520', width: 1024, height: 520 }; PAGE = BASE + LANGS[lang].path;
   await open('');
-  const sh = await page.evaluate(() => { const e = document.getElementById('experience'); return { pinned: e.classList.contains('is-pinned'), active: e.querySelectorAll('.exp-stage.is-active').length, overflow: document.documentElement.scrollWidth - innerWidth }; });
-  check('experience', 'very short window (520px): unpinned static sequence, all stages shown', !sh.pinned && sh.active === 4 && sh.overflow <= 0, JSON.stringify(sh));
+  const sh = await page.evaluate(() => { const e = document.getElementById('experience'); return { pinned: e.classList.contains('is-pinned'), tabs: e.classList.contains('is-tabs'), overflow: document.documentElement.scrollWidth - innerWidth }; });
+  check('reports', 'very short window (520px): no pinning, tabs instead', !sh.pinned && sh.tabs && sh.overflow <= 0, JSON.stringify(sh));
+  vp = { name: lang + '-1440x900-nojs', width: 1440, height: 900 };
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false }); const pg = await ctx.newPage();
+  await pg.goto(PAGE); await pg.waitForTimeout(300);
+  const nj = await pg.evaluate(() => { const e = document.getElementById('experience'); return { stages: [...e.querySelectorAll('.exp-stage')].filter(s => s.checkVisibility()).length, tabs: e.querySelector('.rp-tabs').checkVisibility(), links: e.querySelectorAll('.rp-links a').length }; });
+  check('reports', 'without JavaScript every chapter and page is shown, PDF links still work', nj.stages === 5 && !nj.tabs && nj.links === 4, JSON.stringify(nj));
+  await ctx.close();
+}
+
+// ---------- Sample PDFs and page images: real files, unchanged ----------
+vp = { name: 'files', width: 0, height: 0 };
+{
+  const crypto = await import('crypto');
+  const KIT = process.env.KIT_DIR;
+  for (const f of ['Tax_Master_Property_Year_in_Review_V2.pdf', 'Tax_Master_Portfolio_Year_in_Review_V2.pdf']) {
+    const r = await fetch(BASE + '/tax-season/assets/reports/' + f); const buf = Buffer.from(await r.arrayBuffer());
+    const ok = r.status === 200 && /pdf/.test(r.headers.get('content-type') || '') && buf.slice(0, 5).toString() === '%PDF-';
+    const same = KIT ? crypto.createHash('sha256').update(buf).digest('hex') === crypto.createHash('sha256').update(fs.readFileSync(KIT + '/reports/' + f)).digest('hex') : true;
+    check('reports', `${f}: served as a PDF${KIT ? ', byte-identical to the supplied kit' : ''}`, ok && same, `${r.status} ${r.headers.get('content-type')}`);
+  }
+  const imgs = fs.readdirSync(new URL('../../../site/tax-season/assets/reports/pages/', import.meta.url));
+  check('reports', 'only the 6 needed pages are shipped (WebP, no PNG)', imgs.length === 12 && imgs.every(f => f.endsWith('.webp')), imgs.join());
+  if (KIT) check('reports', 'full-size page images byte-identical to the kit renders', imgs.filter(f => !f.includes('-560')).every(f => fs.readFileSync(new URL('../../../site/tax-season/assets/reports/pages/' + f, import.meta.url)).equals(fs.readFileSync(KIT + '/assets/pages/webp/' + f))));
 }
 
 // ---------- promoNow cannot change live eligibility on the production domains ----------

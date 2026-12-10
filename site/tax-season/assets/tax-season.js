@@ -86,43 +86,89 @@
     box.dataset.vslState = 'video';
   }
 
-  /* ---- 4. Signature section: pinned composition, stage follows scroll progress (both directions) ---- */
-  /* Native position:sticky; this script only reads scroll position and marks the active stage. No scroll
-     hijacking, snapping, autoplay or delays. Reduced motion, very short windows or no JS: static sequence. */
+  /* ---- 4. Signature section: actual sample reports ---- */
+  /* Desktop/tablet with motion allowed: native position:sticky; the covers stay in place while scroll progress picks the
+     chapter and reveals its real report page (reversible, no hijacking, snapping, autoplay or delays).
+     Phones, portrait tablets, reduced motion and short windows: accessible tabs that switch instantly, in normal page flow.
+     No JS: every chapter and page shown in sequence. */
   var exp = document.getElementById('experience');
   if (exp) {
     var stages = Array.prototype.slice.call(exp.querySelectorAll('.exp-stage'));
     var marks = Array.prototype.slice.call(exp.querySelectorAll('.exp-progress li'));
+    var tablist = exp.querySelector('.rp-tabs');
+    var tabs = tablist ? Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]')) : [];
     var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var mqShort = window.matchMedia('(max-height: 559px)');
-    var current = -1, queued = false;
-    var setStage = function (i) {
+    var mqShort = window.matchMedia('(max-height: 599px)');
+    var mqPhone = window.matchMedia('(max-width: 900px)'); /* phones and portrait tablets: natural flow */
+    var mode = '', current = -1, queued = false;
+    var pageImgs = function (s) { return Array.prototype.slice.call(s.querySelectorAll('.rp-page img')); };
+    var setStage = function (i, focusTab) {
       if (i === current) return;
       current = i;
       exp.setAttribute('data-stage', String(i + 1));
-      stages.forEach(function (s, j) { s.classList.toggle('is-active', j === i); });
+      stages.forEach(function (s, j) {
+        var on = j === i;
+        s.classList.toggle('is-active', on);
+        if (mode === 'tabs') s.hidden = !on;
+        /* a page that is not on screen is not announced */
+        if (mode === 'pinned') pageImgs(s).forEach(function (im) { if (on) im.removeAttribute('aria-hidden'); else im.setAttribute('aria-hidden', 'true'); });
+      });
+      tabs.forEach(function (t, j) {
+        t.setAttribute('aria-selected', j === i ? 'true' : 'false');
+        t.tabIndex = j === i ? 0 : -1;
+      });
+      if (focusTab && tabs[i]) tabs[i].focus();
     };
     var expUpdate = function () {
       queued = false;
-      if (!exp.classList.contains('is-pinned')) return;
+      if (mode !== 'pinned') return;
       var r = exp.getBoundingClientRect();
       var run = Math.max(1, r.height - window.innerHeight);
       var p = Math.min(1, Math.max(0, -r.top / run));
+      var n = stages.length;
       marks.forEach(function (m, j) {
-        var f = Math.min(1, Math.max(0, p * stages.length - j));
+        var f = Math.min(1, Math.max(0, p * n - j));
         m.style.setProperty('--fill', f.toFixed(3));
         m.classList.toggle('on', f > 0 || j === 0);
       });
-      setStage(Math.min(stages.length - 1, Math.floor(p * stages.length)));
+      setStage(Math.min(n - 1, Math.floor(p * n)));
     };
     var expQueue = function () { if (!queued) { queued = true; window.requestAnimationFrame(expUpdate); } };
     var expLayout = function () {
-      var pin = !mqReduce.matches && !mqShort.matches;
-      exp.classList.toggle('is-pinned', pin);
-      if (!pin) { current = -1; exp.removeAttribute('data-stage'); stages.forEach(function (s) { s.classList.add('is-active'); }); }
-      expUpdate();
+      var next = (mqReduce.matches || mqShort.matches || mqPhone.matches) ? 'tabs' : 'pinned';
+      if (next === mode) { expUpdate(); return; }
+      var keep = current < 0 ? 0 : current;
+      mode = next; current = -1;
+      exp.classList.toggle('is-pinned', mode === 'pinned');
+      exp.classList.toggle('is-tabs', mode === 'tabs');
+      if (tablist) tablist.hidden = mode !== 'tabs';
+      stages.forEach(function (s, j) {
+        if (mode === 'tabs') {
+          s.setAttribute('role', 'tabpanel');
+          s.setAttribute('aria-labelledby', 'rp-tab-' + (j + 1));
+          s.tabIndex = 0;
+        } else {
+          s.removeAttribute('role'); s.removeAttribute('aria-labelledby'); s.removeAttribute('tabindex'); s.hidden = false;
+        }
+        pageImgs(s).forEach(function (im) { im.removeAttribute('aria-hidden'); });
+      });
+      if (mode === 'tabs') setStage(keep); else expUpdate();
     };
-    [mqReduce, mqShort].forEach(function (mq) { if (mq.addEventListener) mq.addEventListener('change', expLayout); });
+    tabs.forEach(function (t, j) {
+      t.addEventListener('click', function () { setStage(j); });
+      t.addEventListener('keydown', function (e) {
+        var rtl = document.documentElement.dir === 'rtl';
+        var k = e.key, to = -1, n = tabs.length;
+        if (k === 'ArrowRight') to = rtl ? j - 1 : j + 1;
+        else if (k === 'ArrowLeft') to = rtl ? j + 1 : j - 1;
+        else if (k === 'Home') to = 0;
+        else if (k === 'End') to = n - 1;
+        if (to === -1 && k !== 'ArrowRight' && k !== 'ArrowLeft') return;
+        e.preventDefault();
+        setStage((to + n) % n, true);
+      });
+    });
+    [mqReduce, mqShort, mqPhone].forEach(function (mq) { if (mq.addEventListener) mq.addEventListener('change', expLayout); });
     window.addEventListener('scroll', expQueue, { passive: true });
     window.addEventListener('resize', expQueue);
     expLayout();

@@ -14,27 +14,30 @@ No prices, package names, forms, navigation, tracking or external requests on th
 2. Hero: headline, sub-copy, VSL (focal point), CTA + "See your quote before you commit." The CTA stays in the
    first screen at every tested size (1280x720 up to 1920x1080, tablets, 375x667 phones).
 3. Problem: three pains in an editorial row (cost, paperwork, per-property results).
-4. Signature section `#experience` "Don't just file. Understand your numbers.": four stages (quote, books,
-   per-property P&L, tax prep and filing). See below.
+4. Report showcase `#experience` "Don't just file your taxes. Know your numbers.": the actual V2 sample Property and
+   Portfolio Year-in-Review reports (fictional data), five chapters: the two covers, rent income (property p.3),
+   expenses (p.5), profit vs cash (p.11), whole portfolio (portfolio p.3). Links to view and download both full PDFs.
 5. Enrollment: "Open enrollment closes / January 31." dominant, Feb 1 individual review second, one-line reason,
    CTA, 16.67% in small type.
 6. FAQ (6 questions, last one "What happens after January 31?").
 7. Closing CTA, minimal footer. The credibility section ("Built by investors, for investors") is deliberately
    not rendered until real founder photos and bios exist.
 
-### Signature section
-Native `position: sticky`; the script only reads scroll position and marks the active stage. No scroll
-hijacking, snapping, autoplay, clickable steps or forced pauses, and it reverses when scrolling up.
-- Desktop and tablet: text left / workspace visual right (mirrored in Hebrew), progress bar under the headline.
-  The section's extra height is the scroll runway for the four stages (about 62% of a screen per stage, 40% on
-  phones), after which the page continues with no gap.
-- Phones: headline, progress, compact visual, then the stage text, all inside one screen.
-- `prefers-reduced-motion` or windows under 560px tall: no pinning, the four stages are shown one after another.
-- The workspace panels are illustrative (labelled "Illustrative example · sample data") and hidden from
-  screen readers; the four stage texts stay readable by assistive technology at all times.
-- The phone sticky CTA hides while the section is in the upper 60% of the screen, so it never covers the visual.
-
-Status: review build on a feature branch. Not on `main`, not deployed. Copy, route and claims are subject to owner approval.
+### Report showcase (2026-12-10)
+Source: owner's Tax_Master_Report_Integration_Kit (V2 PDFs are the source of truth). It replaced the generic illustrated
+workspace panels of the V2 signature section in the same place, so there is no duplicate "know your numbers" section.
+- Desktop and landscape tablets (wider than 900px, at least 600px tall, motion allowed): native `position: sticky`.
+  The two covers stay in place (property in front, portfolio behind); each chapter reveals its real page on top of
+  the cover with a short masked slide; the portfolio chapter brings the portfolio cover forward. Reversible, no
+  hijacking or snapping, runway about 1.8 screens. Progress bar under the lead copy.
+- Phones, portrait tablets, reduced motion, short windows: accessible tabs (roving focus, arrow keys follow the
+  reading direction, Home/End) in normal page flow; nothing sticky; content switches instantly.
+- No JavaScript: every chapter and page is shown in sequence.
+- Pages are the kit's WebP renders, untouched (1050 px) plus 560 px versions made from the kit PNGs for phones;
+  lazy-loaded, fixed aspect ratio, never cropped or recoloured. Only 6 of the 24 pages ship.
+- PDFs: `site/tax-season/assets/reports/`, byte-identical to the kit. "View" opens in a new tab, the icon button
+  downloads. Hebrew labels say the PDFs are in English. Every preview carries "Illustrative sample · fictional data".
+- The phone sticky CTA hides while the section is in the upper 60% of the screen.
 
 ## Files
 ```
@@ -44,6 +47,7 @@ site/tax-season/en/index.html           English page (markup + native English co
 site/tax-season/assets/campaign.config.js   per-language VSL video/poster/captions paths (edit this to add the videos)
 site/tax-season/assets/tax-season.css   scoped styles (Royal Violet tokens)
 site/tax-season/assets/tax-season.js    campaign state, CTA parameter pass-through, video player, signature section, phone sticky CTA
+site/tax-season/assets/reports/         sample report PDFs (unchanged) + 6 page renders (WebP)
 site/tax-season/assets/fonts/           Noto Sans Hebrew variable (OFL 1.1, licence included); brand fonts come from /assets/fonts
 docs/tax-season/qa/run.mjs              QA suite
 ```
@@ -81,7 +85,8 @@ so `lang=he` is passed but not yet used.
 ## QA
 ```
 cd site && python3 -m http.server 8090 &
-node docs/tax-season/qa/run.mjs http://localhost:8090 /tmp/tax-season-qa [MEDIA_DIR]
+KIT_DIR=/path/to/Tax_Master_Report_Integration_Kit node docs/tax-season/qa/run.mjs http://localhost:8090 /tmp/tax-season-qa [MEDIA_DIR]
 ```
 `MEDIA_DIR` optionally holds synthetic `test.mp4`, `poster.jpg`, `test.vtt` to test the real-video and error states
-(served through a routed config; nothing is added to the site). Uses `/usr/bin/google-chrome` (H.264 support).
+(served through a routed config; nothing is added to the site). `KIT_DIR` (optional) enables the byte-identical
+checks of the PDFs and page renders against the supplied kit. Uses `/usr/bin/google-chrome` (H.264 support).
