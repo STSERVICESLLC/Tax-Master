@@ -15,7 +15,7 @@
    While src is empty the page shows a clearly labelled development placeholder, not a fake player. */
 window.TM_CAMPAIGN = {
   video: {
-    he: { muxPlaybackId: '', poster: 'assets/campaign/media/vsl-he-poster-1280.webp', posterSmall: 'assets/campaign/media/vsl-he-poster-640.webp', playPosition: 'bottom-start', posterTime: '', muxEnvKey: '', src: '', title: 'Tax Master · למה שיהיה לכם עם מי לדבר רק בעונת המס?' },
+    he: { muxPlaybackId: 'tGWeGDNz1r66UOGG7ZGgXC1UlEj101yTLN02xDW6Pex9s', poster: 'assets/campaign/media/vsl-he-poster-1280.webp', posterSmall: 'assets/campaign/media/vsl-he-poster-640.webp', playPosition: 'bottom-start', posterTime: '', muxEnvKey: '', src: '', title: 'Tax Master · למה שיהיה לכם עם מי לדבר רק בעונת המס?' },
     en: { muxPlaybackId: 'NXGlhlB3018vmQyCZ00EclGPSQgwjWDiapyqtOLLcJDTM', poster: 'assets/campaign/media/vsl-en-poster-1280.webp', posterSmall: 'assets/campaign/media/vsl-en-poster-640.webp', playPosition: 'bottom-start', posterTime: '', muxEnvKey: '', src: '', title: 'Tax Master · Why should tax support stop after filing?' }
   }
 };
