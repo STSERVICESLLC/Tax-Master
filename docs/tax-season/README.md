@@ -66,9 +66,9 @@ vsl-he, public playback, basic quality, 1080p max). No captions (owner's choice)
    (`site/assets/vendor/mux-player/mux-player-3.14.1.js`, MIT, from npm `@mux/mux-player`) is loaded and streams
    adaptive HLS from stream.mux.com. It is warmed up on hover/touch/focus of the poster. Cookies off, captions hidden.
    The player's Cast button loads Google's Cast SDK after Play.
-4. Measurement hooks: `vsl_play`, `vsl_progress` (25/50/75/100) and `onboarding_start` go to GA4 (`gtag` or
-   `dataLayer`) and Meta Pixel (`fbq`) only if those are installed on the page; otherwise nothing is sent. Never
-   install GA4/Meta Pixel in the onboarding (client tax data, IRC 7216).
+4. Measurement goes only through the consent layer: `vsl_start` / `vsl_complete` {lang} via `TMPrivacy.track()`
+   (sent only to installed vendors the visitor allowed). Mux Data runs only with Analytics consent
+   (`disable-tracking` otherwise). Never install GA4/Meta Pixel in the onboarding (client tax data, IRC 7216).
 Fallback without Mux: an MP4 in `src` plays in a native player (preload none, no autoplay).
 
 ## Deadline and states

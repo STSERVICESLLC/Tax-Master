@@ -1,5 +1,5 @@
 /* Tax Master · main campaign page behaviour. No runtime dependencies on page load. The Mux video player is loaded only
-   when the visitor presses Play. Measurement hooks send nothing unless GA4 / Meta Pixel are installed on the page. */
+   when the visitor presses Play. Measurement goes only through the consent layer (TMPrivacy). */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -69,30 +69,23 @@
     if (el && el.parentNode) el.remove();
     var e = box.querySelector('.vsl-error'); if (e) e.hidden = false;
   };
-  /* Measurement hooks: VSL events go to GA4 (dataLayer/gtag) and Meta Pixel only if those are installed on the page.
-     Nothing is sent otherwise. Never add these to the onboarding (client tax data). */
-  var vslEvent = function (name, extra) {
-    var data = { vsl_lang: lang }; Object.keys(extra || {}).forEach(function (k) { data[k] = extra[k]; });
+  /* Measurement: only through the consent layer (window.TMPrivacy.track, site/assets/privacy/). It sends allowlisted
+     events (vsl_start / vsl_complete {lang}) only in the marketing zone, only to vendors that are installed and that the
+     visitor allowed; otherwise nothing leaves the page. Never call gtag/fbq directly from here. */
+  var vslEvent = function (name) {
     try {
-      if (typeof window.gtag === 'function') window.gtag('event', name, data);
-      else if (Array.isArray(window.dataLayer)) window.dataLayer.push(Object.assign({ event: name }, data));
-      if (typeof window.fbq === 'function') window.fbq('trackCustom', name, data);
-      document.dispatchEvent(new window.CustomEvent('tm:vsl', { detail: Object.assign({ name: name }, data) }));
+      if (window.TMPrivacy && typeof window.TMPrivacy.track === 'function') window.TMPrivacy.track(name, { lang: lang });
+      document.dispatchEvent(new window.CustomEvent('tm:vsl', { detail: { name: name, lang: lang } }));
     } catch { /* measurement must never break playback */ }
   };
-  var watchProgress = function (media) {
-    var sent = {};
-    media.addEventListener('play', function () { if (!sent.play) { sent.play = 1; vslEvent('vsl_play'); } });
-    media.addEventListener('timeupdate', function () {
-      var d = media.duration, t = media.currentTime;
-      if (!d || !isFinite(d)) return;
-      [25, 50, 75].forEach(function (p) { if (!sent[p] && t / d >= p / 100) { sent[p] = 1; vslEvent('vsl_progress', { vsl_percent: p }); } });
-    });
-    media.addEventListener('ended', function () { if (!sent[100]) { sent[100] = 1; vslEvent('vsl_progress', { vsl_percent: 100 }); } });
+  var measurementAllowed = function () {
+    try { var pm = window.TMPrivacy && window.TMPrivacy.permissions && window.TMPrivacy.permissions(); return !!(pm && pm.measurement); } catch { return false; }
   };
-  document.querySelectorAll('a[data-cta]').forEach(function (a) {
-    a.addEventListener('click', function () { var sec = a.closest('[id]'); vslEvent('onboarding_start', { cta_place: sec ? sec.id : 'page' }); });
-  });
+  var watchProgress = function (media) {
+    var started = false, done = false;
+    media.addEventListener('play', function () { if (!started) { started = true; vslEvent('vsl_start'); } });
+    media.addEventListener('ended', function () { if (!done) { done = true; vslEvent('vsl_complete'); } });
+  };
 
   var MUX_SRC = 'assets/vendor/mux-player/mux-player-3.14.1.js';
   var muxLoading = null;
@@ -151,6 +144,7 @@
         p.setAttribute('primary-color', '#FFFFFF');
         p.setAttribute('default-hidden-captions', '');
         p.setAttribute('disable-cookies', '');
+        if (!measurementAllowed()) p.setAttribute('disable-tracking', ''); /* Mux Data only with Analytics consent */
         p.setAttribute('playsinline', '');
         p.setAttribute('autoplay', '');
         p.setAttribute('title', v.title || 'Tax Master');
