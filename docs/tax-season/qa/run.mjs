@@ -134,12 +134,14 @@ for (vp of VIEWPORTS) {
   // ---------- Report showcase (actual sample report pages) ----------
   await open('', { dpr: vp.width < 800 ? 2 : 1 });
   const RP = await page.evaluate(() => { const e = document.getElementById('experience'); const imgs = [...e.querySelectorAll('img')];
-    return { n: e.querySelectorAll('.exp-stage').length, imgs: imgs.map(i => i.getAttribute('src')), lazy: imgs.every(i => i.loading === 'lazy' && i.getAttribute('width') === '1050' && i.getAttribute('height') === '1359'),
+    return { n: e.querySelectorAll('.exp-stage').length, imgs: imgs.map(i => i.getAttribute('src')), lazy: imgs.every(i => i.loading === 'eager' && i.getAttribute('width') === '1050' && i.getAttribute('height') === '1359'),
       alts: imgs.every(i => i.alt.length > 40), webp: imgs.every(i => /\.webp$/.test(i.getAttribute('src')) && /-560\.webp 560w/.test(i.srcset)),
       label: [...e.querySelectorAll('.rp-label, figcaption')].filter(n => /Illustrative sample · fictional data|fictional data|דוח להמחשה · נתונים פיקטיביים|נתונים פיקטיביים/.test(n.textContent)).length,
       view: [...e.querySelectorAll('.rp-view')].map(a => [a.textContent.trim(), a.target, a.rel]), dl: [...e.querySelectorAll('.rp-dl')].map(a => [a.hasAttribute('download'), a.getAttribute('aria-label'), a.getBoundingClientRect().width]) }; });
-  check('reports', 'five chapters, six actual report images (2 covers + 4 inner pages), WebP with 560w/1050w srcset, lazy, fixed aspect ratio', RP.n === 5 && RP.imgs.length === 6 && RP.webp && RP.lazy, JSON.stringify(RP.imgs));
+  check('reports', 'five chapters, six actual report images (2 covers + 4 inner pages), WebP with 560w/1050w srcset, preloaded after page load, fixed aspect ratio', RP.n === 5 && RP.imgs.length === 6 && RP.webp && RP.lazy, JSON.stringify(RP.imgs));
   check('reports', 'every report image has descriptive alt text', RP.alts);
+  await page.waitForFunction(() => [...document.querySelectorAll('#experience img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => {});
+  check('reports', 'all 6 report images already loaded before the visitor reaches the section', await page.evaluate(() => scrollY < 50 && [...document.querySelectorAll('#experience img')].every(i => i.complete && i.naturalWidth > 0)));
   check('reports', '"Illustrative sample · fictional data" label next to the previews and on every caption', RP.label >= 6, RP.label);
   const viewTxt = vp.lang === 'he' ? ['לצפייה בדוח נכס לדוגמה', 'לצפייה בדוח פורטפוליו לדוגמה'] : ['View sample property report', 'View sample portfolio report'];
   check('reports', 'two "view sample report" links open the real PDF in a new tab' + (vp.lang === 'he' ? ', marked as English' : ''), RP.view.length === 2 && RP.view.every((v, i) => v[0].startsWith(viewTxt[i]) && v[1] === '_blank' && v[2] === 'noopener' && (vp.lang !== 'he' || /באנגלית/.test(v[0]))), JSON.stringify(RP.view));

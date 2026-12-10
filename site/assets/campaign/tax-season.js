@@ -174,6 +174,15 @@
     expLayout();
   }
 
+  /* ---- 4b. Preload the report images as soon as the page has loaded (hero first), so no page appears late ---- */
+  var preloadReports = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('#experience img'), function (im) {
+      im.loading = 'eager';
+      if (im.decode) im.decode().catch(function () {});
+    });
+  };
+  if (document.readyState === 'complete') preloadReports(); else window.addEventListener('load', preloadReports);
+
   /* ---- 5. Phone sticky CTA: visible only when the hero has scrolled away and no other CTA is on screen ---- */
   var sticky = document.querySelector('.sticky-cta');
   if (sticky && sticky.isConnected && 'IntersectionObserver' in window) {
