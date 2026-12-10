@@ -1,0 +1,156 @@
+/* Tax Master · webinar page behaviour (/webinar/ and /he/webinar/). Loaded in <head> right after webinar.config.js.
+   1. Before first paint: picks the event (?event, ?partner or the default), works out its lifecycle state and sets
+      <html data-event="open|closed|live|completed|cancelled"> so CSS shows only that state's copy.
+   2. On DOMContentLoaded (after the shared main-page script tax-season.js has run): removes the other states' copy,
+      writes the localized date/time/language/partner, points every Register button at the configured registration
+      link (never into the quote onboarding) and keeps attribution parameters on the language switch.
+   The January 31 enrollment state is handled separately by tax-season.js (data-when / data-campaign). */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var lang = root.lang === 'en' ? 'en' : 'he';
+  var W = window.TM_WEBINARS || { events: {}, partners: {} };
+  var events = W.events || {}, partners = W.partners || {};
+  var params; try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
+  var get = function (k) { return params ? params.get(k) : null; };
+  var slug = function (s) { return typeof s === 'string' && /^[a-z0-9][a-z0-9-]{0,48}$/.test(s) ? s : ''; };
+  var reviewClock = !/(^|\.)taxmasterglobal\.(com|co|net)$/i.test(location.hostname);
+  var now = (function () {
+    var q = reviewClock && get('webinarNow'), t = q ? Date.parse(q) : NaN;
+    return isNaN(t) ? Date.now() : t;
+  })();
+
+  /* ---- time helpers: wall-clock time in an IANA zone -> epoch ms ---- */
+  var validZone = function (tz) { try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); return !!tz; } catch (e) { return false; } };
+  var offsetAt = function (ms, tz) {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      .formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - ms;
+  };
+  var zoned = function (date, time, tz) {
+    var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date || ''), t = /^(\d{1,2}):(\d{2})$/.exec(time || '');
+    if (!d || !t || !validZone(tz)) return NaN;
+    var guess = Date.UTC(+d[1], +d[2] - 1, +d[3], +t[1], +t[2]);
+    var ms = guess - offsetAt(guess, tz);
+    return guess - offsetAt(ms, tz); /* second pass settles DST edges */
+  };
+
+  /* ---- 1. which event ---- */
+  var startOf = function (ev) { return zoned(ev.date, ev.startTime, ev.timeZone); };
+  var endOf = function (ev) {
+    var s = startOf(ev);
+    if (!isNaN(s)) return s + Math.max(30, +ev.liveWindowMinutes || 120) * 60000;
+    var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ev.date || '');
+    return d ? Date.UTC(+d[1], +d[2] - 1, +d[3] + 1, 12) : NaN; /* date only: over once that day has ended everywhere */
+  };
+  var partnerSlug = slug(get('partner'));
+  var eventId = slug(get('event'));
+  if (!events[eventId]) {
+    eventId = '';
+    if (partnerSlug) {
+      var mine = Object.keys(events).filter(function (id) { return events[id].partner === partnerSlug; })
+        .sort(function (a, b) { return (events[a].date || '').localeCompare(events[b].date || ''); });
+      eventId = mine.filter(function (id) { return !(endOf(events[id]) <= now); })[0] || mine[mine.length - 1] || '';
+    }
+    if (!eventId) eventId = events[W.defaultEvent] ? W.defaultEvent : Object.keys(events)[0] || '';
+  }
+  var ev = events[eventId] || {};
+  var partner = ev.partner && partners[ev.partner] ? partners[ev.partner] : null;
+
+  /* ---- 2. lifecycle state (independent of the January 31 enrollment state) ---- */
+  var STATES = ['open', 'closed', 'live', 'completed', 'cancelled'];
+  var start = startOf(ev), end = endOf(ev);
+  var closes = Date.parse(ev.registrationClosesAt || '');
+  if (isNaN(closes)) closes = start;
+  var state;
+  if (STATES.indexOf(ev.status) >= 0) state = ev.status;
+  else if (!isNaN(end) && now >= end) state = 'completed';
+  else if (!isNaN(start) && now >= start) state = 'live';
+  else if (!isNaN(closes) && now >= closes) state = 'closed';
+  else state = 'open';
+  var httpsUrl = function (u) { try { var x = new URL(u); return x.protocol === 'https:' ? x : null; } catch (e) { return null; } };
+  var replay = state === 'completed' ? httpsUrl(ev.replayUrl || '') : null;
+  root.dataset.event = state;
+  root.dataset.replay = replay ? 'yes' : 'no';
+  window.TM_WEBINAR = { id: eventId, state: state, partner: partner ? ev.partner : '', start: start };
+
+  /* ---- 3. after the page (and tax-season.js) is ready ---- */
+  document.addEventListener('DOMContentLoaded', function () {
+    /* only the current state's copy stays in the page */
+    document.querySelectorAll('[data-event-when]').forEach(function (n) {
+      var list = n.getAttribute('data-event-when').split(/\s+/);
+      var keep = list.indexOf(state) >= 0;
+      if (keep && n.hasAttribute('data-replay')) keep = (n.getAttribute('data-replay') === 'yes') === !!replay;
+      if (!keep) n.remove(); else n.hidden = false;
+    });
+    if (!document.querySelector('.sticky-cta')) document.body.classList.remove('has-sticky');
+    var ct = document.getElementById('closing-title-after');
+    if (ct && !document.getElementById('closing-title')) ct.id = 'closing-title';
+
+    /* date, time, language, partner */
+    var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ev.date || '');
+    var loc = lang === 'he' ? 'he-IL' : 'en-US';
+    var set = function (sel, text) { document.querySelectorAll(sel).forEach(function (n) { n.textContent = text; }); };
+    if (d) {
+      var noon = new Date(Date.UTC(+d[1], +d[2] - 1, +d[3], 12));
+      set('[data-ev="date-long"]', new Intl.DateTimeFormat(loc, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(noon));
+      set('[data-ev="date"]', new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(noon));
+    }
+    if (!isNaN(start)) {
+      var tf = function (tz, name) { return new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit', timeZone: tz, timeZoneName: name ? 'long' : undefined }).format(new Date(start)); };
+      var mineTz; try { mineTz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { mineTz = ''; }
+      var local = mineTz && offsetAt(start, mineTz) !== offsetAt(start, ev.timeZone) ? (lang === 'he' ? tf(mineTz) + ' לפי השעון שלכם' : tf(mineTz) + ' your time') : '';
+      document.querySelectorAll('[data-ev="time"]').forEach(function (n) {
+        n.textContent = tf(ev.timeZone, true);
+        n.classList.remove('is-tba');
+        if (local) { var l = document.createElement('span'); l.className = 'ev-local'; l.textContent = local; n.after(l); }
+      });
+    }
+    var spoken = { he: { he: 'בעברית', en: 'באנגלית' }, en: { he: 'In Hebrew', en: 'In English' } }[lang][ev.spokenLanguage];
+    document.querySelectorAll('[data-ev="language"]').forEach(function (n) { if (spoken) { n.textContent = spoken; n.hidden = false; } else n.remove(); });
+    document.querySelectorAll('[data-ev="partner"]').forEach(function (n) {
+      var name = partner && ((partner.name && (partner.name[lang] || partner.name.en)) || '');
+      if (!partner || !name) { n.remove(); return; }
+      var slot = n.querySelector('[data-ev="partner-mark"]');
+      if (slot) {
+        slot.textContent = '';
+        if (partner.logo) {
+          var im = document.createElement('img');
+          im.src = new URL(partner.logo, new URL('../../', document.querySelector('script[src*="webinar.js"]').src)).href;
+          im.alt = name; im.height = 28; im.decoding = 'async';
+          slot.appendChild(im);
+        } else slot.textContent = name;
+      }
+      n.hidden = false;
+    });
+
+    /* attribution: partner + utm_* (validated), passed to the registration link and kept across the language switch */
+    var attribution = [];
+    if (partnerSlug) attribution.push(['partner', partnerSlug]);
+    if (params) params.forEach(function (v, k) { if (/^utm_(source|medium|campaign|term|content)$/.test(k) && v.length <= 100) attribution.push([k, v]); });
+    var review = [];
+    if (reviewClock && params) ['webinarNow', 'promoNow'].forEach(function (k) { var v = params.get(k); if (v && v.length <= 40 && !isNaN(Date.parse(v))) review.push([k, v]); });
+    var keepEvent = get('event') && events[get('event')] ? [['event', get('event')]] : [];
+    var qs = function (pairs) { return pairs.length ? '?' + pairs.map(function (p) { return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]); }).join('&') : ''; };
+    document.querySelectorAll('a[data-lang-link]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').split('?')[0] + qs(keepEvent.concat(attribution, review))); });
+
+    /* every Register button -> the one configured registration link */
+    var reg = httpsUrl(ev.registrationUrl || '');
+    if (reg && ev.forwardParams !== false) attribution.forEach(function (p) { if (!reg.searchParams.has(p[0])) reg.searchParams.set(p[0], p[1]); });
+    document.querySelectorAll('a[data-register]').forEach(function (a) {
+      if (reg) {
+        a.setAttribute('href', reg.href);
+        a.addEventListener('click', function () {
+          try { document.dispatchEvent(new window.CustomEvent('tm:webinar', { detail: { name: 'webinar_register_click', event: eventId, partner: partner ? ev.partner : '', lang: lang } })); } catch (e) { /* never block the click */ }
+        });
+      } else {
+        a.removeAttribute('href'); /* no destination yet: visible for review, goes nowhere */
+        a.classList.add('is-pending');
+        a.setAttribute('role', 'link');
+        a.setAttribute('aria-disabled', 'true');
+      }
+    });
+    root.dataset.registration = reg ? 'ready' : 'pending';
+    if (replay) document.querySelectorAll('a[data-replay-link]').forEach(function (a) { a.setAttribute('href', replay.href); });
+  });
+})();

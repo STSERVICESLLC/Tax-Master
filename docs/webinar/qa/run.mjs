@@ -1,0 +1,171 @@
+// Webinar page QA (/webinar/ EN, /he/webinar/ HE). Usage: node docs/webinar/qa/run.mjs http://localhost:8091 OUT_DIR
+// Serve site/ first (node privacy/qa/serve.mjs 8091). Event configs are injected by routing webinar.config.js,
+// so nothing test-only is added to the site.
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+import fs from 'fs';
+const [,, BASE, OUT] = process.argv;
+fs.mkdirSync(OUT + '/screens', { recursive: true });
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const results = []; let tag = '';
+const check = (name, ok, detail = '') => { results.push({ tag, name, ok: !!ok, detail: String(detail).slice(0, 300) }); if (!ok) console.log('FAIL', tag, name, detail); };
+const LANG = {
+  en: { path: '/webinar/', cta: 'Register for the Webinar', date: 'Wednesday, January 6, 2027', other: '/he/webinar/', dir: 'ltr', announce: 'Live Tax Season Webinar · January 6, 2027' },
+  he: { path: '/he/webinar/', cta: 'להרשמה לוובינר', date: 'יום רביעי, 6 בינואר 2027', other: '/webinar/', dir: 'rtl', announce: 'וובינר עונת המס בשידור חי · 6 בינואר 2027' },
+};
+const REG = 'https://register.example.org/webinar/jan6';
+const cfg = (ev, extra = {}) => `window.TM_WEBINARS=${JSON.stringify({ defaultEvent: 'jan6', events: { jan6: Object.assign({ name: { en: 'x', he: 'x' }, date: '2027-01-06', startTime: '', timeZone: '', spokenLanguage: '', registrationUrl: '', forwardParams: true, liveWindowMinutes: 120, status: 'auto', replayUrl: '', partner: '' }, ev), ...(extra.events || {}) }, partners: extra.partners || {} })};`;
+async function open(lang, w, h, q = '', opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', timezoneId: opts.tz || 'America/New_York' });
+  if (opts.cfg) await ctx.route('**/assets/webinar/webinar.config.js*', r => r.fulfill({ contentType: 'application/javascript', body: opts.cfg }));
+  const page = await ctx.newPage(); const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('request', r => { const u = r.url(); if (!u.startsWith(BASE) && !u.startsWith('data:')) errors.push('EXTERNAL ' + u); });
+  await page.goto(BASE + LANG[lang].path + q); await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelectorAll('.tmc,.tmc-sr').forEach(n => n.remove()));
+  return { page, ctx, errors };
+}
+const info = page => page.evaluate(() => {
+  const vis = n => n.checkVisibility();
+  const regs = [...document.querySelectorAll('a[data-register]')];
+  const allLinks = [...document.querySelectorAll('a')].filter(vis);
+  return { state: document.documentElement.dataset.event, reg: document.documentElement.dataset.registration, dir: document.documentElement.dir,
+    overflow: document.documentElement.scrollWidth - innerWidth,
+    regTexts: [...new Set(regs.map(a => a.textContent.trim()))], regHrefs: [...new Set(regs.map(a => a.getAttribute('href')))], regCount: regs.length,
+    onboardingVisible: allLinks.filter(a => /tax-onboarding/.test(a.getAttribute('href') || '')).map(a => a.textContent.trim()),
+    heroCta: (() => { const c = document.querySelector('.hero a.cta'); if (!c) return null; const b = c.getBoundingClientRect(); return { bottom: Math.round(b.bottom), text: c.textContent.trim() }; })(),
+    vh: innerHeight, date: document.querySelector('[data-ev="date-long"]')?.textContent, time: document.querySelector('.ev-meta')?.innerText.replace(/\s+/g, ' '),
+    announce: document.querySelector('.announce')?.innerText.trim(), langHref: document.querySelector('a[data-lang-link]')?.getAttribute('href'),
+    partner: document.querySelector('[data-ev="partner"]')?.innerText.trim() || '', language: document.querySelector('[data-ev="language"]')?.innerText || '',
+    heroNotes: [...document.querySelectorAll('.hero .closed-note')].filter(vis).map(n => n.textContent.trim()),
+    pending: [...document.querySelectorAll('.ev-pending')].filter(vis).length, hasPrice: /\$\s?\d/.test(document.body.innerText),
+    agenda: document.querySelectorAll('.agenda li').length, stages: document.querySelectorAll('#experience .exp-stage').length,
+    pdf: [...document.querySelectorAll('a')].some(a => /\.pdf/i.test(a.href)), small: allLinks.concat([...document.querySelectorAll('summary,button')].filter(vis)).filter(n => !n.classList.contains('skip') && n.getBoundingClientRect().height < 44 && !n.closest('.foot')).map(n => n.textContent.trim().slice(0, 20)) };
+});
+
+for (const lang of ['en', 'he']) {
+  const L = LANG[lang];
+  // ---- layout across sizes, default config (registration link pending) ----
+  for (const [w, h] of [[390, 844], [375, 667], [768, 1024], [1280, 720], [1440, 900]]) {
+    tag = `${lang}-${w}x${h}`;
+    const { page, ctx, errors } = await open(lang, w, h);
+    const i = await info(page);
+    check('no errors / external requests', !errors.length, errors.join(' | '));
+    check('state open, link pending', i.state === 'open' && i.reg === 'pending', i.state + ' ' + i.reg);
+    check('dir', i.dir === L.dir, i.dir);
+    check('no horizontal overflow', i.overflow <= 0, i.overflow);
+    check('every register CTA wording', i.regTexts.length === 1 && i.regTexts[0] === L.cta, i.regTexts);
+    check('register CTAs: hero, offer, closing, sticky', i.regCount === 4, i.regCount);
+    check('pending CTAs have no destination', i.regHrefs.length === 1 && i.regHrefs[0] === null, i.regHrefs);
+    check('no visible quote/onboarding link while registration open', i.onboardingVisible.length === 0, i.onboardingVisible);
+    check('hero CTA in first viewport', i.heroCta && i.heroCta.bottom <= i.vh, JSON.stringify(i.heroCta) + ' vh ' + i.vh);
+    check('localized date', i.date === L.date, i.date);
+    check('announcement', i.announce === L.announce, i.announce);
+    check('time not invented', /announced|תפורסם/.test(i.time), i.time);
+    check('language not shown until configured', i.language === '', i.language);
+    check('no partner branding by default', i.partner === '', i.partner);
+    check('agenda 4 topics, report section 5 stages', i.agenda === 4 && i.stages === 5);
+    check('no prices, no PDFs', !i.hasPrice && !i.pdf);
+    check('tap targets >= 44px', i.small.length === 0, i.small);
+    check('lang switch goes to other webinar page', new URL(i.langHref, page.url()).pathname === L.other, i.langHref);
+    await page.screenshot({ path: `${OUT}/screens/${tag}-fold.png` });
+    if (w === 390 || w === 1440) await page.screenshot({ path: `${OUT}/screens/${tag}-full.png`, fullPage: true });
+    if (w < 768) { // sticky CTA appears only after the hero, never over the reports
+      await page.evaluate(() => window.scrollTo({ top: document.querySelector('.problem').getBoundingClientRect().top + scrollY + 50, behavior: 'instant' })); await page.waitForTimeout(400);
+      const on = await page.evaluate(() => document.querySelector('.sticky-cta')?.classList.contains('is-on'));
+      check('sticky shows after hero', on);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' })); await page.waitForTimeout(400);
+      check('sticky hidden in hero', !(await page.evaluate(() => document.querySelector('.sticky-cta').classList.contains('is-on'))));
+    }
+    if (w === 1440) { // pinned report section works as on the main page
+      const mode = await page.evaluate(() => document.getElementById('experience').className);
+      check('report section pinned on desktop', /is-pinned/.test(mode), mode);
+      await page.evaluate(() => { const e = document.getElementById('experience'); window.scrollTo({ top: e.getBoundingClientRect().top + scrollY + (e.offsetHeight - innerHeight) * 0.9, behavior: 'instant' }); }); await page.waitForTimeout(500);
+      check('report reaches stage 5', (await page.evaluate(() => document.getElementById('experience').dataset.stage)) === '5');
+    }
+    await ctx.close();
+  }
+  // ---- reduced motion ----
+  tag = `${lang}-reduced`;
+  { const { page, ctx, errors } = await open(lang, 1440, 900, '', { reduced: true }); const m = await page.evaluate(() => document.getElementById('experience').className);
+    check('reduced motion uses tabs', /is-tabs/.test(m), m); check('no errors', !errors.length, errors); await ctx.close(); }
+
+  // ---- configured event: link, time, language, attribution ----
+  tag = `${lang}-configured`;
+  { const c = cfg({ registrationUrl: REG, startTime: '20:00', timeZone: 'Asia/Jerusalem', spokenLanguage: 'he' });
+    const { page, ctx, errors } = await open(lang, 390, 844, '?partner=project-x&utm_source=mail&utm_campaign=jan6&evil=1&webinarNow=2027-01-05T10:00:00Z', { cfg: c });
+    const i = await info(page);
+    check('no errors', !errors.length, errors);
+    check('registration ready', i.reg === 'ready');
+    const u = new URL(i.regHrefs[0]);
+    check('all register CTAs share one destination', i.regHrefs.length === 1, i.regHrefs);
+    check('destination is the configured link', u.origin + u.pathname === REG, i.regHrefs[0]);
+    check('attribution forwarded (partner, utm), junk dropped', u.searchParams.get('partner') === 'project-x' && u.searchParams.get('utm_source') === 'mail' && u.searchParams.get('utm_campaign') === 'jan6' && !u.searchParams.has('evil') && !u.searchParams.has('lang'), u.search);
+    check('time shown in event zone + visitor time', lang === 'en' ? /8:00\s?PM Israel.*1:00\s?PM your time/.test(i.time) : /20:00.*ישראל.*13:00/.test(i.time), i.time);
+    check('spoken language shown', lang === 'en' ? i.language === 'In Hebrew' : i.language === 'בעברית', i.language);
+    check('unknown partner: no branding', i.partner === '');
+    const lh = new URL(i.langHref, page.url());
+    check('lang switch keeps attribution + review clock', lh.searchParams.get('partner') === 'project-x' && lh.searchParams.get('utm_source') === 'mail' && lh.searchParams.get('webinarNow'), i.langHref);
+    await page.screenshot({ path: `${OUT}/screens/${tag}-390.png` });
+    await ctx.close(); }
+
+  // ---- partner co-branding ----
+  tag = `${lang}-partner`;
+  { const c = cfg({ registrationUrl: REG }, { events: { px: { name: { en: 'x', he: 'x' }, date: '2027-01-12', startTime: '19:00', timeZone: 'Asia/Jerusalem', spokenLanguage: 'he', registrationUrl: 'https://register.example.org/px', status: 'auto', partner: 'project-x' } }, partners: { 'project-x': { name: { en: 'Project X', he: '' }, logo: '' } } });
+    const { page, ctx, errors } = await open(lang, 1440, 900, '?partner=project-x', { cfg: c });
+    const i = await info(page);
+    check('partner link picks partner event', /12/.test(i.date) && new URL(i.regHrefs[0]).pathname === '/px', i.date + ' ' + i.regHrefs[0]);
+    check('partner branding shown', /Project X/.test(i.partner), i.partner);
+    check('no errors', !errors.length, errors);
+    await page.screenshot({ path: `${OUT}/screens/${tag}-1440.png` });
+    await ctx.close(); }
+
+  // ---- lifecycle states ----
+  const evc = { registrationUrl: REG, startTime: '20:00', timeZone: 'Asia/Jerusalem' };
+  const states = [
+    ['open', '2027-01-06T17:00:00Z', {}, null],
+    ['closed', '2027-01-06T16:00:00Z', { registrationClosesAt: '2027-01-06T12:00:00Z' }, null],
+    ['live', '2027-01-06T18:30:00Z', {}, null],
+    ['completed', '2027-01-07T09:00:00Z', {}, null],
+    ['completed', '2027-01-07T09:00:00Z', { replayUrl: 'https://replay.example.org/v' }, 'replay'],
+    ['cancelled', '2027-01-03T09:00:00Z', { status: 'cancelled' }, null],
+    ['completed', '2027-02-02T09:00:00Z', {}, 'after-jan31'],
+  ];
+  for (const [st, nowIso, extra, label] of states) {
+    tag = `${lang}-state-${label || st}`;
+    const q = `?webinarNow=${nowIso}` + (label === 'after-jan31' ? '&promoNow=2027-02-02T09:00:00Z' : '');
+    const { page, ctx, errors } = await open(lang, 390, 844, q, { cfg: cfg({ ...evc, ...extra }) });
+    const i = await info(page);
+    check('state', i.state === st, i.state);
+    check('no errors', !errors.length, errors);
+    if (st === 'open') check('register live', i.regCount === 4 && i.regHrefs[0].startsWith(REG));
+    else {
+      check('no register buttons after open', i.regCount === 0, i.regCount);
+      check('state message in hero', i.heroNotes.length === 1, i.heroNotes);
+      check('sticky removed', !(await page.evaluate(() => !!document.querySelector('.sticky-cta'))));
+    }
+    const replayBtn = await page.evaluate(() => [...document.querySelectorAll('a[data-replay-link]')].map(a => a.getAttribute('href')));
+    check('replay only when supplied', label === 'replay' ? replayBtn.length === 1 && replayBtn[0].startsWith('https://replay.example.org') : replayBtn.length === 0, replayBtn);
+    if (label === 'after-jan31') check('after Jan 31: no quote CTA, no enrollment promo', i.onboardingVisible.length === 0 && !(await page.evaluate(() => /16\.67/.test(document.body.innerText))));
+    else if (['closed', 'completed', 'cancelled'].includes(st) && label !== 'replay') check('post-event: quote onboarding offered', i.onboardingVisible.length >= 1, i.onboardingVisible);
+    await page.screenshot({ path: `${OUT}/screens/${tag}-390.png` });
+    await ctx.close();
+  }
+}
+// ---- sales pages untouched: they still convert to quote onboarding ----
+for (const [p, cta] of [['/', 'Get My Personalized Quote'], ['/he/', 'לקבלת הצעת מחיר מותאמת']]) {
+  tag = 'sales' + p;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage(); const errs = [];
+  page.on('pageerror', e => errs.push(e.message));
+  await page.goto(BASE + p); await page.waitForTimeout(300);
+  const r = await page.evaluate(() => ({ t: [...new Set([...document.querySelectorAll('a[data-cta]')].map(a => a.textContent.trim()))], h: [...document.querySelectorAll('a[data-cta]')].every(a => /tax-onboarding\//.test(a.getAttribute('href'))), webinar: /webinar|וובינר/i.test(document.body.innerText) }));
+  check('sales CTAs unchanged', r.t.length === 1 && r.t[0] === cta && r.h, JSON.stringify(r));
+  check('sales page has no webinar copy', !r.webinar);
+  check('no errors', !errs.length, errs);
+  await ctx.close();
+}
+await browser.close();
+fs.writeFileSync(OUT + '/results.json', JSON.stringify(results, null, 1));
+const f = results.filter(r => !r.ok).length;
+console.log(`${results.length - f}/${results.length} passed`);
+process.exit(f ? 1 : 0);

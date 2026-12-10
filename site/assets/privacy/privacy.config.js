@@ -27,7 +27,7 @@ window.TM_PRIVACY_CONFIG = {
 
   /* Public marketing zone: exact paths (relative to the site root) where optional analytics/advertising MAY run
      after consent. Everything else (onboarding, checkout, portals, unknown pages) is restricted. */
-  marketingRoutes: ['/', '/index.html', '/he/', '/he/index.html', '/privacy-policy/', '/cookie-policy/'],
+  marketingRoutes: ['/', '/index.html', '/he/', '/he/index.html', '/webinar/', '/webinar/index.html', '/he/webinar/', '/he/webinar/index.html', '/privacy-policy/', '/cookie-policy/'],
 
   /* Legal pages, relative to the site root. Set approved: true only after the owner and counsel approve the text. */
   legal: {
