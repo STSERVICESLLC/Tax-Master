@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const V = '20261210-w8'; // cache-busting tag for the webinar assets
+const V = '20261210-w9'; // cache-busting tag for the webinar assets
 
 const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 
@@ -57,6 +57,7 @@ const COPY = {
       submit: 'Register for the Webinar', sending: 'Sending…', close: 'Close',
       privacy: 'We’ll use your details to send you the webinar information and to follow up about Tax Master. See our <a href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.',
       errName: 'Please enter your full name.', errPhone: 'Please enter a valid phone number.', errEmail: 'Please enter a valid email address.',
+      calTitle: 'Add it to your calendar', calGoogle: 'Google', calOutlook: 'Outlook', calIcs: 'Apple (.ics)', calText: 'Tax Master: Live Tax Season Webinar', calDesc: 'Live webinar by Tax Master. Your joining details will be sent to you by email before the webinar.', calLoc: 'Online (joining details by email)', calLang: 'Presented in Hebrew.',
       okTitle: 'You’re registered.', okBody: 'Thank you. Your joining details will be sent to you before the webinar.', okClose: 'Back to the page',
       failTitle: 'We couldn’t complete your registration.', failBody: 'Please try again in a moment, or', failLink: 'register through our form' },
   },
@@ -103,6 +104,7 @@ const COPY = {
       submit: 'להרשמה לוובינר', sending: 'שולחים…', close: 'סגירה',
       privacy: 'נשתמש בפרטים כדי לשלוח לכם את פרטי הוובינר ולחזור אליכם בנוגע ל־<bdi>Tax Master</bdi>. <a href="../../privacy-policy/" hreflang="en" target="_blank" rel="noopener">למדיניות הפרטיות</a>.',
       errName: 'נא למלא שם מלא.', errPhone: 'נא למלא מספר טלפון תקין.', errEmail: 'נא למלא כתובת אימייל תקינה.',
+      calTitle: 'הוסיפו ליומן', calGoogle: 'Google', calOutlook: 'Outlook', calIcs: 'Apple (.ics)', calText: 'Tax Master: וובינר עונת המס בשידור חי', calDesc: 'וובינר בשידור חי של Tax Master. פרטי ההשתתפות יישלחו אליכם באימייל לפני הוובינר.', calLoc: 'אונליין (פרטי ההשתתפות יישלחו באימייל)', calLang: 'הוובינר יתקיים בעברית.',
       okTitle: 'נרשמתם לוובינר.', okBody: 'תודה. פרטי ההשתתפות יישלחו אליכם לפני הוובינר.', okClose: 'חזרה לעמוד',
       failTitle: 'לא הצלחנו להשלים את ההרשמה.', failBody: 'נסו שוב בעוד רגע, או', failLink: 'הירשמו דרך הטופס שלנו' },
   },
@@ -253,6 +255,14 @@ ${mainClosing}${m[3]}`);
     <span class="reg-tick" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
     <h2 tabindex="-1">${d.okTitle}</h2>
     <p>${d.okBody}</p>
+    <div class="reg-cal" data-reg-cal hidden data-text="${d.calText}" data-desc="${d.calDesc}" data-loc="${d.calLoc}" data-lang-note="${d.calLang}">
+      <p class="reg-cal-title" id="reg-cal-title">${d.calTitle}</p>
+      <div class="reg-cal-links" role="group" aria-labelledby="reg-cal-title">
+        <a class="reg-cal-btn" data-cal="google" target="_blank" rel="noopener">${d.calGoogle}</a>
+        <a class="reg-cal-btn" data-cal="outlook" target="_blank" rel="noopener">${d.calOutlook}</a>
+        <a class="reg-cal-btn" data-cal="ics" download="tax-master-webinar.ics">${d.calIcs}</a>
+      </div>
+    </div>
     <button type="button" class="cta reg-back" data-reg-close>${d.okClose}</button>
   </div>
   <div class="reg-view" data-reg-view="fail" hidden>

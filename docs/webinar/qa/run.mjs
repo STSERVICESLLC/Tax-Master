@@ -163,6 +163,11 @@ for (const lang of ['en', 'he']) {
     await page.click('.reg-submit'); await page.waitForTimeout(400);
     check('posted name/phone/email + lang, event, partner, utm', posted && posted.email === 'dana@example.com' && posted.lang === lang && posted.event === 'tax-season-2027-01-06' && posted.partner === 'project-x' && posted.utm_source === 'wa' && !posted.company, JSON.stringify(posted));
     check('success view', await page.evaluate(() => !document.querySelector('[data-reg-view="done"]').hidden));
+    { const cal = await page.evaluate(() => { const box = document.querySelector('[data-reg-cal]'); const h = k => box.querySelector(`[data-cal="${k}"]`).getAttribute('href'); return { shown: !box.hidden, g: h('google'), o: h('outlook'), ics: decodeURIComponent(h('ics').split(',').slice(1).join(',')), small: [...box.querySelectorAll('a')].filter(a => a.getBoundingClientRect().height < 44).length }; });
+      check('add to calendar shown after registering', cal.shown && cal.small === 0, JSON.stringify(cal.shown));
+      check('Google calendar: 18:00-19:00 UTC (20:00 Israel)', cal.g.startsWith('https://calendar.google.com/calendar/render?') && cal.g.includes('dates=20270106T180000Z%2F20270106T190000Z'), cal.g.slice(0, 200));
+      check('Outlook calendar link', cal.o.startsWith('https://outlook.live.com/') && cal.o.includes('startdt=2027-01-06T18%3A00%3A00Z'), cal.o.slice(0, 200));
+      check('.ics file valid, no joining link invented', /^BEGIN:VCALENDAR\r\n[\s\S]*DTSTART:20270106T180000Z\r\nDTEND:20270106T190000Z[\s\S]*END:VCALENDAR$/.test(cal.ics) && !/zoom|meet\.google|teams/i.test(cal.ics), cal.ics.slice(0, 120)); }
     await page.screenshot({ path: `${OUT}/screens/${tag}-done.png` });
     await page.click('.reg-back'); await page.waitForTimeout(200);
     check('closes and returns focus to the button', await page.evaluate(() => !document.getElementById('reg-dialog').open && document.activeElement?.matches('a[data-register]')));

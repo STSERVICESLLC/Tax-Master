@@ -22,14 +22,14 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/campaign/tax-season.css?v=20261210-rubik">
-<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w8">
+<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w9">
 <link rel="stylesheet" href="../assets/privacy/tm-privacy.css?v=1.1.0">
 <script src="../assets/privacy/privacy.config.js?v=1.1.0"></script>
 <script src="../assets/privacy/tm-privacy.js?v=1.1.0" defer></script>
 <script src="../assets/promo/early-bird.js"></script>
 <script src="../assets/campaign/campaign.config.js?v=20261210-4"></script>
-<script src="../assets/webinar/webinar.config.js?v=20261210-w8"></script>
-<script src="../assets/webinar/webinar.js?v=20261210-w8"></script>
+<script src="../assets/webinar/webinar.config.js?v=20261210-w9"></script>
+<script src="../assets/webinar/webinar.js?v=20261210-w9"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -242,6 +242,14 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
     <span class="reg-tick" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
     <h2 tabindex="-1">You’re registered.</h2>
     <p>Thank you. Your joining details will be sent to you before the webinar.</p>
+    <div class="reg-cal" data-reg-cal hidden data-text="Tax Master: Live Tax Season Webinar" data-desc="Live webinar by Tax Master. Your joining details will be sent to you by email before the webinar." data-loc="Online (joining details by email)" data-lang-note="Presented in Hebrew.">
+      <p class="reg-cal-title" id="reg-cal-title">Add it to your calendar</p>
+      <div class="reg-cal-links" role="group" aria-labelledby="reg-cal-title">
+        <a class="reg-cal-btn" data-cal="google" target="_blank" rel="noopener">Google</a>
+        <a class="reg-cal-btn" data-cal="outlook" target="_blank" rel="noopener">Outlook</a>
+        <a class="reg-cal-btn" data-cal="ics" download="tax-master-webinar.ics">Apple (.ics)</a>
+      </div>
+    </div>
     <button type="button" class="cta reg-back" data-reg-close>Back to the page</button>
   </div>
   <div class="reg-view" data-reg-view="fail" hidden>

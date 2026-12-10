@@ -50,6 +50,8 @@ window.TM_WEBINARS = {
       forwardParams: true,
       registrationClosesAt: '',
       liveWindowMinutes: 120,
+      /* length of the "Add to calendar" entry after registering (owner to confirm the real running time) */
+      durationMinutes: 60,
       status: 'auto',
       replayUrl: '',
       partner: ''

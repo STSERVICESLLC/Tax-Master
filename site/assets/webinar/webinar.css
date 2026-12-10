@@ -193,3 +193,12 @@ html[dir="rtl"] .wmap-list::after{transform-origin:100% 50%}
   .webinar-page .hero{padding-bottom:40px}
   .ev-stage{margin-top:24px}
 }
+
+/* "Add to calendar" on the registration success screen */
+.reg-cal{margin:-6px 0 22px}
+.reg-cal-title{font-size:14px;font-weight:700;color:var(--tm-ink)!important;margin-bottom:10px!important}
+.reg-cal-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.reg-view .reg-cal-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1.5px solid var(--tm-border);border-radius:10px;background:var(--tm-white);color:var(--tm-ink);font-size:14.5px;font-weight:600;text-decoration:none;transition:border-color var(--tm-ease),background-color var(--tm-ease)}
+.reg-view .reg-cal-btn:hover{border-color:var(--tm-violet);background:var(--tm-cream)}
+.reg-view .reg-cal-btn:focus-visible{outline:3px solid var(--tm-violet);outline-offset:2px}
+@media (max-width:480px){.reg-view .reg-cal-btn{padding:10px 6px;font-size:14px}}

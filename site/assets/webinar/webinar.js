@@ -218,6 +218,38 @@
   }
 
   /* ---- 4. Registration popup: name, phone, email -> same-site relay (Netlify Function) -> monday board ---- */
+  /* "Add to calendar" on the success screen: Google, Outlook.com and an .ics file (Apple Calendar, Outlook desktop).
+     Built from the event config only; no joining link is added (it is sent by email). Hidden when there is no start time. */
+  function setupCalendar(dlg) {
+    var box = dlg.querySelector('[data-reg-cal]');
+    var s = startOf(ev);
+    if (!box || isNaN(s)) return;
+    var e = s + Math.max(15, +ev.durationMinutes || 60) * 60000;
+    var stamp = function (t) { return new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); };
+    var iso = function (t) { return new Date(t).toISOString().replace(/\.\d{3}/, ''); };
+    var page = location.origin + location.pathname;
+    var text = box.getAttribute('data-text'), loc = box.getAttribute('data-loc');
+    var desc = box.getAttribute('data-desc') + (ev.spokenLanguage === 'he' ? ' ' + box.getAttribute('data-lang-note') : '') + '\n' + page;
+    var q = function (o) { return Object.keys(o).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); };
+    var links = {
+      google: 'https://calendar.google.com/calendar/render?' + q({ action: 'TEMPLATE', text: text, dates: stamp(s) + '/' + stamp(e), details: desc, location: loc, ctz: ev.timeZone || 'UTC' }),
+      outlook: 'https://outlook.live.com/calendar/0/deeplink/compose?' + q({ path: '/calendar/action/compose', rru: 'addevent', subject: text, startdt: iso(s), enddt: iso(e), body: desc, location: loc })
+    };
+    var esc = function (v) { return String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tax Master//Webinar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      'UID:' + eventId + '@taxmasterglobal.com', 'DTSTAMP:' + stamp(Date.now()), 'DTSTART:' + stamp(s), 'DTEND:' + stamp(e),
+      'SUMMARY:' + esc(text), 'DESCRIPTION:' + esc(desc), 'LOCATION:' + esc(loc), 'URL:' + page,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(text), 'TRIGGER:-PT1H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    box.querySelectorAll('[data-cal]').forEach(function (a) {
+      var kind = a.getAttribute('data-cal');
+      a.href = kind === 'ics' ? 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics) : links[kind];
+      a.addEventListener('click', function () {
+        try { document.dispatchEvent(new window.CustomEvent('tm:webinar', { detail: { name: 'webinar_add_to_calendar', provider: kind, event: eventId, lang: lang } })); } catch (x) { /* ignore */ }
+      });
+    });
+    box.hidden = false;
+  }
+
   function setupPopup(dlg, endpoint, fallback, attribution) {
     var form = dlg.querySelector('form'), submit = dlg.querySelector('.reg-submit');
     var views = {}; dlg.querySelectorAll('[data-reg-view]').forEach(function (v) { views[v.getAttribute('data-reg-view')] = v; });
@@ -226,6 +258,7 @@
       Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
       var h = views[name].querySelector('h2[tabindex]'); if (h) h.focus();
     };
+    setupCalendar(dlg);
     var fb = dlg.querySelector('[data-reg-fallback]');
     if (fb) { if (fallback) { fb.href = fallback.href; fb.target = '_blank'; fb.rel = 'noopener'; } else fb.removeAttribute('href'); }
     var open = function (e) {
