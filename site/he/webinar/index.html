@@ -23,14 +23,14 @@
 <link rel="preload" href="../../assets/campaign/fonts/noto-sans-hebrew-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/campaign/tax-season.css?v=20261210-rubik">
-<link rel="stylesheet" href="../../assets/webinar/webinar.css?v=20261210-w7">
+<link rel="stylesheet" href="../../assets/webinar/webinar.css?v=20261210-w8">
 <link rel="stylesheet" href="../../assets/privacy/tm-privacy.css?v=1.1.0">
 <script src="../../assets/privacy/privacy.config.js?v=1.1.0"></script>
 <script src="../../assets/privacy/tm-privacy.js?v=1.1.0" defer></script>
 <script src="../../assets/promo/early-bird.js"></script>
 <script src="../../assets/campaign/campaign.config.js?v=20261210-4"></script>
-<script src="../../assets/webinar/webinar.config.js?v=20261210-w7"></script>
-<script src="../../assets/webinar/webinar.js?v=20261210-w7"></script>
+<script src="../../assets/webinar/webinar.config.js?v=20261210-w8"></script>
+<script src="../../assets/webinar/webinar.js?v=20261210-w8"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -69,6 +69,7 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
       <p class="sub">הצטרפו אלינו לוובינר שבו נעשה סדר בכל מה שחשוב לדעת לקראת עונת המס בארה״ב.</p>
     </div>
 
+    <div class="ev-stage">
     <div class="vsl" id="vsl" data-vsl-state="placeholder">
       <div class="vsl-placeholder" role="img" aria-label="מקום שמור לסרטון. הסרטון הסופי עוד לא שולב בעמוד.">
         <span class="vsl-tag" dir="ltr">VSL PLACEHOLDER · DEV</span>
@@ -79,9 +80,10 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
       <p class="vsl-error" role="status" hidden>הסרטון לא נטען כרגע. אפשר להירשם לוובינר גם בלי לצפות בו.</p>
     </div>
 
+    <div class="ev-panel">
     <div class="ev-info" aria-label="פרטי הוובינר">
       <span class="ev-live">בשידור חי</span>
-      <span class="ev-date" data-ev="date-long">יום רביעי, 6 בינואר 2027</span>
+      <span class="ev-date" data-ev="date-long"><span class="ev-wd" data-ev-part="weekday">יום רביעי</span><span class="ev-sep">, </span><span class="ev-dm" data-ev-part="date">6 בינואר 2027</span></span>
       <span class="ev-meta"><span class="ev-time is-tba" data-ev="time"><bdi>20:00 שעון ישראל</bdi> / <bdi>13:00 EST</bdi></span><span class="ev-lang" data-ev="language" hidden></span><span class="ev-partner" data-ev="partner" hidden>בשיתוף <span data-ev="partner-mark"></span></span></span>
     </div>
     <div class="hero-action">
@@ -95,6 +97,8 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
       <p class="closed-note" data-event-when="cancelled">הוובינר בוטל.</p>
       <a class="cta" data-replay-link href="#replay" data-event-when="completed" data-replay="yes">לצפייה בהקלטה <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="cta" data-cta href="../../tax-onboarding/" data-when="active" data-event-when="closed completed cancelled" data-replay="no">לקבלת הצעת מחיר מותאמת <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    </div>
     </div>
   </div>
 </section>

@@ -41,7 +41,8 @@ const info = page => page.evaluate(() => {
     pending: [...document.querySelectorAll('.ev-pending')].filter(vis).length, hasPrice: /\$\s?\d/.test(document.body.innerText),
     wq: (() => { const q = document.querySelector('.wq'); if (!q) return null; const f = q.querySelector('.wq-fig'); return { h: Math.round(q.getBoundingClientRect().height), idx: [...document.querySelectorAll('main > section')].indexOf(q), title: q.querySelector('h2').innerText.replace(/\s+/g, ' ').trim(), figDir: getComputedStyle(f).direction, fig: f.textContent, accent: getComputedStyle(q.querySelector('h2 span')).color }; })(),
     wmap: (() => { const m = document.querySelector('.wmap'); if (!m) return null; const st = [...m.querySelectorAll('.wmap-step')]; return { idx: [...document.querySelectorAll('main > section')].indexOf(m), nums: st.map(s => s.querySelector('.wmap-n').textContent).join(','), titles: st.map(s => s.querySelector('h3').textContent), xs: st.map(s => Math.round(s.getBoundingClientRect().left)), ys: st.map(s => Math.round(s.getBoundingClientRect().top)), shadows: st.some(s => getComputedStyle(s).boxShadow !== 'none' || getComputedStyle(s).backgroundImage !== 'none'), last: getComputedStyle(st[3].querySelector('h3')).color, first: getComputedStyle(st[0].querySelector('h3')).color }; })(),
-    oldSections: document.querySelectorAll('.problem,.agenda').length, stages: document.querySelectorAll('#experience .exp-stage').length,
+    oldSections: document.querySelectorAll('.problem,.agenda').length,
+    stage: (() => { const v = document.querySelector('.hero .vsl').getBoundingClientRect(), p = document.querySelector('.ev-panel').getBoundingClientRect(), c = document.querySelector('.hero .cta[data-register]')?.getBoundingClientRect() || { width: 0 }, h = document.querySelector('.hero').getBoundingClientRect(); return { vx: v.left, vw: v.width, vh: v.height, vy: v.top, vb: v.bottom, px: p.left, pw: p.width, py: p.top, pb: p.bottom, cw: c.width, heroBottom: h.bottom + scrollY, wd: document.querySelector('[data-ev-part="weekday"]')?.textContent, dm: document.querySelector('[data-ev-part="date"]')?.textContent }; })(), stages: document.querySelectorAll('#experience .exp-stage').length,
     pdf: [...document.querySelectorAll('a')].some(a => /\.pdf/i.test(a.href)), small: allLinks.concat([...document.querySelectorAll('summary,button')].filter(vis)).filter(n => !n.classList.contains('skip') && n.getBoundingClientRect().height < 44 && !n.closest('.foot')).map(n => n.textContent.trim().slice(0, 20)) };
 });
 
@@ -68,6 +69,18 @@ for (const lang of ['en', 'he']) {
     check('spoken language Hebrew shown', lang === 'en' ? i.language === 'Presented in Hebrew' : i.language === 'בעברית', i.language);
     check('no partner branding by default', i.partner === '', i.partner);
     check('report section 5 stages', i.stages === 5);
+    { const st = i.stage;
+      check('video 16:9', Math.abs(st.vw / st.vh - 16 / 9) < 0.02, st.vw + 'x' + st.vh);
+      check('weekday and date filled', st.wd === L.date.split(', ')[0] && st.dm === L.date.slice(L.date.indexOf(', ') + 2), st.wd + ' | ' + st.dm);
+      if (w >= 1024) {
+        check('desktop: video and registration side by side, 60/40', Math.abs(st.vw / (st.vw + st.pw) - 0.6) < 0.02 && st.py < st.vb && st.pb > st.vy, JSON.stringify([st.vw, st.pw]));
+        check('desktop: registration at inline start (EN left, HE right)', lang === 'he' ? st.px > st.vx : st.px < st.vx, JSON.stringify([st.px, st.vx]));
+        check('desktop: registration vertically centred on the video', Math.abs((st.py + st.pb) / 2 - (st.vy + st.vb) / 2) < 6, JSON.stringify([st.py, st.pb, st.vy, st.vb]));
+        check('desktop: video at least 640px wide', st.vw >= 640, st.vw);
+        check('desktop: wide CTA', st.cw >= 360, st.cw);
+        if (h >= 900) check('desktop: whole hero in first screen', st.heroBottom <= h + 45, st.heroBottom);
+      } else check('stacked: video above details', st.vb <= st.py, JSON.stringify([st.vb, st.py]));
+    }
     check('old problem/agenda sections gone', i.oldSections === 0, i.oldSections);
     check('question section right after hero, roadmap right after it', i.wq && i.wmap && i.wq.idx === 1 && i.wmap.idx === 2, JSON.stringify([i.wq?.idx, i.wmap?.idx]));
     check('question headline copy', i.wq.title === L.wqTitle, i.wq.title);

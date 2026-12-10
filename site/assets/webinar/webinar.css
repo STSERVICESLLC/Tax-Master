@@ -164,3 +164,32 @@ html[dir="rtl"] .wmap-list::after{transform-origin:100% 50%}
   .wmap-step h3{font-size:19px;margin-bottom:4px}
   .wmap-step p{font-size:15px}
 }
+
+/* Hero stage: video + registration. Stacked (video, details, CTA) below 1024px; side by side above.
+   Registration sits at the inline start (left in English, right in Hebrew), the video at the inline end, 40/60. */
+.ev-info > .ev-date{display:inline-block}
+@media (min-width:1024px){
+  .webinar-page .hero{padding-bottom:64px}
+  .ev-stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-areas:"panel video";align-items:center;column-gap:clamp(40px,4vw,56px);
+    width:min(1200px,calc(100vw - 64px));margin:clamp(28px,3.4vh,40px) 0 0;margin-inline:calc(50% - min(600px,50vw - 32px))}
+  .webinar-page .ev-stage .vsl{grid-area:video;width:100%;max-width:none;margin:0}
+  .ev-panel{grid-area:panel;text-align:start}
+  .ev-panel .ev-info{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0;max-width:none;font-size:16px}
+  .ev-panel .ev-info > :not(.ev-live)::before,.ev-panel .ev-meta > *::before{display:none}
+  .ev-panel .ev-live{margin:0 0 22px}
+  .ev-panel .ev-date{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-weight:400}
+  .ev-panel .ev-sep{display:none}
+  .ev-panel .ev-dm{font:700 clamp(34px,3.1vw,46px)/1.04 var(--tm-display);letter-spacing:-.02em;color:var(--tm-white)}
+  .ev-panel .ev-wd{font-size:17px;font-weight:500;color:var(--tm-accent-on-dark,#C0AFFF)}
+  .ev-panel .ev-info .ev-meta,html[data-ev-wide] .ev-panel .ev-info .ev-meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-basis:auto;margin-top:20px}
+  .ev-panel .ev-time.is-tba{color:var(--tm-on-dark)}
+  .ev-panel .ev-lang{color:var(--tm-white);font-weight:600}
+  .ev-panel .hero-action{align-items:stretch;margin-top:26px}
+  .ev-panel .hero-action .cta{width:100%;max-width:400px}
+  .ev-panel .hero-action .micro,.ev-panel .hero-action .closed-note{text-align:start;margin-inline:0}
+  .ev-panel .ev-pending{align-self:flex-start}
+}
+@media (min-width:1024px) and (max-height:820px){
+  .webinar-page .hero{padding-bottom:40px}
+  .ev-stage{margin-top:24px}
+}

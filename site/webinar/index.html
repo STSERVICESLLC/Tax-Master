@@ -22,14 +22,14 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/campaign/tax-season.css?v=20261210-rubik">
-<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w7">
+<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w8">
 <link rel="stylesheet" href="../assets/privacy/tm-privacy.css?v=1.1.0">
 <script src="../assets/privacy/privacy.config.js?v=1.1.0"></script>
 <script src="../assets/privacy/tm-privacy.js?v=1.1.0" defer></script>
 <script src="../assets/promo/early-bird.js"></script>
 <script src="../assets/campaign/campaign.config.js?v=20261210-4"></script>
-<script src="../assets/webinar/webinar.config.js?v=20261210-w7"></script>
-<script src="../assets/webinar/webinar.js?v=20261210-w7"></script>
+<script src="../assets/webinar/webinar.config.js?v=20261210-w8"></script>
+<script src="../assets/webinar/webinar.js?v=20261210-w8"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -68,6 +68,7 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
       <p class="sub">Join our live webinar and learn how to prepare your U.S. real estate investments for the upcoming tax season.</p>
     </div>
 
+    <div class="ev-stage">
     <div class="vsl" id="vsl" data-vsl-state="placeholder">
       <div class="vsl-placeholder" role="img" aria-label="Video placeholder. The final video has not been added to this page yet.">
         <span class="vsl-tag">VSL PLACEHOLDER · DEV</span>
@@ -78,9 +79,10 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
       <p class="vsl-error" role="status" hidden>The video couldn’t load right now. You can still register for the webinar.</p>
     </div>
 
+    <div class="ev-panel">
     <div class="ev-info" aria-label="Webinar details">
       <span class="ev-live">Live webinar</span>
-      <span class="ev-date" data-ev="date-long">Wednesday, January 6, 2027</span>
+      <span class="ev-date" data-ev="date-long"><span class="ev-wd" data-ev-part="weekday">Wednesday</span><span class="ev-sep">, </span><span class="ev-dm" data-ev-part="date">January 6, 2027</span></span>
       <span class="ev-meta"><span class="ev-time is-tba" data-ev="time"><bdi>8:00 PM Israel time</bdi> / <bdi>1:00 PM EST</bdi></span><span class="ev-lang" data-ev="language" hidden></span><span class="ev-partner" data-ev="partner" hidden>In partnership with <span data-ev="partner-mark"></span></span></span>
     </div>
     <div class="hero-action">
@@ -94,6 +96,8 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
       <p class="closed-note" data-event-when="cancelled">This webinar has been cancelled.</p>
       <a class="cta" data-replay-link href="#replay" data-event-when="completed" data-replay="yes">Watch the Replay <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="cta" data-cta href="../tax-onboarding/" data-when="active" data-event-when="closed completed cancelled" data-replay="no">Get My Personalized Quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    </div>
     </div>
   </div>
 </section>

@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const V = '20261210-w7'; // cache-busting tag for the webinar assets
+const V = '20261210-w8'; // cache-busting tag for the webinar assets
 
 const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 
@@ -149,9 +149,13 @@ for (const lang of ['en', 'he']) {
   once(/<p class="sub">[^<]*<\/p>/, `<p class="sub">${c.sub}</p>`, 'hero sub');
   once(/<p class="vsl-error" role="status" hidden>[\s\S]*?<\/p>\n/, `<p class="vsl-error" role="status" hidden>${c.vslError}</p>\n`, 'video error');
   const quoteCta = (where, extra = '') => `<a class="cta" data-cta href="../${lang === 'he' ? '../' : ''}tax-onboarding/" data-when="active" data-event-when="${where}" data-replay="no"${extra}>${c.quote} ${ARROW}</a>`;
-  between('<div class="hero-action">', '</section>', `<div class="ev-info" aria-label="${lang === 'en' ? 'Webinar details' : 'פרטי הוובינר'}">
+  // desktop: video and registration side by side (owner brief "Webinar Hero Layout Refinement"); one wrapper, stacked below 1024px
+  once('<div class="vsl" id="vsl"', '<div class="ev-stage">\n    <div class="vsl" id="vsl"', 'hero stage open');
+  const [wd, dm] = [c.dateLong.slice(0, c.dateLong.indexOf(', ')), c.dateLong.slice(c.dateLong.indexOf(', ') + 2)];
+  between('<div class="hero-action">', '</section>', `<div class="ev-panel">
+    <div class="ev-info" aria-label="${lang === 'en' ? 'Webinar details' : 'פרטי הוובינר'}">
       <span class="ev-live">${c.live}</span>
-      <span class="ev-date" data-ev="date-long">${c.dateLong}</span>
+      <span class="ev-date" data-ev="date-long"><span class="ev-wd" data-ev-part="weekday">${wd}</span><span class="ev-sep">, </span><span class="ev-dm" data-ev-part="date">${dm}</span></span>
       <span class="ev-meta"><span class="ev-time is-tba" data-ev="time">${c.tba}</span><span class="ev-lang" data-ev="language" hidden></span><span class="ev-partner" data-ev="partner" hidden>${c.partnerWith} <span data-ev="partner-mark"></span></span></span>
     </div>
     <div class="hero-action">
@@ -165,6 +169,8 @@ for (const lang of ['en', 'he']) {
       <p class="closed-note" data-event-when="cancelled">${c.cancelledNote}</p>
       <a class="cta" data-replay-link href="#replay" data-event-when="completed" data-replay="yes">${c.replay} ${ARROW}</a>
       ${quoteCta('closed completed cancelled')}
+    </div>
+    </div>
     </div>
   </div>
 `, 'hero action');

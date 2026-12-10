@@ -95,7 +95,14 @@
     var set = function (sel, text) { document.querySelectorAll(sel).forEach(function (n) { n.textContent = text; }); };
     if (d) {
       var noon = new Date(Date.UTC(+d[1], +d[2] - 1, +d[3], 12));
-      set('[data-ev="date-long"]', new Intl.DateTimeFormat(loc, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(noon));
+      var dl = new Intl.DateTimeFormat(loc, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(noon);
+      var wdTxt = new Intl.DateTimeFormat(loc, { weekday: 'long', timeZone: 'UTC' }).format(noon);
+      var dmTxt = new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(noon);
+      document.querySelectorAll('[data-ev="date-long"]').forEach(function (n) {
+        var w = n.querySelector('[data-ev-part="weekday"]'), m = n.querySelector('[data-ev-part="date"]');
+        /* weekday and date are styled separately in the desktop hero; fall back to one string if the locale orders them differently */
+        if (w && m && dl === wdTxt + ', ' + dmTxt) { w.textContent = wdTxt; m.textContent = dmTxt; } else n.textContent = dl;
+      });
       set('[data-ev="date"]', new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(noon));
     }
     if (!isNaN(start)) {
