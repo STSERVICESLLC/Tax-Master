@@ -34,7 +34,7 @@ const check = (group, name, ok, detail = '') => { results.push({ vp: vp?.name ||
 async function open(query = '', opts = {}) {
   if (page) await page.context().close();
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', deviceScaleFactor: opts.dpr || 1 });
-  if (opts.video) await ctx.route('**/assets/campaign/campaign.config.js', r => r.fulfill({ contentType: 'application/javascript', body: `window.TM_CAMPAIGN={video:{he:${JSON.stringify(opts.video)},en:${JSON.stringify(opts.video)}}};` }));
+  if (opts.video) await ctx.route('**/assets/campaign/campaign.config.js*', r => r.fulfill({ contentType: 'application/javascript', body: `window.TM_CAMPAIGN={video:{he:${JSON.stringify(opts.video)},en:${JSON.stringify(opts.video)}}};` }));
   if (MEDIA) await ctx.route('**/__qa-media/**', r => { const f = MEDIA + '/' + r.request().url().split('/__qa-media/')[1]; return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404, body: '' }); });
   page = await ctx.newPage(); errors = [];
   page.on('pageerror', e => errors.push(e.message));
