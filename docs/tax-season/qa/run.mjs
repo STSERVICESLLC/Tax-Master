@@ -16,7 +16,7 @@ const LANGS = {
     exp: 'לא רק להגיש את הדוחות. להבין באמת את ההשקעות שלכם.', closing: 'בואו נעשה סדר במיסוי שלכם.' },
   en: { path: '/', other: '/he/', otherHref: 'he/', dir: 'ltr', cta: 'Get My Personalized Quote', ctaHref: 'tax-onboarding/',
     closed: 'Open enrollment has closed.', announce: 'Open enrollment closes January 31, 2027 · After that, new clients by individual review only',
-    offer: 'Open enrollment closes January 31.', promoWords: /16\.67|discount|early-bird/i, font: '700 16px "Geist"', sample: 'Quote',
+    offer: 'Open enrollment closes January 31.', promoWords: /16\.67|discount|early-bird/i, font: '700 16px "Rubik"', sample: 'Quote',
     sub: 'Bookkeeping, financial statements and U.S. tax filing — built around your real estate investments.', micro: 'See your quote before you commit.',
     exp: 'Don’t just file your taxes. Know your numbers.', closing: 'Let’s get your taxes in order.' },
 };
@@ -79,7 +79,7 @@ for (vp of VIEWPORTS) {
   check('layout', `lang=${vp.lang} dir=${L0.dir}`, L.lang === vp.lang && L.dir === L0.dir);
   check('layout', 'no horizontal overflow', L.overflow <= 0, L.overflow);
   check('layout', 'hero CTA fully visible in first screen', L.heroBottom <= L.vh, `${L.heroBottom}/${L.vh}`);
-  check('layout', vp.lang === 'he' ? 'Hebrew font (Noto Sans Hebrew) loaded' : 'Geist loaded', L.hebFont);
+  check('layout', vp.lang === 'he' ? 'Hebrew font (Noto Sans Hebrew) loaded' : 'Rubik loaded', L.hebFont);
   check('brand', 'official kit lockup (white on ink), >=150px wide, loaded', L.logo.ok && L.logo.w >= 150 && L.logo.src.endsWith('logo/lockup-white.svg'), JSON.stringify(L.logo));
   check('cta', 'every CTA has the same wording', L.ctaTexts.length === 1 && L.ctaTexts[0] === CTA, L.ctaTexts.join(' | '));
   check('cta', 'every CTA goes to the existing onboarding with the page language', L.ctaHrefs.length === 1 && L.ctaHrefs[0] === Q, L.ctaHrefs.join());
