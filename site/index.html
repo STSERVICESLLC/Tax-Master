@@ -25,7 +25,7 @@
 <script src="assets/privacy/privacy.config.js?v=1.0.0"></script>
 <script src="assets/privacy/tm-privacy.js?v=1.0.0" defer></script>
 <script src="assets/promo/early-bird.js"></script>
-<script src="assets/campaign/campaign.config.js?v=20261210-3"></script>
+<script src="assets/campaign/campaign.config.js?v=20261210-4"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>

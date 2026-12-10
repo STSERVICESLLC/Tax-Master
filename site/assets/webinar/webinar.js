@@ -135,11 +135,13 @@
     document.querySelectorAll('a[data-lang-link]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').split('?')[0] + qs(keepEvent.concat(attribution, review))); });
 
     /* every Register button -> the one configured registration link */
-    var reg = httpsUrl(ev.registrationUrl || '');
+    var regRaw = ev.registrationUrl && typeof ev.registrationUrl === 'object' ? ev.registrationUrl[lang] || ev.registrationUrl.en || '' : ev.registrationUrl || '';
+    var reg = httpsUrl(regRaw);
     if (reg && ev.forwardParams !== false) attribution.forEach(function (p) { if (!reg.searchParams.has(p[0])) reg.searchParams.set(p[0], p[1]); });
+    var hasPopup = typeof ev.registerEndpoint === 'string' && !!document.getElementById('reg-dialog');
     document.querySelectorAll('a[data-register]').forEach(function (a) {
-      if (reg) {
-        a.setAttribute('href', reg.href);
+      if (reg || hasPopup) {
+        if (reg) a.setAttribute('href', reg.href); else a.setAttribute('href', '#register');
         a.addEventListener('click', function () {
           try { document.dispatchEvent(new window.CustomEvent('tm:webinar', { detail: { name: 'webinar_register_click', event: eventId, partner: partner ? ev.partner : '', lang: lang } })); } catch (e) { /* never block the click */ }
         });
@@ -150,7 +152,69 @@
         a.setAttribute('aria-disabled', 'true');
       }
     });
-    root.dataset.registration = reg ? 'ready' : 'pending';
+    var endpoint = typeof ev.registerEndpoint === 'string' && /^\/[A-Za-z0-9/_-]+$/.test(ev.registerEndpoint) ? ev.registerEndpoint : '';
+    var dlg = document.getElementById('reg-dialog');
+    if (endpoint && dlg && typeof dlg.showModal === 'function') setupPopup(dlg, endpoint, reg, attribution);
+    root.dataset.registration = reg || (endpoint && dlg) ? 'ready' : 'pending';
     if (replay) document.querySelectorAll('a[data-replay-link]').forEach(function (a) { a.setAttribute('href', replay.href); });
   });
+  /* ---- 4. Registration popup: name, phone, email -> same-site relay (Netlify Function) -> monday board ---- */
+  function setupPopup(dlg, endpoint, fallback, attribution) {
+    var form = dlg.querySelector('form'), submit = dlg.querySelector('.reg-submit');
+    var views = {}; dlg.querySelectorAll('[data-reg-view]').forEach(function (v) { views[v.getAttribute('data-reg-view')] = v; });
+    var opener = null, busy = false;
+    var show = function (name) {
+      Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+      var h = views[name].querySelector('h2[tabindex]'); if (h) h.focus();
+    };
+    var fb = dlg.querySelector('[data-reg-fallback]');
+    if (fb) { if (fallback) { fb.href = fallback.href; fb.target = '_blank'; fb.rel = 'noopener'; } else fb.removeAttribute('href'); }
+    var open = function (e) {
+      e.preventDefault(); opener = e.currentTarget;
+      show('form'); dlg.showModal(); root.classList.add('reg-open');
+      var first = form.querySelector('input[name="name"]'); if (first) first.focus();
+    };
+    document.querySelectorAll('a[data-register]').forEach(function (a) { a.addEventListener('click', open); });
+    var closeDlg = function () { if (dlg.open) dlg.close(); };
+    dlg.addEventListener('close', function () { root.classList.remove('reg-open'); if (opener && opener.focus) try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } });
+    dlg.querySelectorAll('[data-reg-close]').forEach(function (b) { b.addEventListener('click', closeDlg); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); }); /* backdrop */
+    var rules = {
+      name: function (v) { return v.trim().length >= 2; },
+      phone: function (v) { return /^\+?[0-9\s().-]{7,25}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+    };
+    var mark = function (field, bad) {
+      var input = form.elements[field], err = form.querySelector('[data-err="' + field + '"]');
+      input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (err) { err.hidden = !bad; err.id = err.id || 'reg-err-' + field; if (bad) input.setAttribute('aria-describedby', err.id); else input.removeAttribute('aria-describedby'); }
+    };
+    Object.keys(rules).forEach(function (k) { form.elements[k].addEventListener('input', function () { if (this.getAttribute('aria-invalid') === 'true') mark(k, !rules[k](this.value)); }); });
+    var setBusy = function (on) {
+      busy = on; submit.disabled = on; submit.setAttribute('aria-busy', on ? 'true' : 'false');
+      submit.firstChild.nodeValue = (on ? submit.getAttribute('data-sending') : submit.getAttribute('data-label')) + ' ';
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var bad = Object.keys(rules).filter(function (k) { var b = !rules[k](form.elements[k].value); mark(k, b); return b; });
+      if (bad.length) { form.elements[bad[0]].focus(); return; }
+      var body = { name: form.elements.name.value, phone: form.elements.phone.value, email: form.elements.email.value, company: form.elements.company.value, lang: lang, event: eventId };
+      attribution.forEach(function (p) { body[p[0]] = p[1]; });
+      setBusy(true);
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+        .then(function (res) {
+          setBusy(false);
+          if (res.status === 200 && res.j && res.j.ok) {
+            form.reset(); show('done');
+            try { document.dispatchEvent(new window.CustomEvent('tm:webinar', { detail: { name: 'webinar_registered', event: eventId, partner: partner ? ev.partner : '', lang: lang } })); } catch (e2) { /* ignore */ }
+          } else if (res.status === 422 && res.j && res.j.fields) {
+            res.j.fields.forEach(function (k) { if (rules[k]) mark(k, true); });
+            if (res.j.fields[0] && form.elements[res.j.fields[0]]) form.elements[res.j.fields[0]].focus();
+          } else show('fail');
+        })
+        .catch(function () { setBusy(false); show('fail'); });
+    });
+  }
 })();

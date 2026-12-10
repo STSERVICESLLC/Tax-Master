@@ -9,8 +9,8 @@ const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome'
 const results = []; let tag = '';
 const check = (name, ok, detail = '') => { results.push({ tag, name, ok: !!ok, detail: String(detail).slice(0, 300) }); if (!ok) console.log('FAIL', tag, name, detail); };
 const LANG = {
-  en: { path: '/webinar/', cta: 'Register for the Webinar', date: 'Wednesday, January 6, 2027', other: '/he/webinar/', dir: 'ltr', announce: 'Live Tax Season Webinar · January 6, 2027' },
-  he: { path: '/he/webinar/', cta: 'להרשמה לוובינר', date: 'יום רביעי, 6 בינואר 2027', other: '/webinar/', dir: 'rtl', announce: 'וובינר עונת המס בשידור חי · 6 בינואר 2027' },
+  en: { path: '/webinar/', form: 'https://wkf.ms/4AHC9KG', cta: 'Register for the Webinar', date: 'Wednesday, January 6, 2027', other: '/he/webinar/', dir: 'ltr', announce: 'Live Tax Season Webinar · January 6, 2027' },
+  he: { path: '/he/webinar/', form: 'https://wkf.ms/49MSx0v', cta: 'להרשמה לוובינר', date: 'יום רביעי, 6 בינואר 2027', other: '/webinar/', dir: 'rtl', announce: 'וובינר עונת המס בשידור חי · 6 בינואר 2027' },
 };
 const REG = 'https://register.example.org/webinar/jan6';
 const cfg = (ev, extra = {}) => `window.TM_WEBINARS=${JSON.stringify({ defaultEvent: 'jan6', events: { jan6: Object.assign({ name: { en: 'x', he: 'x' }, date: '2027-01-06', startTime: '', timeZone: '', spokenLanguage: '', registrationUrl: '', forwardParams: true, liveWindowMinutes: 120, status: 'auto', replayUrl: '', partner: '' }, ev), ...(extra.events || {}) }, partners: extra.partners || {} })};`;
@@ -51,12 +51,13 @@ for (const lang of ['en', 'he']) {
     const { page, ctx, errors } = await open(lang, w, h);
     const i = await info(page);
     check('no errors / external requests', !errors.length, errors.join(' | '));
-    check('state open, link pending', i.state === 'open' && i.reg === 'pending', i.state + ' ' + i.reg);
+    check('state open, registration ready', i.state === 'open' && i.reg === 'ready', i.state + ' ' + i.reg);
     check('dir', i.dir === L.dir, i.dir);
     check('no horizontal overflow', i.overflow <= 0, i.overflow);
     check('every register CTA wording', i.regTexts.length === 1 && i.regTexts[0] === L.cta, i.regTexts);
     check('register CTAs: hero, offer, closing, sticky', i.regCount === 4, i.regCount);
-    check('pending CTAs have no destination', i.regHrefs.length === 1 && i.regHrefs[0] === null, i.regHrefs);
+    check('all CTAs go to this language\'s monday form', i.regHrefs.length === 1 && i.regHrefs[0] === L.form, i.regHrefs);
+    check('no dev pending label', i.pending === 0, i.pending);
     check('no visible quote/onboarding link while registration open', i.onboardingVisible.length === 0, i.onboardingVisible);
     check('hero CTA in first viewport', i.heroCta && i.heroCta.bottom <= i.vh, JSON.stringify(i.heroCta) + ' vh ' + i.vh);
     check('localized date', i.date === L.date, i.date);
@@ -83,6 +84,45 @@ for (const lang of ['en', 'he']) {
       await page.evaluate(() => { const e = document.getElementById('experience'); window.scrollTo({ top: e.getBoundingClientRect().top + scrollY + (e.offsetHeight - innerHeight) * 0.9, behavior: 'instant' }); }); await page.waitForTimeout(500);
       check('report reaches stage 5', (await page.evaluate(() => document.getElementById('experience').dataset.stage)) === '5');
     }
+    await ctx.close();
+  }
+  // ---- registration popup ----
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    tag = `${lang}-popup-${w}`;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+    let posted = null, reply = { status: 200, body: { ok: true } };
+    await ctx.route('**/api/webinar-register', r => { posted = JSON.parse(r.request().postData()); return r.fulfill({ status: reply.status, contentType: 'application/json', body: JSON.stringify(reply.body) }); });
+    const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.goto(BASE + L.path + '?partner=project-x&utm_source=wa'); await page.waitForTimeout(300);
+    await page.evaluate(() => document.querySelectorAll('.tmc,.tmc-sr').forEach(n => n.remove()));
+    await page.click('.hero a[data-register]');
+    await page.waitForTimeout(300);
+    check('popup opens (no navigation)', await page.evaluate(() => document.getElementById('reg-dialog').open) && page.url().includes(L.path), page.url());
+    check('focus in name field', await page.evaluate(() => document.activeElement?.name === 'name'));
+    await page.screenshot({ path: `${OUT}/screens/${tag}-form.png` });
+    await page.click('.reg-submit'); await page.waitForTimeout(150);
+    check('empty submit: 3 field errors, nothing sent', (await page.evaluate(() => [...document.querySelectorAll('.reg-err')].filter(e => !e.hidden).length)) === 3 && posted === null);
+    await page.screenshot({ path: `${OUT}/screens/${tag}-errors.png` });
+    await page.fill('input[name="name"]', lang === 'he' ? 'דנה כהן' : 'Dana Cohen');
+    await page.fill('input[name="phone"]', '+972 50-123-4567');
+    await page.fill('input[name="email"]', 'dana@example.com');
+    await page.click('.reg-submit'); await page.waitForTimeout(400);
+    check('posted name/phone/email + lang, event, partner, utm', posted && posted.email === 'dana@example.com' && posted.lang === lang && posted.event === 'tax-season-2027-01-06' && posted.partner === 'project-x' && posted.utm_source === 'wa' && !posted.company, JSON.stringify(posted));
+    check('success view', await page.evaluate(() => !document.querySelector('[data-reg-view="done"]').hidden));
+    await page.screenshot({ path: `${OUT}/screens/${tag}-done.png` });
+    await page.click('.reg-back'); await page.waitForTimeout(200);
+    check('closes and returns focus to the button', await page.evaluate(() => !document.getElementById('reg-dialog').open && document.activeElement?.matches('a[data-register]')));
+    // failure -> fallback to the monday form
+    reply = { status: 503, body: { ok: false, error: 'not_configured' } };
+    await page.click('.hero a[data-register]'); await page.waitForTimeout(200);
+    await page.fill('input[name="name"]', 'Dana Cohen'); await page.fill('input[name="phone"]', '0501234567'); await page.fill('input[name="email"]', 'dana@example.com');
+    await page.click('.reg-submit'); await page.waitForTimeout(400);
+    const fb = await page.evaluate(() => !document.querySelector('[data-reg-view="fail"]').hidden && document.querySelector('[data-reg-fallback]').href);
+    check('failure view offers the monday form', fb && fb.startsWith(L.form), fb);
+    await page.screenshot({ path: `${OUT}/screens/${tag}-fail.png` });
+    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    check('Escape closes', !(await page.evaluate(() => document.getElementById('reg-dialog').open)));
+    check('no errors', !errors.length, errors);
     await ctx.close();
   }
   // ---- reduced motion ----
