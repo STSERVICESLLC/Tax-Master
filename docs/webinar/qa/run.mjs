@@ -9,8 +9,8 @@ const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome'
 const results = []; let tag = '';
 const check = (name, ok, detail = '') => { results.push({ tag, name, ok: !!ok, detail: String(detail).slice(0, 300) }); if (!ok) console.log('FAIL', tag, name, detail); };
 const LANG = {
-  en: { path: '/webinar/', cta: 'Register for the Webinar', date: 'Wednesday, January 6, 2027', other: '/he/webinar/', dir: 'ltr', announce: 'Live Tax Season Webinar · January 6, 2027' },
-  he: { path: '/he/webinar/', cta: 'להרשמה לוובינר', date: 'יום רביעי, 6 בינואר 2027', other: '/webinar/', dir: 'rtl', announce: 'וובינר עונת המס בשידור חי · 6 בינואר 2027' },
+  en: { path: '/webinar/', form: 'https://wkf.ms/4AHC9KG', cta: 'Register for the Webinar', date: 'Wednesday, January 6, 2027', other: '/he/webinar/', dir: 'ltr', announce: 'Live Tax Season Webinar · January 6, 2027' },
+  he: { path: '/he/webinar/', form: 'https://wkf.ms/49MSx0v', cta: 'להרשמה לוובינר', date: 'יום רביעי, 6 בינואר 2027', other: '/webinar/', dir: 'rtl', announce: 'וובינר עונת המס בשידור חי · 6 בינואר 2027' },
 };
 const REG = 'https://register.example.org/webinar/jan6';
 const cfg = (ev, extra = {}) => `window.TM_WEBINARS=${JSON.stringify({ defaultEvent: 'jan6', events: { jan6: Object.assign({ name: { en: 'x', he: 'x' }, date: '2027-01-06', startTime: '', timeZone: '', spokenLanguage: '', registrationUrl: '', forwardParams: true, liveWindowMinutes: 120, status: 'auto', replayUrl: '', partner: '' }, ev), ...(extra.events || {}) }, partners: extra.partners || {} })};`;
@@ -51,12 +51,13 @@ for (const lang of ['en', 'he']) {
     const { page, ctx, errors } = await open(lang, w, h);
     const i = await info(page);
     check('no errors / external requests', !errors.length, errors.join(' | '));
-    check('state open, link pending', i.state === 'open' && i.reg === 'pending', i.state + ' ' + i.reg);
+    check('state open, registration ready', i.state === 'open' && i.reg === 'ready', i.state + ' ' + i.reg);
     check('dir', i.dir === L.dir, i.dir);
     check('no horizontal overflow', i.overflow <= 0, i.overflow);
     check('every register CTA wording', i.regTexts.length === 1 && i.regTexts[0] === L.cta, i.regTexts);
     check('register CTAs: hero, offer, closing, sticky', i.regCount === 4, i.regCount);
-    check('pending CTAs have no destination', i.regHrefs.length === 1 && i.regHrefs[0] === null, i.regHrefs);
+    check('all CTAs go to this language\'s monday form', i.regHrefs.length === 1 && i.regHrefs[0] === L.form, i.regHrefs);
+    check('no dev pending label', i.pending === 0, i.pending);
     check('no visible quote/onboarding link while registration open', i.onboardingVisible.length === 0, i.onboardingVisible);
     check('hero CTA in first viewport', i.heroCta && i.heroCta.bottom <= i.vh, JSON.stringify(i.heroCta) + ' vh ' + i.vh);
     check('localized date', i.date === L.date, i.date);

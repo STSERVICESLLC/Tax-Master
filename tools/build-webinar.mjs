@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const V = '20261210-w1'; // cache-busting tag for the webinar assets
+const V = '20261210-w2'; // cache-busting tag for the webinar assets
 
 const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 

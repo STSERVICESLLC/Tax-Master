@@ -15,7 +15,7 @@
      startTime         'HH:MM' 24h in the event's time zone, e.g. '20:00'
      timeZone          IANA name, e.g. 'Asia/Jerusalem' or 'America/New_York'. Needed together with startTime.
      spokenLanguage    'he' | 'en' | '' (shown only when set)
-     registrationUrl   https link of the real registration page. While empty, every Register button shows as
+     registrationUrl   https link of the real registration page, or { en: '...', he: '...' } per language. While empty, every Register button shows as
                        "registration link pending" and goes nowhere.
      forwardParams     true: partner=<slug> and utm_* from the page URL are added to registrationUrl (attribution).
      registrationClosesAt  optional ISO time; default = the start time.
@@ -36,7 +36,8 @@ window.TM_WEBINARS = {
       startTime: '',          /* PENDING from owner */
       timeZone: '',           /* PENDING from owner */
       spokenLanguage: '',     /* PENDING from owner: 'he' or 'en' */
-      registrationUrl: '',    /* PENDING from owner */
+      /* monday.com forms on the board "Regisretaion crm for Webinar" (one form per language, same board) */
+      registrationUrl: { en: 'https://wkf.ms/4AHC9KG', he: 'https://wkf.ms/49MSx0v' },
       forwardParams: true,
       registrationClosesAt: '',
       liveWindowMinutes: 120,

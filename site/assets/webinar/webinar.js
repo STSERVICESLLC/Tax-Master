@@ -135,7 +135,8 @@
     document.querySelectorAll('a[data-lang-link]').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').split('?')[0] + qs(keepEvent.concat(attribution, review))); });
 
     /* every Register button -> the one configured registration link */
-    var reg = httpsUrl(ev.registrationUrl || '');
+    var regRaw = ev.registrationUrl && typeof ev.registrationUrl === 'object' ? ev.registrationUrl[lang] || ev.registrationUrl.en || '' : ev.registrationUrl || '';
+    var reg = httpsUrl(regRaw);
     if (reg && ev.forwardParams !== false) attribution.forEach(function (p) { if (!reg.searchParams.has(p[0])) reg.searchParams.set(p[0], p[1]); });
     document.querySelectorAll('a[data-register]').forEach(function (a) {
       if (reg) {
