@@ -34,9 +34,9 @@ window.TM_PRIVACY_CONFIG = {
      after consent. Everything else (onboarding, checkout, portals, unknown pages) is restricted. */
   marketingRoutes: ['/', '/index.html', '/he/', '/he/index.html', '/webinar/', '/webinar/index.html', '/he/webinar/', '/he/webinar/index.html', '/privacy-policy/', '/cookie-policy/'],
 
-  /* Legal pages, relative to the site root. Set approved: true only after the owner and counsel approve the text. */
+  /* Legal pages, relative to the site root. Owner approved the text and effective date (December 10, 2026). */
   legal: {
-    approved: false,
+    approved: true, // owner approved and published 2026-12-10
     privacyPolicy: { en: 'privacy-policy/', he: 'privacy-policy/', es: 'privacy-policy/' },
     cookiePolicy: { en: 'cookie-policy/', he: 'cookie-policy/', es: 'cookie-policy/' }
   },
