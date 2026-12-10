@@ -23,14 +23,14 @@
 <link rel="preload" href="../assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/campaign/tax-season.css?v=20261210-3">
-<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w4">
+<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w5">
 <link rel="stylesheet" href="../assets/privacy/tm-privacy.css?v=1.0.0">
 <script src="../assets/privacy/privacy.config.js?v=1.0.0"></script>
 <script src="../assets/privacy/tm-privacy.js?v=1.0.0" defer></script>
 <script src="../assets/promo/early-bird.js"></script>
 <script src="../assets/campaign/campaign.config.js?v=20261210-4"></script>
-<script src="../assets/webinar/webinar.config.js?v=20261210-w4"></script>
-<script src="../assets/webinar/webinar.js?v=20261210-w4"></script>
+<script src="../assets/webinar/webinar.config.js?v=20261210-w5"></script>
+<script src="../assets/webinar/webinar.js?v=20261210-w5"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -82,7 +82,7 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
     <div class="ev-info" aria-label="Webinar details">
       <span class="ev-live">Live webinar</span>
       <span class="ev-date" data-ev="date-long">Wednesday, January 6, 2027</span>
-      <span class="ev-meta"><span class="ev-time is-tba" data-ev="time">8:00 PM Israel time / 1:00 PM EST</span><span class="ev-lang" data-ev="language" hidden></span><span class="ev-partner" data-ev="partner" hidden>In partnership with <span data-ev="partner-mark"></span></span></span>
+      <span class="ev-meta"><span class="ev-time is-tba" data-ev="time"><bdi>8:00 PM Israel time</bdi> / <bdi>1:00 PM EST</bdi></span><span class="ev-lang" data-ev="language" hidden></span><span class="ev-partner" data-ev="partner" hidden>In partnership with <span data-ev="partner-mark"></span></span></span>
     </div>
     <div class="hero-action">
       <a class="cta" data-cta data-register href="#register" data-event-when="open">Register for the Webinar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>

@@ -106,7 +106,8 @@
       var differs = mineTz && shown.every(function (tz) { return offsetAt(start, mineTz) !== offsetAt(start, tz); });
       var local = differs ? (lang === 'he' ? tf(mineTz) + ' לפי השעון שלכם' : tf(mineTz) + ' your time') : '';
       document.querySelectorAll('[data-ev="time"]').forEach(function (n) {
-        n.textContent = parts.join(' / ');
+        n.textContent = '';
+        parts.forEach(function (t, k) { if (k) n.appendChild(document.createTextNode(' / ')); var b = document.createElement('bdi'); b.textContent = t; n.appendChild(b); });
         n.classList.remove('is-tba');
         if (local) { var l = document.createElement('span'); l.className = 'ev-local'; l.textContent = local; n.after(l); }
       });
