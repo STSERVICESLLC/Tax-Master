@@ -22,6 +22,9 @@
 <link rel="preload" href="../assets/campaign/fonts/noto-sans-hebrew-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/campaign/tax-season.css">
+<link rel="stylesheet" href="../assets/privacy/tm-privacy.css?v=1.0.0">
+<script src="../assets/privacy/privacy.config.js?v=1.0.0"></script>
+<script src="../assets/privacy/tm-privacy.js?v=1.0.0" defer></script>
 <script src="../assets/promo/early-bird.js"></script>
 <script src="../assets/campaign/campaign.config.js"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
@@ -175,6 +178,7 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
   <div class="wrap foot">
     <img class="logo" src="../assets/logo/lockup-white.svg" width="449" height="99" alt="Tax Master">
     <p>מיסוי וחשבונאות אמריקאיים למשקיעי נדל״ן ולמשקיעים שאינם תושבי ארה״ב. <bdi>© Tax Master</bdi> · מידע כללי בלבד ואינו ייעוץ מס אישי.</p>
+    <nav class="tm-legal" aria-label="מידע משפטי"><a href="../privacy-policy/" hreflang="en">מדיניות פרטיות</a><a href="../cookie-policy/" hreflang="en">מדיניות עוגיות</a><button type="button" data-tm-cookie-settings hidden>הגדרות עוגיות</button></nav>
   </div>
 </footer>
 

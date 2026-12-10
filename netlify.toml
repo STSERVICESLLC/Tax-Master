@@ -47,6 +47,23 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# Privacy zones (docs/privacy/privacy-zone-matrix.md). Zone B/C, tax onboarding incl. package selection and checkout:
+# the browser itself refuses any third-party script, connection, frame or form target, so no analytics, advertising
+# or session-replay tool can run here even if one were added by mistake. A future payment provider (e.g. Stripe)
+# must be added host by host, never with a wildcard.
+[[headers]]
+  for = "/tax-onboarding/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(self), browsing-topics=(), interest-cohort=()"
+
+# Site-wide: never leak paths or query strings to other sites, no geolocation (consent never uses it).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+
 # Website concept: keep the whole site out of search engines until the business facts,
 # domain and official logo master are verified for launch. Remove this block at launch.
 [[headers]]

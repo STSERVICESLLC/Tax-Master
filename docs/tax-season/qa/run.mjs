@@ -53,13 +53,14 @@ for (vp of VIEWPORTS) {
     const ctas = [...document.querySelectorAll('a[data-cta]')];
     const hero = document.querySelector('.hero [data-cta]').getBoundingClientRect();
     const small = [...document.querySelectorAll('a,summary,button')].filter(n => n.checkVisibility() && !n.classList.contains('skip')).filter(n => { const b = n.getBoundingClientRect(); return b.height < 44; }).map(n => n.textContent.trim().slice(0, 30));
-    const text = document.body.innerText;
+    /* The consent layer (banner, dialog, footer legal links; owner brief 2026-12-10) is a separate component: excluded here, tested by privacy/qa. */
+    const text = [...document.body.children].filter(n => !n.matches('.tmc,.tmc-sr')).map(n => n.innerText || '').join('\n');
     return { lang: document.documentElement.lang, dir: document.documentElement.dir, state: document.documentElement.dataset.campaign,
       overflow: document.documentElement.scrollWidth - innerWidth, heroBottom: Math.round(hero.bottom), vh: innerHeight,
       ctaTexts: [...new Set(ctas.map(a => a.textContent.trim()))], ctaHrefs: [...new Set(ctas.map(a => a.getAttribute('href')))], ctaCount: ctas.length,
       small, dollar: /\$\s?\d|\d\s?\$|USD|₪/.test(text), pkg: /\b(Essential|Plus)\b|\b(Essential|Portfolio|Plus|Complex) (package|plan)|חבילת /i.test(text) /* "Portfolio" alone is the sample report's name */,
-      forms: document.querySelectorAll('form,input,select,textarea,iframe').length, nav: document.querySelectorAll('nav').length,
-      links: [...document.querySelectorAll('a[href]:not([data-cta]):not([data-lang-link])')].map(a => a.getAttribute('href')).filter(h => !h.startsWith('#')),
+      forms: [...document.querySelectorAll('form,input,select,textarea,iframe')].filter(n => !n.closest('.tmc')).length, nav: [...document.querySelectorAll('nav')].filter(n => !n.matches('.tm-legal')).length,
+      links: [...document.querySelectorAll('a[href]:not([data-cta]):not([data-lang-link])')].filter(a => !a.closest('.tmc,.tm-legal')).map(a => a.getAttribute('href')).filter(h => !h.startsWith('#')),
       sw: [...document.querySelectorAll('.lang-switch a')].map(a => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('aria-current')]),
       hier: (() => { const fs = n => parseFloat(getComputedStyle(n).fontSize); const date = document.querySelector('.offer-date'); const pct = [...document.querySelectorAll('[data-promo="pct"]')].filter(n => n.checkVisibility());
         const offerTexts = [...document.querySelectorAll('.offer *')].filter(n => n.children.length === 0 && n.textContent.trim() && n.checkVisibility() && !n.closest('.offer-date'));

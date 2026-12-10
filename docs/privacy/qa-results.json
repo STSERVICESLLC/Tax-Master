@@ -1,0 +1,1212 @@
+{
+  "pass": 201,
+  "total": 201,
+  "results": [
+    {
+      "group": "zones",
+      "name": "resolveZone(/) = marketing",
+      "ok": true,
+      "detail": "marketing"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/he/) = marketing",
+      "ok": true,
+      "detail": "marketing"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/index.html) = marketing",
+      "ok": true,
+      "detail": "marketing"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/?partner=1) = marketing",
+      "ok": true,
+      "detail": "marketing"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/cookie-policy/) = marketing",
+      "ok": true,
+      "detail": "marketing"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/tax-onboarding/) = onboarding",
+      "ok": true,
+      "detail": "onboarding"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/tax-onboarding/index.html) = onboarding",
+      "ok": true,
+      "detail": "onboarding"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/TAX-ONBOARDING/) = onboarding",
+      "ok": true,
+      "detail": "onboarding"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/tax-onboarding) = onboarding",
+      "ok": true,
+      "detail": "onboarding"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(//tax-onboarding/) = onboarding",
+      "ok": true,
+      "detail": "onboarding"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/tax-master-onboarding.html) = onboarding",
+      "ok": true,
+      "detail": "onboarding"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/%74ax-onboarding/) = onboarding",
+      "ok": true,
+      "detail": "onboarding"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/checkout/) = checkout",
+      "ok": true,
+      "detail": "checkout"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/portal/docs) = private",
+      "ok": true,
+      "detail": "private"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/account) = private",
+      "ok": true,
+      "detail": "private"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/he/anything) = restricted",
+      "ok": true,
+      "detail": "restricted"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/new-landing/) = restricted",
+      "ok": true,
+      "detail": "restricted"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/tax-season/) = restricted",
+      "ok": true,
+      "detail": "restricted"
+    },
+    {
+      "group": "zones",
+      "name": "resolveZone(/privacy-policy) = restricted",
+      "ok": true,
+      "detail": "restricted"
+    },
+    {
+      "group": "zones",
+      "name": "restricted prefix beats a misconfigured allowlist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "fresh visitor: banner shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "fresh visitor: no consent cookie or storage before a choice",
+      "ok": true,
+      "detail": "[[],{\"local\":[],\"session\":[]}]"
+    },
+    {
+      "group": "consent",
+      "name": "fresh visitor: analytics and marketing denied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "fresh visitor: zero third-party requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "Reject all and Accept all: identical size, colour and type",
+      "ok": true,
+      "detail": "[{\"t\":\"Reject all\",\"w\":165,\"h\":46,\"bg\":\"rgb(247, 245, 255)\",\"c\":\"rgb(25, 23, 37)\",\"f\":\"600 15px / 18px Geist, \\\"Noto Sans Hebrew\\\", Arial, sans-serif\"},{\"t\":\"Accept all\",\"w\":165,\"h\":46,\"bg\":\"rgb(247, 245, 255)\",\"c\":\"rgb(25, 23, 37)\",\"f\":\"600 15px / 18px Geist, \\\"Noto Sans Hebrew\\\", Arial, sans-serif\"}]"
+    },
+    {
+      "group": "consent",
+      "name": "buttons >= 44px tall",
+      "ok": true,
+      "detail": "[46,46]"
+    },
+    {
+      "group": "consent",
+      "name": "banner copy (EN)",
+      "ok": true,
+      "detail": "{\"label\":\"Privacy preferences\",\"title\":\"Your privacy comes first.\",\"body\":\"Essential cookies keep our website running. You decide whether to allow analytics and advertising cookies.\",\"links\":[\"Privacy Policy>/privacy-policy/\",\"Cookie Policy>/cookie-policy/\"],\"manage\":\"Manage preferences\"}"
+    },
+    {
+      "group": "consent",
+      "name": "policy links resolve to /privacy-policy/ and /cookie-policy/",
+      "ok": true,
+      "detail": "Privacy Policy>/privacy-policy/,Cookie Policy>/cookie-policy/"
+    },
+    {
+      "group": "consent",
+      "name": "desktop: bottom-left, 24px from the edges, ~400px wide",
+      "ok": true,
+      "detail": "{\"l\":24,\"b\":24,\"w\":390}"
+    },
+    {
+      "group": "consent",
+      "name": "banner is non-modal (no backdrop, no open dialog)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "keyboard: first Tab goes to the page (skip link), not trapped in the banner",
+      "ok": true,
+      "detail": "skip"
+    },
+    {
+      "group": "consent",
+      "name": "Manage preferences opens a modal dialog",
+      "ok": true,
+      "detail": "{\"open\":true,\"modal\":true,\"sw\":[\"measurement=false\",\"marketing=false\"],\"focus\":\"tmc-x\",\"cats\":[\"Essential cookies\",\"Analytics cookies\",\"Marketing cookies\"]}"
+    },
+    {
+      "group": "consent",
+      "name": "dialog categories: Essential, Analytics, Marketing (no empty Functional)",
+      "ok": true,
+      "detail": "Essential cookies,Analytics cookies,Marketing cookies"
+    },
+    {
+      "group": "consent",
+      "name": "no optional category preselected",
+      "ok": true,
+      "detail": "measurement=false,marketing=false"
+    },
+    {
+      "group": "consent",
+      "name": "focus moves into the dialog",
+      "ok": true,
+      "detail": "tmc-x"
+    },
+    {
+      "group": "consent",
+      "name": "focus stays inside the dialog (trap)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "Escape closes without recording a choice; banner returns",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "focus returns to Manage preferences",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "Reject all: banner closes, choice stored (rejection persisted)",
+      "ok": true,
+      "detail": "v=3&sid=sub_111DJMXDN7aXTy2soN6oD1RCy7&b=c45686bc0f55197a9fc1a111c4a427360ec428107aa6525635717d86180dada91&me=0.1796919970045.0&mk=0.1796919970045.0"
+    },
+    {
+      "group": "consent",
+      "name": "consent cookie lifetime 180 days, first-party, path /",
+      "ok": true,
+      "detail": "{\"d\":\"localhost\",\"e\":180,\"s\":\"Lax\"}"
+    },
+    {
+      "group": "consent",
+      "name": "status message announced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "after reload: rejection persists, no banner flash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "Cookie Settings button revealed in the footer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "Cookie Settings reopens the real dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "Save my preferences: analytics only",
+      "ok": true,
+      "detail": "{\"measurement\":true,\"marketing\":false}"
+    },
+    {
+      "group": "consent",
+      "name": "focus returns to Cookie Settings after saving",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "reopened dialog restores saved preferences",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "closing without saving keeps the existing consent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "marketing only (withdrawing analytics reloads the page so nothing keeps running)",
+      "ok": true,
+      "detail": "{\"measurement\":false,\"marketing\":true}"
+    },
+    {
+      "group": "consent",
+      "name": "Accept all from the dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "withdrawal: Reject all after Accept all reloads and denies everything",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "switching to Hebrew keeps the consent (no banner, same permissions)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "two tabs: both show the banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "two tabs: a choice in one tab closes the banner in the other",
+      "ok": true,
+      "detail": "{\"measurement\":true,\"marketing\":true}"
+    },
+    {
+      "group": "consent",
+      "name": "expired consent (181 days): asked again, nothing allowed",
+      "ok": true,
+      "detail": "{\"measurement\":false,\"marketing\":false}"
+    },
+    {
+      "group": "consent",
+      "name": "consent still valid at 170 days",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "consent",
+      "name": "policy version bump: asked again, earlier Accept all not reused",
+      "ok": true,
+      "detail": "{\"measurement\":false,\"marketing\":false}"
+    },
+    {
+      "group": "edge",
+      "name": "GPC: c15t treats the signal as an answer: no banner, nothing allowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "edge",
+      "name": "GPC: Cookie Settings still available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "edge",
+      "name": "GPC + Accept all (from Cookie Settings): analytics on, marketing stays off",
+      "ok": true,
+      "detail": "{\"measurement\":true,\"marketing\":false}"
+    },
+    {
+      "group": "edge",
+      "name": "GPC: Meta Pixel never requested",
+      "ok": true,
+      "detail": "https://www.googletagmanager.com/gtag/js?id=G-TESTQA1234"
+    },
+    {
+      "group": "edge",
+      "name": "GPC: Google ad_storage denied",
+      "ok": true,
+      "detail": "default:denied,update:denied"
+    },
+    {
+      "group": "edge",
+      "name": "GPC: dialog explains it and locks Marketing off",
+      "ok": true,
+      "detail": "{\"note\":true,\"dis\":true}"
+    },
+    {
+      "group": "edge",
+      "name": "blocked storage: banner still works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "edge",
+      "name": "blocked storage: choice applies for the page, no crash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "edge",
+      "name": "backend failure: nothing optional allowed (fail closed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "edge",
+      "name": "backend failure: no vendor request",
+      "ok": true,
+      "detail": "https://consent-backend.invalid/c15t/init?v=3.3.0&contract=1,https://consent-backend.invalid/c15t/init?v=3.3.0&contract=1"
+    },
+    {
+      "group": "edge",
+      "name": "backend failure: page and CTA still work",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "edge",
+      "name": "unknown location / any browser locale: opt-in banner, nothing allowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "edge",
+      "name": "reduced motion: banner has no transition",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "vendors",
+      "name": "before consent: no Google or Meta request, no dataLayer/fbq",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "vendors",
+      "name": "analytics only: gtag.js requested, Meta not",
+      "ok": true,
+      "detail": "https://www.googletagmanager.com/gtag/js?id=G-TESTQA1234"
+    },
+    {
+      "group": "vendors",
+      "name": "Consent Mode v2: default all denied before config",
+      "ok": true,
+      "detail": "[\"consent\",\"default\",{\"analytics_storage\":\"denied\",\"ad_storage\":\"denied\",\"ad_user_data\":\"denied\",\"ad_personalization\":\"denied\",\"wait_for_update\":500}]"
+    },
+    {
+      "group": "vendors",
+      "name": "Consent Mode v2: analytics granted, ad signals denied",
+      "ok": true,
+      "detail": "[\"consent\",\"update\",{\"analytics_storage\":\"granted\",\"ad_storage\":\"denied\",\"ad_user_data\":\"denied\",\"ad_personalization\":\"denied\"}]"
+    },
+    {
+      "group": "vendors",
+      "name": "GA4 config: page_location without query string (no partner/utm/lang), no Google signals",
+      "ok": true,
+      "detail": "[\"config\",\"G-TESTQA1234\",{\"page_location\":\"http://localhost:8091/\",\"page_referrer\":\"\",\"allow_google_signals\":false,\"allow_ad_personalization_signals\":false}]"
+    },
+    {
+      "group": "vendors",
+      "name": "GA4 config sent once (no duplicate page view)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "vendors",
+      "name": "ads data redaction on, URL passthrough off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "vendors",
+      "name": "Accept all: Meta Pixel loads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "vendors",
+      "name": "Meta Pixel: autoConfig off, plain init (no advanced matching), one PageView",
+      "ok": true,
+      "detail": "[[\"set\",\"autoConfig\",false,\"123456789012345\"],[\"init\",\"123456789012345\"],[\"track\",\"PageView\"]]"
+    },
+    {
+      "group": "vendors",
+      "name": "Consent Mode update after Accept all: ad signals granted",
+      "ok": true,
+      "detail": "[\"consent\",\"update\",{\"analytics_storage\":\"granted\",\"ad_storage\":\"granted\",\"ad_user_data\":\"granted\",\"ad_personalization\":\"granted\"}]"
+    },
+    {
+      "group": "vendors",
+      "name": "gtag.js not loaded twice",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "group": "vendors",
+      "name": "track(): allowlisted event sent with allowlisted props only",
+      "ok": true,
+      "detail": "[[\"event\",\"cta_click\",{\"placement\":\"hero\"}],[\"event\",\"cta_click\",{}]]"
+    },
+    {
+      "group": "vendors",
+      "name": "track(): unknown event refused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "vendors",
+      "name": "track(): non-allowlisted value dropped",
+      "ok": true,
+      "detail": "[\"event\",\"cta_click\",{}]"
+    },
+    {
+      "group": "vendors",
+      "name": "no request carries partner/utm/lang parameters to a vendor",
+      "ok": true,
+      "detail": "https://www.googletagmanager.com/gtag/js?id=G-TESTQA1234,https://connect.facebook.net/en_US/fbevents.js"
+    },
+    {
+      "group": "vendors",
+      "name": "Reject all: no vendor requests at all",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "public page with Accept all: GA4 + Meta loaded (Zone A works)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "CTA is a full-document navigation into onboarding",
+      "ok": true,
+      "detail": "http://localhost:8091/tax-onboarding/?partner=1&lang=en"
+    },
+    {
+      "group": "zones-journey",
+      "name": "onboarding: no gtag, fbq, dataLayer, consent banner or vendor script",
+      "ok": true,
+      "detail": "{\"gtag\":\"undefined\",\"fbq\":\"undefined\",\"dl\":\"undefined\",\"priv\":false,\"vendorTags\":0,\"banner\":false}"
+    },
+    {
+      "group": "zones-journey",
+      "name": "onboarding questions and contact completed (reached packages)",
+      "ok": true,
+      "detail": "pricing"
+    },
+    {
+      "group": "zones-journey",
+      "name": "package selected, checkout shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "demo payment completes (rejecting nothing needed)",
+      "ok": true,
+      "detail": "done"
+    },
+    {
+      "group": "zones-journey",
+      "name": "ZERO third-party requests across onboarding, package and checkout after Accept all",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "no request (any host) carries synthetic name, email or phone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "no cross-origin referrer sent from onboarding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "onboarding works under the CSP with no violation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "CSP blocks an injected tracker script, beacon and pixel in Zone B/C",
+      "ok": true,
+      "detail": "https://www.googletagmanager.com/gtag/js?id=G-SMUGGLED script-src-elem | https://connect.facebook.net/tr?id=1 connect-src | https://www.facebook.com/tr?id=1&ev=PageView img-src || reached network: "
+    },
+    {
+      "group": "zones-journey",
+      "name": "cookies after the whole journey: only tm-consent",
+      "ok": true,
+      "detail": "tm-consent"
+    },
+    {
+      "group": "zones-journey",
+      "name": "onboarding storage: only interface preferences (no answers, no identifiers)",
+      "ok": true,
+      "detail": "{\"local\":[\"tm-consent\"],\"session\":[]}"
+    },
+    {
+      "group": "zones-journey",
+      "name": "back on a public page: consent still applies there",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "direct visit to onboarding: no banner, no cookie, no third-party request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "onboarding response sends the restrictive CSP",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "site sends Referrer-Policy strict-origin-when-cross-origin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "zones-journey",
+      "name": "defence in depth: privacy layer on a restricted page (even without CSP) loads nothing despite Accept all",
+      "ok": true,
+      "detail": "{\"zone\":\"onboarding\",\"p\":{\"measurement\":false,\"marketing\":false},\"banner\":false,\"t\":false}"
+    },
+    {
+      "group": "i18n",
+      "name": "Hebrew: RTL, mirrored to bottom-right, native copy",
+      "ok": true,
+      "detail": "{\"dir\":\"rtl\",\"title\":\"הפרטיות שלכם קודמת לכל.\",\"btn\":[\"דחייה של הכול\",\"אישור של הכול\"],\"aria\":\"דחייה של כל העוגיות שאינן חיוניות\",\"right\":24,\"manage\":\"ניהול העדפות\"}"
+    },
+    {
+      "group": "i18n",
+      "name": "Hebrew: reject button names optional cookies for screen readers",
+      "ok": true,
+      "detail": "דחייה של כל העוגיות שאינן חיוניות"
+    },
+    {
+      "group": "i18n",
+      "name": "Hebrew dialog copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "i18n",
+      "name": "Spanish copy (page lang=\"es\")",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "responsive",
+      "name": "en 320x568: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "en 320x568: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":232.0625,\"b\":12,\"w\":296,\"h\":323.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 320x568: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":232.0625,\"b\":12,\"w\":296,\"h\":323.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 320x568: phone sheet 12px margins",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":232.0625,\"b\":12,\"w\":296,\"h\":323.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 320x568: sticky CTA hidden while the banner is open",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "group": "responsive",
+      "name": "en 375x667: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "en 375x667: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":383.0625,\"b\":12,\"w\":351,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 375x667: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":383.0625,\"b\":12,\"w\":351,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 375x667: phone sheet 12px margins",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":383.0625,\"b\":12,\"w\":351,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 375x667: sticky CTA hidden while the banner is open",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "group": "responsive",
+      "name": "en 390x844: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "en 390x844: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":560.0625,\"b\":12,\"w\":366,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 390x844: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":560.0625,\"b\":12,\"w\":366,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 390x844: phone sheet 12px margins",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":560.0625,\"b\":12,\"w\":366,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 390x844: sticky CTA hidden while the banner is open",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "group": "responsive",
+      "name": "en 430x932: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "en 430x932: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":669.0625,\"b\":12,\"w\":406,\"h\":250.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 430x932: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":669.0625,\"b\":12,\"w\":406,\"h\":250.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 430x932: phone sheet 12px margins",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":669.0625,\"b\":12,\"w\":406,\"h\":250.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 430x932: sticky CTA hidden while the banner is open",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "group": "responsive",
+      "name": "en 768x1024: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "en 768x1024: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":24,\"r\":344,\"t\":687.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 768x1024: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":24,\"r\":344,\"t\":687.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 768x1024: banner does not cover the VSL player (known limit on tablets, recorded)",
+      "ok": true,
+      "detail": "recorded: {\"x\":392,\"y\":76.390625,\"bw\":400}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1024x768: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1024x768: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":24,\"r\":600,\"t\":431.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1024x768: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":24,\"r\":600,\"t\":431.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1024x768: banner does not cover the VSL player (known limit on tablets, recorded)",
+      "ok": true,
+      "detail": "recorded: {\"x\":176.890625,\"y\":177.125,\"bw\":400}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1440x900: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1440x900: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":24,\"r\":1026,\"t\":563.28125,\"b\":24,\"w\":390,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1440x900: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":24,\"r\":1026,\"t\":563.28125,\"b\":24,\"w\":390,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1440x900: banner does not cover the VSL player",
+      "ok": true,
+      "detail": "{\"x\":0,\"y\":199.28125,\"bw\":390}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1920x1080: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1920x1080: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":24,\"r\":1496,\"t\":743.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1920x1080: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":24,\"r\":1496,\"t\":743.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "en 1920x1080: banner does not cover the VSL player",
+      "ok": true,
+      "detail": "{\"x\":0,\"y\":139.296875,\"bw\":400}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 320x568: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "he 320x568: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":232.0625,\"b\":12,\"w\":296,\"h\":323.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 320x568: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":232.0625,\"b\":12,\"w\":296,\"h\":323.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 320x568: phone sheet 12px margins",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":232.0625,\"b\":12,\"w\":296,\"h\":323.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 320x568: sticky CTA hidden while the banner is open",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "group": "responsive",
+      "name": "he 375x667: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "he 375x667: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":383.0625,\"b\":12,\"w\":351,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 375x667: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":383.0625,\"b\":12,\"w\":351,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 375x667: phone sheet 12px margins",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":383.0625,\"b\":12,\"w\":351,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 375x667: sticky CTA hidden while the banner is open",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "group": "responsive",
+      "name": "he 390x844: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "he 390x844: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":560.0625,\"b\":12,\"w\":366,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 390x844: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":560.0625,\"b\":12,\"w\":366,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 390x844: phone sheet 12px margins",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":560.0625,\"b\":12,\"w\":366,\"h\":271.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 390x844: sticky CTA hidden while the banner is open",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "group": "responsive",
+      "name": "he 430x932: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "he 430x932: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":669.0625,\"b\":12,\"w\":406,\"h\":250.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 430x932: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":669.0625,\"b\":12,\"w\":406,\"h\":250.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 430x932: phone sheet 12px margins",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":12,\"r\":12,\"t\":669.0625,\"b\":12,\"w\":406,\"h\":250.9375,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 430x932: sticky CTA hidden while the banner is open",
+      "ok": true,
+      "detail": "hidden"
+    },
+    {
+      "group": "responsive",
+      "name": "he 768x1024: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "he 768x1024: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":344,\"r\":24,\"t\":687.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 768x1024: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":344,\"r\":24,\"t\":687.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 768x1024: banner does not cover the VSL player (known limit on tablets, recorded)",
+      "ok": true,
+      "detail": "recorded: {\"x\":392,\"y\":76.390625,\"bw\":400}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1024x768: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1024x768: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":600,\"r\":24,\"t\":431.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1024x768: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":600,\"r\":24,\"t\":431.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1024x768: banner does not cover the VSL player (known limit on tablets, recorded)",
+      "ok": true,
+      "detail": "recorded: {\"x\":176.890625,\"y\":177.125,\"bw\":400}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1440x900: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1440x900: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":1026,\"r\":24,\"t\":563.28125,\"b\":24,\"w\":390,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1440x900: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":1026,\"r\":24,\"t\":563.28125,\"b\":24,\"w\":390,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1440x900: banner does not cover the VSL player",
+      "ok": true,
+      "detail": "{\"x\":0,\"y\":199.28125,\"bw\":390}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1920x1080: no horizontal overflow",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1920x1080: banner fully inside the viewport, no inner scrolling",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":1496,\"r\":24,\"t\":743.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1920x1080: touch targets >= 44px, equal consent buttons",
+      "ok": true,
+      "detail": "{\"over\":0,\"l\":1496,\"r\":24,\"t\":743.28125,\"b\":24,\"w\":400,\"h\":312.71875,\"inner\":0,\"minH\":44,\"same\":true,\"sticky\":\"hidden\"}"
+    },
+    {
+      "group": "responsive",
+      "name": "he 1920x1080: banner does not cover the VSL player",
+      "ok": true,
+      "detail": "{\"x\":0,\"y\":139.296875,\"bw\":400}"
+    },
+    {
+      "group": "a11y",
+      "name": "text contrast >= 4.5:1 for all 28 banner/dialog text nodes",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "group": "a11y",
+      "name": "switches: role=switch, labelled and described",
+      "ok": true,
+      "detail": "{\"role\":\"switch\",\"lbl\":\"tmc-cat-measurement\",\"desc\":\"tmc-cat-measurement-desc\"}"
+    },
+    {
+      "group": "a11y",
+      "name": "zoomed / short viewport (640x450): banner reachable (scrolls inside if needed), no overflow",
+      "ok": true,
+      "detail": "{\"fits\":true,\"scroll\":false,\"over\":0}"
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 01-desktop-en-banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 02-desktop-he-banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 03-desktop-es-banner (es strings, no Spanish page exists)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 04-mobile-en-banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 05-mobile-he-banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 06-mobile-es-banner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 07-desktop-preferences-dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 08-mobile-preferences-dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 09-tax-season-page-mid-scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 10-homepage-top-1920",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 11-light-page-cookie-policy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 12-banner-beside-vsl-1280",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 13-footer-privacy-links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 14-cookie-settings-reopens-dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 15-partner-link-banner (?partner=1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 16-mobile-320-en",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "group": "visual",
+      "name": "screenshot 17-privacy-policy-draft",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
