@@ -97,11 +97,17 @@
       set('[data-ev="date"]', new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(noon));
     }
     if (!isNaN(start)) {
-      var tf = function (tz, name) { return new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit', timeZone: tz, timeZoneName: name ? 'long' : undefined }).format(new Date(start)); };
+      var tf = function (tz) { return new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(new Date(start)); };
+      var label = function (o, tz) { return (o && (o[lang] || o.en)) || new Intl.DateTimeFormat(loc, { timeZone: tz, timeZoneName: 'long' }).formatToParts(new Date(start)).filter(function (p) { return p.type === 'timeZoneName'; }).map(function (p) { return p.value; })[0] || tz; };
+      var shown = [ev.timeZone];
+      var parts = [tf(ev.timeZone) + ' ' + label(ev.timeZoneLabel, ev.timeZone)];
+      (Array.isArray(ev.alsoIn) ? ev.alsoIn : []).forEach(function (z) { if (z && validZone(z.timeZone)) { shown.push(z.timeZone); parts.push(tf(z.timeZone) + ' ' + label(z.label, z.timeZone)); } });
       var mineTz; try { mineTz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { mineTz = ''; }
-      var local = mineTz && offsetAt(start, mineTz) !== offsetAt(start, ev.timeZone) ? (lang === 'he' ? tf(mineTz) + ' לפי השעון שלכם' : tf(mineTz) + ' your time') : '';
+      var differs = mineTz && shown.every(function (tz) { return offsetAt(start, mineTz) !== offsetAt(start, tz); });
+      var local = differs ? (lang === 'he' ? tf(mineTz) + ' לפי השעון שלכם' : tf(mineTz) + ' your time') : '';
       document.querySelectorAll('[data-ev="time"]').forEach(function (n) {
-        n.textContent = tf(ev.timeZone, true);
+        n.textContent = '';
+        parts.forEach(function (t, k) { if (k) n.appendChild(document.createTextNode(' / ')); var b = document.createElement('bdi'); b.textContent = t; n.appendChild(b); });
         n.classList.remove('is-tba');
         if (local) { var l = document.createElement('span'); l.className = 'ev-local'; l.textContent = local; n.after(l); }
       });

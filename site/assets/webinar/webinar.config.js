@@ -14,6 +14,8 @@
      date              'YYYY-MM-DD' in the event's time zone
      startTime         'HH:MM' 24h in the event's time zone, e.g. '20:00'
      timeZone          IANA name, e.g. 'Asia/Jerusalem' or 'America/New_York'. Needed together with startTime.
+     timeZoneLabel     optional { en, he } name for the main time zone (default: the browser's long name)
+     alsoIn            optional [{ timeZone, label: { en, he } }]: the same moment in other zones
      spokenLanguage    'he' | 'en' | '' (shown only when set)
      registrationUrl   https link of the real registration page, or { en: '...', he: '...' } per language. While empty, every Register button shows as
                        "registration link pending" and goes nowhere.
@@ -34,8 +36,11 @@ window.TM_WEBINARS = {
     'tax-season-2027-01-06': {
       name: { en: 'Live Tax Season Webinar', he: 'וובינר עונת המס בשידור חי' },
       date: '2027-01-06',
-      startTime: '',          /* PENDING from owner */
-      timeZone: '',           /* PENDING from owner */
+      startTime: '20:00',     /* owner 2026-12-10: 20:00 Israel time */
+      timeZone: 'Asia/Jerusalem',
+      timeZoneLabel: { en: 'Israel time', he: 'שעון ישראל' },
+      /* also shown next to the main time (owner: "add the EST time too") */
+      alsoIn: [{ timeZone: 'America/New_York', label: { en: 'EST', he: 'EST' } }],
       spokenLanguage: '',     /* PENDING from owner: 'he' or 'en' */
       /* monday.com forms on the board "Regisretaion crm for Webinar" (one form per language, same board) */
       registrationUrl: { en: 'https://wkf.ms/4AHC9KG', he: 'https://wkf.ms/49MSx0v' },

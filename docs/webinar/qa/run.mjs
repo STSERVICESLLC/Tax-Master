@@ -62,7 +62,7 @@ for (const lang of ['en', 'he']) {
     check('hero CTA in first viewport', i.heroCta && i.heroCta.bottom <= i.vh, JSON.stringify(i.heroCta) + ' vh ' + i.vh);
     check('localized date', i.date === L.date, i.date);
     check('announcement', i.announce === L.announce, i.announce);
-    check('time not invented', /announced|תפורסם/.test(i.time), i.time);
+    check('start time: Israel + EST, no extra local line for a New York visitor', lang === 'en' ? i.time === '8:00 PM Israel time / 1:00 PM EST' : /^20:00 שעון ישראל \/ 13:00 EST$/.test(i.time.trim()), i.time);
     check('language not shown until configured', i.language === '', i.language);
     check('no partner branding by default', i.partner === '', i.partner);
     check('agenda 4 topics, report section 5 stages', i.agenda === 4 && i.stages === 5);

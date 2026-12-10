@@ -107,3 +107,4 @@ html[lang="he"] .reg-field input[dir="ltr"]{text-align:right}
 html.reg-open .sticky-cta{opacity:0!important;pointer-events:none}
 @media (max-width:767px){.reg{padding:30px 20px 22px;border-radius:18px}}
 @media (prefers-reduced-motion:reduce){.reg[open]{animation:none}}
+.ev-meta > .ev-time{display:inline-block}
