@@ -4,10 +4,10 @@
    browser: it lives only in the Netlify environment variable MONDAY_API_TOKEN (Site configuration > Environment
    variables). Without it the function answers 503 and the popup offers the monday form instead.
 
-   Optional env overrides: MONDAY_BOARD_ID, MONDAY_GROUP_ID. Column ids below match the board as of 2026-12-10. */
+   Optional env overrides: MONDAY_BOARD_ID, MONDAY_GROUP_ID. Column ids below match the board as of 2026-12-11 (First name = the former "F L name" column, Last name added). */
 const BOARD = process.env.MONDAY_BOARD_ID || '18443661862';
 const GROUP = process.env.MONDAY_GROUP_ID || 'topics';
-const COL = { fullName: 'text_mm9x54vc', phone: 'text_mm9xkx7n', email: 'text_mm9xvhbs', date: 'date_mm9x4fz9', status: 'color_mm9x1f2s', source: 'text_mm9xvpq4' };
+const COL = { first: 'text_mm9x54vc', last: 'text_mm9ytqw8', phone: 'text_mm9xkx7n', email: 'text_mm9xvhbs', date: 'date_mm9x4fz9', status: 'color_mm9x1f2s', source: 'text_mm9xvpq4' };
 const ALLOWED_ORIGIN = /^https:\/\/((www\.)?taxmasterglobal\.(com|co|net)|[a-z0-9-]+(--[a-z0-9-]+)?\.netlify\.app)$|^http:\/\/localhost(:\d+)?$/i;
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -32,7 +32,7 @@ export function validate(body) {
   const event = slug(body.event); if (event) parts.push(`event=${event}`);
   const partner = slug(body.partner); if (partner) parts.push(`partner=${partner}`);
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) { const v = clean(body[k], 100); if (v) parts.push(`${k}=${v}`); }
-  return { ok: !errors.length, errors, name, email, phone, source: parts.join(' · ').slice(0, 480) };
+  return { ok: !errors.length, errors, name, first: split ? first : name, last: split ? last : '', email, phone, source: parts.join(' · ').slice(0, 480) };
 }
 
 export default async (req) => {
@@ -49,7 +49,8 @@ export default async (req) => {
   if (!token) return json(503, { ok: false, error: 'not_configured' });
 
   const values = {
-    [COL.fullName]: v.name,
+    [COL.first]: v.first,
+    [COL.last]: v.last,
     [COL.phone]: v.phone,
     [COL.email]: v.email,
     [COL.date]: { date: new Date().toISOString().slice(0, 10) },
