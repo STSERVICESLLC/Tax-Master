@@ -240,7 +240,7 @@
     ui.page = page;
     if (opts.tab) ui.taskTab = opts.tab;
     if (opts.entity) ui.docEntity = opts.entity;
-    if (!opts.fromHistory && location.hash !== '#/' + page) history.pushState({ page }, '', '#/' + page);
+    if (!opts.fromHistory && location.hash !== '#' + page) history.pushState({ page }, '', '#' + page);
     render();
     window.scrollTo(0, 0);
     $('#main').focus({ preventScroll: true });
@@ -444,12 +444,12 @@
     if (e.target.id === 'doc-search') { ui.docSearch = e.target.value; render(); const s = $('#doc-search'); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
     if (e.target.id === 'change-note') flow.note = e.target.value;
   });
-  window.addEventListener('popstate', () => { const p = (location.hash.match(/^#\/(\w+)/) || [])[1]; navigate(PAGES.includes(p) ? p : 'home', { fromHistory: true }); });
+  window.addEventListener('popstate', () => { const p = (location.hash.match(/^#\/?(\w+)/) || [])[1]; navigate(PAGES.includes(p) ? p : 'home', { fromHistory: true }); });
 
   /* ---------- Boot ---------- */
-  const initial = (location.hash.match(/^#\/(\w+)/) || [])[1];
+  const initial = (location.hash.match(/^#\/?(\w+)/) || [])[1];
   if (PAGES.includes(initial)) ui.page = initial;
   if (params.get('year') && D.years[params.get('year')]) ui.year = params.get('year');
-  history.replaceState({ page: ui.page }, '', location.search + '#/' + ui.page);
+  history.replaceState({ page: ui.page }, '', location.search + '#' + ui.page);
   render();
 })();
