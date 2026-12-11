@@ -2,8 +2,6 @@
 
 @font-face{font-family:'Rubik';src:url(assets/fonts/Rubik-Variable-latin.woff2) format('woff2');font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Geist Mono';src:url(assets/fonts/GeistMono-Variable-latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Funnel Display';src:url(assets/fonts/FunnelDisplay-latin.woff2) format('woff2');font-weight:300 800;font-style:normal;font-display:swap}
-@font-face{font-family:'Geist';src:url(assets/fonts/Geist-latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 
 /* ---------- Tokens ---------- */
 .tm-portal{
@@ -38,7 +36,6 @@
   --overlay:rgba(8,7,14,.6);--shadow-pop:0 24px 60px -18px rgba(0,0,0,.6);
   color-scheme:dark;
 }
-.tm-portal[data-type=funnel]{--heading:'Funnel Display',system-ui,Arial,sans-serif;--body:'Geist',system-ui,Arial,sans-serif;--h-weight:650;--h-track:-.04em}
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}

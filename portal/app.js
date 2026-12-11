@@ -46,7 +46,7 @@
   const ui = {
     page: 'home', year: '2026',
     theme: params.get('theme') || store('tm-portal-theme') || 'light',
-    type: params.get('type') === 'funnel' ? 'funnel' : (store('tm-portal-type') || 'rubik'),
+    type: 'rubik',
     taskTab: 'open', docEntity: 'all', docSearch: '', failNext: false
   };
 
@@ -95,7 +95,6 @@
       ${showBack ? `<button class="mobile-back" data-nav="${backTo}">${icon('back', 'sm')}${LABEL[backTo]}</button>` : ''}
       <div class="mobile-brand"><img class="logo-light" src="assets/brand/lockup-primary.svg" alt="Tax Master" width="138" height="32"><img class="logo-dark" src="assets/brand/lockup-white.svg" alt="Tax Master" width="138" height="32"><button class="m-preview" data-act="preview" aria-label="Design preview with sample data. Open preview controls"><span class="pill"><span class="dot" aria-hidden="true"></span>Preview</span></button></div>
       <div class="utility">
-        <button class="icon-btn" data-act="theme" aria-label="Switch to ${ui.theme === 'dark' ? 'light' : 'dark'} theme" title="Switch to ${ui.theme === 'dark' ? 'light' : 'dark'} theme">${icon(ui.theme === 'dark' ? 'sun' : 'moon')}</button>
         <button class="icon-btn" data-act="notifications" aria-label="Notifications${unread() ? `, ${unread()} unread` : ''}" title="Notifications">${icon('bell')}${unread() ? '<span class="bell-dot" aria-hidden="true"></span>' : ''}</button>
       </div>
     </header>`;
@@ -217,7 +216,7 @@
     } else if (p === 'profile') {
       body = `<div class="panel page-panel settings">
         <div class="setting"><div><strong>${D.client.fullName}</strong><p>${D.client.account}</p></div><span class="avatar" aria-hidden="true">${D.client.initials}</span></div>
-        <div class="setting"><div><strong id="ap-label">Appearance</strong><p>Light or dark theme for this device.</p></div><div class="seg" role="group" aria-labelledby="ap-label"><button data-act="setTheme" data-theme="light" aria-pressed="${ui.theme === 'light'}">Light</button><button data-act="setTheme" data-theme="dark" aria-pressed="${ui.theme === 'dark'}">Dark</button></div></div>
+        <div class="setting"><div><strong id="ap-label">Appearance</strong><p>Light is the default. Your choice is saved on this device.</p></div><div class="seg" role="group" aria-labelledby="ap-label"><button data-act="setTheme" data-theme="light" aria-pressed="${ui.theme === 'light'}">Light</button><button data-act="setTheme" data-theme="dark" aria-pressed="${ui.theme === 'dark'}">Dark</button></div></div>
         <div class="setting"><div><strong>Billing</strong><p>Invoices and payment history.</p></div><button class="btn secondary" data-nav="billing">Open billing</button></div>
         <div class="setting"><div><strong>Security</strong><p>Sign-in and two-step verification aren’t connected in this preview.</p></div>${icon('lock')}</div>
         <div class="setting"><div><strong>Contact your tax team</strong><p>Questions about a task or a document.</p></div><button class="btn secondary" data-act="support">Contact team</button></div></div>`;
@@ -381,8 +380,7 @@
           <div class="toggle-row"><label for="fail-next">Make the next upload fail</label><input class="switch" type="checkbox" id="fail-next" data-act="failNext" ${ui.failNext ? 'checked' : ''}></div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px"><button class="btn secondary" data-act="teamReview">Simulate your team’s review</button><button class="btn ghost" data-act="reset">Reset sample data</button></div>
           <p class="small muted" style="margin-top:8px">“Simulate your team’s review” accepts everything awaiting review in ${ui.year}. The tax journey still doesn’t move on its own.</p></div>
-        <div><div class="block-title" id="type-label">Typeface</div>
-          <div class="seg" role="group" aria-labelledby="type-label" style="margin-top:8px"><button data-act="type" data-type="rubik" aria-pressed="${ui.type === 'rubik'}">Rubik (live site)</button><button data-act="type" data-type="funnel" aria-pressed="${ui.type === 'funnel'}">Funnel Display + Geist</button></div></div>`,
+`,
       foot: `<button class="btn secondary" data-act="close" data-autofocus>Done</button>` };
   }
 
