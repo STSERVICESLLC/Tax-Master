@@ -52,7 +52,12 @@
     if (!all.length) return base;
     return base + (base.indexOf('?') < 0 ? '?' : '&') + all.map(function (p) { return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]); }).join('&');
   };
-  document.querySelectorAll('a[data-cta]').forEach(function (a) { a.setAttribute('href', withQuery(a.getAttribute('href').split('?')[0], [['lang', lang]])); });
+  var ob = cfg.onboarding || {};
+  var soon = ob.open === false && ob.comingSoon && ob.comingSoon[lang];
+  document.querySelectorAll('a[data-cta]').forEach(function (a) {
+    if (soon) { a.setAttribute('href', new URL(soon, campaignBase).pathname); return; } /* onboarding closed: Coming Soon */
+    a.setAttribute('href', withQuery(a.getAttribute('href').split('?')[0], [['lang', lang]]));
+  });
   document.querySelectorAll('a[data-lang-link]').forEach(function (a) { a.setAttribute('href', withQuery(a.getAttribute('href').split('?')[0])); });
 
   /* ---- 3. VSL ----

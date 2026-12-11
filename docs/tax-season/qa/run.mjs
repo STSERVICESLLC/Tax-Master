@@ -8,6 +8,11 @@ import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'fs';
 import vm from 'vm';
 const [,, BASE, OUT, MEDIA] = process.argv;
+// Onboarding closed (campaign.config.js onboarding.open === false, owner 2026-12-11): every CTA goes to the Coming Soon
+// page of the page's language, with no parameters; the onboarding hand-off checks then verify that page instead.
+const OB_CLOSED = /onboarding:\s*\{\s*open:\s*false/.test(fs.readFileSync(new URL('../../../site/assets/campaign/campaign.config.js', import.meta.url), 'utf8'));
+const SOON = { en: '/coming-soon/', he: '/he/coming-soon/' };
+const ctaWant = (lang, qs) => OB_CLOSED ? SOON[lang] : LANGS[lang].ctaHref + qs;
 const LANGS = {
   he: { path: '/he/', other: '/', otherHref: '../', dir: 'rtl', cta: 'לקבלת הצעת מחיר מותאמת', ctaHref: '../tax-onboarding/',
     closed: 'ההרשמה הפתוחה הסתיימה.', announce: 'ההרשמה הפתוחה מסתיימת ב־31 בינואר 2027 · לאחר מכן, הצטרפות לאחר בחינה פרטנית בלבד',
@@ -45,7 +50,7 @@ async function open(query = '', opts = {}) {
 const shot = (n, full = false) => page.screenshot({ path: `${OUT}/screens/${vp.name}-${n}.png`, fullPage: full });
 
 for (vp of VIEWPORTS) {
-  L0 = LANGS[vp.lang]; PAGE = BASE + L0.path; const CTA = L0.cta, CLOSED = L0.closed, Q = L0.ctaHref + '?lang=' + vp.lang;
+  L0 = LANGS[vp.lang]; PAGE = BASE + L0.path; const CTA = L0.cta, CLOSED = L0.closed, Q = ctaWant(vp.lang, '?lang=' + vp.lang);
   // ---------- Active state ----------
   await open('', { dpr: vp.width < 800 ? 2 : 1 });
   await shot('active-fold'); await shot('active-full', true);
@@ -214,12 +219,12 @@ for (vp of VIEWPORTS) {
   // ---------- Referral pass-through ----------
   await open('?partner=1&utm_source=x&evil=%22%3E');
   const h = await page.$$eval('a[data-cta]', n => [...new Set(n.map(a => a.getAttribute('href')))]);
-  check('cta', 'partner=1 forwarded to onboarding, unknown parameters dropped', h.length === 1 && h[0] === L0.ctaHref + '?partner=1&lang=' + vp.lang, h.join());
+  check('cta', 'partner=1 forwarded to onboarding, unknown parameters dropped', h.length === 1 && h[0] === ctaWant(vp.lang, '?partner=1&lang=' + vp.lang), h.join());
   const swh = await page.$eval('[data-lang-link]', a => a.getAttribute('href'));
   check('lang', 'language switch keeps partner=1 and drops unknown parameters', swh === L0.otherHref + '?partner=1', swh);
   await page.click('[data-lang-link]'); await page.waitForLoadState('load'); await page.waitForTimeout(200);
   const sw2 = await page.evaluate(() => ({ url: location.pathname + location.search, lang: document.documentElement.lang, cta: document.querySelector('.hero [data-cta]').getAttribute('href') }));
-  check('lang', 'switching language opens the other page, attribution kept on its CTAs', sw2.url === L0.other + '?partner=1' && sw2.lang === (vp.lang === 'he' ? 'en' : 'he') && sw2.cta.endsWith('?partner=1&lang=' + sw2.lang), JSON.stringify(sw2));
+  check('lang', 'switching language opens the other page, attribution kept on its CTAs', sw2.url === L0.other + '?partner=1' && sw2.lang === (vp.lang === 'he' ? 'en' : 'he') && (OB_CLOSED ? sw2.cta === SOON[sw2.lang] : sw2.cta.endsWith('?partner=1&lang=' + sw2.lang)), JSON.stringify(sw2));
   await open('?partner=<script>');
   check('cta', 'invalid partner value not forwarded', (await page.$eval('.hero [data-cta]', a => a.getAttribute('href'))) === Q);
 
@@ -227,7 +232,7 @@ for (vp of VIEWPORTS) {
   await open('?promoNow=2027-01-31T23:59:59-05:00');
   check('state', 'Jan 31 11:59:59 PM ET: still active', (await page.evaluate(() => document.documentElement.dataset.campaign)) === 'active' && (await page.$$('a[data-cta]')).length === 4);
   const hb = await page.$eval('.hero [data-cta]', a => a.getAttribute('href'));
-  check('cta', 'review clock forwarded to the onboarding', hb === L0.ctaHref + '?promoNow=2027-01-31T23%3A59%3A59-05%3A00&lang=' + vp.lang, hb);
+  check('cta', 'review clock forwarded to the onboarding', hb === ctaWant(vp.lang, '?promoNow=2027-01-31T23%3A59%3A59-05%3A00&lang=' + vp.lang), hb);
   for (const [label, q] of [['Feb 1 00:00 ET', '2027-02-01T00:00:00-05:00'], ['Mar 2027', '2027-03-15T12:00:00Z']]) {
     await open('?promoNow=' + q);
     const E = await page.evaluate(L0 => ({ state: document.documentElement.dataset.campaign, ctas: document.querySelectorAll('a[data-cta], a[href*="tax-onboarding"]').length, text: document.body.innerText,
@@ -337,7 +342,11 @@ for (const [f, src] of guardFiles) {
 vp = { name: 'he-1440x900', width: 1440, height: 900 }; PAGE = BASE + '/he/';
 await open('');
 await page.click('.hero [data-cta]'); await page.waitForLoadState('load'); await page.waitForTimeout(300);
-check('handoff', 'hero CTA opens the onboarding welcome screen (lang=he passed)', page.url().endsWith('/tax-onboarding/?lang=he') && await page.isVisible('[data-action=start]'), page.url());
+if (OB_CLOSED) {
+  check('handoff', 'onboarding closed: hero CTA opens the Hebrew Coming Soon page', page.url().endsWith('/he/coming-soon/') && await page.isVisible('h1#cs-title'), page.url());
+  await page.goto(BASE + '/he/webinar/'); await page.waitForTimeout(200);
+}
+else check('handoff', 'hero CTA opens the onboarding welcome screen (lang=he passed)', page.url().endsWith('/tax-onboarding/?lang=he') && await page.isVisible('[data-action=start]'), page.url());
 const onbLang = await page.evaluate(() => document.documentElement.lang);
 console.log(`KNOWN GAP (not counted): onboarding opened from the Hebrew page renders lang="${onbLang}" (it has no Hebrew version yet)`);
 const promoState = async q => { await page.goto(BASE + '/tax-onboarding/?stage=pricing&vortex=0' + q); await page.waitForTimeout(500); return page.evaluate(() => ({ line: document.querySelector('.promo-line')?.textContent || null, was: document.querySelectorAll('.plan>.plan-was').length, prices: [...document.querySelectorAll('.plan-price')].map(x => x.textContent.replace(/\s*\/\s*year$/, '').replace(/^Early Bird price /, '').trim()) })); };
@@ -350,7 +359,8 @@ check('handoff', 'onboarding on Jan 20 (old deadline passed): promo still on', p
 await page.screenshot({ path: `${OUT}/screens/onboarding-packages-jan31.png` });
 await open('?partner=1');
 await page.click('.hero [data-cta]'); await page.waitForLoadState('load'); await page.waitForTimeout(300);
-check('handoff', 'partner=1 arrives in co-brand mode', await page.evaluate(() => document.body.classList.contains('co-brand')), page.url());
+if (OB_CLOSED) check('handoff', 'onboarding closed: partner CTA also opens Coming Soon', page.url().endsWith('/he/coming-soon/'), page.url());
+else check('handoff', 'partner=1 arrives in co-brand mode', await page.evaluate(() => document.body.classList.contains('co-brand')), page.url());
 
 await browser.close();
 const fails = results.filter(r => !r.ok);

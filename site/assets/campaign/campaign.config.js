@@ -14,6 +14,11 @@
      poster    16:9 JPG or WebP shown before play, ideally 1280x720 and under ~200 KB
    While src is empty the page shows a clearly labelled development placeholder, not a fake player. */
 window.TM_CAMPAIGN = {
+  /* Quote onboarding (owner 2026-12-11: closed, "Coming Soon"). While open is false, every "Get My Personalized Quote"
+     CTA on the main and webinar pages goes to the Coming Soon page in the visitor's language, and netlify.toml
+     redirects /tax-onboarding/ there too (the hard block). To reopen: set open: true AND delete the
+     "Onboarding closed" redirects in netlify.toml. The onboarding code itself is untouched. */
+  onboarding: { open: false, comingSoon: { en: 'coming-soon/', he: 'he/coming-soon/' } },
   video: {
     he: { muxPlaybackId: 'tGWeGDNz1r66UOGG7ZGgXC1UlEj101yTLN02xDW6Pex9s', poster: 'assets/campaign/media/vsl-he-poster-1280.webp', posterSmall: 'assets/campaign/media/vsl-he-poster-640.webp', playPosition: 'bottom-start', posterTime: '', muxEnvKey: '', src: '', title: 'Tax Master · למה שיהיה לכם עם מי לדבר רק בעונת המס?' },
     en: { muxPlaybackId: 'NXGlhlB3018vmQyCZ00EclGPSQgwjWDiapyqtOLLcJDTM', poster: 'assets/campaign/media/vsl-en-poster-1280.webp', posterSmall: 'assets/campaign/media/vsl-en-poster-640.webp', playPosition: 'bottom-start', posterTime: '', muxEnvKey: '', src: '', title: 'Tax Master · Why should tax support stop after filing?' }

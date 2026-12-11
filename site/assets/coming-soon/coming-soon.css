@@ -1,0 +1,47 @@
+/* Tax Master · Coming Soon page (stands in for the tax onboarding until it opens). Light Mode, Royal Violet tokens. */
+@font-face{font-family:'Rubik';src:url('../fonts/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Noto Sans Hebrew';src:url('../campaign/fonts/noto-sans-hebrew-hebrew-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{--violet:#6B4DFF;--violet-hover:#5736E8;--violet-deep:#4730BD;--lavender:#E3DCFF;--cream:#F7F5FF;--ink:#191725;--muted:#59536F;--border:#DCD7EB;
+  --font:'Rubik','Noto Sans Hebrew',Arial,sans-serif;--ease:200ms cubic-bezier(.2,.7,.2,1)}
+html[lang="he"]{--font:'Noto Sans Hebrew','Rubik',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--font)}
+a{color:var(--violet-hover);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:#fff;padding:10px 16px;border-radius:8px;font-weight:600;z-index:5}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px}
+.top .home img{width:152px;height:auto;display:block}
+.lang-switch{display:flex;gap:4px;padding:4px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;border-radius:8px;font:600 13px/1 'Rubik',Arial,sans-serif;letter-spacing:.04em;color:var(--muted);text-decoration:none}
+.lang-switch a[aria-current]{background:var(--lavender);color:var(--violet-deep)}
+.lang-switch a:not([aria-current]):hover{color:var(--ink)}
+main{flex:1;display:flex;align-items:center;padding:24px 0 64px;position:relative;overflow:hidden}
+main::before{content:"";position:absolute;inset:-20% -10% auto;height:640px;background:radial-gradient(closest-side,rgba(107,77,255,.16),rgba(107,77,255,0));pointer-events:none}
+.card{position:relative;max-width:640px;margin:0 auto;text-align:center;background:#fff;border:1px solid var(--border);border-radius:28px;padding:52px 44px 44px;box-shadow:0 30px 80px -40px rgba(71,48,189,.35)}
+.mark{display:block;width:64px;height:64px;margin:0 auto 22px;padding:14px;border-radius:18px;background:var(--lavender)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--cream);border:1px solid var(--lavender);color:var(--violet-deep);font-weight:600;font-size:13px;letter-spacing:.02em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--violet);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;letter-spacing:-.03em;margin:18px 0 16px}
+h1 span{color:var(--violet)}
+html[lang="he"] h1{letter-spacing:-.01em}
+.lead{font-size:clamp(17px,2.2vw,19px);color:var(--muted);margin:0 auto 28px;max-width:30em}
+.event{display:flex;align-items:center;gap:14px;text-align:start;margin:0 auto 26px;padding:16px 18px;border-radius:16px;background:var(--cream);border:1px solid var(--border);max-width:460px}
+.event svg{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:var(--violet);color:#fff}
+.event b{display:block;font-weight:700;font-size:16px}
+.event span{display:block;font-size:14px;color:var(--muted)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 30px;border-radius:14px;background:var(--violet);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 14px 30px -14px rgba(107,77,255,.8);transition:background var(--ease),transform var(--ease)}
+.cta:hover{background:var(--violet-hover);color:#fff;transform:translateY(-1px)}
+.cta svg{width:18px;height:18px}
+html[dir="rtl"] .cta svg{transform:scaleX(-1)}
+.back{display:block;margin-top:18px;font-size:15px;color:var(--muted)}
+.back:hover{color:var(--ink)}
+.footer{background:var(--ink);color:#B9B1D3;font-size:13px;padding:22px 0 26px}
+.footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px}
+.footer img{width:132px;height:auto;display:block}
+[hidden]{display:none!important}
+@media (max-width:560px){.wrap{padding:0 18px}.top .home img{width:128px}.card{padding:40px 22px 32px;border-radius:22px}.cta{width:100%}}
+@media (prefers-reduced-motion:reduce){.pill::before{animation:none}.cta{transition:none}.cta:hover{transform:none}}

@@ -3,7 +3,37 @@
   publish = "site"
   command = ""
 
-# Old prototype file name still works.
+# Onboarding closed (owner 2026-12-11): every onboarding URL, assets included, goes to the Coming Soon page,
+# Hebrew when the link carries lang=he. 302 (temporary) so browsers do not remember it. The files under
+# site/tax-onboarding/ are kept unchanged. To reopen: delete these "Onboarding closed" rules and set
+# onboarding.open to true in site/assets/campaign/campaign.config.js.
+[[redirects]]
+  from = "/tax-onboarding/*"
+  to = "/he/coming-soon/"
+  status = 302
+  force = true
+  query = {lang = "he"}
+
+[[redirects]]
+  from = "/tax-onboarding/*"
+  to = "/coming-soon/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/tax-onboarding"
+  to = "/coming-soon/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/tax-master-onboarding.html"
+  to = "/coming-soon/"
+  status = 302
+  force = true
+# End of "Onboarding closed" rules.
+
+# Old prototype file name still works (only reached once the onboarding reopens).
 [[redirects]]
   from = "/tax-master-onboarding.html"
   to = "/tax-onboarding/"

@@ -32,7 +32,7 @@ const info = page => page.evaluate(() => {
   return { state: document.documentElement.dataset.event, reg: document.documentElement.dataset.registration, dir: document.documentElement.dir,
     overflow: document.documentElement.scrollWidth - innerWidth,
     regTexts: [...new Set(regs.map(a => a.textContent.trim()))], regHrefs: [...new Set(regs.map(a => a.getAttribute('href')))], regCount: regs.length,
-    onboardingVisible: allLinks.filter(a => /tax-onboarding/.test(a.getAttribute('href') || '')).map(a => a.textContent.trim()),
+    onboardingVisible: allLinks.filter(a => /tax-onboarding|coming-soon/.test(a.getAttribute('href') || '')).map(a => a.textContent.trim()),
     heroCta: (() => { const c = document.querySelector('.hero a.cta'); if (!c) return null; const b = c.getBoundingClientRect(); return { bottom: Math.round(b.bottom), text: c.textContent.trim() }; })(),
     vh: innerHeight, date: document.querySelector('[data-ev="date-long"]')?.textContent, meta: document.querySelector('.ev-meta')?.innerText.replace(/\s+/g, ' '), time: document.querySelector('[data-ev="time"]')?.innerText.replace(/\s+/g, ' '),
     announce: document.querySelector('.announce')?.innerText.trim(), langHref: document.querySelector('a[data-lang-link]')?.getAttribute('href'),
@@ -257,7 +257,7 @@ for (const [p, cta] of [['/', 'Get My Personalized Quote'], ['/he/', 'לקבלת
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const page = await ctx.newPage(); const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   await page.goto(BASE + p); await page.waitForTimeout(300);
-  const r = await page.evaluate(() => ({ t: [...new Set([...document.querySelectorAll('a[data-cta]')].map(a => a.textContent.trim()))], h: [...document.querySelectorAll('a[data-cta]')].every(a => /tax-onboarding\//.test(a.getAttribute('href'))), webinar: /webinar|וובינר/i.test(document.body.innerText) }));
+  const r = await page.evaluate(() => ({ t: [...new Set([...document.querySelectorAll('a[data-cta]')].map(a => a.textContent.trim()))], h: [...document.querySelectorAll('a[data-cta]')].every(a => /(tax-onboarding|coming-soon)\//.test(a.getAttribute('href'))), webinar: /webinar|וובינר/i.test(document.body.innerText) }));
   check('sales CTAs unchanged', r.t.length === 1 && r.t[0] === cta && r.h, JSON.stringify(r));
   check('sales page has no webinar copy', !r.webinar);
   check('no errors', !errs.length, errs);
