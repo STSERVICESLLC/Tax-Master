@@ -9,6 +9,7 @@
   'use strict';
   var root = document.documentElement;
   var lang = root.lang === 'en' ? 'en' : 'he';
+  var selfSrc = (document.currentScript && document.currentScript.src) || '';
   var W = window.TM_WEBINARS || { events: {}, partners: {} };
   var events = W.events || {}, partners = W.partners || {};
   var params; try { params = new URLSearchParams(location.search); } catch (e) { params = null; }
@@ -250,6 +251,105 @@
     box.hidden = false;
   }
 
+  /* Phone field: country code selector (USA & Canada, Israel, Spain pinned, then A-Z) + number, checked per country
+     with libphonenumber (loaded when the popup first opens). Formats while typing, tidies on blur (national format,
+     no leading 0), follows a pasted +code, and hands over E.164. */
+  function setupPhone(form) {
+    var sel = form.querySelector('[data-reg-cc]'), input = form.elements.phone;
+    var api = { onChange: null }, lib = null, loading = null, filled = false;
+    var names = null; try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch (e) { /* older browsers: English names from ISO codes */ }
+    var pinnedName = function (cc) { var o = sel.querySelector('option[value="' + cc + '"][data-pinned]'); return o ? o.getAttribute('data-pinned') : ''; };
+    var nameOf = function (cc) { return pinnedName(cc) || (names && names.of(cc)) || cc; };
+    var cc = function () { return sel.value; };
+    var guess = function () {
+      var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* ignore */ }
+      if (/^Asia\/(Jerusalem|Tel_Aviv)$/.test(tz)) return 'IL';
+      if (/^Europe\/Madrid$|^Atlantic\/Canary$/.test(tz)) return 'ES';
+      if (/^America\//.test(tz)) return 'US';
+      return sel.value;
+    };
+    var iso = function (t) { return lang === 'he' ? '\u2066' + t + '\u2069' : t; }; /* keep "(+972)" left-to-right inside Hebrew text */
+    var face = form.querySelector('[data-reg-cc-face]');
+    var paint = function () { /* the closed selector shows "Country (+code)", or "IL +972" on narrow screens */
+      if (!face) return;
+      var o = sel.options[sel.selectedIndex], code = o ? (o.textContent.match(/\(\+(\d+)\)/) || [])[1] : '';
+      face.children[0].textContent = o ? o.textContent : '';
+      face.children[1].textContent = sel.value + (code ? ' +' + code : '');
+    };
+    var placeholder = function () {
+      paint();
+      var ex = lib && lib.example(cc());
+      input.placeholder = ex ? ex.formatNational().replace(/^0\s?-?/, '') : '';
+    };
+    var fill = function () {
+      if (filled || !lib) return; filled = true;
+      var pinned = ['US', 'IL', 'ES'];
+      var coll = new Intl.Collator(lang);
+      var rest = lib.getCountries().filter(function (c) { return pinned.indexOf(c) < 0; })
+        .map(function (c) { return { c: c, n: nameOf(c) }; }).sort(function (a, b) { return coll.compare(a.n, b.n); });
+      var div = document.createElement('option'); div.disabled = true; div.value = ''; div.textContent = '──────────'; sel.appendChild(div);
+      rest.forEach(function (r) { var o = document.createElement('option'); o.value = r.c; o.textContent = r.n + ' ' + iso('(+' + lib.getCountryCallingCode(r.c) + ')'); sel.appendChild(o); });
+      if (!input.value) sel.value = guess();
+      placeholder();
+    };
+    api.load = function () {
+      if (lib) return Promise.resolve();
+      if (!loading) loading = new Promise(function (res) {
+        var s = document.createElement('script');
+        s.src = selfSrc.replace(/webinar\/webinar\.js.*$/, 'vendor/libphonenumber/libphonenumber.min.js?v=1.13.18');
+        s.onload = function () { lib = window.TMPhoneLib || null; fill(); res(); };
+        s.onerror = function () { res(); };
+        document.head.appendChild(s);
+      });
+      return loading;
+    };
+    var digits = function (v) { return v.replace(/\D/g, ''); };
+    var intl = function (v) { return /^\s*(\+|00)/.test(v); };
+    /* the same number typed any of these ways: 0559967656, 559967656, 972559967656, +972559967656 */
+    var parse = function () {
+      var v = input.value, d = digits(v);
+      if (!lib || !d) return null;
+      if (intl(v)) return lib.parse('+' + d.replace(/^00/, '')) || null;
+      var p = lib.parse(d, cc());
+      if (!(p && p.isValid())) {
+        var q = lib.parse('+' + d);
+        if (q && q.isValid() && q.countryCallingCode === lib.getCountryCallingCode(cc())) p = q;
+      }
+      return p || null;
+    };
+    var national = function (p) { return p.formatNational().replace(/^0\s?-?/, ''); };
+    var follow = function (p) { /* a pasted or typed +code switches the selector */
+      if (p && p.country && p.country !== cc() && sel.querySelector('option[value="' + p.country + '"]')) { sel.value = p.country; placeholder(); }
+    };
+    input.addEventListener('input', function () {
+      if (!lib) return;
+      var v = input.value;
+      if (intl(v)) {
+        var p = parse();
+        if (p && p.country && p.isPossible()) { follow(p); input.value = new lib.AsYouType(p.country).input(p.nationalNumber); }
+      } else if (input.selectionStart === v.length && /\d/.test(v)) {
+        input.value = new lib.AsYouType(cc()).input(v.replace(/[^\d]/g, ''));
+      }
+      if (api.onChange) api.onChange();
+    });
+    api.tidy = function () {
+      var p = parse();
+      if (p && p.isValid()) { follow(p); input.value = national(p); }
+    };
+    input.addEventListener('blur', function () { api.tidy(); if (api.onChange) api.onChange(); });
+    form.addEventListener('reset', function () { setTimeout(placeholder, 0); });
+    sel.addEventListener('change', function () { placeholder(); if (input.value) api.tidy(); if (api.onChange) api.onChange(); });
+    api.problem = function () {
+      if (!digits(input.value)) return 'empty';
+      if (!lib) return /^\+[1-9]\d{6,14}$/.test('+' + digits(input.value)) && intl(input.value) ? '' : 'bad';
+      var p = parse(); return p && p.isValid() ? '' : 'bad';
+    };
+    api.e164 = function () { var p = parse(); return p && p.isValid() ? p.number : (intl(input.value) ? '+' + digits(input.value).replace(/^00/, '') : ''); };
+    api.country = function () { var p = parse(); return (p && p.country) || cc(); };
+    api.countryName = function () { return nameOf(cc()); };
+    return api;
+  }
+
   function setupPopup(dlg, endpoint, fallback, attribution) {
     var form = dlg.querySelector('form'), submit = dlg.querySelector('.reg-submit');
     var views = {}; dlg.querySelectorAll('[data-reg-view]').forEach(function (v) { views[v.getAttribute('data-reg-view')] = v; });
@@ -261,27 +361,38 @@
     setupCalendar(dlg);
     var fb = dlg.querySelector('[data-reg-fallback]');
     if (fb) { if (fallback) { fb.href = fallback.href; fb.target = '_blank'; fb.rel = 'noopener'; } else fb.removeAttribute('href'); }
+    var phone = setupPhone(form);
     var open = function (e) {
       e.preventDefault(); opener = e.currentTarget;
+      phone.load();
       show('form'); dlg.showModal(); root.classList.add('reg-open');
-      var first = form.querySelector('input[name="name"]'); if (first) first.focus();
+      var first = form.querySelector('input[name="first"]'); if (first) first.focus();
     };
     document.querySelectorAll('a[data-register]').forEach(function (a) { a.addEventListener('click', open); });
     var closeDlg = function () { if (dlg.open) dlg.close(); };
     dlg.addEventListener('close', function () { root.classList.remove('reg-open'); if (opener && opener.focus) try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } });
     dlg.querySelectorAll('[data-reg-close]').forEach(function (b) { b.addEventListener('click', closeDlg); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); }); /* backdrop */
-    var rules = {
-      name: function (v) { return v.trim().length >= 2; },
-      phone: function (v) { return /^\+?[0-9\s().-]{7,25}$/.test(v.trim()) && v.replace(/\D/g, '').length >= 7; },
-      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+    /* contact fields (owner's standard contact-form spec): errors appear after the first Register attempt,
+       and a field's error clears as soon as it is fixed */
+    var EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    var check = {
+      first: function (v) { return v.trim() ? '' : 'empty'; },
+      last: function (v) { return v.trim() ? '' : 'empty'; },
+      email: function (v) { return !v.trim() ? 'empty' : EMAIL.test(v.trim()) ? '' : 'bad'; },
+      phone: function () { return phone.problem(); }
     };
-    var mark = function (field, bad) {
+    var mark = function (field, why) {
       var input = form.elements[field], err = form.querySelector('[data-err="' + field + '"]');
-      input.setAttribute('aria-invalid', bad ? 'true' : 'false');
-      if (err) { err.hidden = !bad; err.id = err.id || 'reg-err-' + field; if (bad) input.setAttribute('aria-describedby', err.id); else input.removeAttribute('aria-describedby'); }
+      input.setAttribute('aria-invalid', why ? 'true' : 'false');
+      if (!err) return;
+      err.hidden = !why; err.id = err.id || 'reg-err-' + field;
+      if (why) { err.textContent = (err.getAttribute(why === 'bad' ? 'data-bad' : 'data-empty') || '').replace('{country}', phone.countryName()); input.setAttribute('aria-describedby', err.id); }
+      else input.removeAttribute('aria-describedby');
     };
-    Object.keys(rules).forEach(function (k) { form.elements[k].addEventListener('input', function () { if (this.getAttribute('aria-invalid') === 'true') mark(k, !rules[k](this.value)); }); });
+    var recheck = function (k) { if (form.elements[k].getAttribute('aria-invalid') === 'true') mark(k, check[k](form.elements[k].value)); };
+    Object.keys(check).forEach(function (k) { form.elements[k].addEventListener('input', function () { recheck(k); }); });
+    phone.onChange = function () { recheck('phone'); };
     var setBusy = function (on) {
       busy = on; submit.disabled = on; submit.setAttribute('aria-busy', on ? 'true' : 'false');
       submit.firstChild.nodeValue = (on ? submit.getAttribute('data-sending') : submit.getAttribute('data-label')) + ' ';
@@ -289,11 +400,18 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (busy) return;
-      var bad = Object.keys(rules).filter(function (k) { var b = !rules[k](form.elements[k].value); mark(k, b); return b; });
-      if (bad.length) { form.elements[bad[0]].focus(); return; }
-      var body = { name: form.elements.name.value, phone: form.elements.phone.value, email: form.elements.email.value, company: form.elements.company.value, lang: lang, event: eventId };
-      attribution.forEach(function (p) { body[p[0]] = p[1]; });
       setBusy(true);
+      phone.load().then(function () {
+        phone.tidy();
+        var bad = Object.keys(check).filter(function (k) { var why = check[k](form.elements[k].value); mark(k, why); return why; });
+        if (bad.length) { setBusy(false); form.elements[bad[0]].focus(); return; }
+        send();
+      });
+    });
+    var send = function () {
+      var body = { first: form.elements.first.value.trim(), last: form.elements.last.value.trim(), email: form.elements.email.value.trim(),
+        phone: phone.e164(), country: phone.country(), company: form.elements.company.value, lang: lang, event: eventId };
+      attribution.forEach(function (p) { body[p[0]] = p[1]; });
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'same-origin' })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
         .then(function (res) {
@@ -302,11 +420,11 @@
             form.reset(); show('done');
             try { document.dispatchEvent(new window.CustomEvent('tm:webinar', { detail: { name: 'webinar_registered', event: eventId, partner: partner ? ev.partner : '', lang: lang } })); } catch (e2) { /* ignore */ }
           } else if (res.status === 422 && res.j && res.j.fields) {
-            res.j.fields.forEach(function (k) { if (rules[k]) mark(k, true); });
+            res.j.fields.forEach(function (k) { if (check[k]) mark(k, k === 'first' || k === 'last' ? 'empty' : 'bad'); });
             if (res.j.fields[0] && form.elements[res.j.fields[0]]) form.elements[res.j.fields[0]].focus();
           } else show('fail');
         })
         .catch(function () { setBusy(false); show('fail'); });
-    });
+    };
   }
 })();

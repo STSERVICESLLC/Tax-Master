@@ -30,14 +30,14 @@
 <link rel="preload" href="../../assets/campaign/fonts/noto-sans-hebrew-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/campaign/tax-season.css?v=20261210-rubik">
-<link rel="stylesheet" href="../../assets/webinar/webinar.css?v=20261210-w9">
+<link rel="stylesheet" href="../../assets/webinar/webinar.css?v=20261211-w10">
 <link rel="stylesheet" href="../../assets/privacy/tm-privacy.css?v=1.1.0">
 <script src="../../assets/privacy/privacy.config.js?v=1.1.0"></script>
 <script src="../../assets/privacy/tm-privacy.js?v=1.1.0" defer></script>
 <script src="../../assets/promo/early-bird.js"></script>
 <script src="../../assets/campaign/campaign.config.js?v=20261211-cs"></script>
-<script src="../../assets/webinar/webinar.config.js?v=20261210-w9"></script>
-<script src="../../assets/webinar/webinar.js?v=20261210-w9"></script>
+<script src="../../assets/webinar/webinar.config.js?v=20261211-w10"></script>
+<script src="../../assets/webinar/webinar.js?v=20261211-w10"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -238,12 +238,27 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
     <h2 id="reg-title">הרשמה לוובינר</h2>
     <p class="reg-when" id="reg-when"><span data-ev="date-long">יום רביעי, 6 בינואר 2027</span></p>
     <form class="reg-form" novalidate>
-      <label class="reg-field"><span>שם מלא</span><input name="name" type="text" autocomplete="name" maxlength="100" required><em class="reg-err" data-err="name" hidden>נא למלא שם מלא.</em></label>
-      <label class="reg-field"><span>טלפון נייד</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="30" required><em class="reg-err" data-err="phone" hidden>נא למלא מספר טלפון תקין.</em></label>
-      <label class="reg-field"><span>אימייל</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required><em class="reg-err" data-err="email" hidden>נא למלא כתובת אימייל תקינה.</em></label>
+      <div class="reg-row">
+        <label class="reg-field"><span>שם פרטי</span><input name="first" type="text" autocomplete="given-name" placeholder="דניאל" maxlength="60" required><em class="reg-err" data-err="first" data-empty="צריך שם פרטי." hidden>צריך שם פרטי.</em></label>
+        <label class="reg-field"><span>שם משפחה</span><input name="last" type="text" autocomplete="family-name" placeholder="לוי" maxlength="60" required><em class="reg-err" data-err="last" data-empty="צריך שם משפחה." hidden>צריך שם משפחה.</em></label>
+      </div>
+      <label class="reg-field"><span>אימייל</span><input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required><em class="reg-err" data-err="email" data-empty="צריך כתובת אימייל." data-bad="כתובת האימייל נראית לא שלמה." hidden>צריך כתובת אימייל.</em></label>
+      <div class="reg-field reg-phone">
+        <label for="reg-phone">טלפון</label>
+        <div class="reg-phone-row" dir="ltr">
+          <span class="reg-cc" data-reg-cc-face aria-hidden="true"><span class="reg-cc-long">ישראל ⁦(+972)⁩</span><span class="reg-cc-short">IL +972</span></span>
+          <select name="country" aria-label="קידומת מדינה" autocomplete="tel-country-code" data-reg-cc>
+            <option value="US" data-pinned="ארה״ב וקנדה">ארה״ב וקנדה ⁦(+1)⁩</option>
+            <option value="IL" data-pinned="ישראל" selected>ישראל ⁦(+972)⁩</option>
+            <option value="ES" data-pinned="ספרד">ספרד ⁦(+34)⁩</option>
+          </select>
+          <input id="reg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" required>
+        </div>
+        <em class="reg-err" data-err="phone" data-empty="צריך מספר טלפון." data-bad="המספר לא נראה כמו מספר תקין ב{country}." hidden>צריך מספר טלפון.</em>
+      </div>
       <label class="reg-hp" aria-hidden="true">Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label>
       <button class="cta reg-submit" type="submit" data-label="להרשמה לוובינר" data-sending="שולחים…">להרשמה לוובינר <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <p class="reg-privacy">נשתמש בפרטים כדי לשלוח לכם את פרטי הוובינר ולחזור אליכם בנוגע ל־<bdi>Tax Master</bdi>. <a href="../../privacy-policy/" hreflang="en" target="_blank" rel="noopener">למדיניות הפרטיות</a>.</p>
+      <p class="reg-privacy">נשתמש בפרטים כדי לשלוח לכם את פרטי הוובינר ולחזור אליכם בנוגע ל־<bdi>Tax Master</bdi>. לא מעבר לזה. <a href="../../privacy-policy/" hreflang="en" target="_blank" rel="noopener">למדיניות הפרטיות</a></p>
     </form>
   </div>
   <div class="reg-view" data-reg-view="done" hidden>

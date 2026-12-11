@@ -59,7 +59,7 @@ html[data-registration="pending"] .sticky-cta .ev-pending{display:none}
 html[data-registration="pending"] .offer .ev-pending{display:table;margin:12px auto 0}
 
 /* Registration popup: one calm column on a white card, the site's own button and type */
-.reg{width:min(460px,calc(100% - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:36px 32px 28px;border:0;border-radius:20px;background:var(--tm-white);color:var(--tm-ink);box-shadow:0 30px 80px rgba(8,6,16,.45);overflow:auto}
+.reg{width:min(520px,calc(100% - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:36px 32px 28px;border:0;border-radius:20px;background:var(--tm-white);color:var(--tm-ink);box-shadow:0 30px 80px rgba(8,6,16,.45);overflow:auto}
 .reg::backdrop{background:rgba(17,14,30,.72);backdrop-filter:blur(3px)}
 .reg[open]{animation:reg-in 220ms cubic-bezier(.2,.7,.2,1)}
 @keyframes reg-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -69,13 +69,32 @@ html[data-registration="pending"] .offer .ev-pending{display:table;margin:12px a
 .reg-x{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--tm-muted);cursor:pointer}
 .reg-x:hover{background:var(--tm-cream);color:var(--tm-ink)}
 .reg-x svg{width:20px;height:20px}
-.reg-form{display:grid;gap:14px}
-.reg-field{display:grid;gap:6px;font-size:14px;font-weight:600}
-.reg-field input{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--tm-border);border-radius:12px;background:var(--tm-white);color:var(--tm-ink);font:400 16px/1.3 var(--tm-body);transition:border-color var(--tm-ease),box-shadow var(--tm-ease)}
-html[lang="he"] .reg-field input[dir="ltr"]{text-align:right}
-.reg-field input:focus{outline:none;border-color:var(--tm-violet);box-shadow:0 0 0 4px rgba(107,77,255,.16)}
-.reg-field input[aria-invalid="true"]{border-color:#C8264B}
-.reg-err{font-style:normal;font-weight:500;font-size:13px;color:#B0213F}
+/* Contact fields: the owner's standard contact-form spec (sizes, radius, spacing, errors, phone component),
+   in Tax Master's own colours and type (violet focus instead of blue, Rubik / Noto Sans Hebrew instead of Inter) */
+.reg-form{display:grid;gap:20px}
+.reg-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.reg-field{display:grid;gap:6px;align-content:start;min-width:0}
+.reg-field > span,.reg-field > label{font-size:12px;font-weight:600;line-height:1.3;color:#3D3852}
+.reg-field input,.reg-field select{width:100%;height:44px;padding:0 16px;border:1px solid #D3D0DE;border-radius:16px;background:var(--tm-white);color:var(--tm-ink);font:400 16px/1.2 var(--tm-body);transition:border-color var(--tm-ease),box-shadow var(--tm-ease)}
+.reg-field input::placeholder{color:#8A86A0;opacity:1}
+html[lang="he"] .reg-field input[type="email"]{text-align:right}
+html[lang="he"] .reg-field input[type="email"]:placeholder-shown{text-align:right}
+.reg-field input:focus,.reg-field select:focus{outline:none;border-color:var(--tm-violet);box-shadow:0 0 0 3px rgba(107,77,255,.28)}
+.reg-field [aria-invalid="true"]{border-color:#DC2626}
+.reg-err{font-style:normal;font-weight:600;font-size:12px;line-height:1.35;color:#DC2626}
+.reg-phone-row{display:grid;grid-template-columns:196px minmax(0,1fr);gap:8px;position:relative}
+.reg-phone-row > select{grid-column:1;grid-row:1;color:transparent}
+.reg-phone-row > select option{color:var(--tm-ink)}
+.reg-phone-row > input{grid-column:2;grid-row:1}
+.reg-cc{grid-column:1;grid-row:1;align-self:center;padding:0 34px 0 14px;font-size:15px;color:var(--tm-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;z-index:1}
+html[lang="he"] .reg-cc-long{direction:rtl;unicode-bidi:isolate}
+.reg-cc-short{display:none;direction:ltr;font-variant-numeric:tabular-nums}
+.reg-phone select{appearance:none;-webkit-appearance:none;padding:0 34px 0 14px;text-overflow:ellipsis;cursor:pointer;
+  background:var(--tm-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2359536F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px}
+html[lang="he"] .reg-phone-row{direction:ltr}
+html[lang="he"] .reg-phone input{text-align:left}
+@media (min-width:768px){.reg-field input,.reg-field select{font-size:15px}}
+@media (max-width:560px){.reg{padding:32px 24px 24px}.reg-row{grid-template-columns:1fr}.reg-phone-row{grid-template-columns:118px minmax(0,1fr)}.reg-cc{font-size:16px}.reg-cc-long{display:none}.reg-cc-short{display:inline}}
 .reg-hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .reg-submit{width:100%;margin-top:6px;border:0;cursor:pointer}
 .reg-submit[disabled]{opacity:.7;cursor:progress;transform:none}

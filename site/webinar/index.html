@@ -29,14 +29,14 @@
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/campaign/tax-season.css?v=20261210-rubik">
-<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261210-w9">
+<link rel="stylesheet" href="../assets/webinar/webinar.css?v=20261211-w10">
 <link rel="stylesheet" href="../assets/privacy/tm-privacy.css?v=1.1.0">
 <script src="../assets/privacy/privacy.config.js?v=1.1.0"></script>
 <script src="../assets/privacy/tm-privacy.js?v=1.1.0" defer></script>
 <script src="../assets/promo/early-bird.js"></script>
 <script src="../assets/campaign/campaign.config.js?v=20261211-cs"></script>
-<script src="../assets/webinar/webinar.config.js?v=20261210-w9"></script>
-<script src="../assets/webinar/webinar.js?v=20261210-w9"></script>
+<script src="../assets/webinar/webinar.config.js?v=20261211-w10"></script>
+<script src="../assets/webinar/webinar.js?v=20261211-w10"></script>
 <script>/* Decide the campaign state before first paint so expired content never flashes. Same clock rule as the onboarding. */
 (function(){var d=document.documentElement,c=window.TM_EARLY_BIRD,now=Date.now();try{var q=c&&c.reviewClock&&new URLSearchParams(location.search).get('promoNow'),t=q?Date.parse(q):NaN;if(!isNaN(t))now=t;}catch(e){}
 d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
@@ -237,12 +237,27 @@ d.dataset.campaign=c&&now<Date.parse(c.endsAt)?'active':'expired';})();</script>
     <h2 id="reg-title">Register for the Webinar</h2>
     <p class="reg-when" id="reg-when"><span data-ev="date-long">Wednesday, January 6, 2027</span></p>
     <form class="reg-form" novalidate>
-      <label class="reg-field"><span>Full name</span><input name="name" type="text" autocomplete="name" maxlength="100" required><em class="reg-err" data-err="name" hidden>Please enter your full name.</em></label>
-      <label class="reg-field"><span>Mobile phone</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="30" required><em class="reg-err" data-err="phone" hidden>Please enter a valid phone number.</em></label>
-      <label class="reg-field"><span>Email</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required><em class="reg-err" data-err="email" hidden>Please enter a valid email address.</em></label>
+      <div class="reg-row">
+        <label class="reg-field"><span>First name</span><input name="first" type="text" autocomplete="given-name" placeholder="Daniel" maxlength="60" required><em class="reg-err" data-err="first" data-empty="We need a first name." hidden>We need a first name.</em></label>
+        <label class="reg-field"><span>Last name</span><input name="last" type="text" autocomplete="family-name" placeholder="Whitmore" maxlength="60" required><em class="reg-err" data-err="last" data-empty="We need a last name." hidden>We need a last name.</em></label>
+      </div>
+      <label class="reg-field"><span>Email</span><input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required><em class="reg-err" data-err="email" data-empty="We need an email." data-bad="That email looks incomplete." hidden>We need an email.</em></label>
+      <div class="reg-field reg-phone">
+        <label for="reg-phone">Phone</label>
+        <div class="reg-phone-row" dir="ltr">
+          <span class="reg-cc" data-reg-cc-face aria-hidden="true"><span class="reg-cc-long">USA &amp; Canada (+1)</span><span class="reg-cc-short">US +1</span></span>
+          <select name="country" aria-label="Country code" autocomplete="tel-country-code" data-reg-cc>
+            <option value="US" data-pinned="USA & Canada" selected>USA & Canada (+1)</option>
+            <option value="IL" data-pinned="Israel">Israel (+972)</option>
+            <option value="ES" data-pinned="Spain">Spain (+34)</option>
+          </select>
+          <input id="reg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" required>
+        </div>
+        <em class="reg-err" data-err="phone" data-empty="We need a phone number." data-bad="That doesn’t look like a valid {country} number." hidden>We need a phone number.</em>
+      </div>
       <label class="reg-hp" aria-hidden="true">Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label>
       <button class="cta reg-submit" type="submit" data-label="Register for the Webinar" data-sending="Sending…">Register for the Webinar <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <p class="reg-privacy">We’ll use your details to send you the webinar information and to follow up about Tax Master. See our <a href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+      <p class="reg-privacy">We use this to send you the webinar details and to follow up about Tax Master. Nothing else. <a href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></p>
     </form>
   </div>
   <div class="reg-view" data-reg-view="done" hidden>

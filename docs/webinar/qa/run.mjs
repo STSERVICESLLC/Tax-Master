@@ -152,16 +152,40 @@ for (const lang of ['en', 'he']) {
     await page.click('.hero a[data-register]');
     await page.waitForTimeout(300);
     check('popup opens (no navigation)', await page.evaluate(() => document.getElementById('reg-dialog').open) && page.url().includes(L.path), page.url());
-    check('focus in name field', await page.evaluate(() => document.activeElement?.name === 'name'));
+    check('focus in first-name field', await page.evaluate(() => document.activeElement?.name === 'first'));
+    { const f = await page.evaluate(() => { const g = s => document.querySelector(s); const r = s => g(s).getBoundingClientRect(); const sel = g('[data-reg-cc]');
+        return { order: [...g('.reg-form').querySelectorAll('input:not([name=company]),select')].map(n => n.name).join(','), ac: ['first', 'last', 'email', 'phone'].map(n => g(`[name=${n}]`).autocomplete).join(','),
+          pinned: [...sel.options].slice(0, 4).map(o => o.disabled ? '-' : o.value).join(','), n: sel.options.length, cc: sel.value, ph: g('#reg-phone').placeholder,
+          side: Math.abs(r('[name=first]').top - r('[name=last]').top) < 2, h: r('[name=email]').height, phoneDir: getComputedStyle(g('#reg-phone')).direction, im: g('#reg-phone').inputMode + '/' + g('[name=email]').inputMode, ast: /\*/.test(g('.reg-form').innerText) }; });
+      check('fields: first, last, email, country, phone with autocomplete', f.order === 'first,last,email,country,phone' && f.ac === 'given-name,family-name,email,tel-national', f.order + ' | ' + f.ac);
+      check('country list: USA & Canada, Israel, Spain, divider, then A-Z', f.pinned === 'US,IL,ES,-' && f.n > 200, f.pinned + ' ' + f.n);
+      check('default country by language, sample-number placeholder', f.cc === (lang === 'he' ? 'IL' : 'US') && /\d/.test(f.ph) && !/^0/.test(f.ph), f.cc + ' ' + f.ph);
+      check('names side by side on desktop, stacked on phones', w >= 768 ? f.side : !f.side);
+      check('inputs 44px, phone LTR, tel/email keyboards, no asterisks', f.h === 44 && f.phoneDir === 'ltr' && f.im === 'tel/email' && !f.ast, JSON.stringify(f)); }
     await page.screenshot({ path: `${OUT}/screens/${tag}-form.png` });
     await page.click('.reg-submit'); await page.waitForTimeout(150);
-    check('empty submit: 3 field errors, nothing sent', (await page.evaluate(() => [...document.querySelectorAll('.reg-err')].filter(e => !e.hidden).length)) === 3 && posted === null);
+    check('empty submit: 4 field errors, nothing sent', (await page.evaluate(() => [...document.querySelectorAll('.reg-err')].filter(e => !e.hidden).length)) === 4 && posted === null);
     await page.screenshot({ path: `${OUT}/screens/${tag}-errors.png` });
-    await page.fill('input[name="name"]', lang === 'he' ? 'דנה כהן' : 'Dana Cohen');
-    await page.fill('input[name="phone"]', '+972 50-123-4567');
-    await page.fill('input[name="email"]', 'dana@example.com');
+    await page.fill('input[name="first"]', lang === 'he' ? 'דניאל' : 'Daniel'); await page.fill('input[name="last"]', lang === 'he' ? 'לוי' : 'Whitmore');
+    // fixing a field clears its error
+    check('fixing a field clears its error', await page.evaluate(() => document.querySelector('[data-err="first"]').hidden && document.querySelector('[data-err="last"]').hidden));
+    await page.fill('input[name="email"]', 'daniel@company'); await page.click('.reg-submit'); await page.waitForTimeout(200);
+    check('incomplete email message', (await page.textContent('[data-err="email"]')) === (lang === 'he' ? 'כתובת האימייל נראית לא שלמה.' : 'That email looks incomplete.'));
+    await page.fill('input[name="email"]', 'daniel@company.com');
+    await page.selectOption('[data-reg-cc]', 'IL'); await page.fill('#reg-phone', '12345'); await page.click('.reg-submit'); await page.waitForTimeout(200);
+    check('invalid number names the country', (await page.textContent('[data-err="phone"]')) === (lang === 'he' ? 'המספר לא נראה כמו מספר תקין בישראל.' : 'That doesn’t look like a valid Israel number.') && posted === null, await page.textContent('[data-err="phone"]'));
+    for (const typed of ['0559967656', '559967656', '972559967656', '+972559967656']) {
+      await page.selectOption('[data-reg-cc]', 'IL'); await page.fill('#reg-phone', ''); await page.type('#reg-phone', typed); await page.locator('input[name="first"]').focus();
+      check(`IL "${typed}" tidies to 55-996-7656`, (await page.inputValue('#reg-phone')) === '55-996-7656' && (await page.inputValue('[data-reg-cc]')) === 'IL', await page.inputValue('#reg-phone'));
+    }
+    await page.selectOption('[data-reg-cc]', 'IL'); await page.fill('#reg-phone', ''); await page.type('#reg-phone', '+34 612 34 56 78');
+    check('pasted +34 switches the selector to Spain', (await page.inputValue('[data-reg-cc]')) === 'ES', await page.inputValue('[data-reg-cc]'));
+    await page.selectOption('[data-reg-cc]', 'US'); await page.fill('#reg-phone', ''); await page.type('#reg-phone', '3175550147'); await page.locator('input[name="first"]').focus();
+    check('US formats as (317) 555-0147', (await page.inputValue('#reg-phone')) === '(317) 555-0147', await page.inputValue('#reg-phone'));
+    await page.selectOption('[data-reg-cc]', 'IL'); await page.fill('#reg-phone', ''); await page.type('#reg-phone', '0559967656');
     await page.click('.reg-submit'); await page.waitForTimeout(400);
-    check('posted name/phone/email + lang, event, partner, utm', posted && posted.email === 'dana@example.com' && posted.lang === lang && posted.event === 'tax-season-2027-01-06' && posted.partner === 'project-x' && posted.utm_source === 'wa' && !posted.company, JSON.stringify(posted));
+    check('posts first/last, E.164 phone, country', posted && posted.first && posted.last && posted.phone === '+972559967656' && posted.country === 'IL', JSON.stringify(posted));
+    check('posted email + lang, event, partner, utm', posted && posted.email === 'daniel@company.com' && posted.lang === lang && posted.event === 'tax-season-2027-01-06' && posted.partner === 'project-x' && posted.utm_source === 'wa' && !posted.company, JSON.stringify(posted));
     check('success view', await page.evaluate(() => !document.querySelector('[data-reg-view="done"]').hidden));
     { const cal = await page.evaluate(() => { const box = document.querySelector('[data-reg-cal]'); const h = k => box.querySelector(`[data-cal="${k}"]`).getAttribute('href'); return { shown: !box.hidden, g: h('google'), o: h('outlook'), ics: decodeURIComponent(h('ics').split(',').slice(1).join(',')), small: [...box.querySelectorAll('a')].filter(a => a.getBoundingClientRect().height < 44).length }; });
       check('add to calendar shown after registering', cal.shown && cal.small === 0, JSON.stringify(cal.shown));
@@ -174,7 +198,7 @@ for (const lang of ['en', 'he']) {
     // failure -> fallback to the monday form
     reply = { status: 503, body: { ok: false, error: 'not_configured' } };
     await page.click('.hero a[data-register]'); await page.waitForTimeout(200);
-    await page.fill('input[name="name"]', 'Dana Cohen'); await page.fill('input[name="phone"]', '0501234567'); await page.fill('input[name="email"]', 'dana@example.com');
+    await page.fill('input[name="first"]', 'Daniel'); await page.fill('input[name="last"]', 'Whitmore'); await page.selectOption('[data-reg-cc]', 'IL'); await page.fill('#reg-phone', '0501234567'); await page.fill('input[name="email"]', 'daniel@company.com');
     await page.click('.reg-submit'); await page.waitForTimeout(400);
     const fb = await page.evaluate(() => !document.querySelector('[data-reg-view="fail"]').hidden && document.querySelector('[data-reg-fallback]').href);
     check('failure view offers the monday form', fb && fb.startsWith(L.form), fb);

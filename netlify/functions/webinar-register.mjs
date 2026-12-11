@@ -1,5 +1,5 @@
 /* Tax Master · webinar registration relay (Netlify Function, POST /api/webinar-register).
-   The webinar popup (site/assets/webinar/webinar.js) posts name, phone and email here; this function adds the
+   The webinar popup (site/assets/webinar/webinar.js) posts first/last name, email and an E.164 phone here; this function adds the
    registrant to the monday.com board "Regisretaion crm for Webinar". The monday API token never reaches the
    browser: it lives only in the Netlify environment variable MONDAY_API_TOKEN (Site configuration > Environment
    variables). Without it the function answers 503 and the popup offers the monday form instead.
@@ -7,7 +7,7 @@
    Optional env overrides: MONDAY_BOARD_ID, MONDAY_GROUP_ID. Column ids below match the board as of 2026-12-10. */
 const BOARD = process.env.MONDAY_BOARD_ID || '18443661862';
 const GROUP = process.env.MONDAY_GROUP_ID || 'topics';
-const COL = { phone: 'text_mm9xkx7n', email: 'text_mm9xvhbs', date: 'date_mm9x4fz9', status: 'color_mm9x1f2s', source: 'text_mm9xvpq4' };
+const COL = { fullName: 'text_mm9x54vc', phone: 'text_mm9xkx7n', email: 'text_mm9xvhbs', date: 'date_mm9x4fz9', status: 'color_mm9x1f2s', source: 'text_mm9xvpq4' };
 const ALLOWED_ORIGIN = /^https:\/\/((www\.)?taxmasterglobal\.(com|co|net)|[a-z0-9-]+(--[a-z0-9-]+)?\.netlify\.app)$|^http:\/\/localhost(:\d+)?$/i;
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -15,15 +15,20 @@ const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u00
 const slug = v => (typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/.test(v) ? v : '');
 
 export function validate(body) {
-  const name = clean(body.name, 100);
+  /* the popup sends first + last name and the phone already checked per country (libphonenumber) in E.164;
+     an older page may still send one "name" field */
+  const first = clean(body.first, 60), last = clean(body.last, 60);
+  const split = !!(body.first !== undefined || body.last !== undefined);
+  const name = split ? `${first} ${last}`.trim() : clean(body.name, 100);
   const email = clean(body.email, 254).toLowerCase();
-  const phone = clean(body.phone, 30);
+  const phone = clean(body.phone, 30).replace(/[\s().-]/g, '');
   const errors = [];
-  if (name.length < 2) errors.push('name');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.push('email');
-  if (!/^\+?[0-9\s().-]{7,25}$/.test(phone) || phone.replace(/\D/g, '').length < 7) errors.push('phone');
+  if (split) { if (!first) errors.push('first'); if (!last) errors.push('last'); } else if (name.length < 2) errors.push('name');
+  if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) errors.push('email');
+  if (!/^\+[1-9]\d{6,14}$/.test(phone)) errors.push('phone');
   const lang = body.lang === 'he' ? 'he' : 'en';
   const parts = [`lang=${lang}`];
+  const country = /^[A-Z]{2}$/.test(body.country || '') ? body.country : ''; if (country) parts.push(`country=${country}`);
   const event = slug(body.event); if (event) parts.push(`event=${event}`);
   const partner = slug(body.partner); if (partner) parts.push(`partner=${partner}`);
   for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) { const v = clean(body[k], 100); if (v) parts.push(`${k}=${v}`); }
@@ -44,6 +49,7 @@ export default async (req) => {
   if (!token) return json(503, { ok: false, error: 'not_configured' });
 
   const values = {
+    [COL.fullName]: v.name,
     [COL.phone]: v.phone,
     [COL.email]: v.email,
     [COL.date]: { date: new Date().toISOString().slice(0, 10) },

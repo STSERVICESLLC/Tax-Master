@@ -9,7 +9,7 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const V = '20261210-w9'; // cache-busting tag for the webinar assets
+const V = '20261211-w10'; // cache-busting tag for the webinar assets
 
 const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 
@@ -54,10 +54,12 @@ const COPY = {
       ['Avoid common mistakes', 'Learn which mistakes real estate investors should watch out for.'],
       ['Understand your returns', 'Get a clearer picture of how your properties are actually performing.']] },
     shareAlt: 'Tax Master live webinar: Why should tax support stop after filing? Wednesday, January 6, 2027, 1:00 PM EST / 8:00 PM Israel time. In Hebrew.',
-    dlg: { title: 'Register for the Webinar', when: 'Wednesday, January 6, 2027', name: 'Full name', phone: 'Mobile phone', email: 'Email',
+    dlg: { title: 'Register for the Webinar', when: 'Wednesday, January 6, 2027', first: 'First name', last: 'Last name', phone: 'Phone', email: 'Email', cc: 'Country code', phFirst: 'Daniel', phLast: 'Whitmore', phEmail: 'you@company.com',
+      pinned: [['US', 'USA & Canada'], ['IL', 'Israel'], ['ES', 'Spain']],
       submit: 'Register for the Webinar', sending: 'Sending…', close: 'Close',
-      privacy: 'We’ll use your details to send you the webinar information and to follow up about Tax Master. See our <a href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.',
-      errName: 'Please enter your full name.', errPhone: 'Please enter a valid phone number.', errEmail: 'Please enter a valid email address.',
+      privacy: 'We use this to send you the webinar details and to follow up about Tax Master. Nothing else. <a href="../privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>',
+      errFirst: 'We need a first name.', errLast: 'We need a last name.', errEmail: 'We need an email.', badEmail: 'That email looks incomplete.',
+      errPhone: 'We need a phone number.', badPhone: 'That doesn’t look like a valid {country} number.',
       calTitle: 'Add it to your calendar', calGoogle: 'Google', calOutlook: 'Outlook', calIcs: 'Apple (.ics)', calText: 'Tax Master: Live Tax Season Webinar', calDesc: 'Live webinar by Tax Master. Your joining details will be sent to you by email before the webinar.', calLoc: 'Online (joining details by email)', calLang: 'Presented in Hebrew.',
       okTitle: 'You’re registered.', okBody: 'Thank you. Your joining details will be sent to you before the webinar.', okClose: 'Back to the page',
       failTitle: 'We couldn’t complete your registration.', failBody: 'Please try again in a moment, or', failLink: 'register through our form' },
@@ -102,10 +104,12 @@ const COPY = {
       ['נמנעים מטעויות', 'הטעויות הנפוצות שמשקיעי נדל״ן צריכים להכיר ולהימנע מהן.'],
       ['מבינים את הרווחיות', 'איך להבין טוב יותר את הביצועים הכספיים האמיתיים של הנכסים שלכם.']] },
     shareAlt: 'וובינר בשידור חי של Tax Master: למה שיהיה לכם עם מי לדבר רק בעונת המס? יום רביעי, 6 בינואר 2027, 20:00 שעון ישראל / 13:00 EST. בעברית.',
-    dlg: { title: 'הרשמה לוובינר', when: 'יום רביעי, 6 בינואר 2027', name: 'שם מלא', phone: 'טלפון נייד', email: 'אימייל',
+    dlg: { title: 'הרשמה לוובינר', when: 'יום רביעי, 6 בינואר 2027', first: 'שם פרטי', last: 'שם משפחה', phone: 'טלפון', email: 'אימייל', cc: 'קידומת מדינה', phFirst: 'דניאל', phLast: 'לוי', phEmail: 'you@company.com',
+      pinned: [['US', 'ארה״ב וקנדה'], ['IL', 'ישראל'], ['ES', 'ספרד']],
       submit: 'להרשמה לוובינר', sending: 'שולחים…', close: 'סגירה',
-      privacy: 'נשתמש בפרטים כדי לשלוח לכם את פרטי הוובינר ולחזור אליכם בנוגע ל־<bdi>Tax Master</bdi>. <a href="../../privacy-policy/" hreflang="en" target="_blank" rel="noopener">למדיניות הפרטיות</a>.',
-      errName: 'נא למלא שם מלא.', errPhone: 'נא למלא מספר טלפון תקין.', errEmail: 'נא למלא כתובת אימייל תקינה.',
+      privacy: 'נשתמש בפרטים כדי לשלוח לכם את פרטי הוובינר ולחזור אליכם בנוגע ל־<bdi>Tax Master</bdi>. לא מעבר לזה. <a href="../../privacy-policy/" hreflang="en" target="_blank" rel="noopener">למדיניות הפרטיות</a>',
+      errFirst: 'צריך שם פרטי.', errLast: 'צריך שם משפחה.', errEmail: 'צריך כתובת אימייל.', badEmail: 'כתובת האימייל נראית לא שלמה.',
+      errPhone: 'צריך מספר טלפון.', badPhone: 'המספר לא נראה כמו מספר תקין ב{country}.',
       calTitle: 'הוסיפו ליומן', calGoogle: 'Google', calOutlook: 'Outlook', calIcs: 'Apple (.ics)', calText: 'Tax Master: וובינר עונת המס בשידור חי', calDesc: 'וובינר בשידור חי של Tax Master. פרטי ההשתתפות יישלחו אליכם באימייל לפני הוובינר.', calLoc: 'אונליין (פרטי ההשתתפות יישלחו באימייל)', calLang: 'הוובינר יתקיים בעברית.',
       okTitle: 'נרשמתם לוובינר.', okBody: 'תודה. פרטי ההשתתפות יישלחו אליכם לפני הוובינר.', okClose: 'חזרה לעמוד',
       failTitle: 'לא הצלחנו להשלים את ההרשמה.', failBody: 'נסו שוב בעוד רגע, או', failLink: 'הירשמו דרך הטופס שלנו' },
@@ -251,9 +255,22 @@ ${mainClosing}${m[3]}`);
     <h2 id="reg-title">${d.title}</h2>
     <p class="reg-when" id="reg-when"><span data-ev="date-long">${d.when}</span></p>
     <form class="reg-form" novalidate>
-      <label class="reg-field"><span>${d.name}</span><input name="name" type="text" autocomplete="name" maxlength="100" required><em class="reg-err" data-err="name" hidden>${d.errName}</em></label>
-      <label class="reg-field"><span>${d.phone}</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" maxlength="30" required><em class="reg-err" data-err="phone" hidden>${d.errPhone}</em></label>
-      <label class="reg-field"><span>${d.email}</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required><em class="reg-err" data-err="email" hidden>${d.errEmail}</em></label>
+      <div class="reg-row">
+        <label class="reg-field"><span>${d.first}</span><input name="first" type="text" autocomplete="given-name" placeholder="${d.phFirst}" maxlength="60" required><em class="reg-err" data-err="first" data-empty="${d.errFirst}" hidden>${d.errFirst}</em></label>
+        <label class="reg-field"><span>${d.last}</span><input name="last" type="text" autocomplete="family-name" placeholder="${d.phLast}" maxlength="60" required><em class="reg-err" data-err="last" data-empty="${d.errLast}" hidden>${d.errLast}</em></label>
+      </div>
+      <label class="reg-field"><span>${d.email}</span><input name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="${d.phEmail}" maxlength="254" required><em class="reg-err" data-err="email" data-empty="${d.errEmail}" data-bad="${d.badEmail}" hidden>${d.errEmail}</em></label>
+      <div class="reg-field reg-phone">
+        <label for="reg-phone">${d.phone}</label>
+        <div class="reg-phone-row" dir="ltr">
+          <span class="reg-cc" data-reg-cc-face aria-hidden="true"><span class="reg-cc-long">${lang === 'he' ? 'ישראל \u2066(+972)\u2069' : 'USA &amp; Canada (+1)'}</span><span class="reg-cc-short">${lang === 'he' ? 'IL +972' : 'US +1'}</span></span>
+          <select name="country" aria-label="${d.cc}" autocomplete="tel-country-code" data-reg-cc>
+            ${d.pinned.map(([cc, n]) => `<option value="${cc}" data-pinned="${n}"${cc === (lang === 'he' ? 'IL' : 'US') ? ' selected' : ''}>${n} ${lang === 'he' ? '\u2066' : ''}(+${{ US: 1, IL: 972, ES: 34 }[cc]})${lang === 'he' ? '\u2069' : ''}</option>`).join('\n            ')}
+          </select>
+          <input id="reg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" required>
+        </div>
+        <em class="reg-err" data-err="phone" data-empty="${d.errPhone}" data-bad="${d.badPhone}" hidden>${d.errPhone}</em>
+      </div>
       <label class="reg-hp" aria-hidden="true">Company<input name="company" type="text" tabindex="-1" autocomplete="off"></label>
       <button class="cta reg-submit" type="submit" data-label="${d.submit}" data-sending="${d.sending}">${d.submit} ${ARROW}</button>
       <p class="reg-privacy">${d.privacy}</p>
