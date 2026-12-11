@@ -3,6 +3,21 @@
   publish = "site"
   command = ""
 
+# Client portal design preview (owner 2026-12-11): served ONLY at portal.taxmasterglobal.com.
+# The files live in an unlinked, unguessable folder; nothing on the main site links to it. Needs the
+# portal.taxmasterglobal.com domain added to this Netlify site (domain alias) plus a DNS CNAME to work.
+[[redirects]]
+  from = "https://portal.taxmasterglobal.com/*"
+  to = "/cp-08ec834953c5/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "http://portal.taxmasterglobal.com/*"
+  to = "https://portal.taxmasterglobal.com/:splat"
+  status = 301
+  force = true
+
 # Onboarding closed (owner 2026-12-11): every onboarding URL, assets included, goes to the Coming Soon page
 # (query string passed through; the English page switches to Hebrew itself when it carries lang=he). 302 (temporary) so browsers do not remember it. The files under
 # site/tax-onboarding/ are kept unchanged. To reopen: delete these "Onboarding closed" rules and set

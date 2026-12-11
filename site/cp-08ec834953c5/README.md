@@ -1,10 +1,10 @@
 # Tax Master client portal · design preview (Phase 1: shell + Home)
 
-Standalone UI prototype for the intended `portal.taxmasterglobal.com`. **Not deployed**: it lives outside `site/`, so Netlify never publishes it. Fictional data, in-memory state only. No auth, database, uploads, messages, signatures or payments.
+Standalone UI prototype for the intended `portal.taxmasterglobal.com`. Served only at portal.taxmasterglobal.com via a host rewrite in netlify.toml to this unlinked folder (site/cp-08ec834953c5/). Nothing on the main site links here. Fictional data, in-memory state only. No auth, database, uploads, messages, signatures or payments.
 
 ## Run
 ```
-cd portal && python3 -m http.server 8765   # then open http://localhost:8765/
+cd site/cp-08ec834953c5 && python3 -m http.server 8765   # then open http://localhost:8765/
 ```
 Options: `?theme=dark`, `?year=2025` (all clear, awaiting review), `?year=2024` (unavailable year). The dashed "Design preview" chip opens preview controls (fail next upload, simulate team review, reset).
 

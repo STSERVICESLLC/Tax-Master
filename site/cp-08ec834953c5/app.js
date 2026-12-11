@@ -147,20 +147,31 @@
     </section>`;
   }
 
-  function tasksPanel() {
-    const open = openTasks(); const sub = count('submitted'); const done = count('approved');
-    const summary = `<span class="summary">${sub ? `<button data-nav="tasks" data-tab="submitted"><span class="mono">${sub}</span> awaiting review</button>` : ''}${done ? `<button data-nav="tasks" data-tab="approved"><span class="mono">${done}</span> completed</button>` : ''}</span>`;
+  const ACTION = t => t.status === 'needs_changes' ? 'Upload a replacement' : t.kind === 'confirm' ? 'Review details' : t.kind === 'letter' ? 'Read the letter' : 'Upload files';
+
+  function nextPanel() {
+    const open = openTasks(); const sub = count('submitted');
     if (!open.length) {
-      return `<section class="panel tasks-panel" aria-labelledby="attn-title">
-        <div class="attn"><span class="attn-icon clear">${icon('check')}</span><div><h2 id="attn-title">Nothing needs you right now</h2><p>${sub ? 'Your team is reviewing what you sent. We’ll let you know if anything else is needed.' : 'You’re all caught up for this tax year.'}</p></div></div>
-        <div class="clear-state"><img src="assets/masty/masty-05-thumbs-up-384.webp" srcset="assets/masty/masty-05-thumbs-up-384.webp 384w, assets/masty/masty-05-thumbs-up-768.webp 768w" sizes="96px" width="384" height="351" alt="" aria-hidden="true"><div><strong>${sub ? 'Submitted, awaiting review' : 'All clear'}</strong><p>${sub ? 'Submitting isn’t the same as approval. You’ll see a status change once your team has looked.' : 'New requests from your team will appear here.'}</p></div></div>
-        <div class="panel-foot">${summary}${link('View all tasks', 'tasks')}</div></section>`;
+      return `<section class="panel next-panel" aria-labelledby="next-title">
+        <div class="eyebrow next-eyebrow">Your next step</div>
+        <div class="next-clear"><img src="assets/masty/masty-05-thumbs-up-384.webp" srcset="assets/masty/masty-05-thumbs-up-384.webp 384w, assets/masty/masty-05-thumbs-up-768.webp 768w" sizes="88px" width="384" height="351" alt="" aria-hidden="true">
+          <div><h2 id="next-title">Nothing needs you right now</h2><p>${sub ? `Your team is reviewing <span class="mono">${sub}</span> ${sub === 1 ? 'item' : 'items'} you sent. Submitting isn’t approval; you’ll see a status change once they’ve looked.` : 'You’re all caught up for this tax year. New requests will appear here.'}</p></div></div>
+        <div class="next-foot">${link('View all tasks', 'tasks')}</div></section>`;
     }
-    const n = open.length;
-    return `<section class="panel tasks-panel" aria-labelledby="attn-title">
-      <div class="attn"><span class="attn-icon">${icon('alert')}</span><div><h2 id="attn-title"><span class="num">${n}</span> ${n === 1 ? 'task needs' : 'tasks need'} your attention</h2><p>Complete these to keep your ${ui.year} tax preparation moving.</p></div></div>
-      <ul class="rows">${open.map(taskRow).join('')}</ul>
-      <div class="panel-foot">${summary}${link('View all tasks', 'tasks')}</div></section>`;
+    const t = open[0]; const n = open.length;
+    return `<section class="panel next-panel" aria-labelledby="next-title">
+      <div class="next-top"><div class="eyebrow next-eyebrow">Your next step</div><span class="next-count"><span class="mono">${n}</span> ${n === 1 ? 'task' : 'tasks'} outstanding</span></div>
+      <div class="next-task">
+        <span class="next-tile">${icon(kindIcon(t), 'lg')}</span>
+        <div class="next-body">
+          ${statusPill(t.status)}
+          <h2 id="next-title">${esc(t.title)}</h2>
+          <p class="next-context">${esc(entityName(t.entity))} · ${esc(t.context)}</p>
+          <p class="next-why">${esc(t.status === 'needs_changes' ? t.feedback : t.reason)}</p>
+        </div>
+      </div>
+      <div class="next-foot"><button class="btn primary" data-act="task" data-id="${t.id}" data-key="next-action">${icon(t.kind === 'upload' ? 'upload' : 'arrow', 'sm')}${ACTION(t)}</button>${link(`View all tasks`, 'tasks', `data-tab="open"`)}</div>
+    </section>`;
   }
 
   function home() {
@@ -168,22 +179,7 @@
     if (!yearInfo().available) {
       return `${head}<section class="panel" style="padding:8px 24px"><div class="empty" style="padding:44px 8px"><strong>${ui.year} isn’t in your portal</strong>Records from before you joined Tax Master aren’t available here. Your team can help if you need something from ${ui.year}.<div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn secondary" data-act="support">${icon('support', 'sm')}Contact team</button><button class="btn ghost" data-act="year" data-year="2026">Go to 2026</button></div></div></section>`;
     }
-    const ents = D.entities;
-    const docs = D.documents.filter(d => d.year === ui.year).slice(0, 3);
-    const reps = D.reports.filter(r => r.year === ui.year);
-    return `${head}
-      <div class="home-grid">${tasksPanel()}${journeyCard()}</div>
-      <div class="below-grid">
-        <section aria-labelledby="h-ent"><div class="section-head"><h2 id="h-ent">Your legal entities</h2>${link('View all', 'entities', 'aria-label="View all entities"')}</div>
-          <div class="panel record-panel"><ul class="rows">${ents.map(entityRow).join('')}</ul></div></section>
-        <section aria-labelledby="h-doc"><div class="section-head"><h2 id="h-doc">Recent documents</h2>${link('View all', 'documents', 'aria-label="View all documents"')}</div>
-          <div class="panel record-panel">${docs.length ? `<ul class="rows">${docs.map(docRow).join('')}</ul>` : `<div class="empty"><strong>No documents for ${ui.year} yet</strong>Files you share and files from your team will appear here.</div>`}</div></section>
-        <section aria-labelledby="h-rep"><div class="section-head"><h2 id="h-rep">Financial reports</h2>${link('View all', 'reports', 'aria-label="View all reports"')}</div>
-          <div class="panel record-panel">${reps.length ? `<ul class="rows">${reps.map(reportRow).join('')}</ul>` : `<div class="empty"><strong>No reports for ${ui.year} yet</strong>Reports appear here once your team has prepared them.</div>`}</div></section>
-        <section aria-labelledby="h-bill"><div class="section-head"><h2 id="h-bill">Billing</h2>${link('Open billing', 'billing')}</div>
-          <div class="panel record-panel"><ul class="rows"><li><button class="row" data-nav="billing"><span class="tile">${icon('billing')}</span><span class="body"><span class="title">Nothing due right now</span><span class="sub">${D.billing.service} · last invoice <span class="mono">${D.billing.lastInvoice}</span></span></span><span class="end">${statusPill('approved').replace('Completed', 'Paid')}</span>${icon('chevron', 'chev')}</button></li></ul></div></section>
-      </div>
-      <div class="team-band"><div class="copy"><span class="tile">${icon('support')}</span><div><strong>Your tax team is here for you.</strong><p>Questions about a task or a document?</p></div></div><button class="btn secondary" data-act="support">${icon('support', 'sm')}Contact team</button></div>`;
+    return `${head}<div class="home-grid">${nextPanel()}${journeyCard()}</div>`;
   }
 
   /* ---------- Provisional secondary pages (layouts not yet reviewed) ---------- */

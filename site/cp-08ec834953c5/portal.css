@@ -125,7 +125,7 @@ body{margin:0}
 
 /* ---------- Panels, rows, status ---------- */
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
-.home-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch;max-width:1160px}
 .below-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin-top:40px}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .section-head h2{font-size:21px}
@@ -177,6 +177,24 @@ body{margin:0}
 .clear-state img{width:96px;height:auto;flex:0 0 auto}
 .clear-state strong{display:block;font-size:15.5px}
 .clear-state p{color:var(--muted);font-size:14px;margin-top:2px}
+
+/* ---------- Next step (Home) ---------- */
+.next-panel{display:flex;flex-direction:column;padding:24px 28px 8px}
+.next-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.next-eyebrow{color:var(--muted)}
+.next-count{font-size:14px;color:var(--muted);font-weight:500}
+.next-count .mono{color:var(--req);font-weight:600}
+.next-task{display:flex;gap:18px;align-items:flex-start;margin-top:28px}
+.next-tile{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--tile);color:var(--tile-ink);flex:0 0 auto}
+.next-body{min-width:0}
+.next-panel .next-body h2{font-size:28px;margin-top:12px;overflow-wrap:anywhere}
+.next-panel .next-context{color:var(--muted);font-size:14.5px;margin-top:6px}
+.next-panel .next-why{font-size:16px;margin-top:16px;max-width:46ch}
+.next-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:auto;padding:28px 0 16px}
+.next-clear{display:flex;gap:18px;align-items:center;margin-top:24px}
+.next-clear img{width:88px;height:auto;flex:0 0 auto}
+.next-panel .next-clear h2{font-size:24px}
+.next-panel .next-clear p{color:var(--muted);margin-top:6px;font-size:15px;max-width:46ch}
 
 /* ---------- Signature: Tax Journey ---------- */
 .journey{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:100%;padding:24px 24px 6px;border-radius:var(--r-lg);background:var(--j-surface);color:var(--j-ink);border:1px solid var(--j-border)}
@@ -423,6 +441,7 @@ body{margin:0}
 }
 @keyframes sheet-in{from{transform:translateY(32px);opacity:.4}to{transform:none;opacity:1}}
 
+@media (max-width:719px){.next-panel{padding:20px 18px 4px}.next-task{gap:14px;margin-top:20px}.next-tile{width:40px;height:40px}.next-panel .next-body h2{font-size:22px}.next-why{font-size:15px;margin-top:12px}.next-foot{padding:22px 0 12px}.next-foot .btn{width:100%}.next-foot .link-btn{margin-inline:auto}.next-clear img{width:72px}.next-panel .next-clear h2{font-size:20px}}
 @media (max-width:374px){
   .page-head h1{font-size:27px}
   .mobile-brand img{width:124px}
