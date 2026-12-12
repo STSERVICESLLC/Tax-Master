@@ -1,4 +1,4 @@
-/* Tax Master client portal · design preview (Phase 1: shell + Home).
+/* Tax Master client portal · design preview (all client pages).
    Local in-memory state only. No network calls, no uploads, no messages, no payments. */
 (function () {
   'use strict';
@@ -42,15 +42,16 @@
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   const params = new URLSearchParams(location.search);
 
-  const fresh = () => ({ tasks: D.tasks.map(t => ({ ...t, files: t.files ? [...t.files] : [] })), read: new Set() });
+  const fresh = () => ({ documents: D.documents.map(d => ({...d, engagementYear: d.year, year: d.id === 'd-prior' ? '2025' : d.year, source: 'client', file: 'assets/samples/'+d.id+'.pdf', preview: 'assets/samples/'+d.id+'.png', taskId: ({'d-closing':'t-closing','d-1099':'t-1099','d-prior':'t-prior','d25-int':'t25-1099'})[d.id] || null})), tasks: D.tasks.map(t => ({ ...t, files: t.files ? [...t.files] : [] })), read: new Set() });
   let model = fresh();
   const ui = {
     page: 'home', year: '2026',
     theme: params.get('theme') || store('tm-portal-theme') || 'light',
-    type: 'rubik',
+    type: 'rubik', themePreference: store('tm-portal-appearance') || (params.get('theme') || store('tm-portal-theme') || 'light'), entityId: null, entityTab: 'overview', propertyIndex: null, docSource: 'all', entityScroll: 0,
     taskTab: 'open', docEntity: 'all', docSearch: '', docYear: null, entOpen: false, entQ: '', entActive: 0, entSearch: '', size: 2, failNext: false
   };
 
+  if (ui.themePreference === 'system' && !params.get('theme')) ui.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   const savedYear = store('tm-portal-year'); if (savedYear && D.years[savedYear]) ui.year = savedYear;
 
   /* ---------- Entities and documents (sample portfolio size is a preview control) ---------- */
@@ -72,7 +73,7 @@
   function docs() {
     const ids = entIds();
     const extra = ents().filter(e => e.id.startsWith('g')).map((e, i) => ({ id: 'dg' + i, year: i % 3 === 2 ? '2025' : '2026', entity: e.id, title: `${['Operating agreement', 'Bank statement - November', 'Formation certificate', 'Property tax bill'][i % 4]} – ${e.name}.pdf`, context: e.name, date: `Dec ${1 + (i % 9)}`, category: ['Company document', 'Bank statement', 'Company document', 'Property document'][i % 4], status: 'received', file: null, size: `${120 + i * 7} KB` }));
-    return [...D.documents.filter(d => ids.has(d.entity)), ...extra];
+    return [...model.documents.filter(d => ids.has(d.entity)), ...D.reports.map(r=>({...r, id:'d-'+r.id, title:r.title+'.pdf', category:'Financial report', status:'received', source:'team', date:'Sample', size:'PDF', engagementYear:r.year, preview:'assets/reports/'+r.id+'.png'})).filter(d=>ids.has(d.entity)), ...extra.map(d=>({...d,source:'client',engagementYear:d.year,file:'assets/samples/generic.pdf',preview:'assets/samples/generic.png'}))];
   }
   const ENT_GROUPS = [['Persons', [['Individual taxpayers', ['Individual']]]], ['Legal entities', [['LLCs', ['LLC']], ['Corporations', ['Corporation']], ['Other legal entities', ['Partnership', 'Trust']]]]];
 
@@ -82,7 +83,7 @@
     submitted: { label: 'Awaiting review', icon: 'clock' },
     approved: { label: 'Completed', icon: 'check' },
     in_review: { label: 'Under review', icon: 'clock' },
-    received: { label: 'Received', icon: 'check' }
+    received: { label: 'Received', icon: 'check' }, superseded: {label:'Replaced',icon:'redo'}, withdrawn:{label:'Withdrawn',icon:'redo'}
   };
   const statusPill = s => `<span class="status ${s}">${icon(STATUS[s].icon)}${STATUS[s].label}</span>`;
   const entityName = id => (ents().find(e => e.id === id) || D.entities.find(e => e.id === id) || {}).name || '';
@@ -101,7 +102,6 @@
     const n = openTasks().length;
     return `<aside class="sidebar" aria-label="Portal">
       <div class="brand">${logos}${railMarks}<span class="brand-sub">Client portal</span></div>
-      <div class="account-card"><span class="avatar" aria-hidden="true">${D.client.initials}</span><div class="who"><strong>${D.client.fullName}</strong><span>${D.client.account}</span></div></div>
       <div class="nav-label" id="nav-label">Your workspace</div>
       <nav class="side-nav" aria-labelledby="nav-label">${SIDE.map(p => `<button class="nav-item" data-nav="${p}" ${ui.page === p ? 'aria-current="page"' : ''}>${icon(p)}<span class="full">${LABEL[p]}</span><span class="rail-label" aria-hidden="true">${SHORT[p]}</span>${p === 'tasks' && n ? `<span class="nav-count" aria-label="${n} open">${n}</span>` : ''}</button>`).join('')}</nav>
       <div class="side-bottom">
@@ -133,7 +133,7 @@
   }
 
   /* ---------- Shared pieces ---------- */
-  const yearNote = () => `<p class="year-note">Tax year <span class="mono">${ui.year}</span> · <button class="inline-link" data-nav="profile" data-focus="pref-year">Change in Profile</button></p>`;
+  const yearNote = () => `<p class="year-note">Tax year <span class="mono">${ui.year}</span></p>`;
   const yearPicker = () => `<div class="year-picker"><label for="tax-year">Tax year</label><span class="select-wrap"><select id="tax-year" data-key="year">${Object.keys(D.years).map(y => `<option value="${y}" ${ui.year === y ? 'selected' : ''}>${y}</option>`).join('')}</select>${icon('chevron')}</span></div>`;
   const link = (text, page, extra = '') => `<button class="link-btn" data-nav="${page}" ${extra}>${text}${icon('arrow', 'sm')}</button>`;
   const kindIcon = t => t.status === 'approved' ? 'check' : t.kind === 'confirm' ? 'confirm' : t.kind === 'letter' ? 'letter' : 'upload';
@@ -150,63 +150,22 @@
       <span class="end">${open ? `<span class="meta-tag"><span class="mono">${open}</span> open ${open === 1 ? 'task' : 'tasks'}</span>` : `<span class="meta-tag">Nothing open</span>`}</span>${icon('chevron', 'chev')}</button></li>`;
   };
   const docRow = (d, showYear) => `<li><button class="row" data-act="doc" data-id="${d.id}" data-key="doc-${d.id}"><span class="tile">${icon('file')}</span>
-      <span class="body"><span class="title">${esc(d.title)}</span><span class="sub">${esc(d.context)} · ${esc(d.date)}${showYear ? ` · <span class="mono">${d.year}</span>` : ''}</span></span>
+      <span class="body"><span class="title">${esc(d.title)}</span><span class="sub">${esc(d.context)} · ${esc(d.date)}${showYear ? ` · Tax year <span class="mono">${d.year}</span>` : ''}${d.engagementYear && d.engagementYear!==d.year ? ` · ${d.engagementYear} engagement` : ''}</span></span>
       <span class="end">${statusPill(d.status)}</span>${icon('chevron', 'chev')}</button></li>`;
   const reportRow = r => `<li><button class="row" data-act="report" data-id="${r.id}" data-key="report-${r.id}"><span class="tile">${icon('reports')}</span>
       <span class="body"><span class="title">${esc(r.title)}</span><span class="sub">${esc(r.context)}</span></span>
       <span class="end"><span class="status sample">Illustrative sample</span></span>${icon('chevron', 'chev')}</button></li>`;
 
   /* ---------- Home ---------- */
-  function journeyCard() {
-    const y = yearInfo(); const cur = y.stage; const s = D.stages[cur];
-    return `<section class="journey" aria-labelledby="journey-title">
-      <div class="j-head">
-        <div class="eyebrow">Your tax season · <span class="mono">${ui.year}</span></div>
-        <h2 id="journey-title">${s.current}</h2>
-        <p class="explain">${s.explain}</p>
-        <img class="j-masty" src="assets/masty/masty-03-greeting-peek-384.webp" srcset="assets/masty/masty-03-greeting-peek-384.webp 384w, assets/masty/masty-03-greeting-peek-768.webp 768w" sizes="150px" width="384" height="351" alt="" aria-hidden="true">
-      </div>
-      <ol class="stages" aria-label="Tax journey stages">${D.stages.map((st, i) => {
-        const state = i < cur ? 'done' : i === cur ? 'current' : 'upcoming';
-        return `<li class="stage ${state}" ${state === 'current' ? 'aria-current="step"' : ''}><span class="step" aria-hidden="true">${state === 'done' ? icon('check') : i + 1}</span><span>${st.label}</span><span class="sr-only">, ${state === 'done' ? 'complete' : state === 'current' ? 'current step' : 'upcoming'}</span>${state === 'current' ? '<span class="tag" aria-hidden="true">Current step</span>' : state === 'done' ? '<span class="tag" aria-hidden="true">Done</span>' : ''}</li>`;
-      }).join('')}</ol>
-      <button class="j-link" data-act="journey" data-key="journey">View tax journey ${icon('arrow')}</button>
-    </section>`;
-  }
-
+  /* Home IS the tax journey. One surface, one next action. */
   const ACTION = t => t.status === 'needs_changes' ? 'Upload a replacement' : t.kind === 'confirm' ? 'Review details' : t.kind === 'letter' ? 'Read the letter' : 'Upload files';
-
-  function nextPanel() {
-    const open = openTasks(); const sub = count('submitted');
-    if (!open.length) {
-      return `<section class="panel next-panel" aria-labelledby="next-title">
-        <div class="eyebrow next-eyebrow">Your next step</div>
-        <div class="next-clear"><img src="assets/masty/masty-05-thumbs-up-384.webp" srcset="assets/masty/masty-05-thumbs-up-384.webp 384w, assets/masty/masty-05-thumbs-up-768.webp 768w" sizes="88px" width="384" height="351" alt="" aria-hidden="true">
-          <div><h2 id="next-title">Nothing needs you right now</h2><p>${sub ? `Your team is reviewing <span class="mono">${sub}</span> ${sub === 1 ? 'item' : 'items'} you sent. Submitting isn’t approval; you’ll see a status change once they’ve looked.` : 'You’re all caught up for this tax year. New requests will appear here.'}</p></div></div>
-        <div class="next-foot">${link('View all tasks', 'tasks')}</div></section>`;
-    }
-    const t = open[0]; const n = open.length;
-    return `<section class="panel next-panel" aria-labelledby="next-title">
-      <div class="next-top"><div class="eyebrow next-eyebrow">Your next step</div><span class="next-count"><span class="mono">${n}</span> ${n === 1 ? 'task' : 'tasks'} outstanding</span></div>
-      <div class="next-task">
-        <span class="next-tile">${icon(kindIcon(t), 'lg')}</span>
-        <div class="next-body">
-          ${statusPill(t.status)}
-          <h2 id="next-title">${esc(t.title)}</h2>
-          <p class="next-context">${esc(entityName(t.entity))} · ${esc(t.context)}</p>
-          <p class="next-why">${esc(t.status === 'needs_changes' ? t.feedback : t.reason)}</p>
-        </div>
-      </div>
-      <div class="next-foot"><button class="btn primary" data-act="task" data-id="${t.id}" data-key="next-action">${icon(t.kind === 'upload' ? 'upload' : 'arrow', 'sm')}${ACTION(t)}</button>${link(`View all tasks`, 'tasks', `data-tab="open"`)}</div>
-    </section>`;
-  }
-
   function home() {
-    const head = `<div class="page-head"><div><h1>Welcome back, <span class="accent">${D.client.firstName}.</span></h1><p>Here’s where things stand with your US taxes.</p></div></div>`;
-    if (!yearInfo().available) {
-      return `${head}<section class="panel" style="padding:8px 24px"><div class="empty" style="padding:44px 8px"><strong>${ui.year} isn’t in your portal</strong>Records from before you joined Tax Master aren’t available here. Your team can help if you need something from ${ui.year}.<div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn secondary" data-act="support">${icon('support', 'sm')}Contact team</button><button class="btn ghost" data-nav="profile" data-focus="pref-year">Change tax year in Profile</button></div></div></section>`;
-    }
-    return `${head}<div class="home-grid">${nextPanel()}${journeyCard()}</div>`;
+    const y=yearInfo();
+    const head=`<div class="page-head journey-page-head"><div><p class="journey-greeting">Welcome back, ${esc(D.client.firstName)}.</p><h1>Your tax journey.</h1></div></div>`;
+    if(!y.available)return head+`<section class="journey journey-page unavailable"><div class="empty"><strong>${ui.year} isn’t in your portal</strong>Records from before you joined Tax Master aren’t available here.<div class="panel-foot"><button class="btn secondary" data-act="support">Contact team</button><button class="btn ghost" data-nav="profile" data-focus="pref-year">Change tax year</button></div></div></section>`;
+    const cur=y.stage, stage=D.stages[cur], open=openTasks(), t=open[0], sub=count('submitted');
+    const action=t?`<div class="journey-action"><div class="ja-kicker"><span class="eyebrow">Your next action</span><button class="link-btn" data-nav="tasks" data-tab="open">${open.length} open ${open.length===1?'task':'tasks'} ${icon('arrow','sm')}</button></div><div class="ja-content"><div class="ja-copy">${statusPill(t.status)}<h3>${esc(t.title)}</h3><p class="ja-context">${esc(entityName(t.entity))} · ${esc(t.context)}</p><p>${esc(t.status==='needs_changes'?t.feedback:t.reason)}</p></div><button class="btn primary" data-act="task" data-id="${t.id}" data-key="next-action">${icon(t.kind==='upload'?'upload':'arrow','sm')}${ACTION(t)}</button></div></div>`:`<div class="journey-action clear-action"><div class="ja-kicker"><span class="eyebrow">Your next action</span>${link('View tasks','tasks')}</div><h3>Nothing needs you right now.</h3><p>${sub?`Your team is reviewing ${sub} ${sub===1?'item':'items'} you sent. You’ll see an update after review.`:'You’re all caught up for this tax year. New requests will appear here.'}</p></div>`;
+    return head+`<section class="journey journey-page" aria-labelledby="journey-title"><div class="j-head"><div class="eyebrow">Your tax season · <span class="mono">${ui.year}</span></div><h2 id="journey-title">${esc(stage.current)}</h2><p class="explain">${esc(stage.explain)}</p><img class="j-masty" src="assets/masty/masty-03-greeting-peek-768.webp" width="768" height="702" alt="" aria-hidden="true"></div><ol class="journey-timeline" aria-label="Tax journey stages">${D.stages.map((st,i)=>{const state=i<cur?'done':i===cur?'current':'upcoming';return `<li class="timeline-stage ${state}" ${state==='current'?'aria-current="step"':''}><span class="journey-step" aria-hidden="true">${state==='done'?icon('check','sm'):i+1}</span><div class="timeline-body"><div class="timeline-label"><h3>${esc(st.label)}</h3><span class="timeline-status">${state==='current'?'Current step':state==='done'?'Completed':'Upcoming'}</span></div><p class="timeline-detail">${esc(st.detail)}</p>${state==='current'?action:''}</div></li>`;}).join('')}</ol><div class="journey-end"><span>${icon('info','sm')} Your tax team confirms each stage.</span><button class="link-btn" data-act="support">Contact your team ${icon('arrow','sm')}</button></div></section>`;
   }
 
   /* ---------- Shared filter toolbar (one pattern for every page that needs filtering) ---------- */
@@ -242,9 +201,9 @@
     if (opts[ui.entActive]) { q.setAttribute('aria-activedescendant', 'eo-' + opts[ui.entActive]); const a = $('#eo-' + CSS.escape(opts[ui.entActive])); a && a.scrollIntoView({ block: 'nearest' }); } else q.removeAttribute('aria-activedescendant');
     return opts;
   }
-  const filtersActive = () => ui.docSearch.trim() || ui.docEntity !== 'all' || ui.docYear;
+  const filtersActive = () => ui.docSearch.trim() || ui.docEntity !== 'all' || ui.docYear || ui.docSource !== 'all';
   function docToolbar(n) {
-    const years = Object.keys(D.years).filter(y => D.years[y].available);
+    const years = Object.keys(D.years).sort((a,b)=>b-a);
     return `<div class="toolbar" role="search" aria-label="Filter documents">
       <div class="tb-search">${icon('search', 'sm')}<label class="sr-only" for="doc-search">Search documents</label><input id="doc-search" data-key="doc-search" type="search" placeholder="Search documents" value="${esc(ui.docSearch)}" autocomplete="off"></div>
       <div class="tb-ent"><button class="tb-field" id="ent-btn" data-act="entToggle" data-key="ent-btn" aria-haspopup="dialog" aria-expanded="${ui.entOpen}"><span class="tb-k">Entity</span><span class="tb-v">${esc(entLabel())}</span>${icon('chevron', 'sm tb-chev')}</button>${entPopover()}</div>
@@ -253,50 +212,58 @@
     <div class="tb-meta" aria-live="polite"><span><span class="mono">${n}</span> ${n === 1 ? 'document' : 'documents'}${ui.docEntity !== 'all' ? ` · ${esc(entLabel())}` : ''}</span>${filtersActive() ? `<button class="inline-link" data-act="resetFilters">Reset filters</button>` : ''}</div>`;
   }
 
-  /* ---------- Provisional secondary pages (layouts not yet reviewed) ---------- */
-  const provisional = `<div class="provisional" role="note">${icon('info', 'sm')}<span>Provisional layout. This page gets its full design in the next phase.</span></div>`;
-  function simplePage() {
-    const p = ui.page; let body = '';
-    const yearScoped = ['tasks', 'reports'].includes(p);
-    const head = `<div class="page-head"><div><h1>${LABEL[p]}</h1>${yearScoped ? yearNote() : ''}${p === 'documents' ? '<p>Files you’ve shared and files from your tax team.</p>' : ''}</div></div>${['documents', 'profile'].includes(p) ? '' : provisional}`;
-    if (!yearInfo().available && yearScoped) return `${head}<div class="panel page-panel"><div class="empty"><strong>${ui.year} isn’t in your portal</strong>Records from before you joined Tax Master aren’t available here.</div></div>`;
-    if (p === 'tasks') {
-      const tabs = [['open', 'Open'], ['submitted', 'Awaiting review'], ['approved', 'Completed']];
-      const list = ui.taskTab === 'open' ? openTasks() : yearTasks().filter(t => t.status === ui.taskTab);
-      const n = k => k === 'open' ? openTasks().length : count(k);
-      body = `<div class="tabs" role="group" aria-label="Task status">${tabs.map(([k, l]) => `<button class="tab" data-act="taskTab" data-tab="${k}" aria-pressed="${ui.taskTab === k}">${l}<span class="mono">${n(k)}</span></button>`).join('')}</div>
-        <div class="panel page-panel">${list.length ? `<ul class="rows">${list.map(taskRow).join('')}</ul>` : `<div class="empty"><strong>Nothing here</strong>No ${tabs.find(t => t[0] === ui.taskTab)[1].toLowerCase()} tasks for ${ui.year}.</div>`}</div>`;
-    } else if (p === 'entities') {
-      const q = ui.entSearch.trim().toLowerCase(); const list = ents().filter(e => !q || `${e.name} ${e.type} ${e.state}`.toLowerCase().includes(q));
-      body = `<div class="toolbar toolbar-one" role="search" aria-label="Find an entity"><div class="tb-search">${icon('search', 'sm')}<label class="sr-only" for="ent-search">Search entities</label><input id="ent-search" data-key="ent-search" type="search" placeholder="Search entities" value="${esc(ui.entSearch)}" autocomplete="off"></div></div>
-        <div class="tb-meta"><span><span class="mono">${list.length}</span> of <span class="mono">${ents().length}</span></span></div>
-        <div class="panel page-panel">${list.length ? `<ul class="rows">${list.map(entityRow).join('')}</ul>` : `<div class="empty"><strong>No entities match</strong>Try a different name.</div>`}</div>`;
-    } else if (p === 'documents') {
-      const q = ui.docSearch.trim().toLowerCase(); const y = docYear();
-      const list = docs().filter(d => (y === 'all' || d.year === y) && (ui.docEntity === 'all' || d.entity === ui.docEntity) && (!q || `${d.title} ${d.context} ${d.category} ${entityName(d.entity)}`.toLowerCase().includes(q)));
-      body = `${docToolbar(list.length)}
-        <div class="panel page-panel">${list.length ? `<ul class="rows">${list.map(d => docRow(d, y === 'all')).join('')}</ul>` : `<div class="empty"><strong>No documents match these filters</strong>${y !== 'all' && !q && ui.docEntity !== 'all' ? `Nothing for ${esc(entLabel())} in ${y}.` : 'Try another search, entity or year.'}<div style="margin-top:14px"><button class="btn secondary" data-act="resetFilters">Reset filters</button></div></div>`}</div>
-        <div class="panel page-panel docs-reports"><ul class="rows"><li><button class="row" data-nav="reports"><span class="tile">${icon('reports')}</span><span class="body"><span class="title">Financial reports</span><span class="sub">Year in Review reports and statements</span></span><span class="end"></span>${icon('chevron', 'chev')}</button></li></ul></div>`;
-    } else if (p === 'reports') {
-      const reps = D.reports.filter(r => r.year === ui.year && entIds().has(r.entity));
-      body = `<div class="panel page-panel">${reps.length ? `<ul class="rows">${reps.map(reportRow).join('')}</ul>` : `<div class="empty"><strong>No reports for ${ui.year} yet</strong>Reports appear here once your team has prepared them.</div>`}</div>`;
-    } else if (p === 'billing') {
-      body = `<div class="panel page-panel settings"><div class="setting"><div><strong>Nothing due right now</strong><p>${D.billing.service}. No live billing is connected in this preview, and no amounts are shown.</p></div></div><div class="setting"><div><strong>Last invoice <span class="mono">${D.billing.lastInvoice}</span></strong><p>Sample record</p></div>${statusPill('approved').replace('Completed', 'Paid')}</div></div>`;
-    } else if (p === 'profile') {
-      const years = Object.keys(D.years);
-      body = `<div class="settings-stack">
-        <section class="panel page-panel settings" aria-label="Account"><div class="setting"><div class="id-row"><span class="avatar" aria-hidden="true">${D.client.initials}</span><div><strong>${D.client.fullName}</strong><p>${D.client.account}</p></div></div></div></section>
-        <section aria-labelledby="pref-h"><h2 class="settings-h" id="pref-h">Preferences</h2><div class="panel page-panel settings">
-          <div class="setting"><div><label for="pref-year"><strong>Tax year view</strong></label><p id="pref-year-d">Choose the default tax year displayed throughout your portal.</p></div><span class="select-wrap"><select id="pref-year" data-key="pref-year" aria-describedby="pref-year-d">${years.map(y => `<option value="${y}" ${ui.year === y ? 'selected' : ''}>${y}${D.years[y].available ? '' : ' (not in portal)'}</option>`).join('')}</select>${icon('chevron')}</span></div>
-          <div class="setting"><div><strong id="ap-label">Appearance</strong><p>Customize your portal theme. Light is the default.</p></div><div class="seg" role="group" aria-labelledby="ap-label"><button data-act="setTheme" data-theme="light" data-key="theme-light" aria-pressed="${ui.theme === 'light'}">Light</button><button data-act="setTheme" data-theme="dark" data-key="theme-dark" aria-pressed="${ui.theme === 'dark'}">Dark</button></div></div>
-        </div></section>
-        <section aria-labelledby="acct-h"><h2 class="settings-h" id="acct-h">Account</h2><div class="panel page-panel settings">
-          <div class="setting"><div><strong>Billing</strong><p>Invoices and payment history.</p></div><button class="btn secondary" data-nav="billing">Open billing</button></div>
-          <div class="setting"><div><strong>Security</strong><p>Sign-in and two-step verification aren’t connected in this preview.</p></div>${icon('lock')}</div>
-          <div class="setting"><div><strong>Contact your tax team</strong><p>Questions about a task or a document.</p></div><button class="btn secondary" data-act="support">Contact team</button></div>
-        </div></section></div>`;
+
+  /* Full secondary client pages. All workflows remain simulated. */
+  const taskAction = t => ['submitted','approved'].includes(t.status) ? 'View' : t.kind==='upload'?'Upload':t.kind==='letter'?'Read':'Review';
+  const taskGroups = list => {
+    const ids=[...new Set(list.map(t=>t.entity))];
+    return ids.map(id=>`<section class="group-block"><div class="group-head"><h2>${esc(entityName(id))}</h2><span class="small muted">${list.filter(t=>t.entity===id).length} ${list.filter(t=>t.entity===id).length===1?'task':'tasks'}</span></div><div class="panel page-panel action-list">${list.filter(t=>t.entity===id).map(t=>`<article class="action-row"><div class="action-copy"><div class="action-meta">${statusPill(t.status)}</div><h3>${esc(t.title)}</h3><p>${esc(t.context)}</p>${t.status==='needs_changes'?`<p class="correction">${esc(t.feedback)}</p>`:''}</div><button class="btn ${t.status==='needs_changes'?'primary':'secondary'} action-button" data-act="task" data-id="${t.id}" data-key="task-${t.id}" aria-label="${taskAction(t)}: ${esc(t.title)}">${taskAction(t)}${icon(t.kind==='upload'&&!['submitted','approved'].includes(t.status)?'upload':'chevron','sm')}</button></article>`).join('')}</div></section>`).join('');
+  };
+  const empty = (title,desc)=>`<div class="empty"><strong>${title}</strong>${desc}</div>`;
+  const tabstrip = (items,act,active)=>`<div class="tabs line-tabs" role="group" aria-label="View">${items.map(([id,label,num])=>`<button class="tab" data-act="${act}" data-tab="${id}" data-key="${act}-${id}" aria-pressed="${active===id}">${label}${num===undefined?'':` <span class="mono">${num}</span>`}</button>`).join('')}</div>`;
+  const group = (name,html)=>`<section class="group-block"><div class="group-head"><h2>${name}</h2></div><div class="panel page-panel">${html}</div></section>`;
+  const entityLink = e=>`<li><button class="row" data-act="entity" data-id="${e.id}" data-key="entity-${e.id}"><span class="tile">${icon(e.type==='Individual'?'individual':'entities')}</span><span class="body"><span class="title">${esc(e.name)}</span><span class="sub">${e.type==='Individual'?'Personal tax account':`${esc(e.type)} · ${esc(e.state)} · ${e.properties.length} ${e.properties.length===1?'property':'properties'}`}</span></span>${icon('chevron','chev')}</button></li>`;
+  function entityDetail(){
+    const e=ents().find(x=>x.id===ui.entityId); if(!e){ui.entityId=null;return simplePage();}
+    const relevant=yearTasks().filter(t=>t.entity===e.id); const open=relevant.filter(t=>['required','needs_changes'].includes(t.status));
+    const tabs=[['overview','Overview'],...(e.type==='Individual'?[]:[['properties','Properties'],['ownership','Ownership']]),['documents','Documents'],['reports','Reports']];
+    if(ui.propertyIndex!==null){const property=e.properties[ui.propertyIndex];if(!property){ui.propertyIndex=null;return entityDetail();}const r=D.reports.find(x=>x.id==='r-property'&&x.entity===e.id&&ui.propertyIndex===0&&x.year===ui.year);return `<button class="back-link" data-act="entityBackProperty">${icon('back','sm')}${esc(e.name)}</button><div class="page-head"><div><h1>${esc(property)}</h1><p>Property · ${esc(e.name)}</p></div></div>${group('Property details',`<dl class="detail-kv"><div><dt>Address</dt><dd>${esc(property)}</dd></div><div><dt>Legal entity</dt><dd>${esc(e.name)}</dd></div><div><dt>Tax year view</dt><dd>${ui.year}</dd></div></dl>`)}${group('Related report',r?`<ul class="rows">${reportRow(r)}</ul>`:empty('No property report','Your team will publish it when available.'))}${group('Related requests',open.filter(t=>t.context.includes(property.split(',')[0])).length?`<ul class="rows">${open.filter(t=>t.context.includes(property.split(',')[0])).map(taskRow).join('')}</ul>`:empty('No open property requests','Check the entity’s documents for other files.'))}`;}
+    let body='';
+    if(ui.entityTab==='properties') body=group('Associated properties',e.properties.length?`<ul class="rows">${e.properties.map((p,i)=>`<li><button class="row" data-act="property" data-index="${i}" data-key="property-${i}"><span class="tile">${icon('property')}</span><span class="body"><span class="title">${esc(p)}</span></span>${icon('chevron','chev')}</button></li>`).join('')}</ul>`:empty('No properties','No properties have been linked in this sample.'));
+    else if(ui.entityTab==='ownership'){const t=model.tasks.find(x=>x.entity===e.id&&x.kind==='confirm'&&x.facts);body=group('Ownership details',t?`<dl class="detail-kv">${t.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="panel-foot"><button class="btn secondary" data-act="task" data-id="${t.id}">${taskAction(t)} ownership</button></div>`:empty('Ownership details not available','Your team will confirm ownership from the underlying records.'));}
+    else if(ui.entityTab==='documents'){const list=docs().filter(d=>d.entity===e.id&&d.year===ui.year);body=group('Documents · '+ui.year,list.length?`<ul class="rows">${list.map(d=>docRow(d,true)).join('')}</ul>`:empty('No documents for this year','Files will appear here when available.'))+`<button class="btn secondary" data-nav="documents" data-entity="${e.id}">Open document library ${icon('arrow','sm')}</button>`;}
+    else if(ui.entityTab==='reports'){const list=D.reports.filter(r=>r.entity===e.id&&r.year===ui.year);body=group('Financial reports · '+ui.year,list.length?`<ul class="rows">${list.map(reportRow).join('')}</ul>`:empty('No reports for this year','Published reports will appear here.'));}
+    else body=`<div class="entity-summary"><div><span class="small muted">${e.type==='Individual'?'Account':'Properties'}</span><strong>${e.type==='Individual'?'Personal':e.properties.length}</strong></div><div><span class="small muted">Action required · ${ui.year}</span><strong>${open.length}</strong></div></div>${group('Details',`<dl class="detail-kv"><div><dt>Legal name</dt><dd>${esc(e.legalName)}</dd></div><div><dt>Type</dt><dd>${esc(e.type)}</dd></div>${e.type==='Individual'?'':`<div><dt>State of formation</dt><dd>${esc(e.state)}</dd></div>`}<div><dt>Preparation stage</dt><dd>Entity-level status not confirmed in preview</dd></div></dl>`)}${group('Action required',open.length?`<ul class="rows">${open.map(taskRow).join('')}</ul>`:empty('Nothing needs you here','New requests will appear here.'))}`;
+    return `<button class="back-link" data-act="entityBack">${icon('back','sm')}All entities</button><div class="page-head"><div><h1>${esc(e.name)}</h1><p>${esc(e.type)}${e.type==='Individual'?'':' · '+esc(e.state)}</p></div></div>${tabstrip(tabs,'entityTab',ui.entityTab)}${body}`;
+  }
+  function simplePage(){
+    const p=ui.page; const scoped=['tasks','reports'].includes(p);
+    const head=`<div class="page-head"><div><h1>${LABEL[p]}</h1>${scoped?yearNote():''}</div>${p==='documents'?`<button class="btn primary" data-act="generalUpload">${icon('upload','sm')}Upload documents</button>`:''}</div>`;
+    if(scoped&&!yearInfo().available)return head+`<div class="panel page-panel">${empty(ui.year+' isn’t in your portal','Records from before you joined Tax Master aren’t available here.')}</div>`;
+    if(p==='tasks'){
+      const list=ui.taskTab==='open'?openTasks():yearTasks().filter(t=>t.status===ui.taskTab);
+      return head+tabstrip([['open','Action required',openTasks().length],['submitted','In review',count('submitted')],['approved','Completed',count('approved')]],'taskTab',ui.taskTab)+(list.length?taskGroups(list):`<div class="panel page-panel">${empty(ui.taskTab==='open'?'You’re all caught up':'Nothing here yet',ui.taskTab==='open'?'New requests from your team will appear here.':'No tasks in this state for the selected year.')}</div>`);
     }
-    return head + body;
+    if(p==='entities'){
+      if(ui.entityId)return entityDetail();
+      const q=ui.entSearch.trim().toLowerCase();const list=ents().filter(e=>`${e.name} ${e.type} ${e.state}`.toLowerCase().includes(q));const people=list.filter(e=>e.type==='Individual'),companies=list.filter(e=>e.type!=='Individual');
+      return head+`<div class="toolbar toolbar-one" role="search"><div class="tb-search">${icon('search','sm')}<label class="sr-only" for="ent-search">Search entities</label><input id="ent-search" data-key="ent-search" type="search" placeholder="Search people or companies" value="${esc(ui.entSearch)}" autocomplete="off"></div></div><div class="tb-meta">${list.length} of ${ents().length} records</div>`+(companies.length?group('Legal entities',`<ul class="rows">${companies.map(entityLink).join('')}</ul>`):'')+(people.length?group('Persons',`<ul class="rows">${people.map(entityLink).join('')}</ul>`):'')+(!list.length?`<div class="panel page-panel">${empty('No matches','Try another name.')}</div>`:'');
+    }
+    if(p==='documents'){
+      const q=ui.docSearch.trim().toLowerCase(),y=docYear();const list=docs().filter(d=>(y==='all'||d.year===y)&&(ui.docEntity==='all'||d.entity===ui.docEntity)&&(ui.docSource==='all'||d.source===ui.docSource)&&(!q||`${d.title} ${d.context} ${d.category} ${entityName(d.entity)}`.toLowerCase().includes(q)));
+      return head+tabstrip([['all','All documents'],['client','My uploads'],['team','From Tax Master']],'docSource',ui.docSource)+docToolbar(list.length)+`<div class="panel page-panel document-list">${list.length?`<ul class="rows">${list.map(d=>docRow(d,true)).join('')}</ul>`:empty('No matching documents','Try another search or reset your filters.<div class="panel-foot"><button class="btn secondary" data-act="resetFilters">Reset filters</button></div>')}</div><button class="report-library-link" data-nav="reports">${icon('reports')}<span>Financial report library</span>${icon('arrow','sm')}</button>`;
+    }
+    if(p==='reports'){
+      const rs=D.reports.filter(r=>r.year===ui.year&&entIds().has(r.entity));const portfolio=rs.find(r=>r.id==='r-portfolio');const properties=rs.filter(r=>r.id!=='r-portfolio');
+      const cover=r=>`<article class="report-feature ${r.id==='r-portfolio'?'portfolio-feature':''}"><button class="report-art" data-act="report" data-id="${r.id}" aria-label="Open ${esc(r.title)}"><img src="assets/reports/${r.id}.png" alt="${esc(r.title)} cover"></button><div class="report-copy"><span class="eyebrow">${r.year} · Year in Review</span><h2>${r.id==='r-portfolio'?'Your portfolio, understood.':'Your property, understood.'}</h2><p>${esc(r.context)}</p><span class="small muted">${r.pages} pages · Illustrative sample</span><div class="report-actions"><button class="btn primary" data-act="report" data-id="${r.id}">View report ${icon('arrow','sm')}</button><a class="btn secondary" href="${r.file}" download aria-label="Download ${esc(r.title)}">${icon('download','sm')}PDF</a></div></div></article>`;
+      return head+(rs.length?`${portfolio?cover(portfolio):''}${properties.length?`<div class="group-head report-heading"><h2>Property reports</h2></div>${properties.map(cover).join('')}`:''}`:`<div class="panel page-panel">${empty('No reports for '+ui.year,'Published reports will appear here.')}</div>`)+group('Accounting statements',empty('Not published separately','The sample Year in Review PDFs contain supporting accounting statements.'))+group('Tax returns',`<p class="section-copy">Filed tax returns are separate from financial reports. No filed current-year return is available in this preview.</p><div class="panel-foot"><button class="btn secondary" data-nav="documents">Open documents ${icon('arrow','sm')}</button></div>`);
+    }
+    if(p==='billing')return head+`<div class="billing-summary"><span class="eyebrow">Account balance · Sample</span><h2>Nothing due right now.</h2><p>No outstanding invoice in this fictional account.</p></div>${group('Service package',`<div class="setting"><div><strong>${esc(D.billing.service)}</strong><p>Package and fee details not provided for this sample.</p></div><span class="small muted">Sample engagement</span></div>`)}${group('Invoice history',`<div class="setting"><div><strong>Invoice <span class="mono">${D.billing.lastInvoice}</span></strong><p>Personal tax services · sample</p></div><button class="btn secondary" data-act="invoice">View invoice</button></div>`)}${group('Payment methods',`<div class="setting"><div><strong>No payment method connected</strong><p>Payment setup is not available in this UI preview.</p></div>${icon('lock')}</div>`)}`;
+    if(p==='profile'){
+      const years=Object.keys(D.years).sort((a,b)=>b-a);
+      return head+`<div class="settings-stack"><section aria-label="Personal information"><div class="profile-identity"><span class="avatar">${D.client.initials}</span><div><h2>${esc(D.client.fullName)}</h2><p class="muted">${esc(D.client.account)}</p></div></div><h2 class="settings-h">Personal information</h2><div class="panel page-panel settings"><div class="setting"><div><strong>Full name</strong><p>${esc(D.client.fullName)}</p></div><button class="btn secondary" data-act="profileDetails">View details</button></div></div></section><section><h2 class="settings-h">Preferences</h2><div class="panel page-panel settings"><div class="setting"><div><label for="pref-year"><strong>Tax year view</strong></label><p>Default tax year across your portal.</p></div><span class="select-wrap"><select id="pref-year" data-key="pref-year">${years.map(y=>`<option value="${y}" ${ui.year===y?'selected':''}>${y}${D.years[y].available?'':' (not in portal)'}</option>`).join('')}</select>${icon('chevron')}</span></div><div class="setting"><div><strong id="ap-label">Appearance</strong><p>Choose your preferred theme.</p></div><div class="seg" role="group" aria-labelledby="ap-label">${['light','dark','system'].map(t=>`<button data-act="setTheme" data-theme="${t}" data-key="theme-${t}" aria-pressed="${ui.themePreference===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div></div></div></section><section><h2 class="settings-h">Billing</h2><div class="panel page-panel settings"><div class="setting"><div><strong>Invoices & payments</strong><p>Service and billing history.</p></div><button class="btn secondary" data-nav="billing">Open billing</button></div></div></section><section><h2 class="settings-h">Security & support</h2><div class="panel page-panel settings"><div class="setting"><div><strong>Account security</strong><p>Sign-in and two-step verification are not connected.</p></div>${icon('lock')}</div><div class="setting"><div><strong>Contact your tax team</strong><p>Get help with documents or requests.</p></div><button class="btn secondary" data-act="support">Contact team</button></div></div></section></div>`;
+    }
+    return head;
   }
 
   /* ---------- Render ---------- */
@@ -312,12 +279,15 @@
     if (!PAGES.includes(page)) page = 'home';
     closeSheet(true);
     ui.page = page;
+    if (page !== 'entities' || !opts.detail) {ui.entityId=null;ui.entityTab='overview';ui.propertyIndex=null;}
+    if (opts.detail) {ui.entityId=opts.detail;ui.entityTab=opts.entityTab||'overview';ui.propertyIndex=opts.propertyIndex??null;}
     if (opts.tab) ui.taskTab = opts.tab;
-    if (opts.entity) { ui.docEntity = opts.entity; ui.docYear = null; ui.docSearch = ''; }
+    if (opts.entity) { ui.docEntity = opts.entity; ui.docYear = null; ui.docSearch = ''; ui.docSource='all'; }
     ui.entOpen = false;
-    if (!opts.fromHistory && location.hash !== '#' + page) history.pushState({ page }, '', '#' + page);
+    const route='#'+page+(ui.entityId?'/'+ui.entityId+'/'+ui.entityTab+(ui.propertyIndex!==null?'/'+ui.propertyIndex:''):'');
+    if (!opts.fromHistory && location.hash !== route) history.pushState({ page }, '', route);
     render();
-    window.scrollTo(0, 0);
+    window.scrollTo(0, opts.restore ? ui.entityScroll : 0);
     const f = opts.focus && document.getElementById(opts.focus); (f || $('#main')).focus({ preventScroll: true });
   }
 
@@ -390,7 +360,7 @@
   }
 
   function submitTask(t, files, note) {
-    t.status = 'submitted'; t.submittedOn = 'Dec 11'; if (files) t.files = files; if (note) t.note = note;
+    t.status = 'submitted'; t.submittedOn = 'Dec 11'; if (files) {t.files = files; model.documents.filter(d=>d.taskId===t.id&&d.status==='needs_changes').forEach(d=>{d.status='superseded';}); files.forEach((name,i)=>{model.documents.push({id:'sim-'+Date.now()+'-'+i,year:t.id==='t-prior'?'2025':t.year,engagementYear:t.year,entity:t.entity,title:name,context:entityName(t.entity),date:'Dec 11',category:'Task submission',status:'in_review',source:'client',taskId:t.id,size:'Sample PDF',file:'assets/samples/generic.pdf',preview:'assets/samples/generic.png'});});} if (note) t.note = note;
     closeSheet(); render();
     const row = document.querySelector('[data-key="task-' + t.id + '"]');
     toast(`Marked as sent for review in this preview. Your team reviews it next. The tax journey stays at “${D.stages[D.years[t.year].stage].label}”.`, 'ok');
@@ -407,33 +377,16 @@
       foot: open ? `<button class="btn primary" data-nav="tasks" data-tab="open" data-autofocus>See open tasks</button><button class="btn secondary" data-act="close">Close</button>` : `<button class="btn secondary" data-act="close" data-autofocus>Close</button>` };
   }
 
-  function entitySheet(id) {
-    const e = ents().find(x => x.id === id);
-    const tasks = model.tasks.filter(t => t.year === ui.year && t.entity === id && t.status !== 'approved');
-    return { eyebrow: e.type === 'Individual' ? 'Individual' : 'Legal entity', title: esc(e.name),
-      body: `<dl class="kv"><div><dt>Display name</dt><dd>${esc(e.name)}</dd></div><div><dt>Legal name</dt><dd>${esc(e.legalName)}</dd></div><div><dt>Type</dt><dd>${e.type}</dd></div>${e.type !== 'Individual' ? `<div><dt>State of formation</dt><dd>${e.state}</dd></div>` : ''}</dl>
-        ${e.properties.length ? `<div><div class="block-title">Properties</div><ul class="rows" style="margin-top:4px">${e.properties.map(p => `<li><div class="row" style="min-height:52px;cursor:default"><span class="tile">${icon('property')}</span><span class="body"><span class="title" style="font-weight:500">${esc(p)}</span></span></div></li>`).join('')}</ul></div>` : ''}
-        <div><div class="block-title">${ui.year} tasks</div>${tasks.length ? `<ul class="rows" style="margin-top:4px">${tasks.map(taskRow).join('')}</ul>` : `<p class="muted" style="margin-top:6px">Nothing open for ${ui.year}.</p>`}</div>
-        <p class="small muted">The full entity page (overview, details, properties, documents, reports) comes after Home approval.</p>`,
-      foot: `<button class="btn primary" data-nav="documents" data-entity="${e.id}" data-autofocus>View documents</button><button class="btn secondary" data-act="close">Close</button>` };
-  }
 
   function docSheet(id) {
-    const d = docs().find(x => x.id === id);
-    return { eyebrow: d.category, title: esc(d.title),
-      body: `<dl class="kv"><div><dt>Status</dt><dd>${statusPill(d.status)}</dd></div><div><dt>Related to</dt><dd>${esc(d.context)}</dd></div><div><dt>Added</dt><dd>${d.date}</dd></div><div><dt>Tax year</dt><dd class="mono">${d.year}</dd></div><div><dt>Size</dt><dd class="mono">${d.size}</dd></div></dl>
-        ${d.status === 'needs_changes' ? `<div class="note warn">${icon('redo')}<span>Your team asked for a complete copy. See the related task.</span></div>` : ''}
-        <div class="note">${icon('info')}<span>Sample record only. There’s no file behind this row, so Preview and Download aren’t available in the design preview.</span></div>`,
-      foot: `${d.status === 'needs_changes' ? `<button class="btn primary" data-act="task" data-id="t-closing" data-autofocus>Open the related task</button>` : ''}<button class="btn secondary" data-act="close" ${d.status === 'needs_changes' ? '' : 'data-autofocus'}>Close</button>` };
+    const d=docs().find(x=>x.id===id); if(!d)return {title:'Document unavailable',body:SIM,foot:'<button class="btn secondary" data-act="close">Close</button>'};
+    return {eyebrow:d.category+' · Sample',title:esc(d.title),body:`${d.preview?`<div class="pdf-preview"><img src="${d.preview}" alt="Fictional sample document preview"></div>`:''}<dl class="kv"><div><dt>Status</dt><dd>${statusPill(d.status)}</dd></div><div><dt>Related to</dt><dd>${esc(entityName(d.entity))}</dd></div>${d.property?`<div><dt>Property</dt><dd>${esc(d.property)}</dd></div>`:''}<div><dt>Document tax year</dt><dd>${d.year}</dd></div>${d.engagementYear!==d.year?`<div><dt>Engagement year</dt><dd>${d.engagementYear}</dd></div>`:''}<div><dt>Added</dt><dd>${esc(d.date)}</dd></div><div><dt>Source</dt><dd>${d.source==='team'?'Tax Master':'My uploads'}</dd></div></dl>${d.taskId?`<button class="btn secondary" data-act="task" data-id="${d.taskId}">View related task ${icon('arrow','sm')}</button>`:''}<div class="note">${icon('info')}<span>Fictional preview fixture only. This is not an actual statement, return or client document.</span></div>`,foot:`${d.file?`<a class="btn primary" href="${d.file}" target="_blank" rel="noopener" data-autofocus>${icon('external','sm')}Open PDF</a><a class="btn secondary" href="${d.file}" download>${icon('download','sm')}Download PDF</a>`:''}<button class="btn ghost" data-act="close">Close</button>`};
   }
-
-  function reportSheet(id) {
-    const r = D.reports.find(x => x.id === id);
-    return { eyebrow: 'Financial report · Illustrative sample', title: esc(r.title),
-      body: `<dl class="kv"><div><dt>Covers</dt><dd>${esc(r.context)}</dd></div><div><dt>Period</dt><dd>January 1 – December 31, <span class="mono">${r.year}</span></dd></div><div><dt>Pages</dt><dd class="mono">${r.pages}</dd></div></dl>
-        <div class="note">${icon('info')}<span>This is an illustrative full-year sample, not a completed filing or an actual client financial statement. Figures in it are fictional.</span></div>`,
-      foot: `<a class="btn primary" href="${r.file}" target="_blank" rel="noopener" data-autofocus>${icon('external', 'sm')}Preview PDF</a><a class="btn secondary" href="${r.file}" download>${icon('download', 'sm')}Download</a>` };
-  }
+  function reportSheet(id){const r=D.reports.find(x=>x.id===id);return {eyebrow:'Financial report · Illustrative sample',title:esc(r.title),body:`<div class="pdf-preview"><img src="assets/reports/${r.id}.png" alt="${esc(r.title)} cover"></div><dl class="kv"><div><dt>Covers</dt><dd>${esc(r.context)}</dd></div><div><dt>Period</dt><dd>January 1 – December 31, ${r.year}</dd></div><div><dt>Pages</dt><dd>${r.pages}</dd></div></dl><div class="note">${icon('info')}<span>Full-year fictional sample, not an actual client financial statement or filed return.</span></div>`,foot:`<a class="btn primary" href="${r.file}" target="_blank" rel="noopener" data-autofocus>${icon('external','sm')}Open full PDF</a><a class="btn secondary" href="${r.file}" download>${icon('download','sm')}Download PDF</a>`};}
+  function generalUploadSheet(){const e=ents().find(x=>x.id===flow.entity)||ents()[0];return {eyebrow:'Documents · Simulation',title:'Upload documents',body:`<p>Select the destination for a fictional sample PDF. No device files will be read or uploaded.</p><div class="upload-form"><label>Person or legal entity<select id="up-entity">${ents().map(x=>`<option value="${x.id}" ${flow.entity===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label>Tax year<select id="up-year">${Object.keys(D.years).filter(y=>D.years[y].available).sort((a,b)=>b-a).map(y=>`<option ${flow.year===y?'selected':''}>${y}</option>`).join('')}</select></label><label>Property (optional)<select id="up-property"><option value="">No specific property</option>${e.properties.map(p=>`<option ${flow.property===p?'selected':''}>${esc(p)}</option>`).join('')}</select></label><label>Category<select id="up-category">${['Bank statement','Property document','Company document','Tax form','Other'].map(c=>`<option ${flow.category===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Sample file<select id="up-file">${['Sample document.pdf','November bank statement.pdf','Sample closing statement.pdf'].map(f=>`<option ${flow.file===f?'selected':''}>${f}</option>`).join('')}</select></label></div>${flow.error?`<div class="note warn" role="alert">${icon('alert')}<span>Simulated upload failed. Your selections are retained. Try again.</span></div>`:''}${SIM}`,foot:`<button class="btn primary" data-act="generalSend">${icon('upload','sm')}${flow.error?'Try again':'Send sample for review'}</button><button class="btn secondary" data-act="close">Cancel</button>`};}
+  function generalSend(){if(ui.failNext){ui.failNext=false;flow.error=true;paintSheet();return;}const duplicate=model.documents.some(d=>d.entity===flow.entity&&d.year===flow.year&&d.title===flow.file&&d.status!=='withdrawn');if(duplicate){toast('A sample with that name already exists for this entity and year. Choose another sample.');return;}model.documents.push({id:'general-'+Date.now(),year:flow.year,engagementYear:ui.year,entity:flow.entity,property:flow.property,title:flow.file,context:entityName(flow.entity),category:flow.category,status:'in_review',source:'client',date:'Dec 11',size:'Sample PDF',file:'assets/samples/generic.pdf',preview:'assets/samples/generic.png'});ui.docYear=flow.year===ui.year?null:flow.year;ui.docEntity=flow.entity;ui.docSource='client';ui.docSearch='';navigate('documents');toast('Sample added for review. No actual upload occurred.','ok');}
+  function invoiceSheet(){return {eyebrow:'Billing · Sample',title:'Invoice '+D.billing.lastInvoice,body:`<dl class="kv"><div><dt>Service</dt><dd>${esc(D.billing.service)}</dd></div><div><dt>Status</dt><dd>${esc(D.billing.lastStatus)} (sample)</dd></div><div><dt>Amount</dt><dd>Not provided</dd></div></dl><div class="note">${icon('info')}<span>No real invoice or payment is connected. Download and payment are unavailable.</span></div>`,foot:'<button class="btn secondary" data-act="close">Close</button>'};}
+  function profileDetailsSheet(){return {eyebrow:'Personal information',title:esc(D.client.fullName),body:`<dl class="kv"><div><dt>First name</dt><dd>${esc(D.client.firstName)}</dd></div><div><dt>Full name</dt><dd>${esc(D.client.fullName)}</dd></div><div><dt>Contact details</dt><dd>Not supplied in this sample</dd></div></dl>${SIM}`,foot:'<button class="btn secondary" data-act="close">Close</button>'};}
 
   function notifSheet() {
     return { eyebrow: 'Updates', title: 'Notifications',
@@ -474,17 +427,26 @@
     const inSheet = !!el.closest('#sheet');
     const from = inSheet ? opener : el;
     switch (a) {
-      case 'theme': ui.theme = ui.theme === 'dark' ? 'light' : 'dark'; store('tm-portal-theme', ui.theme); render(); $('[data-act="theme"]').focus(); break;
-      case 'setTheme': ui.theme = el.dataset.theme; store('tm-portal-theme', ui.theme); render(); break;
-      case 'type': ui.type = el.dataset.type; store('tm-portal-type', ui.type); root.dataset.type = ui.type; paintSheet(); break;
+      case 'theme': ui.theme = ui.theme === 'dark' ? 'light' : 'dark'; ui.themePreference=ui.theme; store('tm-portal-appearance',ui.theme); store('tm-portal-theme', ui.theme); render(); $('[data-act="theme"]')?.focus(); break;
+      case 'setTheme': ui.themePreference=el.dataset.theme; ui.theme=ui.themePreference==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):ui.themePreference; store('tm-portal-appearance',ui.themePreference); store('tm-portal-theme',ui.theme); render(); $(`[data-act="setTheme"][data-theme="${ui.themePreference}"]`)?.focus(); break;
+      case 'type': break;
       case 'close': closeSheet(); break;
       case 'entToggle': if (ui.entOpen) { closeEnt(true); break; } ui.entOpen = true; ui.entQ = ''; { const o = entOptions().opts; ui.entActive = Math.max(0, o.indexOf(ui.docEntity)); } render(); $('#ent-q')?.focus(); paintEntList(); break;
       case 'entClose': closeEnt(true); break;
-      case 'resetFilters': ui.docSearch = ''; ui.docEntity = 'all'; ui.docYear = null; render(); $('#doc-search')?.focus(); break;
+      case 'resetFilters': ui.docSearch = ''; ui.docEntity = 'all'; ui.docYear = null; ui.docSource='all'; render(); $('#doc-search')?.focus(); break;
       case 'size': ui.size = Number(el.dataset.size); if (!entIds().has(ui.docEntity)) ui.docEntity = 'all'; render(); paintSheet(); dlg.querySelector(`[data-act="size"][data-size="${ui.size}"]`)?.focus(); break;
       case 'task': flow = {}; openSheet(() => taskSheet(id), from); break;
       case 'journey': openSheet(journeySheet, el); break;
-      case 'entity': openSheet(() => entitySheet(id), el); break;
+      case 'entity': ui.entityScroll=window.scrollY; navigate('entities',{detail:id}); break;
+      case 'entityTab': navigate('entities',{detail:ui.entityId,entityTab:el.dataset.tab}); document.querySelector('[data-key="entityTab-'+ui.entityTab+'"]')?.focus({preventScroll:true}); break;
+      case 'entityBack': {const old=ui.entityId;navigate('entities',{restore:true});document.querySelector('[data-key="entity-'+old+'"]')?.focus({preventScroll:true});break;}
+      case 'property': navigate('entities',{detail:ui.entityId,entityTab:'properties',propertyIndex:Number(el.dataset.index)});break;
+      case 'entityBackProperty': {const pi=ui.propertyIndex;navigate('entities',{detail:ui.entityId,entityTab:'properties'});document.querySelector('[data-key="property-'+pi+'"]')?.focus({preventScroll:true});break;}
+      case 'docSource': ui.docSource=el.dataset.tab;render();break;
+      case 'generalUpload': flow={entity:ui.docEntity==='all'?ents()[0].id:ui.docEntity,year:D.years[docYear()]?.available?docYear():(D.years[ui.year].available?ui.year:'2026'),category:'Bank statement',property:'',file:'Sample document.pdf'};openSheet(generalUploadSheet,el);break;
+      case 'generalSend': generalSend();break;
+      case 'invoice': openSheet(invoiceSheet,el);break;
+      case 'profileDetails': openSheet(profileDetailsSheet,el);break;
       case 'doc': openSheet(() => docSheet(id), el); break;
       case 'report': openSheet(() => reportSheet(id), el); break;
       case 'notifications': openSheet(notifSheet, el); break;
@@ -497,27 +459,28 @@
         if (n.target.type === 'task') { flow = {}; openSheet(() => taskSheet(n.target.id)); }
         else openSheet(() => reportSheet(n.target.id)); break; }
       case 'sendUpload': { const t = model.tasks.find(x => x.id === id); const files = (D.sampleFiles[t.id] || D.sampleFiles.default);
-        flow.stage = 'uploading'; paintSheet();
+        const activeFlow=flow; flow.stage = 'uploading'; paintSheet();
         const bar = $('#prog'); requestAnimationFrame(() => { if (bar) bar.style.width = '100%'; });
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
         setTimeout(() => {
-          if (!dlg.open) return;
+          if (!dlg.open || flow!==activeFlow || flow.stage!=='uploading') return;
           if (ui.failNext) { ui.failNext = false; flow.stage = 'error'; paintSheet(); dlg.querySelector('[data-autofocus]')?.focus(); return; }
           submitTask(t, flow.picked.map(i => files[i].name));
         }, reduce ? 300 : 950); break; }
-      case 'withdraw': { const t = model.tasks.find(x => x.id === id); t.status = 'required'; t.files = []; flow = {}; render(); paintSheet(); dlg.querySelector('[data-autofocus]')?.focus(); toast('Moved back to required in this preview. Pick the files again to resend.'); break; }
+      case 'withdraw': { const t = model.tasks.find(x => x.id === id); t.status = 'required'; t.files = []; model.documents.filter(d=>d.taskId===t.id&&d.status==='in_review').forEach(d=>d.status='withdrawn'); flow = {}; render(); paintSheet(); dlg.querySelector('[data-autofocus]')?.focus(); toast('Moved back to required in this preview. Pick the files again to resend.'); break; }
       case 'confirmFacts': submitTask(model.tasks.find(x => x.id === id), null, null); break;
       case 'startChange': flow.changing = true; paintSheet(); dlg.querySelector('[data-autofocus]')?.focus(); break;
       case 'cancelChange': flow.changing = false; paintSheet(); dlg.querySelector('[data-autofocus]')?.focus(); break;
       case 'sendChange': { const note = ($('#change-note') || {}).value || ''; if (!note.trim()) { $('#change-note').setAttribute('aria-invalid', 'true'); $('#change-note').focus(); toast('Add a short note about what changed first.'); return; } submitTask(model.tasks.find(x => x.id === id), null, note.trim()); break; }
       case 'markRead': submitTask(model.tasks.find(x => x.id === id), null, 'Marked the engagement letter as read (not a signature).'); break;
-      case 'teamReview': { const subs = yearTasks().filter(t => t.status === 'submitted'); subs.forEach(t => { t.status = 'approved'; t.approvedOn = 'Dec 11'; }); render(); closeSheet(); toast(subs.length ? `Simulated: your team accepted ${subs.length} ${subs.length === 1 ? 'item' : 'items'} for ${ui.year}.` : `Nothing is awaiting review in ${ui.year}.`, subs.length ? 'ok' : 'info'); break; }
+      case 'teamReview': { const subs = yearTasks().filter(t => t.status === 'submitted'); subs.forEach(t => { t.status = 'approved'; t.approvedOn = 'Dec 11'; model.documents.filter(d=>d.taskId===t.id&&d.status==='in_review').forEach(d=>d.status='received'); }); render(); closeSheet(); toast(subs.length ? `Simulated: your team accepted ${subs.length} ${subs.length === 1 ? 'item' : 'items'} for ${ui.year}.` : `Nothing is awaiting review in ${ui.year}.`, subs.length ? 'ok' : 'info'); break; }
       case 'reset': model = fresh(); ui.failNext = false; render(); closeSheet(); toast('Sample data reset.'); break;
     }
   });
   document.addEventListener('change', e => {
     const el = e.target;
-    if (el.id === 'pref-year') { ui.year = el.value; store('tm-portal-year', ui.year); render(); $('#pref-year').focus(); toast(`Tax year view set to ${ui.year}. Pages across your portal now show ${ui.year}.`, 'ok'); }
+    if (el.id.startsWith('up-')) {const k=el.id.slice(3);flow[k]=el.value;if(k==='entity'){flow.property='';paintSheet();$('#up-entity')?.focus();}return;}
+    if (el.id === 'pref-year') { ui.year = el.value; ui.docYear=null; store('tm-portal-year', ui.year); render(); $('#pref-year').focus(); toast(`Tax year view set to ${ui.year}. Pages across your portal now show ${ui.year}.`, 'ok'); }
     if (el.id === 'doc-year') { ui.docYear = el.value === ui.year ? null : el.value; render(); $('#doc-year').focus(); }
     if (el.dataset.act === 'pick') { const i = Number(el.dataset.i); flow.picked = flow.picked || []; flow.picked = el.checked ? [...new Set([...flow.picked, i])] : flow.picked.filter(x => x !== i); paintSheet(); const again = dlg.querySelector(`[data-act="pick"][data-i="${i}"]`); again && again.focus(); }
     if (el.dataset.act === 'ack') { flow.ack = el.checked; paintSheet(); dlg.querySelector('[data-act="ack"]').focus(); }
@@ -544,12 +507,12 @@
     if (!ui.entOpen || !e.target.closest || !e.target.closest('.tb-ent')) return;
     setTimeout(() => { if (ui.entOpen && !document.activeElement.closest('.tb-ent') && document.activeElement !== document.body) closeEnt(false); }, 0);
   });
-  window.addEventListener('popstate', () => { const p = (location.hash.match(/^#\/?(\w+)/) || [])[1]; navigate(PAGES.includes(p) ? p : 'home', { fromHistory: true }); });
 
-  /* ---------- Boot ---------- */
-  const initial = (location.hash.match(/^#\/?(\w+)/) || [])[1];
-  if (PAGES.includes(initial)) ui.page = initial;
-  if (params.get('year') && D.years[params.get('year')]) ui.year = params.get('year');
-  history.replaceState({ page: ui.page }, '', location.search + '#' + ui.page);
-  render();
+  function routeFromHash(){const [p,id,tab,prop]=location.hash.replace(/^#\/?/,'').split('/');const page=PAGES.includes(p)?p:'home';return {page,opts:{fromHistory:true,detail:page==='entities'&&id?id:null,entityTab:tab,propertyIndex:prop!==undefined&&/^\d+$/.test(prop)?Number(prop):null}};}
+  window.addEventListener('popstate',()=>{const r=routeFromHash();navigate(r.page,r.opts);});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(ui.themePreference==='system'){ui.theme=e.matches?'dark':'light';render();}});
+  const initial=routeFromHash();
+  if(params.get('year')&&D.years[params.get('year')])ui.year=params.get('year');
+  navigate(initial.page,initial.opts);
+
 })();
